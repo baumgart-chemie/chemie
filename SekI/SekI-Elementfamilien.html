@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Elementfamilien – Zuordnen und Flammenfärbung</title>
+<title>Elementfamilien – Versuche und Übungen</title>
 <style>
 :root{
   --bg:#14171a; --panel:#1b1f23; --panel-alt:#20252a; --line:#31383e; --line-soft:#262c31;
@@ -156,6 +156,46 @@ table.prot th{color:var(--text-dim);font-weight:600;font-size:13px}
 .dot{display:inline-block;width:18px;height:18px;border-radius:4px;vertical-align:middle;margin-right:6px;border:1px solid #444}
 .note{font-size:13px;color:var(--amber);min-height:18px}
 
+/* Startseite */
+.tgrp{font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--amber);font-weight:700;margin:6px 0 10px}
+.tiles+.tgrp{margin-top:26px}
+/* Abstufung ordnen */
+.ordwrap{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 12px 14px}
+.ordax{display:flex;justify-content:space-between;gap:10px;color:var(--text-dim);font-size:13.5px;margin:0 2px 10px}
+.ordax .arrow{flex:1;text-align:center;color:var(--amber)}
+.ordrow{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;-webkit-user-select:none;user-select:none}
+.ocard{width:112px;min-height:104px;background:#262c32;border:1px solid #3a4249;border-top-width:5px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;cursor:grab;position:relative;padding:14px 4px 8px;color:var(--text)}
+.ocard .pos{position:absolute;top:3px;left:7px;font-size:11px;color:var(--text-faint);font-family:var(--mono)}
+.ocard .sym{font-size:28px;font-weight:700;line-height:1.1}
+.ocard .nm{font-size:12px;color:var(--text-dim)}
+.ocard .val{font-size:11.5px;color:var(--amber);margin-top:5px;text-align:center;line-height:1.2;padding:0 3px;overflow-wrap:anywhere;hyphens:auto}
+.ocard.sel{outline:3px solid var(--teal);outline-offset:1px}
+.ocard.ok{border-color:var(--good);background:rgba(127,214,138,.13);cursor:default}
+.ocard.bad{border-color:var(--danger);background:rgba(228,120,91,.16)}
+.ocard.tip{box-shadow:0 0 0 3px var(--amber)}
+.ocard.dragging{opacity:.3}
+.ocard.hot{outline:3px dashed var(--teal)}
+/* Wer bin ich */
+.wbgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+@media (max-width:1100px){ .wbgrid{grid-template-columns:1fr} }
+.clues{margin:0 0 12px;padding-left:22px}
+.clues li{margin:7px 0;font-size:16px;line-height:1.4}
+.clues li.new{color:var(--amber)}
+.pts{font-family:var(--mono);color:var(--amber);font-size:14px;margin-left:auto}
+.pgrid{display:grid;grid-template-columns:26px repeat(8,minmax(0,1fr));gap:4px}
+.pgrid .hd{font-size:11.5px;color:var(--text-dim);text-align:center;align-self:end}
+.pgrid .pn{font-size:11.5px;color:var(--text-dim);display:flex;align-items:center;justify-content:center}
+.pgrid button{min-height:42px;background:var(--panel-alt);border:1px solid var(--line);border-radius:6px;color:var(--text);font:inherit;font-weight:700;font-size:15px;cursor:pointer;padding:2px}
+.pgrid button:hover{border-color:var(--teal)}
+.pgrid button.bad{border-color:var(--danger);color:var(--danger);opacity:.55}
+.pgrid button.ok{background:var(--good);color:#14171a;border-color:var(--good)}
+/* Versuche */
+.obsl{margin:0;padding-left:20px}
+.obsl li{margin:5px 0;font-size:14.5px}
+.eqbox{margin-top:10px;padding:8px 10px;background:var(--panel-alt);border-radius:8px;font-size:14px}
+.eqbox .eq{display:block;margin:4px 0 0;background:none;padding:0}
+.danger{margin-top:10px;padding:8px 10px;border:1px solid var(--danger);border-radius:8px;color:var(--danger);font-size:13.5px}
+
 /* Modale Fenster */
 .mbg{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:3000;display:flex;align-items:center;justify-content:center;padding:18px}
 .modal{background:var(--panel);border:1px solid var(--line);border-radius:12px;max-width:760px;width:100%;max-height:88vh;overflow:auto;padding:20px 24px;position:relative}
@@ -218,7 +258,7 @@ footer .footer-credit{margin-top:8px; color:var(--text-dim);}
 <header>
   <a class="back-btn" href="../index.html">← Zur Übersicht</a>
   <h1>Elementfamilien</h1>
-  <span class="tag">Alkalimetalle, Erdalkalimetalle, Halogene und Edelgase – zuordnen und Flammenfärbung</span>
+  <span class="tag">Alkalimetalle, Erdalkalimetalle, Halogene und Edelgase – Versuche und Übungen</span>
   <button class="hlink" id="lnkHelp" type="button">Anleitung</button>
   <button class="qrbtn" id="qrBtn" type="button" aria-label="QR-Code vergrößern">
     <span class="qrmini" id="qrMini"></span>
@@ -234,7 +274,7 @@ footer .footer-credit{margin-top:8px; color:var(--text-dim);}
     <button class="homebtn" id="homeBtn" type="button" hidden>◂ Zur Auswahl</button>
 
     <div id="sideHome">
-      <div class="box"><h3>So geht's</h3><p class="small muted" style="margin:0">Wähle rechts eine Übung oder die Simulation zur Flammenfärbung. Mit „◂ Zur Auswahl“ kommst du jederzeit zu den Kacheln zurück.</p></div>
+      <div class="box"><h3>So geht's</h3><p class="small muted" style="margin:0">Wähle rechts einen Versuch oder eine Übung. Mit „◂ Zur Auswahl“ kommst du jederzeit zu den Kacheln zurück.</p></div>
     </div>
 
     <div id="sideTask" hidden>
@@ -247,7 +287,7 @@ footer .footer-credit{margin-top:8px; color:var(--text-dim);}
         </div>
         <p class="small muted" id="lvlInfo" style="margin:8px 0 0"></p>
       </div>
-      <div class="box">
+      <div class="box" id="hlpBox">
         <h3>Hilfen</h3>
         <label class="chk"><input type="checkbox" id="optPse"> Periodensystem einblenden</label>
         <p class="small muted" style="margin:2px 0 0">Wer beim Prüfen das Periodensystem eingeblendet hat oder einen Tipp nutzt, löst die Aufgabe „mit Hilfen“.</p>
@@ -255,7 +295,7 @@ footer .footer-credit{margin-top:8px; color:var(--text-dim);}
     </div>
 
     <div id="sideFlame" hidden>
-      <div class="box">
+      <div class="box" hidden>
         <h3>Modus</h3>
         <div class="seg" id="modeSeg">
           <button type="button" data-m="sim" class="active">Versuch</button>
@@ -297,6 +337,52 @@ footer .footer-credit{margin-top:8px; color:var(--text-dim);}
       </div>
     </div>
 
+    <div id="sideWa" hidden>
+      <div class="box"><h3>Metall auswählen</h3><div id="waChips"></div></div>
+      <div class="box">
+        <label class="chk"><input type="checkbox" id="waVary"> <b>Bedingungen variieren</b></label>
+        <label class="chk dis"><input type="checkbox" id="waInd" checked disabled> Phenolphthalein im Wasser</label>
+        <label class="chk dis"><input type="checkbox" id="waPaper" disabled> Metall auf Filterpapier legen</label>
+        <label class="chk dis"><input type="checkbox" id="waHot" disabled> heißes Wasser (ca. 80 °C)</label>
+        <label class="chk dis"><input type="checkbox" id="waExpl" disabled> Erklärungen anzeigen</label>
+        <button class="btn full" id="waStd" type="button" disabled>Standardbedingungen</button>
+      </div>
+    </div>
+
+    <div id="sideAg" hidden>
+      <div class="box" hidden>
+        <h3>Modus</h3>
+        <div class="seg" id="agModeSeg"><button type="button" data-m="sim" class="active">Versuch</button><button type="button" data-m="pr">Unbekannte Probe</button></div>
+      </div>
+      <div id="agSideSim">
+        <div class="box"><h3>Probelösung auswählen</h3><div id="agChips"></div></div>
+        <div class="box">
+          <label class="chk"><input type="checkbox" id="agVary"> <b>Bedingungen variieren</b></label>
+          <p class="small muted" style="margin:2px 0 6px">Schaltet Leitungswasser als Probe sowie die Zugabe von Ammoniaklösung und das Belichten frei.</p>
+          <label class="chk dis"><input type="checkbox" id="agExpl" disabled> Erklärungen anzeigen</label>
+          <button class="btn full" id="agStd" type="button" disabled>Standardbedingungen</button>
+        </div>
+      </div>
+      <div id="agSidePr" hidden>
+        <div class="box">
+          <h3>Schwierigkeit</h3>
+          <div class="seg" id="agPrSeg"><button type="button" data-l="L" class="active">Leicht</button><button type="button" data-l="M">Mittel</button><button type="button" data-l="S">Schwer</button></div>
+          <p class="small muted" id="agPrInfo" style="margin:8px 0 0"></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="sideGr" hidden>
+      <div class="box"><h3>Gas auswählen</h3><div id="grChips"></div></div>
+      <div class="box">
+        <label class="chk"><input type="checkbox" id="grVary"> <b>Bedingungen variieren</b></label>
+        <label class="chk dis"><input type="checkbox" id="grSpec" disabled> Spektroskop einblenden</label>
+        <label class="chk dis"><input type="checkbox" id="grH2" disabled> Wasserstoff zum Vergleich</label>
+        <label class="chk dis"><input type="checkbox" id="grExpl" disabled> Erklärungen anzeigen</label>
+        <button class="btn full" id="grStd" type="button" disabled>Standardbedingungen</button>
+      </div>
+    </div>
+
     <div id="sideBil" hidden>
       <div class="box">
         <h3>Bilanz</h3>
@@ -314,8 +400,11 @@ footer .footer-credit{margin-top:8px; color:var(--text-dim);}
   <main>
     <!-- Kacheln -->
     <section id="vHome">
-      <p class="intro">Elemente mit ähnlichen Eigenschaften bilden <b>Elementfamilien</b>. Sie stehen im Periodensystem in derselben Hauptgruppe. Ordne in einer Tabelle Elemente, Eigenschaften und Verwendungen den vier Familien zu oder untersuche in der Simulation, welche Farbe ein Element der Brennerflamme gibt.</p>
-      <div class="tiles" id="tiles"></div>
+      <p class="intro">Elemente mit ähnlichen Eigenschaften bilden <b>Elementfamilien</b>. Sie stehen im Periodensystem in derselben Hauptgruppe. In den Versuchen untersuchst du typische Reaktionen und Nachweise der Familien; in den Übungen ordnest du Elemente, Eigenschaften und Verwendungen zu, bringst Elemente in eine Reihenfolge und errätst Elemente.</p>
+      <div class="tgrp">Versuche</div>
+      <div class="tiles" id="tilesV"></div>
+      <div class="tgrp">Übungen</div>
+      <div class="tiles" id="tilesU"></div>
     </section>
 
     <!-- Zuordnungsübung -->
@@ -335,6 +424,109 @@ footer .footer-credit{margin-top:8px; color:var(--text-dim);}
         <span class="muted small" id="tCount"></span>
       </div>
       <div class="fb info" id="fb">Ziehe jede Karte in das passende Feld der Tabelle.</div>
+    </section>
+
+    <!-- Abstufung ordnen -->
+    <section id="vOrd" hidden>
+      <div class="taskhead"><div><h2 id="oTitle">Abstufung ordnen</h2></div><button class="btn primary" id="oNew" type="button">Neue Aufgabe</button></div>
+      <p class="instr" id="oInstr"></p>
+      <div class="pse-wrap" id="pseWrapO" hidden></div>
+      <div class="ordwrap"><div class="ordax"><span id="oLo"></span><span class="arrow">⟶</span><span id="oHi"></span></div><div class="ordrow" id="oRow"></div></div>
+      <div class="btnrow" style="margin:14px 0 10px">
+        <button class="btn primary big" id="oCheck" type="button">Prüfen</button>
+        <button class="btn" id="oTip" type="button">Tipp</button>
+        <button class="btn" id="oSol" type="button">Lösung zeigen</button>
+      </div>
+      <div class="fb info" id="oFb">Bringe die Karten in die richtige Reihenfolge.</div>
+    </section>
+
+    <!-- Wer bin ich? -->
+    <section id="vWb" hidden>
+      <div class="taskhead"><div><h2 id="wTitle">Wer bin ich?</h2></div><button class="btn primary" id="wNew" type="button">Neue Aufgabe</button></div>
+      <p class="instr">Lies die Hinweise und tippe im Periodensystem auf das gesuchte Element. Je weniger Hinweise und Fehlversuche du brauchst, desto mehr Punkte bekommst du (höchstens 5).</p>
+      <div class="wbgrid">
+        <div class="box"><h3>Hinweise</h3><ol class="clues" id="wClues"></ol>
+          <div class="btnrow"><button class="btn" id="wMore" type="button">Nächster Hinweis</button><button class="btn" id="wSol" type="button">Lösung zeigen</button><span class="pts" id="wPts"></span></div></div>
+        <div class="box"><h3>Periodensystem (Hauptgruppen)</h3><div class="pgrid" id="wPse"></div></div>
+      </div>
+      <div class="fb info" id="wFb">Tippe auf das Element, das du vermutest.</div>
+    </section>
+
+    <!-- Alkalimetalle und Wasser -->
+    <section id="vWa" hidden>
+      <div class="taskhead"><div><h2>Alkalimetalle und Wasser</h2></div></div>
+      <p class="instr">Wähle links ein Metall. Ein kleines Stück wird mit der Pinzette in eine Glaswanne mit Wasser gegeben. Das Wasser enthält den Indikator Phenolphthalein, der sich in alkalischer Lösung pink färbt.</p>
+      <div class="flamegrid">
+        <div>
+          <div class="stage"><canvas id="waCv" width="600" height="420" aria-label="Glaswanne mit Wasser"></canvas></div>
+          <div class="btnrow" style="margin-top:10px">
+            <button class="btn primary big" id="waGo" type="button">Metall ins Wasser geben ▸</button>
+            <button class="btn" id="waReset" type="button">Zurücksetzen</button>
+          </div>
+          <div class="note" id="waNote"></div>
+        </div>
+        <div>
+          <div class="box"><h3>Beobachtung</h3><ul class="obsl" id="waObs"><li class="muted">Noch kein Versuch.</li></ul><div id="waEq"></div><div id="waDanger"></div><div class="expl" id="waExplBox" hidden></div></div>
+        </div>
+      </div>
+      <div class="box" style="margin-top:16px"><h3>Beobachtungsprotokoll</h3><div id="waProt"></div>
+        <div class="btnrow" style="margin-top:10px"><button class="btn primary btnSimPdf" data-sim="wa" type="button" disabled>Ausgabe als PDF</button><button class="btn btnProtClear" data-sim="wa" type="button" disabled>Protokoll leeren</button></div></div>
+    </section>
+
+    <!-- Halogenid-Nachweis -->
+    <section id="vAg" hidden>
+      <div class="taskhead"><div><h2 id="agTitle">Halogenid-Nachweis mit Silbernitrat</h2></div><button class="btn primary" id="agNewPr" type="button" hidden>Neue Probe</button></div>
+      <p class="instr" id="agInstr">Wähle links eine Probelösung. Sie ist mit etwas Salpetersäure angesäuert. Dann wird Silbernitratlösung zugetropft.</p>
+      <div class="flamegrid">
+        <div>
+          <div class="stage"><canvas id="agCv" width="600" height="420" aria-label="Reagenzglas"></canvas></div>
+          <div class="btnrow" style="margin-top:10px">
+            <button class="btn primary big" id="agGo" type="button">Silbernitratlösung zutropfen ▸</button>
+            <button class="btn" id="agNh3" type="button" hidden>Ammoniaklösung zugeben</button>
+            <button class="btn" id="agLight" type="button" hidden>Ins Licht stellen</button>
+            <button class="btn" id="agReset" type="button">Neues Reagenzglas</button>
+          </div>
+          <div class="note" id="agNote"></div>
+        </div>
+        <div>
+          <div class="box"><h3>Beobachtung</h3>
+            <div class="obs"><div class="swatch" id="agSw">–</div><div><div class="muted small" id="agObsLbl">Niederschlag</div><div class="big" id="agObsName">–</div><div class="small muted" id="agObsSub"></div></div></div>
+            <div id="agEq"></div><div class="expl" id="agExplBox" hidden></div></div>
+          <div class="box" id="agAnsBox" hidden>
+            <h3>Welche Ionen enthält die Probe?</h3>
+            <div class="chips" id="agAnsChips"></div>
+            <div class="btnrow"><button class="btn primary" id="agPrCheck" type="button">Prüfen</button><button class="btn" id="agPrSol" type="button">Lösung zeigen</button></div>
+            <div class="fb info" id="agPrFb" style="margin-top:10px">Tropfe zuerst Silbernitratlösung zu.</div>
+          </div>
+        </div>
+      </div>
+      <div class="box" id="agProtBox" style="margin-top:16px"><h3>Beobachtungsprotokoll</h3><div id="agProt"></div>
+        <div class="btnrow" style="margin-top:10px"><button class="btn primary btnSimPdf" data-sim="ag" type="button" disabled>Ausgabe als PDF</button><button class="btn btnProtClear" data-sim="ag" type="button" disabled>Protokoll leeren</button></div></div>
+    </section>
+
+    <!-- Edelgase in Leuchtröhren -->
+    <section id="vGr" hidden>
+      <div class="taskhead"><div><h2>Edelgase in Leuchtröhren</h2></div></div>
+      <p class="instr">Wähle links ein Gas. Die Gasentladungsröhre enthält das Gas bei niedrigem Druck. Schalte die Hochspannung ein und beobachte die Leuchtfarbe.</p>
+      <div class="flamegrid">
+        <div>
+          <div class="stage"><canvas id="grCv" width="600" height="300" aria-label="Gasentladungsröhre"></canvas></div>
+          <div class="btnrow" style="margin-top:10px"><button class="btn primary big" id="grOn" type="button">Spannung einschalten ▸</button></div>
+          <div class="note" id="grNote"></div>
+        </div>
+        <div>
+          <div class="box"><h3>Beobachtung</h3>
+            <div class="obs"><div class="swatch" id="grSw">–</div><div><div class="muted small">Leuchtfarbe</div><div class="big" id="grObsName">–</div><div class="small muted" id="grObsSub"></div></div></div>
+            <div class="expl" id="grExplBox" hidden></div></div>
+        </div>
+      </div>
+      <div class="specbox" id="grSpecBox" hidden>
+        <h3 style="margin:0 0 6px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--amber)">Spektroskop (vereinfacht)</h3>
+        <canvas id="grSpc" width="900" height="120"></canvas>
+        <p class="small muted" style="margin:6px 0 0">Jedes Gas zeigt typische Spektrallinien – ein „Fingerabdruck“ des Elements. Gezeigt ist der sichtbare Bereich von 380 nm bis 780 nm (Modellwerte).</p>
+      </div>
+      <div class="box" style="margin-top:16px"><h3>Beobachtungsprotokoll</h3><div id="grProt"></div>
+        <div class="btnrow" style="margin-top:10px"><button class="btn primary btnSimPdf" data-sim="gr" type="button" disabled>Ausgabe als PDF</button><button class="btn btnProtClear" data-sim="gr" type="button" disabled>Protokoll leeren</button></div></div>
     </section>
 
     <!-- Flammenfärbung -->
@@ -397,7 +589,7 @@ footer .footer-credit{margin-top:8px; color:var(--text-dim);}
 </div>
 
 <footer>
-  <p class="footer-note">Vereinfachte Darstellung zu Lehrzwecken: Flammenfarben und Spektrallinien sind gerundete Modellwerte; die wirkliche Farbe hängt vom Salz, von der Flamme und vom Bildschirm ab.</p>
+  <p class="footer-note">Vereinfachte Darstellung zu Lehrzwecken: Farben, Spektrallinien, Reaktionsdauern und Atomradien sind gerundete Modellwerte; wirkliche Farben hängen von Stoff, Bedingungen und Bildschirm ab.</p>
   <p class="footer-credit">Bastian Baumgart · Elementfamilien V1.0 · <a id="lnkVers">Versionshinweise</a> · <a href="../impressum.html#impressum">Impressum</a> · <a href="../impressum.html#datenschutz">Datenschutz</a></p>
 </footer>
 
@@ -406,7 +598,7 @@ footer .footer-credit{margin-top:8px; color:var(--text-dim);}
   <button class="x" data-close type="button" aria-label="Schließen">×</button>
   <h2>Anleitung</h2>
   <h4>Aufbau</h4>
-  <p>Auf der Startseite wählst du die Übung <b>Elementfamilien zuordnen</b> oder die Simulation <b>Flammenfärbung</b>. „◂ Zur Auswahl“ in der linken Spalte führt zurück zu den Kacheln. Unter „Grundlagen“ findest du Erklärungen zu allen Themen.</p>
+  <p>Auf der Startseite wählst du einen <b>Versuch</b> (Flammenfärbung, Alkalimetalle und Wasser, Halogenid-Nachweis, Edelgase in Leuchtröhren) oder eine <b>Übung</b> (Elementfamilien zuordnen, Abstufung ordnen, Wer bin ich?, unbekannte Proben bei der Flammenfärbung und beim Halogenid-Nachweis). „◂ Zur Auswahl“ in der linken Spalte führt zurück zu den Kacheln. Unter „Grundlagen“ findest du Erklärungen zu allen Themen.</p>
   <h4>Elementfamilien zuordnen</h4>
   <ul>
     <li><b>Tabelle:</b> Die Spalten sind die vier Familien, die Zeilen heißen <b>Elemente</b>, <b>Eigenschaften</b> und <b>Verwendung</b>. Im Kartenstapel darüber sind die Karten nach diesen drei Gruppen sortiert. Jede Karte gehört in ihre Zeile und dort unter die richtige Familie.</li>
@@ -416,11 +608,29 @@ footer .footer-credit{margin-top:8px; color:var(--text-dim);}
     <li><b>Tipp</b> zeigt einen Hinweis zu einer Karte, die noch nicht richtig liegt. <b>Lösung zeigen</b> ordnet alle Karten richtig ein.</li>
     <li><b>Schwierigkeit:</b> Leicht = 20 Karten (Elemente mit Name und Ordnungszahl), Mittel = 28 Karten, Schwer = 39 Karten; bei „Schwer“ stehen auf den Elementkarten nur Symbole, und eine zusätzliche Spalte nimmt Elemente auf, die zu keiner der vier Familien gehören.</li>
   </ul>
+  <h4>Abstufung ordnen</h4>
+  <ul>
+    <li>Die Karten in die verlangte Reihenfolge bringen: eine Karte auf eine andere ziehen (sie nimmt deren Platz ein) oder zwei Karten nacheinander antippen (sie tauschen). „Prüfen“ markiert jede Stelle grün oder rot; nach dem zweiten Fehlversuch erscheint ein Hinweis. Nach dem Lösen stehen die Werte unter den Karten.</li>
+    <li>Leicht: 3 Elemente, immer aufsteigend. Mittel: 4 Elemente, Richtung wechselt. Schwer: 5 Elemente nur als Symbol oder Metalle aus zwei Familien.</li>
+  </ul>
+  <h4>Wer bin ich?</h4>
+  <ul>
+    <li>Ein Hinweis ist aufgedeckt. Tippe im Periodensystem auf das gesuchte Element oder decke mit „Nächster Hinweis“ weitere Hinweise auf. Ein falscher Tipp deckt automatisch den nächsten Hinweis auf.</li>
+    <li>Punkte: 5 minus ein Punkt für jeden zusätzlichen Hinweis und jeden falschen Tipp, mindestens 1 Punkt.</li>
+  </ul>
   <h4>Flammenfärbung</h4>
   <ul>
     <li><b>Versuch:</b> Probe (Salz) links auswählen, dann „In die Flamme halten“. Das Magnesiastäbchen wird in das Salz getaucht und in die Flamme gehalten. Die Farbe der Flamme und ihr Name erscheinen unter „Beobachtung“ und im Protokoll.</li>
     <li><b>Bedingungen variieren:</b> Kobaltglas vorhalten, Spektroskop einblenden, Gemische untersuchen, das automatische Reinigen des Stäbchens abschalten (dann färben Reste der vorherigen Probe mit) und Erklärungen einblenden. „Standardbedingungen“ setzt alles zurück.</li>
-    <li><b>Unbekannte Probe:</b> Die Probe ist nicht beschriftet. Halte sie in die Flamme, beobachte die Farbe (Kobaltglas und Spektroskop helfen) und wähle das Element. Bei „Schwer“ können auch zwei Elemente enthalten sein.</li>
+    <li><b>Unbekannte Probe: Flammenfärbung</b> (Übung): Die Probe ist nicht beschriftet. Halte sie in die Flamme, beobachte die Farbe (Kobaltglas und Spektroskop helfen) und wähle das Element. Bei „Schwer“ können auch zwei Elemente enthalten sein.</li>
+  </ul>
+  <h4>Weitere Versuche</h4>
+  <ul>
+    <li><b>Alkalimetalle und Wasser:</b> Metall wählen (Lithium bis Caesium), „Metall ins Wasser geben“. Unter „Bedingungen variieren“: Calcium und Magnesium zum Vergleich, ohne Indikator, auf Filterpapier, heißes Wasser, Erklärungen.</li>
+    <li><b>Halogenid-Nachweis:</b> Probelösung wählen, Silbernitratlösung zutropfen. Unter „Bedingungen variieren“: Ammoniaklösung zugeben, ins Licht stellen, Leitungswasser als Probe. Rechts im Bild stehen die letzten drei Proben zum Vergleich.</li>
+    <li><b>Unbekannte Probe: Halogenid-Nachweis</b> (Übung): Die Probe ist nicht beschriftet. Silbernitratlösung zutropfen, bei Bedarf Ammoniaklösung zugeben oder ins Licht stellen, dann die nachgewiesenen Ionen wählen. Leicht: Chlorid oder Iodid; Mittel: zusätzlich Bromid; Schwer: zusätzlich Fluorid.</li>
+    <li><b>Edelgase in Leuchtröhren:</b> Gas wählen, Spannung einschalten. Unter „Bedingungen variieren“: Spektroskop, Wasserstoff zum Vergleich, Erklärungen.</li>
+    <li>Jeder Versuch hat ein Beobachtungsprotokoll mit „Ausgabe als PDF“.</li>
   </ul>
   <h4>PDF und Zwischenstand</h4>
   <p>„Zusammenfassung als PDF“ enthält alle bearbeiteten Aufgaben mit richtiger Lösung (als Tabelle), einem Vermerk und der Statistik. „Ausgabe als PDF“ unter dem Protokoll druckt die ausgewählten Flammenproben. Mit „Zwischenstand speichern“ wird eine Datei heruntergeladen (am iPad unter Dateien → Downloads), die du später wieder laden kannst. Es wird nichts im Browser gespeichert oder übertragen.</p>
@@ -441,12 +651,18 @@ footer .footer-credit{margin-top:8px; color:var(--text-dim);}
   <h2>Versionshinweise</h2>
   <h4>Version 1.0 · 27.11.2026</h4>
   <ul>
-    <li>Neue Seite „Elementfamilien“ mit Kacheln als Startauswahl.</li>
-    <li>Übung „Elementfamilien zuordnen“ als Tabelle zum Ziehen (oder Antippen): Spalten Alkalimetalle, Erdalkalimetalle, Halogene und Edelgase, Zeilen Elemente, Eigenschaften und Verwendung; rund 50 Eigenschaften (auch allgemeine Eigenschaften der Hauptgruppen) und über 20 Verwendungen; drei Schwierigkeitsstufen, bei „Schwer“ zusätzlich Elemente, die zu keiner der vier Familien gehören.</li>
-    <li>Prüfen mit grün/rot, Hinweise nach dem zweiten Fehlversuch, Tipp, Lösung zeigen, Periodensystem als Hilfe, Bilanz mit Erfolgsquote.</li>
+    <li>Neue Seite „Elementfamilien“ mit Kacheln als Startauswahl, gegliedert in Versuche und Übungen.</li>
     <li>Simulation „Flammenfärbung“ mit Bunsenbrenner, Magnesiastäbchen und zehn Salzen (Li, Na, K, Rb, Cs, Mg, Ca, Sr, Ba, Cu); Bedingungen variieren: Kobaltglas, Spektroskop, Gemische, Verunreinigung durch ungereinigtes Stäbchen, Erklärungen.</li>
-    <li>Modus „Unbekannte Probe“: Element an der Flammenfarbe erkennen, bei „Schwer“ auch Gemische.</li>
-    <li>Grundlagen mit acht Themen, Beobachtungsprotokoll, PDF-Ausgabe, Zwischenstand als Datei, QR-Code.</li>
+    <li>Simulation „Alkalimetalle und Wasser“: Lithium, Natrium, Kalium, Rubidium und Caesium (dazu Calcium und Magnesium zum Vergleich), Phenolphthalein, Filterpapier, heißes Wasser.</li>
+    <li>Simulation „Halogenid-Nachweis mit Silbernitrat“ mit Ammoniaklösung, Licht und Vergleichsreihe.</li>
+    <li>Simulation „Edelgase in Leuchtröhren“ mit Spektroskop und Wasserstoff zum Vergleich.</li>
+    <li>Übung „Elementfamilien zuordnen“ als Tabelle zum Ziehen (oder Antippen): Spalten Alkalimetalle, Erdalkalimetalle, Halogene und Edelgase, Zeilen Elemente, Eigenschaften und Verwendung; rund 50 Eigenschaften (auch allgemeine Eigenschaften der Hauptgruppen) und über 20 Verwendungen; drei Schwierigkeitsstufen, bei „Schwer“ zusätzlich Elemente, die zu keiner der vier Familien gehören.</li>
+    <li>Übung „Abstufung ordnen“: Elemente einer Familie nach Atomradius, Reaktivität, Schmelz- und Siedetemperatur oder Elektronegativität ordnen; bei „Schwer“ auch Metalle aus zwei Familien nach ihrer Reaktion mit Wasser.</li>
+    <li>Übung „Wer bin ich?“: Element mit möglichst wenigen Hinweisen im Periodensystem finden, mit Punkten.</li>
+    <li>Übung „Unbekannte Probe: Flammenfärbung“: Element einer unbeschrifteten Probe an der Flammenfarbe bestimmen, bei „Schwer“ auch Gemische.</li>
+    <li>Übung „Unbekannte Probe: Halogenid-Nachweis“: Halogenid-Ionen einer unbeschrifteten Probe mit Silbernitrat-, Ammoniaklösung und Licht bestimmen.</li>
+    <li>Prüfen mit grün/rot, Hinweise nach dem zweiten Fehlversuch, Tipp, Lösung zeigen, Periodensystem als Hilfe, gemeinsame Bilanz mit Erfolgsquote.</li>
+    <li>Grundlagen mit zwölf Themen, Beobachtungsprotokolle, PDF-Ausgabe, Zwischenstand als Datei, QR-Code.</li>
   </ul>
 </div></div>
 
@@ -613,7 +829,14 @@ const USES={
 };
 const TYPES={
  zu:{title:'Elementfamilien zuordnen',kind:'Übung',desc:'Ordne in einer Tabelle Elemente, Eigenschaften und Verwendungen den vier Familien zu.',instr:'Ziehe jede Karte in das passende Feld der Tabelle: Elemente in die Zeile „Elemente“, Eigenschaften in die Zeile „Eigenschaften“ und Verwendungen in die Zeile „Verwendung“ – jeweils unter die richtige Familie. Alternativ: Karte antippen, dann das Feld antippen.'},
- ff:{title:'Flammenfärbung',kind:'Simulation',desc:'Halte ein Salz in die Brennerflamme und beobachte die Farbe – oder bestimme eine unbekannte Probe.'}
+ or:{title:'Abstufung ordnen',kind:'Übung',desc:'Bringe die Elemente einer Familie nach Atomradius, Reaktivität, Schmelz- oder Siedetemperatur in die richtige Reihenfolge.'},
+ wb:{title:'Wer bin ich?',kind:'Übung',desc:'Errate das gesuchte Element mit möglichst wenigen Hinweisen und tippe es im Periodensystem an.'},
+ ff:{title:'Flammenfärbung',kind:'Simulation',desc:'Halte ein Salz in die Brennerflamme und beobachte die Farbe – mit Kobaltglas und Spektroskop.'},
+ ffu:{title:'Unbekannte Probe: Flammenfärbung',kind:'Übung',desc:'Halte eine unbeschriftete Probe in die Flamme und bestimme das Element an der Flammenfarbe – bei „Schwer“ auch in Gemischen.'},
+ wa:{title:'Alkalimetalle und Wasser',kind:'Simulation',desc:'Gib Lithium, Natrium, Kalium, Rubidium oder Caesium in Wasser mit Phenolphthalein und vergleiche die Heftigkeit der Reaktion.'},
+ ag:{title:'Halogenid-Nachweis',kind:'Simulation',desc:'Weise Chlorid-, Bromid- und Iodid-Ionen mit Silbernitratlösung nach und unterscheide sie mit Ammoniaklösung und Licht.'},
+ agu:{title:'Unbekannte Probe: Halogenid-Nachweis',kind:'Übung',desc:'Bestimme mit Silbernitrat-, Ammoniaklösung und Licht, ob eine Probe Chlorid-, Bromid-, Iodid- oder Fluorid-Ionen enthält.'},
+ gr:{title:'Edelgase in Leuchtröhren',kind:'Simulation',desc:'Schalte Gasentladungsröhren mit Helium, Neon, Argon, Krypton und Xenon ein und vergleiche die Leuchtfarben.'}
 };
 const CATS=[['el','Elemente'],['ei','Eigenschaften'],['vw','Verwendung']];
 const CATN={el:'Elemente',ei:'Eigenschaften',vw:'Verwendung'};
@@ -621,7 +844,11 @@ const PER={L:{el:2,ei:2,vw:1},M:{el:2,ei:3,vw:2},S:{el:3,ei:4,vw:2}};
 const LVL_INFO={zu:{
  L:'20 Karten: je Familie 2 Elemente (mit Name und Ordnungszahl, 1.–4. Periode), 2 Eigenschaften und 1 Verwendung.',
  M:'28 Karten: je Familie 2 Elemente (mit Name, bis zur 6. Periode), 3 Eigenschaften und 2 Verwendungen.',
- S:'39 Karten: je Familie 3 Elemente (nur Symbol), 4 Eigenschaften und 2 Verwendungen; dazu 3 Elemente, die zu keiner der vier Familien gehören.'}};
+ S:'39 Karten: je Familie 3 Elemente (nur Symbol), 4 Eigenschaften und 2 Verwendungen; dazu 3 Elemente, die zu keiner der vier Familien gehören.'},
+ or:{L:'3 Elemente der 2.–4. Periode (mit Namen); Atomradius, Reaktivität, Schmelz- und Siedetemperatur; immer aufsteigend.',
+   M:'4 Elemente bis zur 6. Periode (mit Namen); zusätzlich Elektronegativität; die Richtung wechselt.',
+   S:'5 Elemente (nur Symbol) oder Metalle aus zwei Familien nach ihrer Reaktion mit Wasser; die Richtung wechselt.'},
+ wb:{L:'10 bekannte Elemente (z. B. Natrium, Chlor, Helium).',M:'14 Elemente, zusätzlich z. B. Fluor, Brom, Barium, Krypton.',S:'Alle 18 Elemente, auch Rubidium, Caesium, Strontium und Xenon.'}};
 
 /* Flammenfärbung: Farben und Linien sind Modellwerte */
 const SALT={
@@ -730,6 +957,21 @@ function iconSVG(kind){
     <rect x="2" y="2" width="27" height="12" rx="3" fill="#f0a050"/><rect x="32" y="2" width="27" height="12" rx="3" fill="#d9c46a"/><rect x="62" y="2" width="27" height="12" rx="3" fill="#b48cff"/><rect x="92" y="2" width="27" height="12" rx="3" fill="#5fb8e8"/>
     ${[0,1,2].map(r=>[0,1,2,3].map(c=>`<rect x="${2+c*30}" y="${18+r*15}" width="27" height="12" rx="3" fill="#20252a" stroke="#4fd1c5" stroke-dasharray="2 2"/>`).join('')).join('')}
     <text x="15" y="28" fill="#e7e4dd">Na</text><text x="75" y="28" fill="#e7e4dd">Cl</text><rect x="34" y="35" width="23" height="8" rx="2" fill="#9aa2a9"/><rect x="94" y="50" width="23" height="8" rx="2" fill="#9aa2a9"/></g></svg>`;
+  if(kind==='or')return `<svg viewBox="0 0 120 64"><g font-family="system-ui" font-weight="700" font-size="12" text-anchor="middle"><rect x="4" y="38" width="24" height="22" rx="3" fill="#f0a050"/><rect x="34" y="28" width="24" height="32" rx="3" fill="#f0a050"/><rect x="64" y="16" width="24" height="44" rx="3" fill="#f0a050"/><rect x="94" y="4" width="24" height="56" rx="3" fill="#f0a050"/>
+    <text x="16" y="54" fill="#14171a">Li</text><text x="46" y="54" fill="#14171a">Na</text><text x="76" y="54" fill="#14171a">K</text><text x="106" y="54" fill="#14171a">Rb</text></g></svg>`;
+  if(kind==='wb')return `<svg viewBox="0 0 120 64"><circle cx="40" cy="32" r="26" fill="#20252a" stroke="#4fd1c5" stroke-width="3"/><text x="40" y="44" text-anchor="middle" font-family="system-ui" font-weight="800" font-size="34" fill="#ffb454">?</text>
+    <rect x="76" y="8" width="38" height="12" rx="3" fill="#9aa2a9"/><rect x="76" y="26" width="30" height="12" rx="3" fill="#9aa2a9" opacity=".7"/><rect x="76" y="44" width="34" height="12" rx="3" fill="#9aa2a9" opacity=".4"/></svg>`;
+  if(kind==='wa')return `<svg viewBox="0 0 120 64"><path d="M8 18 V58 H112 V18" fill="none" stroke="#9fc3dc" stroke-width="2.5"/><rect x="10" y="28" width="100" height="29" fill="#7fb5e0" opacity=".3"/><rect x="10" y="30" width="100" height="27" fill="#ff2a9a" opacity=".25"/>
+    <circle cx="62" cy="27" r="5" fill="#d8dde2"/><path d="M62 22 C55 14 60 8 62 2 C64 8 69 14 62 22Z" fill="#c48cff"/><circle cx="40" cy="45" r="7" fill="#ff2a9a" opacity=".4"/><circle cx="80" cy="48" r="9" fill="#ff2a9a" opacity=".35"/></svg>`;
+  if(kind==='ag')return `<svg viewBox="0 0 120 64"><g fill="none" stroke="#9fc3dc" stroke-width="2"><path d="M20 4 V50 a8 8 0 0 0 16 0 V4"/><path d="M52 4 V50 a8 8 0 0 0 16 0 V4"/><path d="M84 4 V50 a8 8 0 0 0 16 0 V4"/></g>
+    <path d="M21 44 V50 a7 7 0 0 0 14 0 V44Z" fill="#f3f3f0"/><path d="M53 44 V50 a7 7 0 0 0 14 0 V44Z" fill="#efe2b0"/><path d="M85 44 V50 a7 7 0 0 0 14 0 V44Z" fill="#ead35a"/>
+    <g font-family="system-ui" font-size="10" fill="#9aa2a9" text-anchor="middle"><text x="28" y="22">Cl⁻</text><text x="60" y="22">Br⁻</text><text x="92" y="22">I⁻</text></g></svg>`;
+  if(kind==='ffu')return `<svg viewBox="0 0 120 64"><rect x="30" y="44" width="16" height="16" fill="#5f6870"/><rect x="18" y="58" width="40" height="5" rx="2" fill="#5f6870"/><path d="M38 44 C22 30 32 18 38 2 C44 18 54 30 38 44 Z" fill="#c69cff" opacity=".9"/><path d="M38 44 C30 36 34 28 38 20 C42 28 46 36 38 44Z" fill="#7d7eff"/>
+    <circle cx="86" cy="32" r="22" fill="#20252a" stroke="#4fd1c5" stroke-width="3"/><text x="86" y="43" text-anchor="middle" font-family="system-ui" font-weight="800" font-size="30" fill="#ffb454">?</text></svg>`;
+  if(kind==='agu')return `<svg viewBox="0 0 120 64"><g fill="none" stroke="#9fc3dc" stroke-width="2"><path d="M30 4 V50 a9 9 0 0 0 18 0 V4"/></g><path d="M31 42 V50 a8 8 0 0 0 16 0 V42Z" fill="#efe2b0"/>
+    <circle cx="86" cy="32" r="22" fill="#20252a" stroke="#4fd1c5" stroke-width="3"/><text x="86" y="43" text-anchor="middle" font-family="system-ui" font-weight="800" font-size="30" fill="#ffb454">?</text></svg>`;
+  if(kind==='gr')return `<svg viewBox="0 0 120 64"><g stroke="none"><rect x="14" y="10" width="92" height="8" rx="4" fill="#ff4a1c"/><rect x="14" y="28" width="92" height="8" rx="4" fill="#b685ff"/><rect x="14" y="46" width="92" height="8" rx="4" fill="#86a2ff"/></g>
+    <g fill="#8a939a"><rect x="4" y="11" width="10" height="6"/><rect x="106" y="11" width="10" height="6"/><rect x="4" y="29" width="10" height="6"/><rect x="106" y="29" width="10" height="6"/><rect x="4" y="47" width="10" height="6"/><rect x="106" y="47" width="10" height="6"/></g></svg>`;
   if(kind==='el')return `<svg viewBox="0 0 120 64"><g font-family="system-ui" font-weight="700" font-size="17" text-anchor="middle">
     <rect x="2" y="4" width="34" height="34" rx="5" fill="#f0a050"/><text x="19" y="27" fill="#14171a">Na</text>
     <rect x="42" y="14" width="34" height="34" rx="5" fill="#b48cff"/><text x="59" y="37" fill="#14171a">Cl</text>
@@ -793,6 +1035,21 @@ const GB=[
    <div style="width:24px"></div>${shellSVG('Cl',[2,8,7],{label:'Cl-Atom'})}<div style="align-self:center;font-size:22px;color:#9aa2a9">⟶</div>${shellSVG('Cl',[2,8,8],{label:'Cl⁻-Ion',charge:'−'})}</div>
   <p><span class="eq">Na ⟶ Na<sup>+</sup> + e<sup>−</sup></span> &nbsp; <span class="eq">Cl + e<sup>−</sup> ⟶ Cl<sup>−</sup></span></p>
   <p>Innerhalb einer Familie ändern sich die Eigenschaften gleichmäßig (<b>Abstufung</b>): Von oben nach unten werden die Atome größer, weil eine Schale dazukommt. Bei den Alkali- und Erdalkalimetallen steigt dadurch die Reaktivität, bei den Halogenen sinkt sie.</p>`},
+ {t:'Abstufungen innerhalb der Familien',h:()=>`
+  <p>Innerhalb einer Elementfamilie ändern sich die Eigenschaften von oben nach unten gleichmäßig. Diese <b>Abstufung</b> lässt sich mit dem Atombau erklären: Mit jeder Periode kommt eine Elektronenschale hinzu, die Atome werden größer.</p>
+  <table><tr><th>Eigenschaft</th><th>Alkalimetalle</th><th>Erdalkalimetalle</th><th>Halogene</th><th>Edelgase</th></tr>
+   <tr><td>Atomradius</td><td>nimmt zu ↓</td><td>nimmt zu ↓</td><td>nimmt zu ↓</td><td>nimmt zu ↓</td></tr>
+   <tr><td>Reaktivität</td><td>nimmt zu ↓</td><td>nimmt zu ↓</td><td>nimmt ab ↓</td><td>sehr gering</td></tr>
+   <tr><td>Schmelztemperatur</td><td>nimmt ab ↓</td><td>uneinheitlich</td><td>nimmt zu ↓</td><td>–</td></tr>
+   <tr><td>Siedetemperatur</td><td>–</td><td>–</td><td>nimmt zu ↓</td><td>nimmt zu ↓</td></tr>
+   <tr><td>Elektronegativität</td><td>–</td><td>–</td><td>nimmt ab ↓</td><td>–</td></tr></table>
+  <p><b>Metalle:</b> Je weiter das Valenzelektron vom Kern entfernt ist, desto leichter wird es abgegeben – die Reaktivität steigt nach unten. Alkalimetalle reagieren heftiger als die Erdalkalimetalle derselben Periode.</p>
+  <p><b>Halogene:</b> Kleine Atome ziehen ein zusätzliches Elektron stärker an – Fluor ist am reaktionsfreudigsten, die Reaktivität sinkt nach unten. Größere Moleküle ziehen sich stärker an, deshalb steigen Schmelz- und Siedetemperatur.</p>
+  <table><tr><th>Element</th><th>Atomradius (ca.)</th><th>Schmelztemperatur</th><th>Siedetemperatur</th></tr>
+   <tr><td>Lithium / Natrium / Kalium</td><td>152 / 186 / 227 pm</td><td>181 / 98 / 63 °C</td><td>–</td></tr>
+   <tr><td>Fluor / Chlor / Brom / Iod</td><td>64 / 99 / 114 / 133 pm</td><td>−220 / −101 / −7 / 114 °C</td><td>−188 / −34 / 59 / 184 °C</td></tr>
+   <tr><td>Helium / Neon / Argon / Krypton</td><td>140 / 154 / 188 / 202 pm</td><td>–</td><td>−269 / −246 / −186 / −153 °C</td></tr></table>
+  <p class="small muted">Atomradien sind gerundete Modellwerte; je nach Modell (Metall-, Atombindungs- oder Van-der-Waals-Radius) unterscheiden sie sich. Verglichen wird nur innerhalb einer Familie.</p>`},
  {t:'Flammenfärbung – Durchführung',h:()=>`
   <p>Viele Metalle und ihre Salze färben eine Brennerflamme in einer <b>typischen Farbe</b>. Damit kann man Elemente nachweisen (<b>Nachweisreaktion</b>).</p>
   <ol><li>Ein Magnesiastäbchen (oder Platindraht) in Salzsäure tauchen und in der Flamme ausglühen, bis es die Flamme nicht mehr färbt.</li>
@@ -813,14 +1070,39 @@ const GB=[
    <path d="M175 110 q8 -10 16 0 t16 0 t16 0 t16 0 t16 0" stroke="#ff1f4f" fill="none" stroke-width="2.5"/><text x="215" y="138" font-size="12" fill="#e7e4dd" text-anchor="middle">Licht einer bestimmten Farbe</text>
    <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#ff6b4a"/></marker><marker id="ah2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#4fd1c5"/></marker></defs>
    <text x="300" y="40" font-size="12" fill="#9aa2a9">1 Anregung</text><text x="300" y="58" font-size="12" fill="#9aa2a9">2 Rücksprung</text><text x="300" y="76" font-size="12" fill="#9aa2a9">3 Lichtabgabe</text></svg></div>
-  <p>Die Energiestufen sind bei jedem Element anders. Darum sendet jedes Element Licht mit <b>eigenen, typischen Farben</b> aus. Mit einem <b>Spektroskop</b> lässt sich das Licht in einzelne farbige Linien zerlegen. Dieses <b>Linienspektrum</b> ist für jedes Element so typisch wie ein Fingerabdruck. Robert Bunsen und Gustav Kirchhoff entdeckten auf diese Weise 1860/61 die Elemente Caesium und Rubidium.</p>`}
+  <p>Die Energiestufen sind bei jedem Element anders. Darum sendet jedes Element Licht mit <b>eigenen, typischen Farben</b> aus. Mit einem <b>Spektroskop</b> lässt sich das Licht in einzelne farbige Linien zerlegen. Dieses <b>Linienspektrum</b> ist für jedes Element so typisch wie ein Fingerabdruck. Robert Bunsen und Gustav Kirchhoff entdeckten auf diese Weise 1860/61 die Elemente Caesium und Rubidium.</p>`},
+ {t:'Versuch: Metalle und Wasser',h:()=>`
+  <p>Ein kleines Stück Metall wird mit der Pinzette in eine Glaswanne mit Wasser gegeben, das den Indikator <b>Phenolphthalein</b> enthält. Phenolphthalein ist in neutraler Lösung farblos und färbt sich in alkalischer Lösung pink.</p>
+  <table><tr><th>Metall</th><th>Beobachtung</th></tr>
+   <tr><td>Lithium</td><td>schwimmt, schmilzt nicht, bewegt sich langsam, gleichmäßige Gasentwicklung</td></tr>
+   <tr><td>Natrium</td><td>schwimmt, schmilzt zur Kugel, flitzt zischend umher; auf Filterpapier entzündet es sich (gelbe Flamme)</td></tr>
+   <tr><td>Kalium</td><td>schmilzt sofort, entzündet sich (violette Flamme), am Ende ein kleiner Knall</td></tr>
+   <tr><td>Calcium</td><td>sinkt, gleichmäßige Gasentwicklung, Lösung wird trüb</td></tr>
+   <tr><td>Magnesium</td><td>kaum Reaktion mit kaltem Wasser, langsam mit heißem Wasser</td></tr></table>
+  <p>Bei allen Reaktionen entstehen <b>Wasserstoff</b> und ein <b>Metallhydroxid</b>; die Lösung wird alkalisch:</p>
+  <p><span class="eq">2 Na + 2 H<sub>2</sub>O ⟶ 2 NaOH + H<sub>2</sub></span> &nbsp; <span class="eq">Ca + 2 H<sub>2</sub>O ⟶ Ca(OH)<sub>2</sub> + H<sub>2</sub></span></p>
+  <p>Die Reaktion wird von Lithium über Natrium zu Kalium heftiger. Erdalkalimetalle reagieren langsamer als Alkalimetalle. Rubidium und Caesium reagieren explosionsartig – sie sind im Schulversuch verboten.</p>
+  <p><b>Sicherheit:</b> nur erbsengroße Stücke, Schutzbrille, Schutzscheibe; nie mit den Fingern anfassen.</p>`},
+ {t:'Versuch: Halogenid-Nachweis mit Silbernitrat',h:()=>`
+  <p>Mit Silbernitratlösung lassen sich die Ionen der Halogene (Halogenid-Ionen) nachweisen. Die Probe wird zuerst mit Salpetersäure angesäuert, dann wird Silbernitratlösung zugetropft. Silber-Ionen bilden mit den Halogenid-Ionen <b>schwer lösliche Salze</b>, die als <b>Niederschlag</b> ausfallen:</p>
+  <p><span class="eq">Ag<sup>+</sup> + Cl<sup>−</sup> ⟶ AgCl</span></p>
+  <table><tr><th>Ion</th><th>Niederschlag</th><th>in Ammoniaklösung</th><th>im Licht</th></tr>
+   <tr><td>Chlorid Cl<sup>−</sup></td><td><span class="dot" style="background:#f3f3f0"></span>weiß (Silberchlorid)</td><td>löst sich auf</td><td>wird grauviolett</td></tr>
+   <tr><td>Bromid Br<sup>−</sup></td><td><span class="dot" style="background:#efe2b0"></span>gelblich-weiß (Silberbromid)</td><td>löst sich kaum</td><td>wird grau</td></tr>
+   <tr><td>Iodid I<sup>−</sup></td><td><span class="dot" style="background:#ead35a"></span>gelb (Silberiodid)</td><td>löst sich nicht</td><td>kaum Veränderung</td></tr>
+   <tr><td>Fluorid F<sup>−</sup></td><td>kein Niederschlag</td><td>–</td><td>–</td></tr></table>
+  <p>Weil sich die Farben von Silberchlorid und Silberbromid ähneln, hilft <b>Ammoniaklösung</b> beim Unterscheiden. Silberhalogenide zersetzen sich im Licht; dabei entsteht fein verteiltes Silber – darauf beruhte die klassische Fotografie.</p>`},
+ {t:'Versuch: Edelgase in Leuchtröhren',h:()=>`
+  <p>In einer <b>Gasentladungsröhre</b> befindet sich ein Gas bei niedrigem Druck. Legt man Hochspannung an, werden Elektronen beschleunigt. Sie stoßen mit den Gas-Atomen zusammen und regen deren Elektronen an. Beim Zurückspringen geben diese die Energie als Licht ab – wie bei der Flammenfärbung, nur dass die Energie hier elektrisch zugeführt wird.</p>
+  <table><tr><th>Gas</th><th>Leuchtfarbe</th></tr>${['He','Ne','Ar','Kr','Xe'].map(k=>`<tr><td>${GAS[k].el}</td><td><span class="dot" style="background:${GAS[k].col}"></span>${GAS[k].name}</td></tr>`).join('')}</table>
+  <p>Edelgase eignen sich besonders gut, weil sie nicht mit den Elektroden oder dem Glas reagieren. Mit dem Spektroskop sieht man für jedes Gas typische Linien. Leuchtreklamen in vielen Farben enthalten oft Argon mit etwas Quecksilber und einen Leuchtstoff auf der Innenseite des Glases.</p>`}
 ];
 
 /* ================= Zustand ================= */
-const ST={view:'home',level:'L',tasks:{},hist:[],stats:{solved:0,first:0,help:0,shown:0,streak:0,best:0,cChk:0,cOk:0}};
+const ST={view:'home',level:'L',tasks:{},hist:[],stats:{solved:0,first:0,help:0,shown:0,streak:0,best:0,cChk:0,cOk:0,pts:0}};
 
 /* ================= Routing ================= */
-const HASH={zu:'zu',el:'zu',ei:'zu',vw:'zu',ff:'ff'};
+const HASH={zu:'zu',el:'zu',ei:'zu',vw:'zu',or:'or',wb:'wb',ff:'ff',ffu:'ffu',wa:'wa',ag:'ag',agu:'agu',gr:'gr'};
 function go(v){
   // Adresse nur ändern, wenn der Browser es erlaubt (in eingebetteten Vorschauen ist pushState gesperrt)
   try{const base=location.href.split('#')[0];history.pushState(null,'',v==='home'?base:base+'#'+v);}catch(_){}
@@ -829,17 +1111,24 @@ function go(v){
 window.addEventListener('hashchange',()=>route());
 window.addEventListener('popstate',()=>route());
 function route(){let h='';try{h=location.hash.replace('#','');}catch(_){}show(HASH[h]||'home');}
+const VIEWS={home:['vHome','sideHome'],zu:['vTask','sideTask'],or:['vOrd','sideTask'],wb:['vWb','sideTask'],ff:['vFlame','sideFlame'],ffu:['vFlame','sideFlame'],wa:['vWa','sideWa'],ag:['vAg','sideAg'],agu:['vAg','sideAg'],gr:['vGr','sideGr']};
+const EXER={zu:{make:(l)=>makeTask('zu',l),render:()=>renderTask()},or:{make:(l)=>makeOrd('or',l),render:()=>renderOrd()},wb:{make:(l)=>makeWb('wb',l),render:()=>renderWb()}};
 function show(v){
-  ST.view=v;const ex=v==='zu';
-  $('#vHome').hidden=v!=='home';$('#vTask').hidden=!ex;$('#vFlame').hidden=v!=='ff';
-  $('#sideHome').hidden=v!=='home';$('#sideTask').hidden=!ex;$('#sideFlame').hidden=v!=='ff';
+  ST.view=v;const ex=!!EXER[v];
+  ['vHome','vTask','vOrd','vWb','vFlame','vWa','vAg','vGr'].forEach(id=>{$('#'+id).hidden=id!==VIEWS[v][0];});
+  ['sideHome','sideTask','sideFlame','sideWa','sideAg','sideGr'].forEach(id=>{$('#'+id).hidden=id!==VIEWS[v][1];});
   $('#homeBtn').hidden=v==='home';
-  $('#sideBil').hidden=!(ex||(v==='ff'&&FL.mode==='pr'));
+  $('#sideBil').hidden=!(ex||v==='ffu'||v==='agu');
   $('#status').textContent=v==='home'?'Auswahl':(TYPES[v].kind+' · '+TYPES[v].title);
-  if(ex){if(!ST.tasks[v])ST.tasks[v]=makeTask(v,ST.level);renderTask();}
-  if(v==='ff'){flameEnter();}else flameLeave();
+  if(ex){if(!ST.tasks[v])ST.tasks[v]=EXER[v].make(ST.level);sideTaskUI(v);EXER[v].render();}
+  if(v==='ff'||v==='ffu'){flameLeave();FL.mode=v==='ffu'?'pr':'sim';flameEnter();}else flameLeave();
+  if(v==='wa'){waChips();waLoop.start();}else waLoop.stop();
+  if(v==='ag'||v==='agu'){agChips();agSetMode(v==='agu'?'pr':'sim');agLoop.start();}else agLoop.stop();
+  if(v==='gr'){grChips();grUI();grLoop.start();}else{grLoop.stop();if(GR.on){GR.on=false;}}
   window.scrollTo({top:0});
 }
+function sideTaskUI(v){$$('#lvlSeg button').forEach(b=>b.classList.toggle('active',b.dataset.l===ST.level));const t=ST.tasks[v];
+  $('#lvlInfo').textContent=LVL_INFO[v][ST.level]+(t&&ST.level!==t.lvl?' (gilt ab der nächsten Aufgabe)':'');$('#hlpBox').hidden=v==='wb';}
 
 /* ================= Zuordnungsübung ================= */
 let uid=0;
@@ -866,11 +1155,10 @@ function cardHTML(c,t){
   return `<div class="${cls}" data-id="${c.id}">${esc(c.text)}${hint}</div>`;
 }
 function renderTask(){
-  const t=ST.tasks[ST.view];if(!t)return;
+  const t=ST.tasks.zu;if(!t)return;
   $('#tTitle').innerHTML=esc(TYPES[t.type].title)+`<span class="lvl">${{L:'Leicht',M:'Mittel',S:'Schwer'}[t.lvl]}</span>`;
   $('#tInstr').textContent=TYPES[t.type].instr+(t.lvl==='S'?' Einige Elemente gehören zu keiner der vier Familien.':'');
-  $$('#lvlSeg button').forEach(b=>b.classList.toggle('active',b.dataset.l===ST.level));
-  $('#lvlInfo').textContent=LVL_INFO.zu[ST.level]+(ST.level!==t.lvl?' (gilt ab der nächsten Aufgabe)':'');
+  sideTaskUI('zu');
   const pool=t.cards.filter(c=>!c.place);
   $('#pool').innerHTML=pool.length?CATS.map(([k,n])=>{const cs=pool.filter(c=>c.cat===k);return cs.length?`<div class="pgrp"><div class="plbl">${n}</div>${cs.map(c=>cardHTML(c,t)).join('')}</div>`:'';}).join(''):'<span class="empty">Alle Karten sind zugeordnet.</span>';
   const tb=$('#zones');tb.style.gridTemplateColumns=`repeat(${t.zones.length},minmax(0,1fr))`;tb.style.minWidth=(t.zones.length*150)+'px';
@@ -886,7 +1174,7 @@ function renderTask(){
   renderBil();
 }
 function fb(html,cls){const f=$('#fb');f.className='fb '+(cls||'info');f.innerHTML=html;}
-function curTask(){return ST.tasks[ST.view];}
+function curTask(){return ST.tasks.zu;}
 function place(id,zone){
   const t=curTask();if(!t||t.done)return;const c=t.cards.find(x=>x.id===id);if(!c||c.state==='ok')return;
   const z=zone==='pool'?null:zone;
@@ -896,7 +1184,7 @@ function place(id,zone){
 }
 function newTask(){
   const t=curTask();if(t&&t.touched&&!t.done)archiveOpen(t);
-  ST.tasks[ST.view]=makeTask(ST.view,ST.level);renderTask();
+  ST.tasks.zu=makeTask('zu',ST.level);renderTask();
   fb('Neue Aufgabe: Ziehe jede Karte in das passende Feld der Tabelle.','info');
 }
 function archiveOpen(t){ST.hist.push(histEntry(t,'open'));}
@@ -921,7 +1209,7 @@ function check(){
   }else{
     if(t.checks>=2)t.showHints=true;
     const rows=CATS.map(([k,nm])=>{const cs=t.cards.filter(c=>c.cat===k);return `${nm} ${cs.filter(c=>c.state==='ok').length}/${cs.length}`;}).join(' · ');
-    fb(`${ok} von ${n} Karten liegen richtig (${rows}). Verschiebe die rot markierten Karten.`+(t.checks>=2?' Bei jeder roten Karte steht ein Hinweis.':' Nach dem nächsten Fehlversuch erscheinen Hinweise.'),'bad');
+    fb(`${ok} von ${n} Karten ${ok===1?'liegt':'liegen'} richtig (${rows}). Verschiebe die rot markierten Karten.`+(t.checks>=2?' Bei jeder roten Karte steht ein Hinweis.':' Nach dem nächsten Fehlversuch erscheinen Hinweise.'),'bad');
   }
   renderTask();
 }
@@ -946,7 +1234,7 @@ let drag=null;
 document.addEventListener('pointerdown',e=>{
   const card=e.target.closest('#vTask .card');if(!card)return;
   const t=curTask();if(!t||t.done)return;const c=t.cards.find(x=>x.id===card.dataset.id);if(!c||c.state==='ok')return;
-  e.preventDefault();drag={id:c.id,el:card,x0:e.clientX,y0:e.clientY,moved:false,ghost:null,pid:e.pointerId,ox:0,oy:0};
+  if(e.pointerType==='mouse')e.preventDefault();drag={id:c.id,el:card,x0:e.clientX,y0:e.clientY,moved:false,ghost:null,pid:e.pointerId,ox:0,oy:0};
   try{card.setPointerCapture(e.pointerId);}catch(_){}
 });
 document.addEventListener('pointermove',e=>{
@@ -988,7 +1276,7 @@ document.addEventListener('click',e=>{
 /* ================= Bilanz ================= */
 function renderBil(){
   const s=ST.stats,q=s.cChk?Math.round(100*s.cOk/s.cChk)+' %':'–';
-  $('#bil').innerHTML=`<span>Aufgaben vollständig gelöst</span><span>${s.solved}</span><span>davon im 1. Versuch</span><span>${s.first}</span><span>davon mit Hilfen</span><span>${s.help}</span><span>Lösung angesehen</span><span>${s.shown}</span><span>Serie (beste)</span><span>${s.streak} (${s.best})</span><span>Erfolgsquote</span><span>${q}</span>`;
+  $('#bil').innerHTML=`<span>Aufgaben vollständig gelöst</span><span>${s.solved}</span><span>davon im 1. Versuch</span><span>${s.first}</span><span>davon mit Hilfen</span><span>${s.help}</span><span>Lösung angesehen</span><span>${s.shown}</span><span>Serie (beste)</span><span>${s.streak} (${s.best})</span><span>Erfolgsquote</span><span>${q}</span>`+(s.pts?`<span>Punkte bei „Wer bin ich?“</span><span>${s.pts}</span>`:'');
 }
 
 /* ================= Flammenfärbung ================= */
@@ -1301,49 +1589,573 @@ $('#btnPrSol').addEventListener('click',()=>{
   $('#obsName').textContent=cc.name;$('#obsSub').textContent=SOLTEXT();renderAnswer();renderBil();
 });
 
+/* ================= Gemeinsame Helfer für die neuen Teile ================= */
+function fitCv(c,W,H){const w=c.clientWidth||W,dpr=Math.min(2,window.devicePixelRatio||1),pw=Math.round(w*dpr),ph=Math.round(w*H/W*dpr);if(c.width!==pw||c.height!==ph){c.width=pw;c.height=ph;}const ctx=c.getContext('2d');ctx.setTransform(c.width/W,0,0,c.width/W,0,0);return ctx;}
+function specPaint(c,sets){
+  const ctx=c.getContext('2d'),W=c.width,H=c.height,x=w=>20+(W-40)*(w-380)/400;
+  ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+  for(let w=380;w<=780;w+=2){const cc=wl2rgb(w);ctx.fillStyle=`rgba(${cc},.10)`;ctx.fillRect(x(w),8,(W-40)/200+1,H-38);}
+  ctx.fillStyle='#9aa2a9';ctx.font='12px system-ui,sans-serif';ctx.textAlign='center';
+  for(let w=400;w<=750;w+=50){ctx.fillRect(x(w),H-28,1,6);ctx.fillText(w,x(w),H-10);}
+  ctx.textAlign='left';ctx.fillText('nm',W-26,H-10);
+  sets.forEach(({lines,a})=>{if(a<=.01)return;lines.forEach(([w,inten,bw])=>{if(w<380||w>780)return;const cc=wl2rgb(w),X=x(w),hgt=H-38;
+    if(bw){const px=(W-40)*bw/400;const g=ctx.createLinearGradient(X-px,0,X+px,0);g.addColorStop(0,`rgba(${cc},0)`);g.addColorStop(.5,`rgba(${cc},${Math.min(1,inten*a*1.1)})`);g.addColorStop(1,`rgba(${cc},0)`);ctx.fillStyle=g;ctx.fillRect(X-px,8,2*px,hgt);}
+    else{ctx.fillStyle=`rgba(${cc},${Math.min(1,.35+inten*a)})`;ctx.fillRect(X-1.5,8,3,hgt);ctx.fillStyle=`rgba(${cc},${.25*inten*a})`;ctx.fillRect(X-4,8,8,hgt);}});});
+}
+function makeLoop(stepFn){const L={on:false,raf:0,last:0};
+  const f=ts=>{if(!L.on)return;const t=ts/1000,dt=Math.min(.1,L.last?t-L.last:0);L.last=t;stepFn(dt,t);L.raf=requestAnimationFrame(f);};
+  L.start=()=>{if(L.on)return;L.on=true;L.last=0;L.raf=requestAnimationFrame(f);};L.stop=()=>{L.on=false;cancelAnimationFrame(L.raf);};return L;}
+function setDis(ids,dis){ids.forEach(id=>{const el=$('#'+id);el.disabled=dis;const lb=el.closest('label');if(lb)lb.classList.toggle('dis',dis);});}
+function chipRow(ids,active,attr,label,sub){return `<div class="chips">`+ids.map(id=>`<button type="button" class="chip${active===id?' active':''}" ${attr}="${id}">${label(id)}${sub?`<small>${sub(id)}</small>`:''}</button>`).join('')+'</div>';}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+
+/* ================= Versuch: Alkalimetalle und Wasser ================= */
+const WAM={
+ Li:{el:'Lithium',fam:'ak',sink:false,melt:false,dur:22,spd:.35,fizz:.5,flame:null,pflame:null,pop:0,ind:1,col:'#a9adb2',
+   eq:'2 Li + 2 H₂O ⟶ 2 LiOH + H₂',word:'Lithium + Wasser ⟶ Lithiumhydroxid + Wasserstoff',
+   obs:['schwimmt auf dem Wasser','schmilzt nicht, bewegt sich langsam hin und her','gleichmäßige Gasentwicklung (Wasserstoff)'],
+   paper:['liegt auf dem Filterpapier fest','entzündet sich nicht – Lithium reagiert dafür zu langsam'],
+   note:'Lithium reagiert von den drei Schulmetallen am langsamsten: Es schmilzt nicht und entzündet sich nicht.'},
+ Na:{el:'Natrium',fam:'ak',sink:false,melt:true,meltT:.6,dur:9,spd:1.1,fizz:1,flame:null,pflame:'#ffb81c',ign:1.6,pop:.25,ind:1,col:'#c9ccd0',
+   eq:'2 Na + 2 H₂O ⟶ 2 NaOH + H₂',word:'Natrium + Wasser ⟶ Natriumhydroxid + Wasserstoff',
+   obs:['schwimmt auf dem Wasser','schmilzt zu einer silbrig glänzenden Kugel','flitzt zischend über die Wasseroberfläche','heftige Gasentwicklung (Wasserstoff)'],
+   paper:['liegt auf dem Filterpapier fest und schmilzt','entzündet sich: gelbe Flamme'],
+   note:'Die Reaktionswärme schmilzt das Natrium (Schmelztemperatur 98 °C). Kann die Kugel sich nicht bewegen (Filterpapier), wird es so heiß, dass sich der Wasserstoff entzündet – die Flamme ist durch Natrium gelb gefärbt.'},
+ K:{el:'Kalium',fam:'ak',sink:false,melt:true,meltT:.15,dur:6,spd:1.6,fizz:1.3,flame:'#c48cff',pflame:'#c48cff',ign:.3,pop:.6,ind:1,col:'#c3c6cb',
+   eq:'2 K + 2 H₂O ⟶ 2 KOH + H₂',word:'Kalium + Wasser ⟶ Kaliumhydroxid + Wasserstoff',
+   obs:['schwimmt auf dem Wasser','schmilzt sofort zu einer Kugel','entzündet sich: violette Flamme','flitzt sehr schnell umher, am Ende ein kleiner Knall'],
+   paper:['schmilzt sofort','entzündet sich: violette Flamme, am Ende ein kleiner Knall'],
+   note:'Kalium reagiert so heftig, dass sich der entstehende Wasserstoff sofort entzündet. Die Flamme ist durch Kalium violett gefärbt (vgl. Flammenfärbung).'},
+ Rb:{el:'Rubidium',fam:'ak',sink:true,melt:true,meltT:.03,dur:1.5,spd:0,fizz:3.4,flame:'#e05ab8',ign:.05,pop:2.1,boil:1,ind:1,col:'#c7c4c0',
+   eq:'2 Rb + 2 H₂O ⟶ 2 RbOH + H₂',word:'Rubidium + Wasser ⟶ Rubidiumhydroxid + Wasserstoff',
+   obs:['sinkt – Rubidium hat eine größere Dichte als Wasser','reagiert sofort explosionsartig: Das Wasser schäumt heftig auf','grelle rotviolette Leuchterscheinung','lauter Knall – Wasser spritzt aus der Wanne'],
+   danger:'Im Schulversuch verboten – nur in der Simulation!',note:'Rubidium ist dichter als Wasser und sinkt. Es reagiert viel heftiger als Kalium: Die Reaktion verläuft explosionsartig.'},
+ Cs:{el:'Caesium',fam:'ak',sink:true,melt:true,meltT:.01,dur:.8,spd:0,fizz:5,flame:'#8b8cff',ign:.02,pop:3.4,boil:2.2,crack:true,ind:1,col:'#d6c79a',
+   eq:'2 Cs + 2 H₂O ⟶ 2 CsOH + H₂',word:'Caesium + Wasser ⟶ Caesiumhydroxid + Wasserstoff',
+   obs:['sinkt – Caesium hat eine größere Dichte als Wasser','explodiert sofort mit grellem blauviolettem Blitz','das Wasser wird aus der Wanne geschleudert','die Glaswanne bekommt Risse'],
+   danger:'Im Schulversuch verboten – nur in der Simulation!',note:'Caesium ist das reaktionsfreudigste der stabilen Alkalimetalle: Die Reaktion mit Wasser ist eine Explosion, die sogar Glasgefäße zerspringen lassen kann.'},
+ Ca:{el:'Calcium',fam:'ea',sink:true,melt:false,dur:28,spd:0,bub:1.1,cloud:1,ind:.85,col:'#b8b6ad',
+   eq:'Ca + 2 H₂O ⟶ Ca(OH)₂ + H₂',word:'Calcium + Wasser ⟶ Calciumhydroxid + Wasserstoff',
+   obs:['sinkt zu Boden','gleichmäßige Gasentwicklung: Bläschen steigen auf','die Lösung wird trüb (schwer lösliches Calciumhydroxid)'],
+   note:'Calcium ist ein Erdalkalimetall: Es reagiert mit Wasser deutlich langsamer als die Alkalimetalle Natrium und Kalium.'},
+ Mg:{el:'Magnesium',fam:'ea',sink:true,melt:false,dur:18,spd:0,bub:.07,cloud:0,ind:.12,col:'#b4b8bc',
+   hot:{dur:24,bub:.45,ind:.55},
+   eq:'Mg + 2 H₂O ⟶ Mg(OH)₂ + H₂',word:'Magnesium + Wasser ⟶ Magnesiumhydroxid + Wasserstoff',
+   obs:['sinkt zu Boden','kaum Reaktion – nur vereinzelte Bläschen'],obsHot:['sinkt zu Boden','langsame Gasentwicklung: Bläschen steigen auf'],
+   note:'Magnesium reagiert mit kaltem Wasser kaum; mit heißem Wasser langsam. Erdalkalimetalle sind weniger reaktionsfreudig als Alkalimetalle.'}
+};
+const WAD={W:600,H:420,x0:60,x1:540,surf:206,bot:386};
+const WA={metal:'Na',vary:false,ind:true,paper:false,hot:false,expl:false,phase:'idle',t:0,rt:0,x:300,y:96,vx:0,s0:18,parts:[],ink:[],tint:0,cloud:0,shake:0,obsShown:[],runs:[],logged:false,cfg:null};
+function waChips(){let h='<div class="grp">Alkalimetalle</div>'+chipRow(['Li','Na','K','Rb','Cs'],WA.metal,'data-wm',id=>WAM[id].el,id=>id);
+  if(WA.vary)h+='<div class="grp">Erdalkalimetalle (zum Vergleich)</div>'+chipRow(['Mg','Ca'],WA.metal,'data-wm',id=>WAM[id].el,id=>id);$('#waChips').innerHTML=h;}
+$('#waChips').addEventListener('click',e=>{const b=e.target.closest('[data-wm]');if(!b)return;if(WA.phase==='drop'||WA.phase==='react'){$('#waNote').textContent='Warte, bis die Reaktion beendet ist.';return;}WA.metal=b.dataset.wm;waResetState();waChips();waExpl();});
+function waSetVary(on){WA.vary=on;$('#waVary').checked=on;setDis(['waInd','waPaper','waHot','waExpl'],!on);$('#waStd').disabled=!on;
+  if(!on){WA.ind=true;WA.paper=false;WA.hot=false;WA.expl=false;$('#waInd').checked=true;$('#waPaper').checked=false;$('#waHot').checked=false;$('#waExpl').checked=false;if(!['Li','Na','K','Rb','Cs'].includes(WA.metal))WA.metal='Na';}
+  waChips();waExpl();waResetState();}
+$('#waVary').addEventListener('change',e=>waSetVary(e.target.checked));
+$('#waInd').addEventListener('change',e=>{WA.ind=e.target.checked;waResetState();});
+$('#waPaper').addEventListener('change',e=>{WA.paper=e.target.checked;waResetState();waExpl();});
+$('#waHot').addEventListener('change',e=>{WA.hot=e.target.checked;waResetState();});
+$('#waExpl').addEventListener('change',e=>{WA.expl=e.target.checked;waExpl();});
+$('#waStd').addEventListener('click',()=>{waSetVary(false);WA.metal='Na';waChips();});
+function waBusy(){return WA.phase==='drop'||WA.phase==='react';}
+function waResetState(){if(waBusy())return;WA.phase='idle';WA.t=0;WA.rt=0;WA.x=300;WA.y=96;WA.vx=0;WA.parts=[];WA.ink=[];WA.tint=0;WA.cloud=0;WA.shake=0;WA.crack=null;WA.obsShown=[];WA.logged=false;
+  $('#waObs').innerHTML='<li class="muted">Noch kein Versuch.</li>';$('#waEq').innerHTML='';$('#waDanger').innerHTML=WAM[WA.metal].danger?`<div class="danger">⚠ ${WAM[WA.metal].danger}</div>`:'';$('#waNote').textContent='';$('#waGo').disabled=false;}
+function waCfg(){const M=WAM[WA.metal],paper=WA.paper&&!M.sink,hot=WA.hot;const c={M,paper,hot,dur:M.dur,spd:M.spd,bub:M.bub||0,ind:WA.ind?M.ind:0,cloud:M.cloud||0,obs:M.obs.slice()};
+  if(M.hot&&hot){c.dur=M.hot.dur;c.bub=M.hot.bub;c.ind=WA.ind?M.hot.ind:0;c.obs=M.obsHot.slice();}
+  else if(hot){c.dur*=0.7;c.spd*=1.2;}
+  if(paper){c.obs=['schwimmt auf dem Wasser'].concat(M.paper);c.spd=0;}
+  c.flame=paper?M.pflame:M.flame;c.ign=M.ign||0;
+  if(c.ind>0)c.obs.push(M.fam==='ea'&&c.ind<.3?'das Phenolphthalein färbt sich um das Metall herum schwach rosa':'das Phenolphthalein färbt sich pink: Es entsteht eine alkalische Lösung (Lauge)');
+  return c;}
+function waGo(){if(waBusy())return;waResetState();WA.cfg=waCfg();WA.phase='drop';WA.t=0;WA.x=300;WA.y=96;WA.s0=WA.metal==='Cs'||WA.metal==='Rb'?12:18;$('#waGo').disabled=true;$('#waObs').innerHTML='';}
+$('#waGo').addEventListener('click',waGo);
+$('#waReset').addEventListener('click',()=>{if(waBusy()){WA.phase='idle';}waResetState();});
+function waObsUpdate(){const c=WA.cfg;if(!c)return;const n=c.obs.length,gap=Math.min(1.3,Math.max(.25,c.dur/(n+1)));
+  const k=Math.min(n,WA.phase==='done'?n:Math.floor(WA.rt/gap)+1);
+  if(k!==WA.obsShown.length){WA.obsShown=c.obs.slice(0,k);$('#waObs').innerHTML=WA.obsShown.map(o=>`<li>${esc(o)}</li>`).join('');}
+}
+function waEnd(){const c=WA.cfg;WA.phase='done';WA.rt=c.dur;waObsUpdate();
+  $('#waEq').innerHTML=`<div class="eqbox"><b>Reaktionsgleichung</b><span class="eq">${c.M.word}</span><span class="eq">${c.M.eq}</span></div>`;
+  $('#waGo').disabled=false;$('#waNote').textContent=`Reaktionsdauer (Modell): ca. ${c.dur<3?c.dur.toFixed(1).replace('.',','):Math.round(c.dur)} s`;
+  if(!WA.logged){WA.logged=true;const cond=[WA.ind?'mit Phenolphthalein':'ohne Indikator',c.hot?'heißes Wasser':'kaltes Wasser'].concat(c.paper?['auf Filterpapier']:[]).join(', ');
+    WA.runs.push({nr:WA.runs.length+1,el:c.M.el,cond,obs:c.obs.join('; '),dur:'ca. '+(c.dur<3?c.dur.toFixed(1).replace('.',','):Math.round(c.dur))+' s'});renderRuns('wa');}}
+function waExpl(){const b=$('#waExplBox');if(!WA.vary||!WA.expl){b.hidden=true;return;}const M=WAM[WA.metal];b.hidden=false;
+  b.innerHTML=`<b>Deutung:</b> Das Metall gibt seine Valenzelektronen ab und wird zum Metall-Ion. Wasser-Moleküle nehmen Elektronen auf; es entstehen Wasserstoff und Hydroxid-Ionen (OH⁻). Die Hydroxid-Ionen machen die Lösung alkalisch – das Phenolphthalein wird pink.<br><br>${esc(M.note)}<br><br><b>Abstufung:</b> Von Lithium über Natrium zu Kalium wird die Reaktion heftiger, weil das Valenzelektron weiter vom Kern entfernt ist und leichter abgegeben wird.`;}
+function waStep(dt,t){
+  const c=WA.cfg;WA.t+=dt;
+  if(WA.phase==='drop'&&c){const M=c.M;
+    if(WA.t<.55){WA.y=96+(WAD.surf-6-96)*Math.pow(WA.t/.55,2);}
+    else if(M.sink&&WA.t<1.25){WA.y=WAD.surf-6+(WAD.bot-8-(WAD.surf-6))*Math.min(1,(WA.t-.55)/.7);}
+    else{WA.y=M.sink?WAD.bot-8:WAD.surf-6;WA.phase='react';WA.rt=0;if(c.paper)WA.x=300;
+      for(let i=0;i<12;i++)WA.parts.push({k:'drop',x:WA.x+rnd(-8,8),y:WAD.surf,vx:rnd(-40,40),vy:rnd(-90,-30),life:.6});}
+  }
+  if(WA.phase==='react'&&c){const M=c.M;WA.rt+=dt;const prog=Math.min(1,WA.rt/c.dur);
+    if(!M.sink&&c.spd>0){WA.vx+=rnd(-1,1)*c.spd*900*dt;const vmax=c.spd*140;WA.vx=Math.max(-vmax,Math.min(vmax,WA.vx));WA.x+=WA.vx*dt;
+      if(WA.x<WAD.x0+22){WA.x=WAD.x0+22;WA.vx=Math.abs(WA.vx);}if(WA.x>WAD.x1-22){WA.x=WAD.x1-22;WA.vx=-Math.abs(WA.vx);}}
+    const sz=WA.s0*Math.pow(Math.max(0,1-prog*(WA.metal==='Mg'&&!c.hot?.12:1)),1/3);
+    if(c.M.fizz&&!M.sink){const n=c.M.fizz*40*dt;for(let i=0;i<n||Math.random()<n-i;i++){WA.parts.push({k:'fz',x:WA.x+rnd(-sz,sz),y:WAD.surf-4+rnd(-3,3),vx:rnd(-20,20),vy:rnd(-30,-5),life:rnd(.2,.5)});if(i>20)break;}}
+    if(M.sink&&c.M.fizz){for(let i=0;i<c.M.fizz*30*dt*8;i++)WA.parts.push({k:'bb',x:WA.x+rnd(-10,10),y:WA.y-rnd(0,8),vx:rnd(-10,10),vy:rnd(-160,-90),r:rnd(1.5,4),life:3});}
+    if(c.M.boil){WA.shake=Math.max(WA.shake,c.M.boil*3*(.5+prog));const nb=c.M.boil*120*dt;for(let i=0;i<nb;i++)WA.parts.push({k:'bb',x:WA.x+rnd(-30,30)*(.4+prog),y:WA.y-rnd(0,40),vx:rnd(-30,30),vy:rnd(-260,-140),r:rnd(2,6),life:2});
+      const nd=c.M.boil*60*dt*(.3+prog);for(let i=0;i<nd;i++)WA.parts.push({k:'drop',x:WA.x+rnd(-40,40),y:WAD.surf,vx:rnd(-120,120),vy:rnd(-320,-120),life:rnd(.4,.9)});
+      if(Math.random()<dt*20)WA.flash=Math.max(WA.flash||0,.25+.25*prog);}
+    if(c.bub){const n=c.bub*22*dt;if(Math.random()<n||n>1)for(let i=0;i<Math.max(1,Math.round(n));i++)WA.parts.push({k:'bb',x:WA.x+rnd(-sz,sz),y:WA.y-sz/2,vx:rnd(-6,6),vy:rnd(-70,-45),r:rnd(1.2,2.8),life:4});}
+    if(c.ind>0&&Math.random()<dt*(M.sink?4:9)){WA.ink.push({x:WA.x+rnd(-4,4),y:M.sink?WA.y-4:WAD.surf+4,r:4,a:.5*c.ind,vy:M.sink?rnd(-6,2):rnd(10,22),vx:rnd(-6,6)});}
+    WA.tint=Math.min(c.ind,WA.tint+dt*c.ind/c.dur*.9);
+    WA.cloud=Math.min(c.cloud,WA.cloud+dt*c.cloud/c.dur);
+    WA.size=sz;
+    if(c.flame&&WA.rt>c.ign&&Math.random()<dt*25)WA.parts.push({k:'sp',x:WA.x+rnd(-5,5),y:WA.y-10,vx:rnd(-50,50),vy:rnd(-120,-40),life:rnd(.2,.5),col:c.flame});
+    waObsUpdate();
+    if(prog>=1){const pop=M.pop||0;if(pop>0){WA.shake=pop*8;WA.flash=Math.min(1,.35+pop*.3);for(let i=0;i<pop*30;i++)WA.parts.push({k:'drop',x:WA.x+rnd(-6,6),y:WA.y,vx:rnd(-160,160)*pop*.7,vy:rnd(-260,-80)*Math.min(1.4,pop),life:rnd(.5,1)});
+      if(M.sink)for(let i=0;i<pop*35;i++)WA.parts.push({k:'drop',x:WA.x+rnd(-50,50),y:WAD.surf,vx:rnd(-220,220),vy:rnd(-480,-200),life:rnd(.6,1.2)});}
+      if(M.crack)WA.crack=[0,1,2,3].map(i=>{const x0=WA.x+rnd(-60,60),pts=[[x0,WAD.bot+12]];let x=x0,y=WAD.bot+12;for(let k=0;k<6;k++){x+=rnd(-22,22);y-=rnd(18,34);pts.push([x,y]);}return pts;});
+      waEnd();}
+  }
+  WA.shake=Math.max(0,WA.shake-dt*14);WA.flash=Math.max(0,(WA.flash||0)-dt*2.5);
+  WA.parts.forEach(p=>{p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.k==='drop')p.vy+=600*dt;if(p.k==='bb'&&p.y<WAD.surf+2)p.life=0;});
+  WA.parts=WA.parts.filter(p=>p.life>0).slice(-400);
+  WA.ink.forEach(k=>{k.r+=dt*9;k.y+=k.vy*dt;k.x+=k.vx*dt;k.vy*=.995;k.a=Math.max(.05*(WA.cfg?WA.cfg.ind:1),k.a-dt*.03);if(k.y>WAD.bot-6){k.y=WAD.bot-6;k.vy=0;}});
+  if(WA.ink.length>140)WA.ink.splice(0,WA.ink.length-140);
+  waDraw(t);
+}
+function waDraw(t){
+  const cv=$('#waCv'),ctx=fitCv(cv,WAD.W,WAD.H);const {x0,x1,surf,bot}=WAD;ctx.save();
+  if(WA.shake>0)ctx.translate(rnd(-WA.shake,WA.shake),rnd(-WA.shake,WA.shake));
+  ctx.fillStyle='#0e1113';ctx.fillRect(-20,-20,WAD.W+40,WAD.H+40);
+  ctx.fillStyle='#1a1e22';ctx.fillRect(-20,398,WAD.W+40,40);
+  // Wasser
+  const wave=y=>y+Math.sin(t*2.2+y)*0;ctx.beginPath();ctx.moveTo(x0+4,surf);for(let x=x0+4;x<=x1-4;x+=8)ctx.lineTo(x,surf+Math.sin(t*2.4+x*.05)*1.2+(WA.phase==='react'&&Math.abs(x-WA.x)<40?Math.sin(t*20+x)*1.5:0));
+  ctx.lineTo(x1-4,bot);ctx.lineTo(x0+4,bot);ctx.closePath();
+  ctx.fillStyle=WA.hot?`rgba(150,190,230,${.2*(1-WA.tint*.7)})`:`rgba(110,170,230,${.18*(1-WA.tint*.7)})`;ctx.fill();
+  ctx.save();ctx.clip();
+  if(WA.tint>0){ctx.fillStyle=`rgba(255,70,185,${WA.tint*.58})`;ctx.fillRect(x0,surf-4,x1-x0,bot-surf+8);}
+  WA.ink.forEach(k=>{const g=ctx.createRadialGradient(k.x,k.y,0,k.x,k.y,k.r);g.addColorStop(0,`rgba(255,30,150,${k.a})`);g.addColorStop(1,'rgba(255,30,150,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(k.x,k.y,k.r,0,7);ctx.fill();});
+  if(WA.cloud>0){ctx.fillStyle=`rgba(235,235,230,${WA.cloud*.33})`;ctx.fillRect(x0,surf-4,x1-x0,bot-surf+8);}
+  ctx.restore();
+  ctx.strokeStyle='rgba(170,210,240,.6)';ctx.lineWidth=1.2;ctx.beginPath();for(let x=x0+4;x<=x1-4;x+=8)ctx.lineTo(x,surf+Math.sin(t*2.4+x*.05)*1.2);ctx.stroke();
+  // Dampf bei heißem Wasser
+  if(WA.hot){ctx.strokeStyle='rgba(220,230,240,.12)';ctx.lineWidth=3;for(let i=0;i<5;i++){const bx=x0+60+i*95;ctx.beginPath();for(let y=0;y<50;y+=5)ctx.lineTo(bx+Math.sin(t*1.5+y*.1+i)*8,surf-8-y);ctx.stroke();}}
+  // Filterpapier
+  const c=WA.cfg;if((WA.paper&&!WAM[WA.metal].sink)){ctx.fillStyle=WA.tint>0?`rgb(255,${235-120*WA.tint},${245-60*WA.tint})`:'#efede6';ctx.beginPath();ctx.ellipse(300,surf-1,46,8,0,0,7);ctx.fill();}
+  // Partikel hinter dem Metall
+  WA.parts.forEach(p=>{if(p.k==='bb'){ctx.strokeStyle='rgba(220,240,255,.7)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.stroke();}});
+  // Metall
+  if(WA.phase!=='done'||!c){const M=WAM[WA.metal];const sz=WA.phase==='react'?WA.size:WA.s0;const melted=c&&M.melt&&WA.phase==='react'&&WA.rt>(M.meltT||0);
+    if(sz>.6){const x=WA.x,y=WA.phase==='idle'?96:WA.y;
+      if(melted){const r=sz*.62;const g=ctx.createRadialGradient(x-r*.35,y-r*.4,1,x,y,r);g.addColorStop(0,'#ffffff');g.addColorStop(.35,'#d8dde2');g.addColorStop(1,'#7d858d');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();}
+      else{ctx.fillStyle=M.col;ctx.strokeStyle='#5d636a';ctx.lineWidth=1;ctx.beginPath();ctx.rect(x-sz/2,y-sz/2,sz,sz*.8);ctx.fill();ctx.stroke();ctx.fillStyle='rgba(255,255,255,.25)';ctx.fillRect(x-sz/2+2,y-sz/2+2,sz/3,sz*.25);}}
+    if(WA.phase==='idle'){ctx.strokeStyle='#9aa2a9';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(296,50);ctx.lineTo(292,88);ctx.moveTo(304,50);ctx.lineTo(308,88);ctx.stroke();ctx.lineCap='butt';}
+  }
+  // Flamme
+  if(c&&c.flame&&WA.phase==='react'&&WA.rt>c.ign&&c.M.sink){const col=hex2rgb(c.flame),r=30+Math.sin(t*40)*8+c.M.pop*22*(.6+Math.min(1,WA.rt/c.dur));const g=ctx.createRadialGradient(WA.x,WA.y,2,WA.x,WA.y,r);g.addColorStop(0,rgbStr([255,255,255],.9));g.addColorStop(.35,rgbStr(col,.8));g.addColorStop(1,rgbStr(col,0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(WA.x,WA.y,r,0,7);ctx.fill();}
+  else if(c&&c.flame&&WA.phase==='react'&&WA.rt>c.ign){const fx=WA.x,fy=WA.y-6,h=50+Math.sin(t*25)*7+(c.M.pop||0)*12,col=hex2rgb(c.flame);
+    ctx.save();ctx.shadowColor=rgbStr(col,.9);ctx.shadowBlur=20;const g=ctx.createLinearGradient(0,fy,0,fy-h);g.addColorStop(0,rgbStr(col,.95));g.addColorStop(1,rgbStr(col,0));ctx.fillStyle=g;
+    ctx.beginPath();ctx.moveTo(fx-13,fy);ctx.quadraticCurveTo(fx-16+Math.sin(t*30)*3,fy-h*.5,fx+Math.sin(t*18)*5,fy-h);ctx.quadraticCurveTo(fx+16+Math.sin(t*27)*3,fy-h*.5,fx+13,fy);ctx.closePath();ctx.fill();ctx.restore();}
+  // Partikel vor dem Metall
+  WA.parts.forEach(p=>{if(p.k==='fz'){ctx.fillStyle=`rgba(235,245,255,${Math.min(1,p.life*3)})`;ctx.fillRect(p.x,p.y,2,2);}
+    else if(p.k==='sp'){ctx.fillStyle=p.col;ctx.globalAlpha=Math.min(1,p.life*3);ctx.fillRect(p.x,p.y,2.5,2.5);ctx.globalAlpha=1;}
+    else if(p.k==='drop'){ctx.fillStyle='rgba(170,210,245,.85)';ctx.beginPath();ctx.arc(p.x,p.y,2.2,0,7);ctx.fill();}});
+  if(WA.flash>0){const fc=c&&c.flame?hex2rgb(c.flame):[255,240,200];const g=ctx.createRadialGradient(WA.x,WA.y,2,WA.x,WA.y,c&&c.M.pop>3?320:160);g.addColorStop(0,rgbStr([255,255,255],WA.flash));g.addColorStop(.3,rgbStr(fc,WA.flash*.6));g.addColorStop(1,rgbStr(fc,0));ctx.fillStyle=g;ctx.fillRect(0,0,WAD.W,WAD.H);}
+  // Glaswanne
+  ctx.strokeStyle='rgba(200,225,240,.65)';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x0,150);ctx.lineTo(x0,bot+8);ctx.quadraticCurveTo(x0,bot+12,x0+6,bot+12);ctx.lineTo(x1-6,bot+12);ctx.quadraticCurveTo(x1,bot+12,x1,bot+8);ctx.lineTo(x1,150);ctx.stroke();
+  ctx.fillStyle='rgba(200,225,240,.05)';ctx.fillRect(x0,150,x1-x0,bot-150+12);
+  if(WA.crack){ctx.strokeStyle='rgba(235,245,255,.85)';ctx.lineWidth=1.4;WA.crack.forEach(pts=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();});}
+  ctx.fillStyle='#5f6870';ctx.font='12px system-ui,sans-serif';ctx.textAlign='left';
+  ctx.fillText('Glaswanne mit Wasser'+(WA.ind?' und Phenolphthalein':'')+(WA.hot?' (heiß)':''),x0+6,bot+30-2);
+  ctx.textAlign='center';ctx.fillStyle='#9aa2a9';ctx.font='600 14px system-ui,sans-serif';if(WA.phase==='idle')ctx.fillText(WAM[WA.metal].el+' ('+WA.metal+')',300,36);
+  ctx.restore();
+}
+const waLoop=makeLoop(waStep);
+
+/* ================= Versuch: Halogenid-Nachweis ================= */
+const AGS={
+ Cl:{name:'Natriumchlorid-Lösung',f:'NaCl',ion:'Chlorid-Ionen (Cl⁻)',ans:'Chlorid',ppt:'AgCl',pptName:'Silberchlorid',col:'#f3f3f0',colName:'weißer Niederschlag',amt:1,dis:1,nh3:'Der Niederschlag löst sich in Ammoniaklösung wieder auf.',light:1,lightCol:'#7d7286',lightTxt:'Im Licht färbt sich der Niederschlag langsam grauviolett (Silber wird frei).',eq:'Ag⁺ + Cl⁻ ⟶ AgCl'},
+ Br:{name:'Kaliumbromid-Lösung',f:'KBr',ion:'Bromid-Ionen (Br⁻)',ans:'Bromid',ppt:'AgBr',pptName:'Silberbromid',col:'#efe2b0',colName:'gelblich-weißer Niederschlag',amt:1,dis:.3,nh3:'Der Niederschlag löst sich in verdünnter Ammoniaklösung nur wenig.',light:.6,lightCol:'#857b68',lightTxt:'Im Licht färbt sich der Niederschlag langsam grau.',eq:'Ag⁺ + Br⁻ ⟶ AgBr'},
+ I:{name:'Kaliumiodid-Lösung',f:'KI',ion:'Iodid-Ionen (I⁻)',ans:'Iodid',ppt:'AgI',pptName:'Silberiodid',col:'#ead35a',colName:'gelber Niederschlag',amt:1,dis:0,nh3:'Der Niederschlag löst sich in Ammoniaklösung nicht.',light:.15,lightCol:'#b6a75a',lightTxt:'Im Licht verändert sich der Niederschlag kaum.',eq:'Ag⁺ + I⁻ ⟶ AgI'},
+ F:{name:'Natriumfluorid-Lösung',f:'NaF',ion:'Fluorid-Ionen (F⁻)',ans:'Fluorid',ppt:null,colName:'kein Niederschlag',amt:0,sub:'Silberfluorid ist in Wasser löslich – Fluorid lässt sich so nicht nachweisen.'},
+ W:{name:'destilliertes Wasser (Blindprobe)',f:'H₂O',ion:'keine Halogenid-Ionen',ppt:null,colName:'kein Niederschlag',amt:0,sub:'Ohne Halogenid-Ionen entsteht kein Niederschlag.'},
+ LW:{name:'Leitungswasser',f:'Leitungswasser',ion:'Spuren von Chlorid-Ionen',ppt:'AgCl',pptName:'Silberchlorid',col:'#f3f3f0',colName:'leichte weiße Trübung',amt:.22,dis:1,nh3:'Die Trübung verschwindet in Ammoniaklösung.',light:1,lightCol:'#7d7286',lightTxt:'Die Trübung färbt sich im Licht leicht grau.',eq:'Ag⁺ + Cl⁻ ⟶ AgCl',vary:true,sub:'Leitungswasser enthält geringe Mengen Chlorid-Ionen.'}
+};
+const AG_POOL={L:['Cl','I'],M:['Cl','Br','I'],S:['Cl','Br','I','F']};
+const AG_INFO={L:'Chlorid oder Iodid.',M:'Chlorid, Bromid oder Iodid – Ammoniaklösung und Licht helfen beim Unterscheiden.',S:'Chlorid, Bromid, Iodid oder Fluorid.'};
+const AGD={W:600,H:420,tx:250,top:66,bot:384,w:66,liq:238};
+const AG={mode:'sim',sample:'Cl',vary:false,expl:false,phase:'idle',t:0,cloud:0,layer:0,drops:[],nh3:0,nh3Done:false,light:0,lightDone:false,added:false,runs:[],cmp:[],pr:null,prLvl:'L',prSel:[],curRun:null};
+function agKey(){return AG.mode==='pr'&&AG.pr?AG.pr.s:AG.sample;}
+function agChips(){const ids=['Cl','Br','I','F','W'].concat(AG.vary?['LW']:[]);$('#agChips').innerHTML=chipRow(ids,AG.sample,'data-as',id=>AGS[id].name.replace('-Lösung','').replace(' (Blindprobe)',''),id=>id==='W'?'Blindprobe':AGS[id].f);}
+$('#agChips').addEventListener('click',e=>{const b=e.target.closest('[data-as]');if(!b)return;if(agBusy()){$('#agNote').textContent='Einen Moment – der Versuch läuft noch.';return;}AG.sample=b.dataset.as;agChips();agReset();});
+function agBusy(){return ['agno3','settle','nh3','light'].includes(AG.phase);}
+function agSetVary(on){AG.vary=on;$('#agVary').checked=on;setDis(['agExpl'],!on);$('#agStd').disabled=!on;if(!on){AG.expl=false;$('#agExpl').checked=false;if(AG.sample==='LW')AG.sample='Cl';}agChips();agUI();agExpl();}
+$('#agVary').addEventListener('change',e=>agSetVary(e.target.checked));
+$('#agExpl').addEventListener('change',e=>{AG.expl=e.target.checked;agExpl();});
+$('#agStd').addEventListener('click',()=>{agSetVary(false);AG.sample='Cl';agChips();agReset();});
+$$('#agModeSeg button').forEach(b=>b.addEventListener('click',()=>agSetMode(b.dataset.m)));
+$$('#agPrSeg button').forEach(b=>b.addEventListener('click',()=>{AG.prLvl=b.dataset.l;$$('#agPrSeg button').forEach(x=>x.classList.toggle('active',x===b));$('#agPrInfo').textContent=AG_INFO[AG.prLvl]+(AG.pr&&!AG.pr.done&&AG.pr.lvl!==AG.prLvl?' (gilt ab der nächsten Probe)':'');}));
+function agSetMode(m){if(agBusy()){$('#agNote').textContent='Einen Moment – der Versuch läuft noch.';return;}
+  AG.mode=m;$$('#agModeSeg button').forEach(b=>b.classList.toggle('active',b.dataset.m===m));
+  $('#agSideSim').hidden=m!=='sim';$('#agSidePr').hidden=m!=='pr';$('#agAnsBox').hidden=m!=='pr';$('#agNewPr').hidden=m!=='pr';$('#agProtBox').hidden=m!=='sim';
+  $('#sideBil').hidden=m!=='pr';$('#agTitle').textContent=m==='pr'?'Halogenid-Nachweis – unbekannte Probe':'Halogenid-Nachweis mit Silbernitrat';
+  $('#agInstr').textContent=m==='pr'?'Untersuche die unbekannte Probe mit Silbernitratlösung. Ammoniaklösung und Licht helfen beim Unterscheiden. Wähle dann die Ionen, die du nachgewiesen hast.':'Wähle links eine Probelösung. Sie ist mit etwas Salpetersäure angesäuert. Dann wird Silbernitratlösung zugetropft.';
+  $('#status').textContent=m==='pr'?'Übung · Halogenid-Nachweis':'Simulation · Halogenid-Nachweis';
+  $('#agPrInfo').textContent=AG_INFO[AG.prLvl];
+  if(m==='pr'&&!AG.pr)agNewProbe(false);
+  agReset();agExpl();renderBil();}
+function agReset(){if(agBusy())return;AG.phase='idle';AG.t=0;AG.cloud=0;AG.layer=0;AG.drops=[];AG.nh3=0;AG.nh3Done=false;AG.light=0;AG.lightDone=false;AG.added=false;AG.curRun=null;
+  $('#agSw').style.background='#222';$('#agSw').textContent='–';$('#agObsName').textContent='–';$('#agObsSub').textContent='';$('#agEq').innerHTML='';$('#agNote').textContent='';agUI();}
+function agUI(){const tools=AG.mode==='pr'||AG.vary,S=AGS[agKey()];
+  $('#agGo').disabled=AG.added||agBusy();$('#agNh3').hidden=!tools;$('#agLight').hidden=!tools;
+  $('#agNh3').disabled=!AG.added||agBusy()||AG.nh3Done||!(AG.cloud+AG.layer>0.01);$('#agLight').disabled=!AG.added||agBusy()||AG.lightDone||!(AG.cloud+AG.layer>0.01);
+  if(AG.mode==='pr')agRenderAns();}
+$('#agGo').addEventListener('click',()=>{if(AG.added||agBusy())return;AG.phase='agno3';AG.t=0;AG.added=true;AG.dropN=0;agUI();});
+$('#agNh3').addEventListener('click',()=>{if(!AG.added||agBusy()||AG.nh3Done)return;AG.phase='nh3';AG.t=0;AG.dropN=0;AG.nh3Hit=0;AG.pre={c:AG.cloud,l:AG.layer};agUI();});
+$('#agLight').addEventListener('click',()=>{if(!AG.added||agBusy()||AG.lightDone)return;AG.phase='light';AG.t=0;agUI();});
+$('#agReset').addEventListener('click',()=>{if(agBusy())return;agReset();});
+function agColor(){const S=AGS[agKey()];if(!S.ppt)return null;const base=hex2rgb(S.col),lc=hex2rgb(S.lightCol||S.col);const k=AG.light*(S.light||0);return base.map((v,i)=>v+(lc[i]-v)*k);}
+function agObs(final){const S=AGS[agKey()],pr=AG.mode==='pr'&&AG.pr&&!AG.pr.done;const col=agColor(),amt=AG.cloud+AG.layer;
+  if(S.ppt&&amt>.01&&col){$('#agSw').style.background=rgbStr(col);$('#agSw').textContent='';}else{$('#agSw').style.background='rgba(200,225,240,.18)';$('#agSw').textContent='klar';}
+  let name=S.ppt?(amt>.01?S.colName:(AG.nh3Done?'Niederschlag hat sich aufgelöst':S.colName)):S.colName;
+  if(S.ppt&&AG.lightDone&&S.light>.3)name=name.replace('weißer','grauvioletter').replace('gelblich-weißer','grauer').replace('weiße','graue');
+  $('#agObsName').textContent=name;
+  const sub=[];if(!pr){sub.push(`${S.name}${S.f&&S.f!==S.name?' ('+S.f+')':''}`);if(S.sub)sub.push(S.sub);}
+  if(AG.nh3Done&&S.ppt)sub.push(S.nh3);if(AG.lightDone&&S.ppt)sub.push(S.lightTxt);
+  $('#agObsSub').textContent=sub.join(' · ');
+  if(final&&!pr)$('#agEq').innerHTML=S.ppt?`<div class="eqbox"><b>Ionengleichung</b><span class="eq">${S.eq}${S.amt>=1?' ↓':''}</span><span class="small muted">Es entsteht schwer lösliches ${S.pptName}.</span></div>`:'';
+}
+function agLog(){if(AG.mode!=='sim')return;const S=AGS[agKey()];const col=agColor();
+  if(!AG.curRun){AG.curRun={nr:AG.runs.length+1,sample:S.name,f:S.f,res:S.colName,nh3:'',light:'',rgb:S.ppt?hex2rgb(S.col):null};AG.runs.push(AG.curRun);
+    AG.cmp.push({col:S.ppt?S.col:null,amt:S.amt,lbl:S.f});if(AG.cmp.length>3)AG.cmp.shift();}
+  else{if(AG.nh3Done)AG.curRun.nh3=S.ppt?(S.dis>=1?'löst sich auf':S.dis>0?'löst sich kaum':'löst sich nicht'):'';if(AG.lightDone)AG.curRun.light=S.ppt?(S.light>.5?'färbt sich grauviolett':S.light>.3?'färbt sich grau':'kaum Veränderung'):'';}
+  renderRuns('ag');}
+function agExpl(){const b=$('#agExplBox');if(AG.mode!=='sim'||!AG.vary||!AG.expl){b.hidden=true;return;}b.hidden=false;
+  b.innerHTML='<b>Deutung:</b> Silber-Ionen (Ag⁺) aus der Silbernitratlösung bilden mit Chlorid-, Bromid- und Iodid-Ionen schwer lösliche Salze, die als Niederschlag ausfallen. Die Salpetersäure verhindert, dass andere Ionen (z. B. Carbonat) ebenfalls einen Niederschlag bilden.<br><br><b>Unterscheiden:</b> Silberchlorid ist weiß, Silberbromid gelblich-weiß, Silberiodid gelb. In Ammoniaklösung löst sich Silberchlorid auf, Silberbromid kaum, Silberiodid gar nicht. Im Licht zersetzt sich vor allem Silberchlorid und wird grauviolett – das nutzte man früher in der Fotografie. Silberfluorid ist dagegen löslich: Mit Fluorid entsteht kein Niederschlag.';}
+function agStep(dt,t){const S=AGS[agKey()];AG.t+=dt;
+  if(AG.phase==='agno3'||AG.phase==='nh3'){const nDrops=6,gap=.45;
+    if(AG.dropN<nDrops&&AG.t>AG.dropN*gap){AG.drops.push({y:AGD.top+8,vy:0,k:AG.phase});AG.dropN++;}
+    if(AG.dropN>=nDrops&&!AG.drops.length){if(AG.phase==='agno3'){AG.phase='settle';AG.t=0;}else{AG.phase='idle';AG.nh3Done=true;agObs(true);agLog();agUI();}}}
+  AG.drops.forEach(d=>{d.vy+=900*dt;d.y+=d.vy*dt;if(d.y>=AGD.liq){d.hit=true;
+    if(d.k==='agno3'&&S.ppt){AG.cloud=Math.min(S.amt,AG.cloud+S.amt/6);for(let i=0;i<10;i++)AG.drops.push({puff:true,x:AGD.tx+rnd(-14,14),y:AGD.liq+rnd(0,8),r:rnd(4,9),vy:rnd(14,40),a:.9,life:2.5});}
+    if(d.k==='nh3'&&S.ppt){AG.nh3Hit=(AG.nh3Hit||0)+1;const keep=Math.max(0,1-S.dis*AG.nh3Hit/6);AG.cloud=AG.pre.c*keep;AG.layer=AG.pre.l*keep;}}});
+  AG.drops=AG.drops.filter(d=>d.puff?(d.life-=dt)>0:!d.hit);
+  AG.drops.forEach(d=>{if(d.puff){d.y+=d.vy*dt;d.r+=dt*12;d.a=Math.max(0,d.a-dt*.35);}});
+  if(AG.phase==='settle'){if(S.ppt){const k=Math.min(1,dt/4);const mv=AG.cloud*k*.8;AG.cloud-=mv;AG.layer+=mv;}
+    if(AG.t>4.5){AG.phase='idle';agObs(true);agLog();agUI();if(AG.mode==='pr'&&AG.pr){AG.pr.tested=true;agRenderAns();}}}
+  if(AG.phase==='light'){AG.light=Math.min(1,AG.t/6);if(AG.t>6){AG.phase='idle';AG.lightDone=true;agObs(true);agLog();agUI();}}
+  if(AG.phase==='agno3'||AG.phase==='settle'||AG.phase==='light')agObs(false);
+  agDraw(t);}
+function tubePath(ctx,x,top,bot,w){const r=w/2;ctx.beginPath();ctx.moveTo(x-r,top);ctx.lineTo(x-r,bot-r);ctx.arc(x,bot-r,r,Math.PI,0,true);ctx.lineTo(x+r,top);}
+function agDraw(t){const cv=$('#agCv'),ctx=fitCv(cv,AGD.W,AGD.H);const {tx,top,bot,w,liq}=AGD,S=AGS[agKey()];
+  ctx.fillStyle='#0e1113';ctx.fillRect(0,0,AGD.W,AGD.H);ctx.fillStyle='#1a1e22';ctx.fillRect(0,398,AGD.W,22);
+  // Licht
+  if(AG.phase==='light'||AG.lightDone){const a=AG.phase==='light'?.9:.35;ctx.fillStyle=`rgba(255,220,120,${a})`;ctx.beginPath();ctx.arc(80,110,20,0,7);ctx.fill();ctx.strokeStyle=`rgba(255,220,120,${a*.6})`;ctx.lineWidth=2;for(let i=0;i<8;i++){const an=i*Math.PI/4+t*.5;ctx.beginPath();ctx.moveTo(80+Math.cos(an)*26,110+Math.sin(an)*26);ctx.lineTo(80+Math.cos(an)*38,110+Math.sin(an)*38);ctx.stroke();}
+    const g=ctx.createRadialGradient(tx,260,10,tx,260,180);g.addColorStop(0,`rgba(255,230,150,${a*.15})`);g.addColorStop(1,'rgba(255,230,150,0)');ctx.fillStyle=g;ctx.fillRect(0,0,AGD.W,AGD.H);}
+  // Ständer
+  ctx.fillStyle='#6b4f33';ctx.fillRect(tx-70,300,140,10);ctx.fillRect(tx-64,310,8,88);ctx.fillRect(tx+56,310,8,88);
+  // Flüssigkeit
+  ctx.save();tubePath(ctx,tx,top,bot,w);ctx.closePath();ctx.clip();
+  ctx.fillStyle='rgba(200,225,240,.16)';ctx.fillRect(tx-w/2,liq,w,bot-liq);
+  const col=agColor();
+  if(col&&AG.cloud>0){ctx.fillStyle=rgbStr(col,Math.min(.92,AG.cloud*.9));ctx.fillRect(tx-w/2,liq,w,bot-liq);}
+  AG.drops.forEach(d=>{if(d.puff&&col){const g=ctx.createRadialGradient(d.x,d.y,0,d.x,d.y,d.r);g.addColorStop(0,rgbStr(col,d.a));g.addColorStop(1,rgbStr(col,0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,7);ctx.fill();}});
+  if(col&&AG.layer>0.005){const h=6+30*AG.layer;ctx.fillStyle=rgbStr(col,.97);ctx.fillRect(tx-w/2,bot-h,w,h);}
+  ctx.restore();
+  // Glas
+  ctx.strokeStyle='rgba(200,225,240,.75)';ctx.lineWidth=2.2;tubePath(ctx,tx,top,bot,w);ctx.stroke();
+  ctx.beginPath();ctx.ellipse(tx,top,w/2,4,0,0,7);ctx.stroke();
+  ctx.strokeStyle='rgba(170,210,240,.6)';ctx.beginPath();ctx.moveTo(tx-w/2+2,liq);ctx.lineTo(tx+w/2-2,liq);ctx.stroke();
+  // Pipette
+  if(AG.phase==='agno3'||AG.phase==='nh3'){const nh=AG.phase==='nh3';ctx.fillStyle=nh?'#3c6fb8':'#7a3b2c';ctx.beginPath();ctx.ellipse(tx,top-48,10,14,0,0,7);ctx.fill();
+    ctx.fillStyle='rgba(200,225,240,.35)';ctx.strokeStyle='rgba(200,225,240,.8)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(tx-5,top-36);ctx.lineTo(tx-5,top-4);ctx.lineTo(tx-1.5,top+8);ctx.lineTo(tx+1.5,top+8);ctx.lineTo(tx+5,top-4);ctx.lineTo(tx+5,top-36);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle='#9aa2a9';ctx.font='12px system-ui,sans-serif';ctx.textAlign='left';ctx.fillText(nh?'Ammoniaklösung':'Silbernitratlösung',tx+16,top-40);}
+  AG.drops.forEach(d=>{if(!d.puff){ctx.fillStyle='rgba(210,230,250,.9)';ctx.beginPath();ctx.arc(tx,d.y,2.6,0,7);ctx.fill();}});
+  // Beschriftung
+  ctx.fillStyle='#9aa2a9';ctx.font='600 14px system-ui,sans-serif';ctx.textAlign='center';ctx.fillText(AG.mode==='pr'?'Probe ?':S.f,tx,AGD.H-6);
+  // Vergleichsreihe
+  if(AG.mode==='sim'&&AG.cmp.length){ctx.fillStyle='#5f6870';ctx.font='12px system-ui,sans-serif';ctx.fillText('frühere Proben',505,150);
+    AG.cmp.forEach((c,i)=>{const x=445+i*60,tp=170,bt=330,ww=30;ctx.save();tubePath(ctx,x,tp,bt,ww);ctx.closePath();ctx.clip();ctx.fillStyle='rgba(200,225,240,.14)';ctx.fillRect(x-ww/2,250,ww,bt-250);
+      if(c.col){const h=4+14*c.amt;ctx.fillStyle=c.col;ctx.fillRect(x-ww/2,bt-h,ww,h);}ctx.restore();ctx.strokeStyle='rgba(200,225,240,.6)';ctx.lineWidth=1.4;tubePath(ctx,x,tp,bt,ww);ctx.stroke();
+      ctx.fillStyle='#9aa2a9';ctx.font='12px system-ui,sans-serif';ctx.textAlign='center';ctx.fillText(c.lbl.length>8?c.lbl.slice(0,7)+'…':c.lbl,x,bt+18);});}
+}
+const agLoop=makeLoop(agStep);
+function agNewProbe(archive=true){if(agBusy())return;const p=AG.pr;if(archive&&p&&!p.done&&(p.tested||p.answers.length))ST.hist.push(agHist(p,'open'));
+  const pool=AG_POOL[AG.prLvl];let s;do{s=pick(pool,1)[0];}while(p&&s===p.s&&pool.length>1);
+  AG.pr={s,lvl:AG.prLvl,answers:[],tested:false,done:false,status:null};AG.prSel=null;agReset();agPrFb('Tropfe zuerst Silbernitratlösung zu.','info');agRenderAns();}
+$('#agNewPr').addEventListener('click',()=>agNewProbe(true));
+function agHist(p,status){return {type:'agpr',lvl:p.lvl,status,s:p.s,answers:p.answers.map(a=>({sel:a.sel,ok:a.ok})),time:Date.now()};}
+function agPrFb(h,c){const f=$('#agPrFb');f.className='fb '+(c||'info');f.innerHTML=h;}
+function agRenderAns(){const p=AG.pr;if(!p)return;$('#agAnsChips').innerHTML=AG_POOL[p.lvl].map(id=>{let cls='chip';if(AG.prSel===id)cls+=' active';if(p.done&&p.s===id)cls+=' ok';return `<button type="button" class="${cls}" data-aa="${id}">${AGS[id].ans}<small>${AGS[id].ion}</small></button>`;}).join('');
+  $('#agPrCheck').disabled=p.done;$('#agPrSol').disabled=p.done||!p.tested;}
+$('#agAnsChips').addEventListener('click',e=>{const b=e.target.closest('[data-aa]');if(!b||!AG.pr||AG.pr.done)return;AG.prSel=b.dataset.aa;agRenderAns();});
+$('#agPrCheck').addEventListener('click',()=>{const p=AG.pr;if(!p||p.done)return;if(!p.tested){agPrFb('Tropfe zuerst Silbernitratlösung zu und warte, bis sich der Niederschlag abgesetzt hat.','bad');return;}
+  if(!AG.prSel){agPrFb('Wähle die nachgewiesenen Ionen aus.','bad');return;}
+  const ok=AG.prSel===p.s;p.answers.push({sel:AG.prSel,ok});if(p.answers.length===1){ST.stats.cChk++;if(ok)ST.stats.cOk++;}
+  if(ok){p.done=true;ST.stats.solved++;if(p.answers.length===1){p.status='first';ST.stats.first++;ST.stats.streak++;ST.stats.best=Math.max(ST.stats.best,ST.stats.streak);}else{p.status='retry';ST.stats.streak=0;}
+    ST.hist.push(agHist(p,p.status));const S=AGS[p.s];agPrFb(`✓ Richtig: ${S.ion} – ${S.ppt?S.colName+' aus '+S.pptName:'kein Niederschlag'}. Die Probe war ${S.name}. Weiter mit „Neue Probe“.`,'good');agObs(true);}
+  else{const n=p.answers.length,a=p.s,s=AG.prSel,pair=[a,s].sort().join();let h='Nicht richtig. Vergleiche die Farbe des Niederschlags genau.';
+    if(n>=2){if(a==='F')h='Es ist kein Niederschlag entstanden. Silberfluorid ist in Wasser löslich.';else if(s==='F')h='Es ist ein Niederschlag entstanden – Fluorid scheidet damit aus.';
+      else if(pair==='Br,Cl')h='Weiß und gelblich-weiß sind schwer zu unterscheiden. Gib Ammoniaklösung zu: Silberchlorid löst sich auf, Silberbromid kaum.';
+      else if(pair==='Br,I')h='Gelblich-weiß oder gelb? Ammoniaklösung hilft: Silberbromid löst sich wenig, Silberiodid gar nicht. Im Licht wird Silberbromid grau, Silberiodid kaum.';
+      else if(pair==='Cl,I')h='Der Niederschlag ist '+(a==='I'?'deutlich gelb.':'weiß.');}
+    agPrFb(h,'bad');}
+  agRenderAns();renderBil();});
+$('#agPrSol').addEventListener('click',()=>{const p=AG.pr;if(!p||p.done||!p.tested)return;if(!p.answers.length)ST.stats.cChk++;p.done=true;p.status='shown';ST.stats.shown++;ST.stats.streak=0;AG.prSel=p.s;ST.hist.push(agHist(p,'shown'));
+  const S=AGS[p.s];agPrFb(`Lösung: ${S.ion} – ${S.ppt?S.colName+' aus '+S.pptName:'kein Niederschlag'}. Die Probe war ${S.name}.`,'info');agObs(true);agRenderAns();renderBil();});
+
+/* ================= Versuch: Edelgase in Leuchtröhren ================= */
+const GAS={
+ He:{el:'Helium',col:'#ffb59a',name:'rosa bis pfirsichfarben',lines:[[447.1,.35],[471.3,.2],[492.2,.25],[501.6,.5],[587.6,1],[667.8,.55],[706.5,.4]],note:'Helium wurde 1868 zuerst im Licht der Sonne entdeckt – an einer gelben Spektrallinie (griech. hélios = Sonne).'},
+ Ne:{el:'Neon',col:'#ff4a1c',name:'rot-orange',lines:[[540.1,.25],[585.2,.9],[588.2,.5],[594.5,.6],[603.0,.45],[607.4,.5],[609.6,.55],[614.3,.6],[616.4,.4],[621.7,.45],[626.6,.5],[633.4,.6],[638.3,.6],[640.2,1],[650.7,.6],[659.9,.5],[692.9,.45],[703.2,.6]],note:'Neon leuchtet kräftig rot-orange – daher der Name „Neonreklame“. Im Spektroskop sieht man sehr viele rote und orange Linien.'},
+ Ar:{el:'Argon',col:'#b685ff',name:'violett',lines:[[415.9,.5],[420.1,.5],[427.2,.35],[451.1,.3],[696.5,.7],[706.7,.6],[727.3,.4],[738.4,.6],[750.4,.8],[763.5,1]],note:'Argon leuchtet violett. Leuchtröhren in anderen Farben enthalten oft Argon mit etwas Quecksilber und einen Leuchtstoff auf dem Glas.'},
+ Kr:{el:'Krypton',col:'#ddd2ff',name:'weißlich-violett',lines:[[427.4,.5],[431.9,.45],[436.3,.4],[446.4,.4],[450.2,.35],[557.0,.9],[587.1,1],[645.6,.35],[758.7,.5],[760.2,.55]],note:'Krypton leuchtet weißlich-violett. Im Spektroskop fallen eine grüne und eine gelbe Linie auf.'},
+ Xe:{el:'Xenon',col:'#86a2ff',name:'blau-violett',lines:[[450.1,.5],[452.5,.45],[462.4,.7],[467.1,1],[473.4,.55],[480.7,.5],[482.9,.4],[492.3,.5],[764.2,.4]],note:'Xenon leuchtet blau-violett. Xenon-Lampen liefern bei hohem Druck sehr helles, fast weißes Licht, z. B. in Autoscheinwerfern.'},
+ H:{el:'Wasserstoff',col:'#ff6fb3',name:'rosa-violett',lines:[[656.3,1],[486.1,.6],[434.0,.4],[410.2,.3]],note:'Wasserstoff ist kein Edelgas. Seine Röhre leuchtet rosa-violett; im Spektroskop sieht man vier Linien (rot, türkis, blau, violett).',noEG:true}
+};
+const GRD={W:600,H:300};
+const GR={gas:'Ne',on:false,t:0,vary:false,spec:false,h2:false,expl:false,runs:[],logKey:''};
+function grChips(){const ids=['He','Ne','Ar','Kr','Xe'].concat(GR.vary&&GR.h2?['H']:[]);$('#grChips').innerHTML=chipRow(ids,GR.gas,'data-gs',id=>GAS[id].el,id=>id==='H'?'H₂, zum Vergleich':id);}
+$('#grChips').addEventListener('click',e=>{const b=e.target.closest('[data-gs]');if(!b)return;GR.gas=b.dataset.gs;if(GR.on){GR.on=false;$('#grNote').textContent='Röhre gewechselt – Spannung wieder einschalten.';}grChips();grUI();});
+function grSetVary(on){GR.vary=on;$('#grVary').checked=on;setDis(['grSpec','grH2','grExpl'],!on);$('#grStd').disabled=!on;if(!on){GR.spec=false;GR.h2=false;GR.expl=false;['grSpec','grH2','grExpl'].forEach(id=>$('#'+id).checked=false);if(GR.gas==='H')GR.gas='Ne';}grChips();grUI();}
+$('#grVary').addEventListener('change',e=>grSetVary(e.target.checked));
+$('#grSpec').addEventListener('change',e=>{GR.spec=e.target.checked;grUI();});
+$('#grH2').addEventListener('change',e=>{GR.h2=e.target.checked;if(!GR.h2&&GR.gas==='H'){GR.gas='Ne';GR.on=false;}grChips();grUI();});
+$('#grExpl').addEventListener('change',e=>{GR.expl=e.target.checked;grUI();});
+$('#grStd').addEventListener('click',()=>{grSetVary(false);GR.gas='Ne';GR.on=false;grChips();grUI();});
+$('#grOn').addEventListener('click',()=>{GR.on=!GR.on;GR.t=0;GR.logKey=GR.on?'':GR.logKey;$('#grNote').textContent='';grUI();});
+function grUI(){const G=GAS[GR.gas];$('#grOn').textContent=GR.on?'Spannung ausschalten':'Spannung einschalten ▸';$('#grSpecBox').hidden=!(GR.vary&&GR.spec);
+  if(GR.on){$('#grSw').style.background=G.col;$('#grSw').textContent='';$('#grObsName').textContent=G.name;$('#grObsSub').textContent=`${G.el}${G.noEG?' (kein Edelgas)':''} · ${G.note}`;}
+  else{$('#grSw').style.background='#222';$('#grSw').textContent='aus';$('#grObsName').textContent='–';$('#grObsSub').textContent=`Röhre mit ${G.el} – Spannung ist ausgeschaltet.`;}
+  const b=$('#grExplBox');if(GR.vary&&GR.expl){b.hidden=false;b.innerHTML='<b>Deutung:</b> Die Hochspannung beschleunigt Elektronen in der Röhre. Sie stoßen mit den Gas-Atomen zusammen und heben deren Elektronen auf weiter außen liegende Schalen. Beim Zurückspringen geben die Elektronen die Energie als Licht ab – jedes Gas in seinen typischen Farben (wie bei der Flammenfärbung).<br><br><b>Warum Edelgase?</b> Edelgase reagieren nicht mit den Elektroden oder dem Glas. Darum halten die Röhren sehr lange.';}else b.hidden=true;}
+function grStep(dt,t){GR.t+=dt;
+  if(GR.on&&GR.t>.6){const key=GR.gas;if(key!==GR.logKey){GR.logKey=key;const G=GAS[GR.gas];GR.runs.push({nr:GR.runs.length+1,gas:G.el+(G.noEG?' (zum Vergleich)':''),name:G.name,rgb:hex2rgb(G.col)});renderRuns('gr');}}
+  const cv=$('#grCv'),ctx=fitCv(cv,GRD.W,GRD.H),G=GAS[GR.gas],c=hex2rgb(G.col);const on=GR.on,fl=on?.88+.12*Math.sin(t*90)*Math.sin(t*7):0,I=on?Math.min(1,GR.t/.15)*fl:0;
+  ctx.fillStyle='#0e1113';ctx.fillRect(0,0,GRD.W,GRD.H);
+  if(I>0){const g=ctx.createRadialGradient(300,110,20,300,110,320);g.addColorStop(0,rgbStr(c,.18*I));g.addColorStop(1,rgbStr(c,0));ctx.fillStyle=g;ctx.fillRect(0,0,GRD.W,GRD.H);}
+  const y=110,xa=110,xb=490;
+  // Kabel
+  ctx.strokeStyle='#c0392b';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(xa-34,y);ctx.bezierCurveTo(60,y,60,250,230,250);ctx.stroke();
+  ctx.strokeStyle='#2c3e50';ctx.strokeStyle='#5a6b7c';ctx.beginPath();ctx.moveTo(xb+34,y);ctx.bezierCurveTo(540,y,540,250,370,250);ctx.stroke();
+  // Netzgerät
+  ctx.fillStyle='#2b3136';ctx.fillRect(230,222,140,60);ctx.strokeStyle='#4a525a';ctx.strokeRect(230,222,140,60);ctx.fillStyle='#9aa2a9';ctx.font='12px system-ui,sans-serif';ctx.textAlign='center';ctx.fillText('Hochspannung',300,244);
+  ctx.fillStyle=on?'#7fd68a':'#3a4249';ctx.beginPath();ctx.arc(300,264,6,0,7);ctx.fill();
+  // Röhre
+  ctx.save();if(I>0){ctx.shadowColor=rgbStr(c,.9);ctx.shadowBlur=30;}
+  ctx.fillStyle=I>0?rgbStr(c,.25+.6*I):'rgba(200,225,240,.06)';ctx.fillRect(xa+18,y-7,xb-xa-36,14);
+  ctx.restore();
+  if(I>0){const lc=c.map(v=>v+(255-v)*.55);ctx.fillStyle=rgbStr(lc,.85*I);ctx.fillRect(xa+18,y-2.5,xb-xa-36,5);
+    for(let k=0;k<12;k++){const xx=xa+30+k*30+((t*40)%30);ctx.fillStyle=rgbStr(c,.15*I);ctx.fillRect(xx,y-7,10,14);}}
+  [xa,xb].forEach((x,i)=>{ctx.fillStyle=I>0?rgbStr(c,.12*I):'rgba(200,225,240,.05)';ctx.beginPath();ctx.arc(x,y,26,0,7);ctx.fill();ctx.strokeStyle='rgba(200,225,240,.6)';ctx.lineWidth=1.6;ctx.stroke();
+    ctx.fillStyle='#8a939a';ctx.fillRect(i?x-4:x-22,y-3,26,6);});
+  ctx.strokeStyle='rgba(200,225,240,.6)';ctx.lineWidth=1.6;ctx.strokeRect(xa+18,y-8,xb-xa-36,16);
+  ctx.fillStyle='#9aa2a9';ctx.font='600 14px system-ui,sans-serif';ctx.textAlign='center';ctx.fillText('Gasentladungsröhre mit '+G.el,300,y-40);
+  if(GR.vary&&GR.spec)specPaint($('#grSpc'),[{lines:G.lines,a:I>0?.95:0}]);
+}
+const grLoop=makeLoop(grStep);
+
+/* ================= Übung: Abstufung ordnen ================= */
+const OPR={
+ rad:{name:'Atomradius',fams:['ak','ea','ha','eg'],asc:'vom kleinsten zum größten Atomradius',desc:'vom größten zum kleinsten Atomradius',lo:'kleinster Atomradius',hi:'größter Atomradius',
+   val:{Li:152,Na:186,K:227,Rb:248,Cs:265,Be:112,Mg:160,Ca:197,Sr:215,Ba:222,F:64,Cl:99,Br:114,I:133,He:140,Ne:154,Ar:188,Kr:202,Xe:216},fmt:v=>'ca. '+v+' pm',
+   hint:()=>'Innerhalb einer Hauptgruppe nimmt der Atomradius von oben nach unten zu: Mit jeder Periode kommt eine Elektronenschale hinzu.'},
+ rea:{name:'Reaktivität',fams:['ak','ea','ha'],asc:'von der geringsten zur größten Reaktionsfreudigkeit',desc:'von der größten zur geringsten Reaktionsfreudigkeit',lo:'am wenigsten reaktionsfreudig',hi:'am reaktionsfreudigsten',
+   val:{Li:1,Na:2,K:3,Rb:4,Cs:5,Be:1,Mg:2,Ca:3,Sr:4,Ba:5,I:1,Br:2,Cl:3,F:4},fmt:null,
+   hint:f=>f==='ha'?'Bei den Halogenen nimmt die Reaktivität von oben nach unten ab: Kleine Atome ziehen ein zusätzliches Elektron stärker an. Fluor ist am reaktionsfreudigsten.':'Bei den Metallen nimmt die Reaktivität von oben nach unten zu: Die Valenzelektronen sind weiter vom Kern entfernt und werden leichter abgegeben.'},
+ smp:{name:'Schmelztemperatur',fams:['ak','ha'],asc:'von der niedrigsten zur höchsten Schmelztemperatur',desc:'von der höchsten zur niedrigsten Schmelztemperatur',lo:'niedrigste Schmelztemperatur',hi:'höchste Schmelztemperatur',
+   val:{Li:181,Na:98,K:63,Rb:39,Cs:28,F:-220,Cl:-101,Br:-7,I:114},fmt:v=>String(v).replace('-','−')+' °C',
+   hint:f=>f==='ak'?'Bei den Alkalimetallen sinkt die Schmelztemperatur von oben nach unten (Lithium 181 °C, Caesium schmilzt schon bei 28 °C).':'Bei den Halogenen steigt die Schmelztemperatur von oben nach unten: Größere Moleküle ziehen sich stärker an (Fluor und Chlor sind Gase, Iod ist fest).'},
+ sdp:{name:'Siedetemperatur',fams:['ha','eg'],asc:'von der niedrigsten zur höchsten Siedetemperatur',desc:'von der höchsten zur niedrigsten Siedetemperatur',lo:'niedrigste Siedetemperatur',hi:'höchste Siedetemperatur',
+   val:{He:-269,Ne:-246,Ar:-186,Kr:-153,Xe:-108,Rn:-62,F:-188,Cl:-34,Br:59,I:184},fmt:v=>String(v).replace('-','−')+' °C',
+   hint:()=>'Die Siedetemperatur steigt innerhalb der Familie von oben nach unten: Größere Atome bzw. Moleküle ziehen sich stärker an. Helium siedet erst bei −269 °C.'},
+ en:{name:'Elektronegativität',fams:['ha'],minLvl:'M',asc:'von der kleinsten zur größten Elektronegativität',desc:'von der größten zur kleinsten Elektronegativität',lo:'kleinste Elektronegativität',hi:'größte Elektronegativität',
+   val:{F:4.0,Cl:3.2,Br:3.0,I:2.7},fmt:v=>'EN '+v.toFixed(1).replace('.',','),hint:()=>'Fluor hat die größte Elektronegativität aller Elemente; in der VII. Hauptgruppe nimmt sie von oben nach unten ab.'},
+ xrea:{name:'Reaktivität mit Wasser',cross:true,asc:'nach ihrer Reaktion mit Wasser – von der schwächsten zur heftigsten',desc:'nach ihrer Reaktion mit Wasser – von der heftigsten zur schwächsten',lo:'reagiert am schwächsten',hi:'reagiert am heftigsten',
+   sets:[['Mg','Ca','Na','K'],['Mg','Na','K','Cs'],['Be','Mg','Ca','K'],['Mg','Ca','Na','Rb']],fmt:null,
+   hint:()=>'Alkalimetalle reagieren heftiger mit Wasser als Erdalkalimetalle; innerhalb einer Familie wird die Reaktion von oben nach unten heftiger.'}
+};
+const RANKTXT={1:'am wenigsten',2:'',3:'',4:'',5:''};
+function elOf(s){return ELEM.find(e=>e.s===s);}
+function makeOrd(type,lvl){
+  const maxL={L:1,M:2,S:3}[lvl],n={L:3,M:4,S:5}[lvl];
+  let keys=Object.keys(OPR).filter(k=>!OPR[k].cross&&(!OPR[k].minLvl||lvl!=='L'));
+  if(lvl==='S'&&Math.random()<.3){const P=OPR.xrea,set=pick(P.sets,1)[0];const asc=Math.random()<.5;
+    return ordTask(lvl,'xrea',null,set,asc);}
+  let tries=0;while(tries++<50){const pk=pick(keys,1)[0],P=OPR[pk],fam=pick(P.fams,1)[0];
+    const els=ELEM.filter(e=>e.f===fam&&e.l<=maxL&&P.val[e.s]!==undefined).map(e=>e.s);if(els.length<3)continue;
+    const chosen=pick(els,Math.min(n,els.length));const sorted=chosen.sort((a,b)=>P.val[a]-P.val[b]);const asc=lvl==='L'?true:Math.random()<.5;
+    return ordTask(lvl,pk,fam,sorted,asc);}
+}
+function ordTask(lvl,pk,fam,sortedAsc,asc){const order=asc?sortedAsc.slice():sortedAsc.slice().reverse();let cur;do{cur=shuffle(order);}while(cur.join()===order.join());
+  return {type:'or',lvl,pk,fam,asc,order,cur,checks:0,help:false,done:false,touched:false,wrongFirst:[],state:{},sel:null,tip:null,showHints:false};}
+function ordVal(t,s){const P=OPR[t.pk];if(P.cross){const i=OPR.xrea.sets.find(x=>x.includes(s));return null;}return P.val[s];}
+function ordValTxt(t,s){const P=OPR[t.pk];if(!P.fmt){const idx=t.order.indexOf(s),n=t.order.length;const pos=t.asc?idx:n-1-idx;return pos===0?P.lo:pos===n-1?P.hi:'';}return P.fmt(P.val[s]);}
+function renderOrd(){const t=ST.tasks.or;if(!t)return;const P=OPR[t.pk];
+  $('#oTitle').innerHTML='Abstufung ordnen'+`<span class="lvl">${{L:'Leicht',M:'Mittel',S:'Schwer'}[t.lvl]}</span>`;
+  const famTxt=P.cross?'diese Metalle':`diese ${FAM[t.fam].name}`;
+  $('#oInstr').innerHTML=`Ordne ${famTxt} ${t.asc?P.asc:P.desc}${P.cross?'':' ('+P.name+')'}. Ziehe eine Karte auf eine andere, um sie dorthin zu setzen, oder tippe zwei Karten nacheinander an, um sie zu tauschen.`;
+  $('#oLo').textContent=t.asc?P.lo:P.hi;$('#oHi').textContent=t.asc?P.hi:P.lo;
+  $('#oRow').innerHTML=t.cur.map((s,i)=>{const e=elOf(s),st=t.state[s]||'';const showN=t.lvl!=='S';
+    return `<div class="ocard ${st} ${t.sel===s?'sel':''} ${t.tip===s?'tip':''}" data-o="${s}" style="border-top-color:${FAM[e.f].col}"><span class="pos">${i+1}.</span><div class="sym">${s}</div>${showN?`<div class="nm">${e.n}</div>`:''}${t.done?`<div class="val">${esc(ordValTxt(t,s))}</div>`:''}</div>`;}).join('');
+  ['oCheck','oTip','oSol'].forEach(id=>$('#'+id).disabled=t.done);
+  $('#pseWrapO').hidden=!$('#optPse').checked;sideTaskUI('or');renderBil();}
+function oFb(h,c){const f=$('#oFb');f.className='fb '+(c||'info');f.innerHTML=h;}
+function ordMove(s,target){const t=ST.tasks.or;if(!t||t.done||s===target)return;const a=t.cur.indexOf(s),b=t.cur.indexOf(target);t.cur.splice(a,1);t.cur.splice(b,0,s);ordChanged(t);}
+function ordSwap(a,b){const t=ST.tasks.or;if(!t||t.done||a===b)return;const i=t.cur.indexOf(a),j=t.cur.indexOf(b);[t.cur[i],t.cur[j]]=[t.cur[j],t.cur[i]];ordChanged(t);}
+function ordChanged(t){t.touched=true;t.sel=null;t.tip=null;Object.keys(t.state).forEach(k=>{if(t.state[k]==='bad')delete t.state[k];});
+  t.cur.forEach((s,i)=>{if(t.state[s]==='ok'&&t.order[i]!==s)delete t.state[s];});renderOrd();}
+function ordCheck(){const t=ST.tasks.or;if(!t||t.done)return;if($('#optPse').checked)t.help=true;t.checks++;t.touched=true;t.tip=null;
+  let ok=0;t.cur.forEach((s,i)=>{if(t.order[i]===s){t.state[s]='ok';ok++;}else t.state[s]='bad';});const n=t.cur.length;
+  if(t.checks===1){t.wrongFirst=t.cur.filter((s,i)=>t.order[i]!==s);ST.stats.cChk+=n;ST.stats.cOk+=t.help?0:ok;}
+  const P=OPR[t.pk];
+  if(ok===n){t.done=true;ST.stats.solved++;let st='retry';if(t.checks===1&&!t.help){st='first';ST.stats.first++;ST.stats.streak++;ST.stats.best=Math.max(ST.stats.best,ST.stats.streak);}else{if(t.help){st='help';ST.stats.help++;}ST.stats.streak=0;}
+    ST.hist.push(ordHist(t,st));oFb((st==='first'?'✓ Richtig – im ersten Versuch! ':st==='help'?'✓ Richtig – mit Hilfen gelöst. ':`✓ Richtig – nach ${t.checks} Prüfungen. `)+esc(P.hint(t.fam)),'good');}
+  else{if(t.checks>=2)t.showHints=true;oFb(`${ok} von ${n} Karten ${ok===1?'steht':'stehen'} an der richtigen Stelle.`+(t.checks>=2?' <b>Hinweis:</b> '+esc(P.hint(t.fam)):' Nach dem nächsten Fehlversuch erscheint ein Hinweis.'),'bad');}
+  renderOrd();}
+function ordTip(){const t=ST.tasks.or;if(!t||t.done)return;const i=t.cur.findIndex((s,k)=>t.order[k]!==s);if(i<0){oFb('Alle Karten stehen richtig – prüfe jetzt.','info');return;}
+  t.help=true;t.touched=true;const s=t.order[i];t.tip=s;oFb(`<b>Tipp:</b> An Stelle ${i+1} gehört ${elOf(s).n} (${s}). ${esc(OPR[t.pk].hint(t.fam))}`,'info');renderOrd();}
+function ordSol(){const t=ST.tasks.or;if(!t||t.done)return;if(t.checks===0){ST.stats.cChk+=t.cur.length;t.wrongFirst=t.cur.slice();}t.cur=t.order.slice();t.order.forEach(s=>t.state[s]='ok');t.done=true;t.touched=true;ST.stats.shown++;ST.stats.streak=0;ST.hist.push(ordHist(t,'shown'));oFb('Die Lösung ist eingetragen. '+esc(OPR[t.pk].hint(t.fam)),'info');renderOrd();}
+function ordHist(t,status){const P=OPR[t.pk];return {type:'or',lvl:t.lvl,status,checks:t.checks,pk:t.pk,fam:t.fam,asc:t.asc,order:t.order.slice(),vals:t.order.map(s=>ordValTxt(t,s)),wrong:t.wrongFirst.slice(),time:Date.now()};}
+$('#oNew').addEventListener('click',()=>{const t=ST.tasks.or;if(t&&t.touched&&!t.done)ST.hist.push(ordHist(t,'open'));ST.tasks.or=makeOrd('or',ST.level);renderOrd();oFb('Neue Aufgabe: Bringe die Karten in die richtige Reihenfolge.','info');});
+$('#oCheck').addEventListener('click',ordCheck);$('#oTip').addEventListener('click',ordTip);$('#oSol').addEventListener('click',ordSol);
+// Ziehen und Antippen
+let odrag=null;
+$('#oRow').addEventListener('pointerdown',e=>{const c=e.target.closest('.ocard');const t=ST.tasks.or;if(!c||!t||t.done)return;if(e.pointerType==='mouse')e.preventDefault();odrag={s:c.dataset.o,el:c,x0:e.clientX,y0:e.clientY,moved:false,pid:e.pointerId};try{c.setPointerCapture(e.pointerId);}catch(_){}});
+document.addEventListener('pointermove',e=>{if(!odrag||e.pointerId!==odrag.pid)return;if(!odrag.moved&&Math.hypot(e.clientX-odrag.x0,e.clientY-odrag.y0)>7){odrag.moved=true;const r=odrag.el.getBoundingClientRect();odrag.ox=odrag.x0-r.left;odrag.oy=odrag.y0-r.top;const g=odrag.el.cloneNode(true);g.classList.add('ghost');g.style.width=r.width+'px';document.body.appendChild(g);odrag.g=g;odrag.el.classList.add('dragging');}
+  if(odrag.moved){odrag.g.style.left=(e.clientX-odrag.ox)+'px';odrag.g.style.top=(e.clientY-odrag.oy)+'px';$$('.ocard.hot').forEach(x=>x.classList.remove('hot'));const el=document.elementFromPoint(e.clientX,e.clientY);const tc=el&&el.closest('#oRow .ocard');if(tc&&tc!==odrag.el)tc.classList.add('hot');}});
+function oEnd(e,cancel){if(!odrag||e.pointerId!==odrag.pid)return;const d=odrag;odrag=null;$$('.ocard.hot').forEach(x=>x.classList.remove('hot'));if(d.g)d.g.remove();d.el.classList.remove('dragging');const t=ST.tasks.or;if(!t||cancel){renderOrd();return;}
+  if(d.moved){const el=document.elementFromPoint(e.clientX,e.clientY);const tc=el&&el.closest('#oRow .ocard');if(tc)ordMove(d.s,tc.dataset.o);else renderOrd();}
+  else{if(t.sel&&t.sel!==d.s)ordSwap(t.sel,d.s);else{t.sel=t.sel===d.s?null:d.s;renderOrd();}}}
+document.addEventListener('pointerup',e=>oEnd(e,false));document.addEventListener('pointercancel',e=>oEnd(e,true));
+
+/* ================= Übung: Wer bin ich? ================= */
+const WB={
+ Li:['Ich bin ein Metall.','Ich bin das leichteste aller Metalle – ich schwimme sogar auf Öl.','Ich stecke in den Akkus von Smartphones und Elektroautos.','Ich färbe die Brennerflamme karminrot.','Ich stehe in der I. Hauptgruppe und in der 2. Periode.'],
+ Na:['Ich bin ein weiches Metall.','Mit Wasser reagiere ich heftig und schmelze dabei zu einer silbernen Kugel.','Zusammen mit Chlor bilde ich Kochsalz.','Ich färbe die Brennerflamme gelb.','Meine Ordnungszahl ist 11.'],
+ K:['Ich bin ein Metall, das unter Paraffinöl aufbewahrt wird.','Meine Verbindungen sind wichtige Pflanzendünger.','Mit Wasser reagiere ich so heftig, dass ich brenne.','Ich färbe die Brennerflamme fahlviolett.','Ich stehe in der I. Hauptgruppe und in der 4. Periode.'],
+ Rb:['Ich bin ein sehr reaktionsfreudiges Metall.','Ich wurde 1861 mit dem Spektroskop entdeckt.','Mein Name bedeutet „dunkelrot“.','Ich schmelze schon bei 39 °C.','Ich stehe in der I. Hauptgruppe und in der 5. Periode.'],
+ Cs:['Ich bin ein Metall, das schon bei 28 °C schmilzt.','Ich gehöre zu den reaktionsfreudigsten Metallen.','Mit mir werden Atomuhren gebaut.','Mein Name bedeutet „himmelblau“.','Ich stehe in der I. Hauptgruppe und in der 6. Periode.'],
+ Mg:['Ich bin ein Leichtmetall.','Ich verbrenne mit grellweißem Licht.','Ich bin im Blattgrün der Pflanzen enthalten.','Mit kaltem Wasser reagiere ich kaum, mit heißem langsam.','Ich stehe in der II. Hauptgruppe und in der 3. Periode.'],
+ Ca:['Ich bin ein Metall.','Du findest mich in deinen Knochen und Zähnen.','Kalkstein und Gips enthalten mich.','Ich färbe die Brennerflamme ziegelrot.','Ich stehe in der II. Hauptgruppe und in der 4. Periode.'],
+ Sr:['Ich bin ein silbrig glänzendes Leichtmetall.','Meine Verbindungen sorgen im Feuerwerk für leuchtendes Rot.','Mein Name stammt von einem schottischen Dorf.','Meine Ionen sind zweifach positiv geladen.','Meine Ordnungszahl ist 38.'],
+ Ba:['Ich bin ein Metall mit zwei Valenzelektronen.','Meine löslichen Verbindungen sind giftig.','Eines meiner schwer löslichen Salze dient beim Röntgen als Kontrastmittel.','Ich färbe die Brennerflamme fahlgrün.','Ich stehe in der II. Hauptgruppe und in der 6. Periode.'],
+ F:['Ich bin ein Gas.','Ich bin das reaktionsfreudigste aller Elemente.','Meine Verbindungen härten den Zahnschmelz.','Ich habe die größte Elektronegativität.','Ich stehe in der VII. Hauptgruppe und in der 2. Periode.'],
+ Cl:['Ich bin ein giftiges Gas.','Ich bin gelbgrün und rieche stechend.','Man desinfiziert mit mir das Wasser in Schwimmbädern.','Zusammen mit Natrium bilde ich Kochsalz.','Meine Ordnungszahl ist 17.'],
+ Br:['Ich bin ein Nichtmetall.','Bei Raumtemperatur bin ich flüssig – als einziges Nichtmetall.','Ich bin rotbraun und rieche stechend.','Mein Name bedeutet „Gestank“.','Ich stehe in der VII. Hauptgruppe und in der 4. Periode.'],
+ I:['Ich bin ein Feststoff.','Mein Dampf ist violett.','Man desinfiziert mit mir Wunden.','Mit Silbernitrat bilde ich einen gelben Niederschlag.','Ich stehe in der VII. Hauptgruppe und in der 5. Periode.'],
+ He:['Ich bin ein farbloses Gas.','Ich bin nach Wasserstoff das leichteste Element.','Ballons und Luftschiffe werden mit mir gefüllt.','Meine Atome haben nur zwei Elektronen.','Meine Ordnungszahl ist 2.'],
+ Ne:['Ich bin ein Gas, das kaum reagiert.','In Leuchtröhren leuchte ich rot-orange.','Leuchtreklamen sind nach mir benannt.','Mein Name bedeutet „das Neue“.','Ich stehe in der VIII. Hauptgruppe und in der 2. Periode.'],
+ Ar:['Ich bin ein Gas.','Die Luft enthält knapp 1 % von mir.','Beim Schweißen schütze ich das heiße Metall vor Sauerstoff.','Mein Name bedeutet „der Träge“.','Ich stehe in der VIII. Hauptgruppe und in der 3. Periode.'],
+ Kr:['Ich bin ein reaktionsträges Gas.','Ich fülle die Zwischenräume von Wärmeschutzfenstern.','Mein Name bedeutet „das Verborgene“.','In der Leuchtröhre leuchte ich weißlich-violett.','Ich stehe in der VIII. Hauptgruppe und in der 4. Periode.'],
+ Xe:['Ich bin ein Gas.','Mit mir leuchten besonders helle Autoscheinwerfer.','Mein Name bedeutet „der Fremde“.','Ich gehöre zu den wenigen Edelgasen, die überhaupt Verbindungen bilden können.','Ich stehe in der VIII. Hauptgruppe und in der 5. Periode.']
+};
+const WB_POOL={L:['Li','Na','K','Mg','Ca','Cl','I','He','Ne','Ar'],M:['Li','Na','K','Mg','Ca','Cl','I','He','Ne','Ar','F','Br','Ba','Kr'],S:Object.keys(WB)};
+function makeWb(type,lvl){const prev=ST.tasks.wb?ST.tasks.wb.el:null;let el;do{el=pick(WB_POOL[lvl],1)[0];}while(el===prev);return {type:'wb',lvl,el,shown:1,wrong:[],done:false,status:null,pts:0,touched:false};}
+function wbPts(t){return Math.max(1,6-t.shown-t.wrong.length);}
+function renderWb(){const t=ST.tasks.wb;if(!t)return;$('#wTitle').innerHTML='Wer bin ich?'+`<span class="lvl">${{L:'Leicht',M:'Mittel',S:'Schwer'}[t.lvl]}</span>`;
+  const cl=WB[t.el],n=t.done?cl.length:t.shown;$('#wClues').innerHTML=cl.slice(0,n).map((c,i)=>`<li class="${i===t.shown-1&&!t.done?'new':''}${i>=t.shown?' muted':''}">${esc(c)}</li>`).join('');
+  $('#wMore').disabled=t.done||t.shown>=cl.length;$('#wSol').disabled=t.done;
+  $('#wPts').textContent=t.done?(t.status==='shown'?'0 Punkte':`${t.pts} Punkt${t.pts===1?'':'e'}`):`mögliche Punkte: ${wbPts(t)}`;
+  let h='<span></span>'+[1,2,3,4,5,6,7,8].map(g=>`<span class="hd">${HG[g]}</span>`).join('');
+  PSE_ROWS.forEach((row,p)=>{h+=`<span class="pn">${p+1}</span>`;row.forEach(s=>{if(!s){h+='<span></span>';return;}let cls='';if(t.wrong.includes(s))cls='bad';if(t.done&&s===t.el)cls='ok';h+=`<button type="button" class="${cls}" data-w="${s}">${s}</button>`;});});
+  $('#wPse').innerHTML=h;sideTaskUI('wb');renderBil();}
+function wFb(h,c){const f=$('#wFb');f.className='fb '+(c||'info');f.innerHTML=h;}
+$('#wPse').addEventListener('click',e=>{const b=e.target.closest('[data-w]');const t=ST.tasks.wb;if(!b||!t||t.done)return;const s=b.dataset.w;if(t.wrong.includes(s))return;t.touched=true;
+  const first=!t.wrong.length&&!t.guessed;t.guessed=true;
+  if(s===t.el){t.done=true;t.pts=wbPts(t);ST.stats.solved++;ST.stats.pts=(ST.stats.pts||0)+t.pts;if(first){ST.stats.cChk++;ST.stats.cOk++;}
+    if(!t.wrong.length){t.status='first';ST.stats.first++;ST.stats.streak++;ST.stats.best=Math.max(ST.stats.best,ST.stats.streak);}else{t.status='retry';ST.stats.streak=0;}
+    ST.hist.push(wbHist(t));const e2=elOf(s)||{n:s};wFb(`✓ Richtig: ${e2.n} (${s}) – ${t.pts} Punkt${t.pts===1?'':'e'} nach ${t.shown} Hinweis${t.shown===1?'':'en'}. Weiter mit „Neue Aufgabe“.`,'good');}
+  else{if(first)ST.stats.cChk++;t.wrong.push(s);const nm=(elOf(s)||OTHERS.find(o=>o.s===s)||{n:s}).n;if(t.shown<WB[t.el].length){t.shown++;wFb(`Nein, ich bin nicht ${nm}. Hier ist der nächste Hinweis.`,'bad');}else wFb(`Nein, ich bin nicht ${nm}. Alle Hinweise sind schon aufgedeckt.`,'bad');}
+  renderWb();});
+$('#wMore').addEventListener('click',()=>{const t=ST.tasks.wb;if(!t||t.done||t.shown>=WB[t.el].length)return;t.shown++;t.touched=true;renderWb();wFb('Neuer Hinweis aufgedeckt.','info');});
+$('#wSol').addEventListener('click',()=>{const t=ST.tasks.wb;if(!t||t.done)return;if(!t.guessed)ST.stats.cChk++;t.done=true;t.status='shown';t.pts=0;t.touched=true;ST.stats.shown++;ST.stats.streak=0;ST.hist.push(wbHist(t));const e2=elOf(t.el);wFb(`Lösung: ${e2.n} (${t.el}).`,'info');renderWb();});
+$('#wNew').addEventListener('click',()=>{const t=ST.tasks.wb;if(t&&t.touched&&!t.done)ST.hist.push(wbHist(t,'open'));ST.tasks.wb=makeWb('wb',ST.level);renderWb();wFb('Neue Aufgabe: Tippe auf das Element, das du vermutest.','info');});
+function wbHist(t,st){return {type:'wb',lvl:t.lvl,status:st||t.status,el:t.el,shown:t.shown,wrong:t.wrong.slice(),pts:st==='open'?0:t.pts,time:Date.now()};}
+
+/* ================= Protokolle der Versuche ================= */
+const SIMPDF={
+ ff:{runs:()=>FL.runs,label:r=>`Probe ${r.nr}: ${r.salt} · ${r.cob?'mit':'ohne'} Kobaltglas${r.res?' · Stäbchen nicht gereinigt':''}`,dot:r=>r.rgb,title:'Flammenfärbung – Beobachtungsprotokoll',
+   hint:'Das PDF enthält das Beobachtungsprotokoll der gewählten Flammenproben (Probe, Bedingungen, beobachtete Farbe) und eine Übersicht der typischen Flammenfarben.'},
+ wa:{runs:()=>WA.runs,label:r=>`Versuch ${r.nr}: ${r.el} · ${r.cond}`,dot:()=>null,title:'Alkalimetalle und Wasser – Beobachtungsprotokoll',cols:['Nr.','Metall','Bedingungen','Beobachtungen','Dauer (Modell)'],row:r=>[r.nr,r.el,r.cond,r.obs,r.dur],
+   hint:'Das PDF enthält das Beobachtungsprotokoll der gewählten Versuche, die Reaktionsgleichungen und die Deutung.',
+   intro:'<p>Ein kleines Stück Metall wird mit der Pinzette in eine Glaswanne mit Wasser gegeben. Das Wasser enthält den Indikator Phenolphthalein.</p>',
+   outro:runs=>{const els=[...new Set(runs.map(r=>r.el))];return `<h2>Reaktionsgleichungen</h2><table><tr><th>Metall</th><th>Wortgleichung</th><th>Reaktionsgleichung</th></tr>${Object.values(WAM).filter(M=>els.includes(M.el)).map(M=>`<tr><td>${M.el}</td><td>${M.word}</td><td>${M.eq}</td></tr>`).join('')}</table>
+     <h2>Deutung</h2><p>Die Metalle geben ihre Valenzelektronen an Wasser-Moleküle ab. Es entstehen Wasserstoff und Hydroxid-Ionen; die Lösung wird alkalisch (Phenolphthalein pink). Von Lithium über Natrium zu Kalium wird die Reaktion heftiger. Erdalkalimetalle (Calcium, Magnesium) reagieren langsamer als Alkalimetalle.</p>`}},
+ ag:{runs:()=>AG.runs,label:r=>`Probe ${r.nr}: ${r.sample} · ${r.res}`,dot:r=>r.rgb,title:'Halogenid-Nachweis – Beobachtungsprotokoll',cols:['Nr.','Probe','Silbernitratlösung','Ammoniaklösung','Licht'],row:r=>[r.nr,r.sample+(r.f&&r.f!==r.sample?' ('+r.f+')':''),r.res,r.nh3||'–',r.light||'–'],swCol:2,
+   hint:'Das PDF enthält das Beobachtungsprotokoll der gewählten Proben, die Ionengleichungen und die Deutung.',
+   intro:'<p>Die Probelösung wird mit Salpetersäure angesäuert. Dann wird Silbernitratlösung zugetropft. Bei Bedarf wird Ammoniaklösung zugegeben bzw. das Reagenzglas ins Licht gestellt.</p>',
+   outro:()=>`<h2>Übersicht</h2><table><tr><th>Ion</th><th>Niederschlag</th><th>Ionengleichung</th><th>Ammoniaklösung</th></tr>${['Cl','Br','I','F'].map(k=>{const S=AGS[k];return `<tr><td>${S.ion}</td><td>${S.ppt?`<span class="sw" style="background:${S.col}"></span>`:''}${S.colName}</td><td>${S.eq||'–'}</td><td>${S.nh3||'–'}</td></tr>`;}).join('')}</table>
+     <h2>Deutung</h2><p>Silber-Ionen bilden mit Chlorid-, Bromid- und Iodid-Ionen schwer lösliche Silbersalze, die als Niederschlag ausfallen. Silberfluorid ist löslich.</p>`},
+ gr:{runs:()=>GR.runs,label:r=>`Röhre ${r.nr}: ${r.gas}`,dot:r=>r.rgb,title:'Edelgase in Leuchtröhren – Beobachtungsprotokoll',cols:['Nr.','Gas','Leuchtfarbe'],row:r=>[r.nr,r.gas,r.name],swCol:2,
+   hint:'Das PDF enthält die Leuchtfarben der gewählten Gasentladungsröhren und die Deutung.',
+   intro:'<p>Eine Gasentladungsröhre enthält das Gas bei niedrigem Druck. Nach dem Einschalten der Hochspannung wird die Leuchtfarbe beobachtet.</p>',
+   outro:()=>`<h2>Deutung</h2><p>Beschleunigte Elektronen stoßen mit den Gas-Atomen zusammen und heben deren Elektronen auf weiter außen liegende Schalen. Beim Zurückspringen wird die Energie als Licht mit typischen Farben abgegeben. Edelgase reagieren nicht mit Elektroden und Glas – die Röhren halten lange.</p>`}
+};
+function renderRuns(sim){const D=SIMPDF[sim],runs=D.runs(),box=$('#'+sim+'Prot');
+  $$(`.btnSimPdf[data-sim="${sim}"],.btnProtClear[data-sim="${sim}"]`).forEach(b=>b.disabled=!runs.length);
+  if(!runs.length){box.innerHTML='<p class="small muted" style="margin:0">Noch kein Versuch durchgeführt.</p>';return;}
+  box.innerHTML=`<table class="prot"><tr>${D.cols.map(c=>`<th>${c}</th>`).join('')}</tr>${runs.map(r=>`<tr>${D.row(r).map((v,i)=>`<td>${i===D.swCol&&r.rgb?`<span class="dot" style="background:rgb(${r.rgb})"></span>`:''}${esc(v)}</td>`).join('')}</tr>`).join('')}</table>`;}
+document.addEventListener('click',e=>{const b=e.target.closest('.btnSimPdf');if(b&&!b.disabled)openPdf('sim',b.dataset.sim);
+  const c=e.target.closest('.btnProtClear');if(c&&!c.disabled){if(!confirm('Protokoll wirklich leeren?'))return;const s=c.dataset.sim;if(s==='wa')WA.runs=[];if(s==='ag'){AG.runs=[];AG.cmp=[];AG.curRun=null;}if(s==='gr'){GR.runs=[];GR.logKey=GR.on?GR.gas:'';}renderRuns(s);}});
+
 /* ================= PDF ================= */
-let pdfMode='sum';
-function touchedOpen(){const out=[];['zu'].forEach(k=>{const t=ST.tasks[k];if(t&&t.touched&&!t.done)out.push(histEntry(t,'open'));});
-  const p=FL.pr;if(p&&!p.done&&(p.flamed||p.answers.length))out.push(prHist(p,'open'));return out;}
-function openPdf(mode){
-  pdfMode=mode;const sel=$('#pdfSel');
+let pdfMode='sum',pdfSim='ff';
+function touchedOpen(){const out=[];const z=ST.tasks.zu;if(z&&z.touched&&!z.done)out.push(histEntry(z,'open'));
+  const o=ST.tasks.or;if(o&&o.touched&&!o.done)out.push(ordHist(o,'open'));const w=ST.tasks.wb;if(w&&w.touched&&!w.done)out.push(wbHist(w,'open'));
+  const p=FL.pr;if(p&&!p.done&&(p.flamed||p.answers.length))out.push(prHist(p,'open'));
+  const a=AG.pr;if(a&&!a.done&&(a.tested||a.answers.length))out.push(agHist(a,'open'));return out;}
+function openPdf(mode,sim){
+  pdfMode=mode;pdfSim=sim||'ff';const sel=$('#pdfSel');
   if(mode==='sum'){
     const s=ST.stats,q=s.cChk?Math.round(100*s.cOk/s.cChk)+' %':'–';
     sel.innerHTML=`<h4>Statistik</h4><div class="bil" style="max-width:380px"><span>Aufgaben vollständig gelöst</span><span>${s.solved}</span><span>davon im 1. Versuch</span><span>${s.first}</span><span>davon mit Hilfen</span><span>${s.help}</span><span>Lösung angesehen</span><span>${s.shown}</span><span>Erfolgsquote</span><span>${q}</span></div>`;
-    $('#pdfHint').textContent='Das PDF enthält alle bearbeiteten Aufgaben (Zuordnungen und unbekannte Proben) mit der richtigen Lösung, einem Vermerk, ob die Aufgabe richtig gelöst wurde, und die Statistik mit Erfolgsquote.';
+    $('#pdfHint').textContent='Das PDF enthält alle bearbeiteten Aufgaben (Zuordnungen, Abstufungen, „Wer bin ich?“ und unbekannte Proben) mit der richtigen Lösung, einem Vermerk, ob die Aufgabe richtig gelöst wurde, und die Statistik mit Erfolgsquote.';
     $('#pdfGo').disabled=!(ST.hist.length+touchedOpen().length);
   }else{
-    sel.innerHTML=`<h4>Welche Läufe sollen ins PDF?</h4>`+FL.runs.map(r=>`<label class="runrow"><input type="checkbox" data-run="${r.nr}" checked><span class="dot" style="background:${r.rgb?`rgb(${r.rgb})`:'#1a2a55'}"></span><span>Probe ${r.nr}: ${esc(r.salt)} · ${r.cob?'mit':'ohne'} Kobaltglas${r.res?' · Stäbchen nicht gereinigt':''}</span></label>`).join('');
-    $('#pdfHint').textContent='Das PDF enthält das Beobachtungsprotokoll der gewählten Flammenproben (Probe, Bedingungen, beobachtete Farbe) und eine Übersicht der typischen Flammenfarben.';
-    $('#pdfGo').disabled=!FL.runs.length;
+    const D=SIMPDF[pdfSim],runs=D.runs();
+    sel.innerHTML=`<h4>Welche Läufe sollen ins PDF?</h4>`+runs.map(r=>{const c=D.dot(r);return `<label class="runrow"><input type="checkbox" data-run="${r.nr}" checked>${c?`<span class="dot" style="background:rgb(${c})"></span>`:''}<span>${esc(D.label(r))}</span></label>`;}).join('');
+    $('#pdfHint').textContent=D.hint;
+    $('#pdfGo').disabled=!runs.length;
     sel.onchange=()=>{$('#pdfGo').disabled=!$$('#pdfSel [data-run]:checked').length;};
   }
   openModal('#mPdf');
 }
 $('#btnSum').addEventListener('click',()=>openPdf('sum'));
-$('#btnSimPdf').addEventListener('click',()=>openPdf('sim'));
+$('#btnSimPdf').addEventListener('click',()=>openPdf('sim','ff'));
 $('#pdfGo').addEventListener('click',()=>{buildPrint();closeModal('#mPdf');setTimeout(()=>window.print(),60);});
 function verm(st,checks){return {first:'✓ richtig gelöst – im 1. Versuch',retry:`✓ richtig gelöst – nach Fehlversuch${checks?` (${checks} Prüfungen)`:''}`,help:'✓ richtig gelöst – mit Hilfen',shown:'✗ nicht selbst gelöst – Lösung angesehen',open:'– nicht beendet'}[st];}
 function stCls(st){return st==='shown'?'r':st==='open'?'n':'g';}
 function buildPrint(){
   const name=$('#pdfName').value.trim(),kurs=$('#pdfKurs').value.trim(),dat=new Date().toLocaleDateString('de-DE');
-  let h=`<div class="phead"><h1>${pdfMode==='sum'?'Elementfamilien – Zusammenfassung der Übungen':'Flammenfärbung – Beobachtungsprotokoll'}</h1><div class="pmeta"><span>Name: ${esc(name)||'________________'}</span><span>Kurs: ${esc(kurs)||'________'}</span><span>Datum: ${dat}</span></div></div>`;
+  let h=`<div class="phead"><h1>${pdfMode==='sum'?'Elementfamilien – Zusammenfassung der Übungen':SIMPDF[pdfSim].title}</h1><div class="pmeta"><span>Name: ${esc(name)||'________________'}</span><span>Kurs: ${esc(kurs)||'________'}</span><span>Datum: ${dat}</span></div></div>`;
   if(pdfMode==='sum'){
     const s=ST.stats,q=s.cChk?Math.round(100*s.cOk/s.cChk)+' %':'–';
     const all=ST.hist.concat(touchedOpen());
     h+=`<h2>Statistik</h2><div class="stat"><span>Aufgaben bearbeitet</span><b>${all.length}</b><span>Aufgaben vollständig gelöst</span><b>${s.solved}</b><span>davon im 1. Versuch</span><b>${s.first}</b><span>davon mit Hilfen</span><b>${s.help}</b><span>Lösung angesehen</span><b>${s.shown}</b><span>Beste Serie</span><b>${s.best}</b><span>Erfolgsquote</span><b>${q}</b></div>
-      <p style="font-size:9pt;color:#444">Erfolgsquote: Anteil der Karten bzw. Proben, die beim ersten Prüfen ohne Hilfen richtig waren. Karten, die beim ersten Prüfen falsch lagen, sind rot markiert.</p><h2>Aufgaben</h2>`;
+      ${s.pts?`<div class="stat"><span>Punkte bei „Wer bin ich?“</span><b>${s.pts}</b></div>`:''}
+      <p style="font-size:9pt;color:#444">Erfolgsquote: Anteil der Karten, Plätze bzw. Antworten, die beim ersten Prüfen ohne Hilfen richtig waren. Was beim ersten Prüfen falsch war, ist rot markiert.</p><h2>Aufgaben</h2>`;
     all.forEach((e,i)=>{
       const lv={L:'Leicht',M:'Mittel',S:'Schwer'}[e.lvl];
       if(e.type==='pr'){const cc=colorOf(e.comps.map(id=>({id,amt:1})),false);
         h+=`<div class="pblock ${stCls(e.status)}"><b>Aufgabe ${i+1} · Unbekannte Probe (Flammenfärbung) · ${lv}</b><div class="verm">${verm(e.status)}</div>
           <div>Richtige Lösung: <b>${e.comps.map(id=>`${SALT[id].el} (${SALT[id].salt}, ${SALT[id].f})`).join(' und ')}</b> – Flammenfärbung ${cc.rgb?`<span class="sw" style="background:rgb(${cc.rgb.map(Math.round)})"></span>`:''}${esc(cc.name)}${e.comps.length>1?'; durch Kobaltglas: '+esc(colorOf(e.comps.map(id=>({id,amt:1})),true).name):''}</div>
           ${e.answers.length?`<div>Deine Antworten: ${e.answers.map(a=>`<span class="${a.ok?'':'wrong'}">${a.sel.map(id=>SALT[id].el).join(' + ')} ${a.ok?'✓':'✗'}</span>`).join(', ')}</div>`:''}</div>`;
+      }else if(e.type==='agpr'){const S=AGS[e.s];
+        h+=`<div class="pblock ${stCls(e.status)}"><b>Aufgabe ${i+1} · Unbekannte Probe (Halogenid-Nachweis) · ${lv}</b><div class="verm">${verm(e.status)}</div>
+          <div>Richtige Lösung: <b>${S.ion}</b> – ${S.ppt?`<span class="sw" style="background:${S.col}"></span>${S.colName} (${S.pptName})`:S.colName}; Probe: ${S.name}</div>
+          ${e.answers.length?`<div>Deine Antworten: ${e.answers.map(a=>`<span class="${a.ok?'':'wrong'}">${AGS[a.sel].ans} ${a.ok?'✓':'✗'}</span>`).join(', ')}</div>`:''}</div>`;
+      }else if(e.type==='or'){const P=OPR[e.pk];
+        h+=`<div class="pblock ${stCls(e.status)}"><b>Aufgabe ${i+1} · Abstufung ordnen · ${lv}</b><div class="verm">${verm(e.status,e.checks)}</div>
+          <div>${P.cross?'Metalle':FAM[e.fam].name} ${e.asc?P.asc:P.desc}${P.cross?'':' ('+P.name+')'}:</div>
+          <table><tr>${e.order.map((s2,k)=>`<th>${k+1}.</th>`).join('')}</tr><tr>${e.order.map((s2,k)=>`<td class="${e.wrong.includes(s2)?'wrong':''}"><b>${s2}</b> ${esc((elOf(s2)||{n:''}).n)}${e.vals[k]?'<br>'+esc(e.vals[k]):''}${e.wrong.includes(s2)?' ✗':''}</td>`).join('')}</tr></table></div>`;
+      }else if(e.type==='wb'){const E=elOf(e.el);
+        h+=`<div class="pblock ${stCls(e.status)}"><b>Aufgabe ${i+1} · Wer bin ich? · ${lv}</b><div class="verm">${verm(e.status)}${e.status==='first'||e.status==='retry'?` – ${e.pts} Punkt${e.pts===1?'':'e'}`:''}</div>
+          <div>Gesucht: <b>${E.n} (${e.el})</b> · aufgedeckte Hinweise: ${e.shown} von ${WB[e.el].length}${e.wrong.length?` · falsche Tipps: <span class="wrong">${e.wrong.join(', ')}</span>`:''}</div>
+          <div style="font-size:9pt;color:#444">Hinweise: ${WB[e.el].slice(0,e.shown).map(esc).join(' – ')}</div></div>`;
       }else{
         h+=`<div class="pblock ${stCls(e.status)}"><b>Aufgabe ${i+1} · ${TYPES[e.type].title} · ${lv}</b><div class="verm">${verm(e.status,e.checks)}</div>
           <table><tr><th></th>${e.zones.map(z=>`<th>${FAM[z].name}</th>`).join('')}</tr>${CATS.map(([k,nm])=>`<tr><th>${nm}</th>${e.zones.map(z=>`<td>${e.cards.filter(c=>(c.cat||'el')===k&&c.fam===z).map(c=>`<div class="${c.wrong?'wrong':''}">${esc(c.label)}${c.wrong?' ✗':''}</div>`).join('')}</td>`).join('')}</tr>`).join('')}</table></div>`;
       }});
     h+=`<div class="pfoot">${PAGE_TITLE} V${VERSION} · Bastian Baumgart · chemie.mail-baumgart.de · Lizenz CC BY-NC-SA 4.0</div>`;
+  }else if(pdfSim!=='ff'){
+    const D=SIMPDF[pdfSim],ids=$$('#pdfSel [data-run]:checked').map(x=>+x.dataset.run),runs=D.runs().filter(r=>ids.includes(r.nr));
+    h+=`<h2>Versuch</h2>${D.intro}<h2>Beobachtungen</h2><table><tr>${D.cols.map(c=>`<th>${c}</th>`).join('')}</tr>${runs.map(r=>`<tr>${D.row(r).map((v,k)=>`<td>${k===D.swCol&&r.rgb?`<span class="sw" style="background:rgb(${r.rgb})"></span>`:''}${esc(v)}</td>`).join('')}</tr>`).join('')}</table>${D.outro(runs)}
+      <div class="pfoot">${PAGE_TITLE} V${VERSION} · Bastian Baumgart · chemie.mail-baumgart.de · Lizenz CC BY-NC-SA 4.0 · Simulierte Daten zu Lehrzwecken</div>`;
   }else{
     const ids=$$('#pdfSel [data-run]:checked').map(x=>+x.dataset.run);const runs=FL.runs.filter(r=>ids.includes(r.nr));
     h+=`<h2>Versuch</h2><p>Ein gereinigtes Magnesiastäbchen wird in das Salz getaucht und in die nicht leuchtende Brennerflamme gehalten. Beobachtet wird die Farbe der Flamme.</p>
@@ -1357,7 +2169,7 @@ function buildPrint(){
 
 /* ================= Zwischenstand ================= */
 $('#btnSave').addEventListener('click',()=>{
-  const data={app:'SekI-Elementfamilien',version:VERSION,saved:new Date().toISOString(),hist:ST.hist,stats:ST.stats,runs:FL.runs};
+  const data={app:'SekI-Elementfamilien',version:VERSION,saved:new Date().toISOString(),hist:ST.hist,stats:ST.stats,runs:FL.runs,runsWa:WA.runs,runsAg:AG.runs,runsGr:GR.runs};
   const blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'});const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download='Elementfamilien-Zwischenstand.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
 });
@@ -1365,10 +2177,18 @@ $('#btnLoad').addEventListener('click',()=>$('#fileLoad').click());
 $('#fileLoad').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
   r.onload=()=>{try{const d=JSON.parse(r.result);if(d.app!=='SekI-Elementfamilien'||!Array.isArray(d.hist))throw 0;
     const okSt=['first','retry','help','shown','open'];
-    ST.hist=d.hist.filter(h=>h&&okSt.includes(h.status)&&(h.type==='pr'?Array.isArray(h.comps)&&h.comps.every(c=>SALT[c]):TYPES[h.type]&&Array.isArray(h.cards)&&Array.isArray(h.zones)&&h.zones.every(z=>FAM[z])));
+    const okH=h=>{if(!h||!okSt.includes(h.status))return false;
+      if(h.type==='pr')return Array.isArray(h.comps)&&h.comps.every(c=>SALT[c])&&Array.isArray(h.answers);
+      if(h.type==='agpr')return !!AGS[h.s]&&Array.isArray(h.answers)&&h.answers.every(a=>AGS[a.sel]);
+      if(h.type==='or')return !!OPR[h.pk]&&Array.isArray(h.order)&&h.order.every(x=>elOf(x))&&Array.isArray(h.vals)&&Array.isArray(h.wrong)&&(OPR[h.pk].cross||!!FAM[h.fam]);
+      if(h.type==='wb')return !!WB[h.el]&&Array.isArray(h.wrong)&&h.wrong.every(x=>typeof x==='string'&&x.length<4);
+      return h.type==='zu'&&Array.isArray(h.cards)&&Array.isArray(h.zones)&&h.zones.every(z=>FAM[z]);};
+    ST.hist=d.hist.filter(okH).map(h=>{if(h.type==='wb'){h.shown=Math.max(1,Math.min(5,parseInt(h.shown)||1));h.pts=Math.max(0,Math.min(5,parseInt(h.pts)||0));}return h;});
+    const strRuns=(arr,keys)=>Array.isArray(arr)?arr.filter(x=>x&&typeof x==='object').map((x,i)=>{const o={nr:i+1};keys.forEach(k=>o[k]=String(x[k]==null?'':x[k]));o.rgb=Array.isArray(x.rgb)?x.rgb.slice(0,3).map(v=>Math.max(0,Math.min(255,+v||0))):null;return o;}):[];
+    WA.runs=strRuns(d.runsWa,['el','cond','obs','dur']);AG.runs=strRuns(d.runsAg,['sample','f','res','nh3','light']);AG.curRun=null;GR.runs=strRuns(d.runsGr,['gas','name']);GR.logKey='';
     const s=d.stats||{};Object.keys(ST.stats).forEach(k=>{ST.stats[k]=Math.max(0,parseInt(s[k])||0);});
     FL.runs=Array.isArray(d.runs)?d.runs.filter(x=>x&&typeof x.salt==='string').map((x,i)=>({nr:i+1,salt:String(x.salt),f:String(x.f||''),el:String(x.el||''),cob:!!x.cob,res:!!x.res,name:String(x.name||''),rgb:Array.isArray(x.rgb)?x.rgb.slice(0,3).map(v=>Math.max(0,Math.min(255,+v||0))):null})):[];
-    renderBil();renderProt();alert('Zwischenstand geladen: '+ST.hist.length+' Aufgaben.');}catch(_){alert('Die Datei ist kein gültiger Zwischenstand dieser Seite.');}
+    renderBil();renderProt();renderRuns('wa');renderRuns('ag');renderRuns('gr');alert('Zwischenstand geladen: '+ST.hist.length+' Aufgaben.');}catch(_){alert('Die Datei ist kein gültiger Zwischenstand dieser Seite.');}
     e.target.value='';};r.readAsText(f);});
 
 /* ================= Modale, Grundlagen, QR ================= */
@@ -1390,11 +2210,13 @@ function showGb(i){if(i<0||i>=GB.length)return;gbIdx=i;$('#gbBody').innerHTML=`<
 $('#gbPrev').addEventListener('click',()=>showGb(gbIdx-1));$('#gbNext').addEventListener('click',()=>showGb(gbIdx+1));
 $('#homeBtn').addEventListener('click',()=>go('home'));
 $('#btnNew').addEventListener('click',newTask);$('#btnCheck').addEventListener('click',check);$('#btnTip').addEventListener('click',tip);$('#btnSol').addEventListener('click',solution);
-$$('#lvlSeg button').forEach(b=>b.addEventListener('click',()=>{ST.level=b.dataset.l;const t=curTask();if(t&&!t.touched){ST.tasks[ST.view]=makeTask(ST.view,ST.level);fb('Ziehe jede Karte in das passende Feld der Tabelle.','info');}renderTask();}));
-$('#optPse').addEventListener('change',renderTask);
-$('#tiles').innerHTML=['zu','ff'].map(k=>`<button class="tile" type="button" data-go="${k}"><span class="ic">${iconSVG(k)}</span><span class="kind">${TYPES[k].kind}</span><h2>${TYPES[k].title}</h2><p>${TYPES[k].desc}</p></button>`).join('');
-$('#tiles').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go);});
-$('#pseWrap').innerHTML=pseSVG(false);
+$$('#lvlSeg button').forEach(b=>b.addEventListener('click',()=>{const v=ST.view;if(!EXER[v])return;ST.level=b.dataset.l;const t=ST.tasks[v];if(t&&!t.touched){ST.tasks[v]=EXER[v].make(ST.level);if(v==='zu')fb('Ziehe jede Karte in das passende Feld der Tabelle.','info');}sideTaskUI(v);EXER[v].render();}));
+$('#optPse').addEventListener('change',()=>{if(EXER[ST.view])EXER[ST.view].render();});
+const tileHTML=k=>`<button class="tile" type="button" data-go="${k}"><span class="ic">${iconSVG(k)}</span><span class="kind">${TYPES[k].kind}</span><h2>${TYPES[k].title}</h2><p>${TYPES[k].desc}</p></button>`;
+$('#tilesU').innerHTML=['zu','or','wb','ffu','agu'].map(tileHTML).join('');$('#tilesV').innerHTML=['ff','wa','ag','gr'].map(tileHTML).join('');
+$('#vHome').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go);});
+$('#pseWrap').innerHTML=pseSVG(false);$('#pseWrapO').innerHTML=pseSVG(false);
+renderRuns('wa');renderRuns('ag');renderRuns('gr');waResetState();agChips();grChips();
 const qrSvg=QR.svg(PAGE_URL);$('#qrMini').innerHTML=qrSvg;$('#qrBig').innerHTML=qrSvg;$('#qrUrl').textContent=PAGE_URL;
 $('#qrBtn').addEventListener('click',()=>openModal('#mQr'));
 window.addEventListener('beforeprint',()=>{if(!$('#print').innerHTML)buildPrint();});
