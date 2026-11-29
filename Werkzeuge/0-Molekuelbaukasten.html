@@ -116,6 +116,10 @@ code{background:var(--screen);padding:1px 5px;border-radius:3px;font-size:13px}
 .synbar{border-color:var(--teal);background:#16292a}.synbar p{margin:0 0 8px;font-size:14px}.synbar .row{gap:8px}
 .cvname .cverr{display:block;margin-top:4px;font-size:13px;font-weight:600;color:#ff6b6b;text-shadow:0 1px 3px rgba(0,0,0,.7)}
 .canvaswrap.l3 .cvname .cverr{color:#c40000;text-shadow:0 1px 2px rgba(255,255,255,.9)}
+.st{border-collapse:collapse;font-size:14px;margin-top:8px}.st td{padding:3px 14px 3px 0;vertical-align:top}.st td:first-child{color:var(--text-dim)}
+.lg{display:inline-flex;align-items:center;gap:6px;margin-right:16px}.lg i{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.4)}
+.saltw select{width:100%;margin-bottom:8px}
+#print .st td:first-child{color:#444}#print .lg i{border-color:#666}
 </style><style id="bk-frac-style">
 /* Brüche wie im Chemie-Rechner */
 .bkfrac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .25em;line-height:1.25;text-align:center}
@@ -126,7 +130,7 @@ code{background:var(--screen);padding:1px 5px;border-radius:3px;font-size:13px}
 <header>
   <a class="back" href="../index.html">← Zur Übersicht</a>
   <h1>Molekülbaukasten und Nomenklaturhilfe</h1>
-  <div class="tag">Organische Strukturen bauen, benennen und umwandeln</div>
+  <div class="tag">Organische Strukturen bauen, benennen und umwandeln – Salze als Ionenbindung und Ionengitter</div>
   <button class="hl" id="helpLink" type="button">Anleitung</button>
   <button class="qrbtn" id="qrBtn" type="button" aria-label="QR-Code vergrößern"><span class="q" id="qrSmall"></span><span class="t">Auf dem Mobilgerät öffnen – QR-Code antippen zum Vergrößern</span></button>
 </header>
@@ -143,16 +147,23 @@ code{background:var(--screen);padding:1px 5px;border-radius:3px;font-size:13px}
   </div>
   <div class="panel">
     <h2>Formel → Strukturformel</h2>
-    <div class="inrow"><input type="text" id="fIn" placeholder="z. B. CH3-CH2-OH" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pri" id="fGo" type="button">Zeichnen</button></div>
+    <div class="inrow"><input type="text" id="fIn" placeholder="z. B. CH3-CH2-OH oder NaCl" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pri" id="fGo" type="button">Zeichnen</button></div>
     <div class="msg" id="fMsg"></div>
   </div>
   <div class="panel">
+    <h2>Art des Stoffs</h2>
+    <label class="opt"><input type="radio" name="kind" value="cmp" checked> Verbindung (Elektronenpaarbindung)</label>
+    <label class="opt"><input type="radio" name="kind" value="salt"> Salz (Ionenbindung)</label>
+    <div class="hint" style="margin-top:4px">Bei Eingabe von Name oder Formel wird die Art automatisch erkannt.</div>
+  </div>
+  <div class="panel orgp">
     <h2>Bauen</h2>
     <div class="msg" id="buildSel" style="margin:0 0 8px"></div>
     <div class="row" id="toolRow">
       <button class="btn" data-tool="bond" type="button">Bindung</button>
       <button class="btn" data-tool="move" type="button">Drehen</button>
       <button class="btn" data-tool="erase" type="button">Löschen</button>
+      <button class="btn" data-tool="hplus" type="button">H⁺ anfügen</button>
     </div>
     <h3>Element</h3>
     <div class="pal" id="elPal"></div>
@@ -165,13 +176,21 @@ code{background:var(--screen);padding:1px 5px;border-radius:3px;font-size:13px}
     <div class="inrow"><input type="number" id="chainN" min="1" max="20" value="4" inputmode="numeric" aria-label="Anzahl C-Atome"><button class="btn" id="chainGo" type="button">C-Kette wählen</button></div>
     <div class="hint">Element, Ring oder Kette wählen und von einem Atom in den freien Raum ziehen = Anbau. Leeres Feld antippen = freies Atom bzw. freier Ring. Zwei vorhandene Atome verbindest du mit dem Werkzeug „Bindung“.</div>
   </div>
-  <div class="panel">
+  <div class="panel orgp">
     <h2>Anzeige</h2>
     <label class="opt"><input type="radio" name="sty" value="valence" checked> Valenzstrichformel</label>
     <label class="opt"><input type="radio" name="sty" value="skeleton"> Skelettformel</label>
     <label class="opt"><input type="checkbox" id="oH" checked> H-Atome zeigen</label>
     <label class="opt"><input type="checkbox" id="oLP" checked> freie Elektronenpaare</label>
     <label class="opt"><input type="checkbox" id="oNum" checked> Hauptkette nummerieren</label>
+  </div>
+  <div class="panel saltw" id="saltPanel" hidden>
+    <h2>Salze</h2>
+    <div class="hint" style="margin-top:0">Salze erkennt das Werkzeug in den Feldern „Name“ und „Formel“ automatisch (z. B. <code>CaF2</code> oder <code>Natriumchlorid</code>). Eine Eingabe als Verbindung schaltet zurück.</div>
+    <div class="msg" id="saltMsg"></div><input type="hidden" id="saltIn">
+    <h3>Kation</h3><select class="btn sm" id="selCat" aria-label="Kation"></select>
+    <h3>Anion</h3><select class="btn sm" id="selAn" aria-label="Anion"></select>
+        <div class="row" style="margin-top:8px"><button class="btn sm" id="saltPdf" type="button">Salz als PDF</button></div>
   </div>
   <div class="panel">
     <h2>Zwischenstand</h2>
@@ -187,6 +206,14 @@ code{background:var(--screen);padding:1px 5px;border-radius:3px;font-size:13px}
       <button class="btn sm on" id="m2" type="button">2D</button>
       <button class="btn sm" id="m3" type="button">3D</button>
       <select hidden class="btn sm" id="sty3" aria-label="3D-Darstellung"><option value="ball">Kugel-Stab-Modell</option><option value="space">Kalottenmodell</option></select>
+      <span id="tSalt" style="display:contents" hidden>
+      <select class="btn sm" id="svSel" aria-label="Darstellung"><option value="bind">Ionenbindung</option><option value="lat">Ionengitter</option></select>
+      <span id="latOpts" style="display:contents" hidden>
+      <select class="btn sm" id="latType" aria-label="Gittertyp"></select>
+      <select class="btn sm" id="latN" aria-label="Größe des Ausschnitts"><option value="1">1×1×1 Zellen</option><option value="2" selected>2×2×2 Zellen</option><option value="3">3×3×3 Zellen</option></select>
+      <select class="btn sm" id="stySel" aria-label="Modell"><option value="ball">Kugel-Stab-Modell</option><option value="space">Kalottenmodell</option></select>
+      </span>
+      </span>
       <span id="t2d" style="display:contents">
       <button class="btn sm" id="undoBtn" type="button">↶ Rückgängig</button>
       <button class="btn sm" id="redoBtn" type="button">↷ Wiederholen</button>
@@ -205,14 +232,15 @@ code{background:var(--screen);padding:1px 5px;border-radius:3px;font-size:13px}
       </span>
     </div>
     <div class="canvaswrap"><div class="cvname" id="cvName"></div><svg id="cv" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif"></svg></div>
+    <div class="hint" id="hintS" hidden></div>
     <div class="hint" id="hint3" hidden>Gebaut wird wie in 2D: Atom antippen = markieren, leere Fläche antippen = freies Atom, von einem Atom ins Freie ziehen = Anbau des gewählten Atoms bzw. Rings, Werkzeug „Bindung“: von Atom zu Atom ziehen = Bindung. Ziehen auf leerer Fläche dreht das Molekül. Die Raumstruktur ist eine Näherung nach dem Elektronenpaar-Abstoßungsmodell (Bindungswinkel 109,5° / 120° / 180°), keine Rechnung.</div>
   </div>
   <div class="panel" id="resPanel">
-    <h2>Strukturformel → Name</h2>
+    <h2 id="resH">Strukturformel → Name</h2>
     <div id="res"></div>
-    <div class="row" style="margin-top:10px"><button class="btn sm" id="toSyn" type="button" title="Struktur als Zielprodukt in „Reaktionsgleichungen und Stöchiometrie → Synthesewege“ übernehmen">In Synthesewege übernehmen ▸</button></div>
+    <div class="row" id="toSynRow" style="margin-top:10px"><button class="btn sm" id="toSyn" type="button" title="Struktur als Zielprodukt in „Reaktionsgleichungen und Stöchiometrie → Synthesewege“ übernehmen">In Synthesewege übernehmen ▸</button></div>
   </div>
-  <div class="panel">
+  <div class="panel orgp">
     <h2>Sammlung</h2>
     <div class="row"><button class="btn sm" id="addColl" type="button">Aktuelle Struktur ablegen</button><button class="btn sm" id="pdfBtn" type="button">Auswertung als PDF</button></div>
     <div class="coll" id="coll"></div>
@@ -222,17 +250,19 @@ code{background:var(--screen);padding:1px 5px;border-radius:3px;font-size:13px}
 </div>
 <footer>
   <p class="footer-note">Werkzeug zum Bauen, Benennen und Umwandeln organischer Strukturformeln. Namen werden regelbasiert nach IUPAC erzeugt – bei Zweifeln im Nachschlagewerk prüfen.</p>
-  <p class="footer-credit">Bastian Baumgart · Molekülbaukasten und Nomenklaturhilfe V1.1 · <a href="#" id="vLink">Versionshinweise</a> · <a href="../impressum.html#impressum">Impressum</a> · <a href="../impressum.html#datenschutz">Datenschutz</a></p>
+  <p class="footer-credit">Bastian Baumgart · Molekülbaukasten und Nomenklaturhilfe V1.2 · <a href="#" id="vLink">Versionshinweise</a> · <a href="../impressum.html#impressum">Impressum</a> · <a href="../impressum.html#datenschutz">Datenschutz</a></p>
 </footer>
 
 <div class="modal" id="mHelp" hidden><div class="mbox"><button class="x" data-close aria-label="Schließen">×</button>
 <h2>Anleitung</h2>
 <ol>
 <li><b>Bauen:</b> Element, Ring oder Kette wählen (steht über den Werkzeugen). Angebaut wird durch Ziehen: von einem Atom in den freien Raum ziehen erzeugt das gewählte Atom bzw. den gewählten Ring, zwei vorhandene Atome verbindest du mit dem Werkzeug „Bindung“ (von Atom zu Atom ziehen). Leeres Feld antippen setzt es frei. Eine Bindung anklicken wechselt einfach → doppelt → dreifach.</li>
+<li><b>Ladungen:</b> Mit „Löschen“ ein angezeigtes H anklicken: Das H wird als H⁺ abgespalten und das Atom erhält eine Ladung (OH → O⁻). Mit „H⁺ anfügen“ und Klick auf ein Atom entsteht umgekehrt z. B. NH₄⁺ aus NH₃. Dafür muss „H-Atome zeigen“ aktiv sein.</li>
 <li><b>Umwandeln:</b> Name oder Formel oben links eingeben und „Zeichnen“ antippen. Formeln gibst du als Halbstrukturformel ein (<code>CH3-CH(OH)-CH3</code>) sein.</li>
 <li><b>Ergebnis:</b> Name, Stoffklasse, Summenformel, Masse, Halbstrukturformel stehen unter der Zeichenfläche und folgen jeder Änderung sofort.</li>
 <li><b>3D:</b> „3D“ über der Zeichenfläche zeigt die Struktur räumlich. Ziehen dreht das Molekül, „Rotieren“ lässt es kreisen.</li>
 <li><b>Synthesewege:</b> „In Synthesewege übernehmen“ (unter dem Namen) übergibt die gezeichnete Struktur als Zielprodukt an die Synthesewege im Werkzeug „Reaktionsgleichungen und Stöchiometrie“. Kommst du von dort hierher, hat sich der Baukasten in einem neuen Tab geöffnet; oben erscheint eine Leiste mit „Übernehmen“ (schickt die Struktur zurück und schließt den Tab) und „Zurück ohne Übernahme“.</li>
+<li><b>Salze:</b> Gib Name oder Formel ganz normal oben links ein: Das Werkzeug erkennt, ob es ein Salz (<code>CaF2</code>, <code>Natriumchlorid</code>) oder eine Verbindung mit Elektronenpaarbindung ist, und schaltet die Darstellung um. Unter den Eingaben kannst du die Art auch von Hand wählen. Über der Zeichenfläche wählst du „Ionenbindung“ oder „Ionengitter“ (mit Gittertyp, Ausschnitt und Modell). Kation und Anion kannst du auch aus den Listen links wählen: Das Werkzeug gleicht die Ladungen aus und nennt Formel, Name und Masse. „Ionenbindung“ zeigt Elektronenübergang und Ionen, „Ionengitter“ ein drehbares Kristallgitter.</li>
 <li><b>Sammlung:</b> Strukturen ablegen, später wieder laden oder als PDF ausgeben. „Zwischenstand“ speichert alles als Datei.</li>
 </ol>
 <p class="hint">Die Ziffern an der Struktur zeigen die Nummerierung der Hauptkette, auf die sich der Name bezieht.</p>
@@ -245,6 +275,10 @@ code{background:var(--screen);padding:1px 5px;border-radius:3px;font-size:13px}
 
 <div class="modal" id="mVer" hidden><div class="mbox"><button class="x" data-close aria-label="Schließen">×</button>
 <h2>Versionshinweise</h2>
+<h3>V1.2 · 28.11.2026</h3>
+<ul><li>Neuer Salzmodus: Salze werden in den Feldern „Name“ und „Formel“ erkannt, die Darstellung schaltet automatisch um (oder Kation und Anion wählen); Verhältnisformel, Name und molare Masse werden ergänzt.</li>
+<li>Darstellung als Ionenbindung (Elektronenübergang und Ionen mit Ladungsbilanz) und als drehbares Ionengitter (NaCl-, CsCl-, Fluorit-, Antifluorit- und Zinkblende-Typ; gezeigt wird nur der jeweils reale Gittertyp, bei mehreren mit Angabe der Bedingungen, sonst ein vereinfachtes Modell) als Kugel-Stab- oder Kalottenmodell.</li>
+<li>Salz als PDF; Grundlagen-Thema „Salze und Ionengitter“.</li></ul>
 <h3>V1.1 · 26.11.2026</h3>
 <ul><li>Gezeichnete Strukturen lassen sich mit „In Synthesewege übernehmen“ als Zielprodukt oder Ausgangsstoff an die Synthesewege (Werkzeug „Reaktionsgleichungen und Stöchiometrie“) übergeben. Von dort aus öffnet sich der Baukasten in einem neuen Tab; „Übernehmen“ schickt die Struktur zurück und schließt den Tab, „Zurück ohne Übernahme“ schließt ihn nur. Ohne Browser-Speicher.</li></ul>
 <h3>V1.0 · 18.11.2026</h3>
@@ -1713,10 +1747,10 @@ function drawMol(mol,o){
   }
   mol.bonds.forEach(b=>{const a=mol.atoms[b.a],c=mol.atoms[b.b];{const dx=c.x-a.x,dy=c.y-a.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d;g+=bond(a.x,a.y,c.x,c.y,b.o,trim(b.a,ux,uy),trim(b.b,-ux,-uy),th.bond);}});
   // H-Atome / LP
-  let top='';
+  let top='';const hs=[];
   for(const e of extra){
     const a=mol.atoms[e.i];
-    if(e.t==='H'){const dH=L*0.6;const hx=a.x+dH*Math.cos(e.ang),hy=a.y+dH*Math.sin(e.ang);ext(hx,hy,12);
+    if(e.t==='H'){const dH=L*0.6;const hx=a.x+dH*Math.cos(e.ang),hy=a.y+dH*Math.sin(e.ang);ext(hx,hy,12);hs.push({i:e.i,x:hx,y:hy});
       g+=bond(a.x,a.y,hx,hy,1,trim(e.i,Math.cos(e.ang),Math.sin(e.ang)),edge(5,7.5,-Math.cos(e.ang),-Math.sin(e.ang)),th.bond);
       top+='<text x="'+hx.toFixed(1)+'" y="'+hy.toFixed(1)+'" text-anchor="middle" dy=".35em" font-size="'+(fs-2)+'" fill="'+th.H+'">H</text>';}
     else{const r=a.el.length>1?17:15;const lx=a.x+r*Math.cos(e.ang),ly=a.y+r*Math.sin(e.ang);const tx=-Math.sin(e.ang)*5,ty=Math.cos(e.ang)*5;
@@ -1735,7 +1769,7 @@ function drawMol(mol,o){
       const hs='<tspan>H</tspan>'+(h>1?'<tspan dy="5" font-size="'+(fs*0.7)+'">'+h+'</tspan>':'');
       txt+=right?'<text x="'+(a.x+hw+1).toFixed(1)+'" '+base+c+'" text-anchor="start">'+hs+'</text>':'<text x="'+(a.x-hw-1).toFixed(1)+'" '+base+c+'" text-anchor="end">'+hs+'</text>';
     }
-    if(a.charge)txt+='<text x="'+(a.x+hw+1).toFixed(1)+'" y="'+(a.y-8).toFixed(1)+'" font-size="'+(fs*0.7)+'" font-weight="600" fill="'+c+'" text-anchor="start">'+(a.charge>0?'+':'−')+(Math.abs(a.charge)>1?Math.abs(a.charge):'')+'</text>';
+    if(a.charge&&!o.noCharge)txt+='<text x="'+(a.x+hw+1).toFixed(1)+'" y="'+(a.y-8).toFixed(1)+'" font-size="'+(fs*0.7)+'" font-weight="600" fill="'+c+'" text-anchor="start">'+(a.charge>0?'+':'−')+(Math.abs(a.charge)>1?Math.abs(a.charge):'')+'</text>';
     top+=txt;ext(a.x,a.y,right?(h>0&&!(val&&showH)?26:14):14);
   }
   // Auswahl / Warnung / Nummern
@@ -1755,7 +1789,7 @@ function drawMol(mol,o){
       marks+='<text x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" text-anchor="middle" dy=".35em" font-size="13" font-weight="700" fill="'+th.num+'" stroke="'+th.bg+'" stroke-width="3.5" paint-order="stroke">'+(idx+1)+'</text>';});
   }
   if(!n){minx=-60;maxx=60;miny=-40;maxy=40;}
-  return {inner:'<g>'+g+'</g><g>'+top+'</g><g>'+marks+'</g>',bbox:{minx,miny,maxx,maxy}};
+  return {inner:'<g>'+g+'</g><g>'+top+'</g><g>'+marks+'</g>',bbox:{minx,miny,maxx,maxy},hs:hs};
 }
 function molSvgString(mol,o,maxW,maxH){
   const d=drawMol(mol,o);const b=d.bbox;const pad=10;
@@ -2092,6 +2126,273 @@ let opts={style:'valence',showH:true,showLP:true,num:true};
 let undoS=[],redoS=[],coll=[],info={empty:true};
 let view={cx:0,cy:0,s:0.8};
 let frag=null;
+/* ===================== Salze: Ionen, Namen, Ionenbindung, Ionengitter ===================== */
+const SALT=(function(){
+const SUPD='⁰¹²³⁴⁵⁶⁷⁸⁹',SUBD='₀₁₂₃₄₅₆₇₈₉';
+const supU=(n,s)=>(n>1?String(n).replace(/\d/g,d=>SUPD[+d]):'')+(s>0?'⁺':'⁻');
+const subU=t=>String(t).replace(/\d/g,d=>SUBD[+d]);
+const MASS={Li:6.94,Na:22.99,K:39.098,Rb:85.468,Cs:132.905,Ag:107.868,Cu:63.546,Mg:24.305,Ca:40.078,Sr:87.62,Ba:137.327,Zn:65.38,Fe:55.845,Pb:207.2,Al:26.982};
+const CATS=[
+ {k:'Li',f:'Li',q:1,nm:'Lithium',ve:1,r:76,col:'#c78bf5',comp:{Li:1}},
+ {k:'Na',f:'Na',q:1,nm:'Natrium',ve:1,r:102,col:'#9b6cf0',comp:{Na:1}},
+ {k:'K',f:'K',q:1,nm:'Kalium',ve:1,r:138,col:'#7d57d6',comp:{K:1}},
+ {k:'Rb',f:'Rb',q:1,nm:'Rubidium',ve:1,r:152,col:'#6a45bd',comp:{Rb:1}},
+ {k:'Cs',f:'Cs',q:1,nm:'Caesium',ve:1,r:167,col:'#5636a0',comp:{Cs:1}},
+ {k:'Ag',f:'Ag',q:1,nm:'Silber',ve:null,r:115,col:'#aab4bd',comp:{Ag:1}},
+ {k:'NH4',f:'NH4',q:1,nm:'Ammonium',poly:true,smi:'[NH4+]',r:148,col:'#4a78ee',comp:{N:1,H:4}},
+ {k:'Cu1',f:'Cu',q:1,nm:'Kupfer',rom:'I',ve:null,r:77,col:'#d98a4a',comp:{Cu:1}},
+ {k:'Mg',f:'Mg',q:2,nm:'Magnesium',ve:2,r:72,col:'#4fb34f',comp:{Mg:1}},
+ {k:'Ca',f:'Ca',q:2,nm:'Calcium',ve:2,r:100,col:'#3aa66a',comp:{Ca:1}},
+ {k:'Sr',f:'Sr',q:2,nm:'Strontium',ve:2,r:118,col:'#2f9a8a',comp:{Sr:1}},
+ {k:'Ba',f:'Ba',q:2,nm:'Barium',ve:2,r:135,col:'#2a8fa8',comp:{Ba:1}},
+ {k:'Zn',f:'Zn',q:2,nm:'Zink',ve:2,r:74,col:'#7c88b8',comp:{Zn:1}},
+ {k:'Cu2',f:'Cu',q:2,nm:'Kupfer',rom:'II',ve:null,r:73,col:'#c87533',comp:{Cu:1}},
+ {k:'Fe2',f:'Fe',q:2,nm:'Eisen',rom:'II',ve:null,r:78,col:'#d9683a',comp:{Fe:1}},
+ {k:'Pb2',f:'Pb',q:2,nm:'Blei',rom:'II',ve:null,r:119,col:'#6b6f78',comp:{Pb:1}},
+ {k:'Al',f:'Al',q:3,nm:'Aluminium',ve:3,r:54,col:'#b09a9a',comp:{Al:1}},
+ {k:'Fe3',f:'Fe',q:3,nm:'Eisen',rom:'III',ve:null,r:65,col:'#b8452a',comp:{Fe:1}}
+];
+const ANS=[
+ {k:'F',f:'F',q:1,nm:'fluorid',ve:7,r:133,col:'#9fdc5a',comp:{F:1},cls:'Halogenid'},
+ {k:'Cl',f:'Cl',q:1,nm:'chlorid',ve:7,r:181,col:'#37b24d',comp:{Cl:1},cls:'Halogenid'},
+ {k:'Br',f:'Br',q:1,nm:'bromid',ve:7,r:196,col:'#a8502e',comp:{Br:1},cls:'Halogenid'},
+ {k:'I',f:'I',q:1,nm:'iodid',ve:7,r:220,col:'#8e3fc6',comp:{I:1},cls:'Halogenid'},
+ {k:'O',f:'O',q:2,nm:'oxid',ve:6,r:140,col:'#e8322a',comp:{O:1},cls:'Oxid'},
+ {k:'S',f:'S',q:2,nm:'sulfid',ve:6,r:184,col:'#e6c84f',comp:{S:1},cls:'Sulfid'},
+ {k:'N',f:'N',q:3,nm:'nitrid',ve:5,r:146,col:'#3f6fe8',comp:{N:1},cls:'Nitrid'},
+ {k:'OH',f:'OH',q:1,nm:'hydroxid',poly:true,smi:'[OH-]',r:133,col:'#ee6a5a',comp:{O:1,H:1},cls:'Hydroxid'},
+ {k:'NO3',f:'NO3',q:1,nm:'nitrat',poly:true,smi:'[N+](=O)([O-])[O-]',r:179,col:'#5b8def',comp:{N:1,O:3},cls:'Nitrat'},
+ {k:'NO2',f:'NO2',q:1,nm:'nitrit',poly:true,smi:'[O-]N=O',r:155,col:'#7aa6ff',comp:{N:1,O:2},cls:'Nitrit'},
+ {k:'SO4',f:'SO4',q:2,nm:'sulfat',poly:true,smi:'O=S(=O)([O-])[O-]',r:230,col:'#e8c23a',comp:{S:1,O:4},cls:'Sulfat'},
+ {k:'SO3',f:'SO3',q:2,nm:'sulfit',poly:true,smi:'[O-]S(=O)[O-]',r:200,col:'#f0d060',comp:{S:1,O:3},cls:'Sulfit'},
+ {k:'CO3',f:'CO3',q:2,nm:'carbonat',poly:true,smi:'O=C([O-])[O-]',r:178,col:'#6b6f78',comp:{C:1,O:3},cls:'Carbonat'},
+ {k:'HCO3',f:'HCO3',q:1,nm:'hydrogencarbonat',poly:true,smi:'O=C([O-])O',r:156,col:'#8a8f98',comp:{H:1,C:1,O:3},cls:'Hydrogencarbonat'},
+ {k:'HSO4',f:'HSO4',q:1,nm:'hydrogensulfat',poly:true,smi:'O=S(=O)([O-])O',r:190,col:'#f3d46a',comp:{H:1,S:1,O:4},cls:'Hydrogensulfat'},
+ {k:'PO4',f:'PO4',q:3,nm:'phosphat',poly:true,smi:'O=P([O-])([O-])[O-]',r:238,col:'#e8913a',comp:{P:1,O:4},cls:'Phosphat'}
+];
+const TRIV={'Na|Cl':'Kochsalz (Steinsalz)','Ca|CO3':'Kalkstein (Kalk)','Ca|F':'Flussspat (Fluorit)','NH4|Cl':'Salmiak','Na|HCO3':'Natron','Na|CO3':'Soda','K|CO3':'Pottasche','K|NO3':'Kalisalpeter','Na|OH':'Ätznatron','K|OH':'Ätzkali','Ca|OH':'Löschkalk','Ca|O':'Branntkalk (gebrannter Kalk)','Al|O':'Korund (Tonerde)','Fe3|O':'Hämatit (Eisenerz)','Mg|O':'Magnesia','Na|NO3':'Chilesalpeter','Cu2|SO4':'Kupfersulfat (wasserfrei)'};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const ionName=(c)=>c.nm.charAt(0).toUpperCase()+c.nm.slice(1)+(c.rom?'('+c.rom+')':'')+'-Ion';
+const fSub=s=>s.replace(/(\d+)/g,'<sub>$1</sub>');
+function make(ck,ak){
+  const c=CATS.find(x=>x.k===ck),a=ANS.find(x=>x.k===ak);if(!c||!a)return null;
+  const g=gcd(c.q,a.q),nc=a.q/g,na=c.q/g;
+  const part=(i,n)=>i.poly&&n>1?'('+i.f+')'+n:i.f+(n>1?n:'');
+  const ftxt=part(c,nc)+part(a,na);
+  const name=c.nm+(c.rom?'('+c.rom+')-':'')+a.nm;
+  let mass=0;for(const [e,n] of Object.entries(c.comp))mass+=n*nc*(MASS[e]||ELEM[e].m);
+  for(const [e,n] of Object.entries(a.comp))mass+=n*na*(MASS[e]||ELEM[e].m);
+  return {cat:c,an:a,nc,na,ftxt,fhtml:fSub(ftxt),name,mass,cls:a.cls,trivial:TRIV[ck+'|'+ak]||'',
+    bilanz:nc+' · (+'+c.q+') + '+na+' · (−'+a.q+') = 0'};
+}
+const ALL=[];
+for(const c of CATS)for(const a of ANS)ALL.push(make(c.k,a.k));
+const nameKey=s=>s.toLowerCase().replace(/[\s\-.·]/g,'').replace(/jod/g,'iod').replace(/ß/g,'ss');
+const fmap=new Map(),fmapL=new Map(),nmap=new Map();
+for(const S of ALL){fmap.set(S.ftxt,S);if(!fmapL.has(S.ftxt.toLowerCase()))fmapL.set(S.ftxt.toLowerCase(),S);nmap.set(nameKey(S.name),S);}
+function parse(str){
+  const t=String(str||'').trim();if(!t)return null;
+  const f=t.replace(/\s+/g,'').replace(/[₀-₉]/g,c=>String(c.charCodeAt(0)-0x2080));
+  return fmap.get(f)||nmap.get(nameKey(t))||fmapL.get(f.toLowerCase())||null;
+}
+const T_NACL='NaCl-Typ (Kochsalz-Gitter)',T_CSCL='CsCl-Typ',T_FL='Fluorit-Typ (CaF₂-Gitter)',T_AF='Antifluorit-Typ',T_ZB='Zinkblende-Typ (ZnS-Gitter)',T_CPP='Dichteste Packung (vereinfachtes Modell)';
+/* echte Gittertypen: Liste (erster Eintrag = Normalbedingungen); sonst vereinfachtes Modell */
+function real(S){
+  const c=S.cat.k,a=S.an.k,k=S.nc+':'+S.na;
+  const hal=['F','Cl','Br','I'];
+  if(k==='1:1'){
+    if(['Li','Na','K','Rb'].includes(c)&&hal.includes(a)){
+      const l=[{k:'nacl',n:T_NACL,cond:'Normalbedingungen'}];
+      if((c==='Na'&&a==='Cl')||(['K','Rb'].includes(c)&&a!=='F'))l.push({k:'cscl',n:T_CSCL,cond:'bei sehr hohem Druck'});
+      return {l};
+    }
+    if(c==='Cs'&&a==='F')return {l:[{k:'nacl',n:T_NACL}]};
+    if(c==='Cs'&&['Cl','Br','I'].includes(a))return {l:[{k:'cscl',n:T_CSCL,cond:a==='Cl'?'bis 469 °C':'Normalbedingungen'}].concat(a==='Cl'?[{k:'nacl',n:T_NACL,cond:'über 469 °C'}]:[])};
+    if(c==='NH4'&&['Cl','Br'].includes(a))return {l:[{k:'cscl',n:T_CSCL,cond:a==='Cl'?'unter 184 °C':'unter 138 °C'},{k:'nacl',n:T_NACL,cond:a==='Cl'?'über 184 °C':'über 138 °C'}]};
+    if(c==='NH4'&&a==='I')return {l:[{k:'nacl',n:T_NACL}]};
+    if(c==='Ag'&&['F','Cl','Br'].includes(a))return {l:[{k:'nacl',n:T_NACL}]};
+    if(['Mg','Ca','Sr','Ba'].includes(c)&&['O','S'].includes(a))return {l:[{k:'nacl',n:T_NACL}]};
+    if((c==='Fe2'&&a==='O')||(c==='Pb2'&&a==='S'))return {l:[{k:'nacl',n:T_NACL}]};
+    if(c==='Zn'&&a==='S')return {l:[{k:'zb',n:T_ZB,cond:'Sphalerit'}],note:'ZnS kommt auch als Wurtzit (hexagonal) vor; dieses Gitter wird hier nicht dargestellt.'};
+    if(c==='Cu1'&&['Cl','Br','I'].includes(a))return {l:[{k:'zb',n:T_ZB}]};
+  }
+  if(k==='1:2'&&['Ca','Sr','Ba','Pb2'].includes(c)&&a==='F')return {l:[{k:'fluor',n:T_FL}]};
+  if(k==='2:1'&&['Li','Na','K','Rb'].includes(c)&&['O','S'].includes(a))return {l:[{k:'antifl',n:T_AF}]};
+  return null;
+}
+function types(S){
+  const r=real(S);
+  if(r)return r.l.map(t=>({k:t.k,n:t.n+(t.cond?' – '+t.cond:'')}));
+  return [{k:'cpp',n:T_CPP}];
+}
+function defType(S){const r=real(S);return r?r.l[0].k:'cpp';}
+function latNote(S){const r=real(S);return r?(r.note||''):'Für dieses Salz ist kein genauer Gittertyp hinterlegt. Gezeigt wird ein vereinfachtes Modell (dichteste Packung der größeren Ionen, kleinere Ionen in den Lücken).';}
+let LC={key:'',val:null};
+function lattice(S,type,n){
+  const key=S.cat.k+'|'+S.an.k+'|'+type+'|'+n;if(LC.key===key)return LC.val;
+  const ions=[],M=2*n;let nn,kz,Z=null,name;
+  const add=(x,y,z,c)=>ions.push({x,y,z,c});
+  if(type==='nacl'){
+    for(let i=0;i<=M;i++)for(let j=0;j<=M;j++)for(let k=0;k<=M;k++)add(i/2,j/2,k/2,(i+j+k)%2===1);
+    nn=.5;kz={c:6,a:6};Z=4;name='NaCl-Typ (Kochsalz-Gitter)';
+  }else if(type==='cscl'){
+    for(let i=0;i<=n;i++)for(let j=0;j<=n;j++)for(let k=0;k<=n;k++)add(i,j,k,false);
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++)for(let k=0;k<n;k++)add(i+.5,j+.5,k+.5,true);
+    nn=Math.sqrt(3)/2;kz={c:8,a:8};Z=1;name='CsCl-Typ';
+  }else if(type==='fluor'||type==='antifl'){
+    const hc=type==='fluor';
+    for(let i=0;i<=M;i++)for(let j=0;j<=M;j++)for(let k=0;k<=M;k++)if((i+j+k)%2===0)add(i/2,j/2,k/2,hc);
+    for(let i=0;i<M;i++)for(let j=0;j<M;j++)for(let k=0;k<M;k++)add((2*i+1)/4,(2*j+1)/4,(2*k+1)/4,!hc);
+    nn=Math.sqrt(3)/4;kz=hc?{c:8,a:4}:{c:4,a:8};Z=4;name=hc?'Fluorit-Typ (CaF₂-Gitter)':'Antifluorit-Typ';
+  }else if(type==='zb'){
+    for(let i=0;i<=M;i++)for(let j=0;j<=M;j++)for(let k=0;k<=M;k++)if((i+j+k)%2===0)add(i/2,j/2,k/2,false);
+    for(let i=0;i<M;i++)for(let j=0;j<M;j++)for(let k=0;k<M;k++)if((i+j+k)%2===0)add((2*i+1)/4,(2*j+1)/4,(2*k+1)/4,true);
+    nn=Math.sqrt(3)/4;kz={c:4,a:4};Z=4;name='Zinkblende-Typ (ZnS-Gitter)';
+  }else{
+    const hostCat=S.nc>S.na,H=Math.max(S.nc,S.na),G=Math.min(S.nc,S.na),g=gcd(G,H),p=G/g,q=H/g;let idx=0;
+    for(let i=0;i<=M;i++)for(let j=0;j<=M;j++)for(let k=0;k<=M;k++){
+      if((i+j+k)%2===0)add(i/2,j/2,k/2,hostCat);
+      else{if(idx%q<p)add(i/2,j/2,k/2,!hostCat);idx++;}
+    }
+    nn=.5;const kh=6*G/H;kz=hostCat?{c:kh,a:6}:{c:6,a:kh};
+    name='Dichteste Packung der '+(hostCat?'Kationen':'Anionen')+' ('+(p===q?'alle':p+' von '+q)+' Oktaederlücken besetzt, vereinfachtes Modell)';
+  }
+  const bonds=[],e2=nn*nn;
+  for(let i=0;i<ions.length;i++)for(let j=i+1;j<ions.length;j++){
+    if(ions[i].c===ions[j].c)continue;
+    const dx=ions[i].x-ions[j].x,dy=ions[i].y-ions[j].y,dz=ions[i].z-ions[j].z;
+    if(Math.abs(dx*dx+dy*dy+dz*dz-e2)<1e-6)bonds.push([i,j]);
+  }
+  const cnt={c:ions.filter(p=>p.c).length,a:ions.filter(p=>!p.c).length};
+  const val={ions,bonds,nn,kz,Z,name,cnt,n,cx:n/2,cy:n/2,cz:n/2};
+  LC={key,val};return val;
+}
+const lumHex=c=>{const v=[1,3,5].map(i=>parseInt(c.substr(i,2),16));return .299*v[0]+.587*v[1]+.114*v[2];};
+function latSvg(L,S,o){
+  const W=o.W,H=o.H,uid=o.uid||'lt';
+  const cs=Math.cos(o.ry),sn=Math.sin(o.ry),c2=Math.cos(o.rx),s2=Math.sin(o.rx),K=3;
+  const nn=L.nn*K,rc0=S.cat.r,ra0=S.an.r,rmax=Math.max(rc0,ra0);
+  let rcat,ran;
+  if(o.sty==='space'){rcat=nn*rc0/(rc0+ra0);ran=nn*ra0/(rc0+ra0);}
+  else{const b=nn*.2;rcat=b*(.8+.4*rc0/rmax);ran=b*(.8+.4*ra0/rmax);}
+  const rot=(x,y,z)=>{x=(x-L.cx)*K;y=(y-L.cy)*K;z=(z-L.cz)*K;const x1=x*cs+z*sn,z1=-x*sn+z*cs;return [x1,y*c2-z1*s2,y*s2+z1*c2];};
+  const Q=L.ions.map(p=>rot(p.x,p.y,p.z));
+  let R=1;Q.forEach((q,i)=>{R=Math.max(R,Math.hypot(q[0],q[1])+(L.ions[i].c?rcat:ran));});
+  const sc=.47*Math.min(W,H-30)/R*o.zoom;
+  const f=Q.map(q=>1/(1+q[2]*.035));
+  const X=Q.map((q,i)=>W/2+q[0]*sc*f[i]),Y=Q.map((q,i)=>H/2+14+q[1]*sc*f[i]);
+  const gr=(id,c)=>'<radialGradient id="'+id+'" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="'+mixHex(c,255,.6)+'"/><stop offset=".5" stop-color="'+c+'"/><stop offset="1" stop-color="'+mixHex(c,0,.5)+'"/></radialGradient>';
+  const defs=gr(uid+'c',S.cat.col)+gr(uid+'a',S.an.col);
+  const items=[];
+  const n=L.n,cor=[];
+  for(const x of [0,n])for(const y of [0,n])for(const z of [0,n]){const q=rot(x,y,z),fq=1/(1+q[2]*.035);cor.push({q,X:W/2+q[0]*sc*fq,Y:H/2+14+q[1]*sc*fq});}
+  const edges=[];for(let a=0;a<8;a++)for(let b=a+1;b<8;b++){const d=a^b;if(d===1||d===2||d===4)edges.push([a,b]);}
+  for(const [a,b] of edges)items.push({z:(cor[a].q[2]+cor[b].q[2])/2,s:'<line x1="'+cor[a].X.toFixed(1)+'" y1="'+cor[a].Y.toFixed(1)+'" x2="'+cor[b].X.toFixed(1)+'" y2="'+cor[b].Y.toFixed(1)+'" stroke="#5a6570" stroke-width="1.2" stroke-dasharray="5 4"/>'});
+  if(o.sty!=='space')for(const [i,j] of L.bonds){
+    const w=Math.max(1.8,.075*nn*sc*(f[i]+f[j])/2);
+    const s='<line x1="'+X[i].toFixed(1)+'" y1="'+Y[i].toFixed(1)+'" x2="'+X[j].toFixed(1)+'" y2="'+Y[j].toFixed(1)+'"';
+    items.push({z:(Q[i][2]+Q[j][2])/2,s:s+' stroke="#3d444b" stroke-width="'+(w+1.6).toFixed(1)+'" stroke-linecap="round"/>'+s+' stroke="#c9cfd6" stroke-width="'+w.toFixed(1)+'" stroke-linecap="round"/>'});
+  }
+  L.ions.forEach((p,i)=>{
+    const sp=p.c?S.cat:S.an,rad=(p.c?rcat:ran)*sc*f[i];
+    let s='<circle cx="'+X[i].toFixed(1)+'" cy="'+Y[i].toFixed(1)+'" r="'+rad.toFixed(1)+'" fill="url(#'+uid+(p.c?'c':'a')+')" stroke="rgba(0,0,0,.45)" stroke-width="1"/>';
+    if(rad>=9){const lab=sp.poly?subU(sp.f):sp.f,fs=Math.min(rad*.9,16);
+      s+='<text x="'+X[i].toFixed(1)+'" y="'+Y[i].toFixed(1)+'" dy=".35em" text-anchor="middle" font-size="'+fs.toFixed(1)+'" font-weight="600" fill="'+(lumHex(sp.col)>150?'#1a1a1a':'#ffffff')+'">'+lab+'</text>';}
+    items.push({z:Q[i][2],s});
+  });
+  items.sort((a,b)=>b.z-a.z);
+  return '<defs>'+defs+'</defs>'+items.map(i=>i.s).join('');
+}
+/* ----- Ionenbindung: Elektronenübertragung und Ionen ----- */
+let UID=0;
+function bindSvg(S,theme){
+  const C=theme==='light'?{txt:'#1a1a1a',dim:'#555555',cat:'#c0391b',an:'#1f5fbf',e:'#b36b00'}:{txt:'#e7e4dd',dim:'#9aa2a9',cat:'#ff8a6b',an:'#7db3ff',e:'#ffb454'};
+  const id='ar'+(++UID);
+  const T=(x,y,s,o)=>{o=o||{};return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" font-size="'+(o.s||15)+'" fill="'+(o.f||C.txt)+'"'+(o.w?' font-weight="'+o.w+'"':'')+(o.a?' text-anchor="'+o.a+'"':'')+'>'+s+'</text>';};
+  const SD=[[0,-1],[1,0],[0,1],[-1,0]];
+  const hwOf=sym=>sym.length>1?13:8;
+  function electrons(sym,n,x,y,order){
+    const hw=hwOf(sym),cnt=[0,0,0,0];let k=n;
+    for(let p=0;p<2;p++)for(const sd of order){if(k>0){cnt[sd]++;k--;}}
+    let s='';
+    for(let sd=0;sd<4;sd++){const c=cnt[sd];if(!c)continue;
+      const hor=sd%2===0,dist=hor?21:hw+12,cx=x+SD[sd][0]*dist,cy=y+SD[sd][1]*dist;
+      if(c===1)s+='<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="3.2" fill="'+C.e+'"/>';
+      else if(hor)s+='<line x1="'+(cx-6).toFixed(1)+'" y1="'+cy.toFixed(1)+'" x2="'+(cx+6).toFixed(1)+'" y2="'+cy.toFixed(1)+'" stroke="'+C.e+'" stroke-width="2.6" stroke-linecap="round"/>';
+      else s+='<line x1="'+cx.toFixed(1)+'" y1="'+(cy-6).toFixed(1)+'" x2="'+cx.toFixed(1)+'" y2="'+(cy+6).toFixed(1)+'" stroke="'+C.e+'" stroke-width="2.6" stroke-linecap="round"/>';}
+    return s;
+  }
+  const sym=(s,x,y)=>'<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" dy=".35em" text-anchor="middle" font-size="28" font-weight="600" fill="'+C.txt+'">'+s+'</text>';
+  const bracket=(x,y,hw,hh)=>'<path d="M'+(x-hw+7)+','+(y-hh)+'H'+(x-hw)+'V'+(y+hh)+'H'+(x-hw+7)+'M'+(x+hw-7)+','+(y-hh)+'H'+(x+hw)+'V'+(y+hh)+'H'+(x+hw-7)+'" fill="none" stroke="'+C.txt+'" stroke-width="2"/>';
+  const chg=(q,sign)=>(q>1?q:'')+(sign>0?'+':'−');
+  const ionG=(i,sign)=>{
+    const col=sign>0?C.cat:C.an;
+    if(i.poly){
+      const m=parseSmiles(i.smi);let st=0,bd=-1;const A=m.adj();m.atoms.forEach((a,k)=>{if(A[k].length>bd){bd=A[k].length;st=k;}});
+      layoutMol(m,44,{start:st});
+      const d=drawMol(m,{theme:theme,style:'valence',showH:true,showLP:true,noCharge:true}),b=d.bbox;
+      const mx=(b.minx+b.maxx)/2,my=(b.miny+b.maxy)/2,hw=(b.maxx-b.minx)/2+14,hh=(b.maxy-b.miny)/2+10;
+      return {w:2*hw+34,h:2*hh+10,draw:(x,y)=>'<g transform="translate('+(x-mx).toFixed(1)+','+(y-my).toFixed(1)+')">'+d.inner+'</g>'+bracket(x,y,hw,hh)+T(x+hw+4,y-hh+9,chg(i.q,sign),{s:17,w:600,f:col})};
+    }
+    const hw=hwOf(i.f);
+    if(sign>0)return {w:2*hw+34,h:60,draw:(x,y)=>sym(i.f,x,y)+T(x+hw+3,y-9,chg(i.q,1),{s:17,w:600,f:col})};
+    const bw=hw+24;
+    return {w:2*bw+34,h:68,draw:(x,y)=>bracket(x,y,bw,31)+sym(i.f,x,y)+electrons(i.f,8,x,y,[0,2,1,3])+T(x+bw+4,y-22,chg(i.q,-1),{s:17,w:600,f:col})};
+  };
+  const simple=!S.cat.poly&&!S.an.poly;
+  const nc=S.nc,na=S.na;
+  let seq=[];
+  {const maj=nc>=na?'c':'a',mi=maj==='c'?'a':'c',m=Math.max(nc,na),n=Math.min(nc,na);
+    if(m-n<=1){for(let k=0;k<m+n;k++)seq.push(k%2===0?maj:mi);}
+    else{let acc=m/2,placed=0;for(let k=0;k<m;k++){seq.push(maj);acc+=n;while(acc>=m&&placed<n){seq.push(mi);acc-=m;placed++;}}}}
+  const glyphs=seq.map(t=>t==='c'?ionG(S.cat,1):ionG(S.an,-1));
+  const rowW=glyphs.reduce((s,g)=>s+g.w,0)+(glyphs.length-1)*8;
+  const W=Math.max(480,rowW+60);
+  let y=0,out='<defs><marker id="'+id+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="'+C.e+'"/></marker></defs>';
+  if(simple){
+    out+=T(14,y+20,'1  Elektronenübertragung (Ionenbildung)',{s:15,w:600,f:C.dim});
+    const rows=Math.max(nc,na),rowH=84,top=y+34,xC=W/2-125,xA=W/2+125;
+    const yC=i=>top+(i+.5)*rows*rowH/nc,yA=j=>top+(j+.5)*rows*rowH/na;
+    const hc=hwOf(S.cat.f),ha=hwOf(S.an.f);
+    for(let i=0;i<nc;i++){out+=sym(S.cat.f,xC,yC(i))+(S.cat.ve?electrons(S.cat.f,S.cat.ve,xC,yC(i),[1,0,2,3]):'');}
+    for(let j=0;j<na;j++){out+=sym(S.an.f,xA,yA(j))+electrons(S.an.f,S.an.ve,xA,yA(j),[0,2,1,3]);}
+    const flows=[];{let i=0,j=0,rc=S.cat.q,ra=S.an.q;while(i<nc){const t=Math.min(rc,ra);flows.push({i,j,n:t});rc-=t;ra-=t;if(rc===0){i++;rc=S.cat.q;}if(ra===0){j++;ra=S.an.q;}}}
+    const outC=new Array(nc).fill(0),inA=new Array(na).fill(0);flows.forEach(f=>{outC[f.i]++;inA[f.j]++;});
+    const kC=new Array(nc).fill(0),kA=new Array(na).fill(0);
+    for(const f of flows){
+      const oy=(kC[f.i]++-(outC[f.i]-1)/2)*14,iy=(kA[f.j]++-(inA[f.j]-1)/2)*14;
+      const sx=xC+hc+30,sy=yC(f.i)+oy,ex=xA-ha-30,ey=yA(f.j)+iy,cv=16;
+      out+='<path d="M'+sx.toFixed(1)+','+sy.toFixed(1)+' C'+(sx+70).toFixed(1)+','+(sy-cv).toFixed(1)+' '+(ex-70).toFixed(1)+','+(ey-cv).toFixed(1)+' '+ex.toFixed(1)+','+ey.toFixed(1)+'" fill="none" stroke="'+C.e+'" stroke-width="2" marker-end="url(#'+id+')"/>';
+      out+=T((sx+ex)/2,(sy+ey)/2-.75*cv-7,(f.n>1?f.n+' ':'')+'e⁻',{s:15,w:600,f:C.e,a:'middle'});
+    }
+    y=top+rows*rowH+4;
+    out+=T(W/2,y+16,S.cat.f+' → '+S.cat.f+supU(S.cat.q,1)+' + '+(S.cat.q>1?S.cat.q+' ':'')+'e⁻   (Elektronenabgabe)',{s:15,a:'middle'});
+    out+=T(W/2,y+38,S.an.f+' + '+(S.an.q>1?S.an.q+' ':'')+'e⁻ → '+S.an.f+supU(S.an.q,-1)+'   (Elektronenaufnahme)',{s:15,a:'middle'});
+    y+=62;
+  }else{
+    out+=T(14,y+20,'1  Molekül-Ionen',{s:15,w:600,f:C.dim});
+    out+=T(W/2,y+46,'Molekül-Ionen (z. B. '+(S.an.poly?subU(S.an.f)+supU(S.an.q,-1):subU(S.cat.f)+supU(S.cat.q,1))+') bleiben als Gruppe zusammen:',{s:15,a:'middle'});
+    out+=T(W/2,y+68,'In ihnen halten Atombindungen (Elektronenpaare) die Atome zusammen.',{s:15,a:'middle'});
+    out+=T(W/2,y+90,'Zwischen den Ionen wirkt die Ionenbindung.',{s:15,a:'middle'});
+    y+=110;
+  }
+  out+=T(14,y+20,(simple?'2':'2')+'  Ionen und Ionenbindung (elektrostatische Anziehung)',{s:15,w:600,f:C.dim});
+  const hmax=Math.max(...glyphs.map(g=>g.h)),cy=y+34+hmax/2;
+  let cx=(W-rowW)/2;
+  glyphs.forEach(g=>{out+=g.draw(cx+g.w/2,cy);cx+=g.w+8;});
+  y=cy+hmax/2+16;
+  out+=T(W/2,y+14,'Ladungsbilanz: '+S.bilanz,{s:15,a:'middle'});
+  out+=T(W/2,y+38,'Verhältnisformel: '+subU(S.ftxt),{s:17,w:600,a:'middle',f:C.e});
+  y+=56;
+  return {inner:out,w:W,h:y};
+}
+const catLabel=c=>c.f+(c.poly?'':'')+supU(c.q,1)+' – '+c.nm+(c.rom?'('+c.rom+')':'');
+const anLabel=a=>(a.poly?subU(a.f):a.f)+supU(a.q,-1)+' – '+a.nm.charAt(0).toUpperCase()+a.nm.slice(1);
+const catLabelF=c=>(c.poly?subU(c.f):c.f)+supU(c.q,1)+' – '+c.nm+(c.rom?'('+c.rom+')':'');
+return {CATS,ANS,make,parse,types,defType,latNote,lattice,latSvg,bindSvg,ionName,catLabel:catLabelF,anLabel,supU,subU};
+})();
+
+let sv={cat:'Na',an:'Cl',view:'bind',type:'nacl',n:2,sty:'ball',rx:.35,ry:.55,zoom:1},curSalt=null,sd=null;
 let mode='2d',v3={rx:0.35,ry:0.55,zoom:1,style:'ball'},M3=null,key3='',auto=false;
 const svg=$('cv');
 const ser=m=>({a:m.atoms.map(a=>[a.el,+a.x.toFixed(1),+a.y.toFixed(1),a.charge||0]),b:m.bonds.map(b=>[b.a,b.b,b.o])});
@@ -2121,6 +2422,7 @@ function infoOf(m){
 }
 function sub(s){return s.replace(/([A-Za-z\)])(\d+)/g,'$1<sub>$2</sub>');}
 function compute(){
+  if(mode==='salt'){computeSalt();return;}
   info=infoOf(mol);
   const cn=$('cvName');
   if(info.empty)cn.innerHTML='';
@@ -2140,8 +2442,9 @@ function compute(){
   R.innerHTML=h;
 }
 /* ---------- Ansicht ---------- */
-function setVB(){const r=svg.getBoundingClientRect();const w=r.width||600,h=r.height||400;if(mode==='3d'){svg.setAttribute('viewBox','0 0 '+w.toFixed(0)+' '+h.toFixed(0));return;}svg.setAttribute('viewBox',(view.cx-w*view.s/2).toFixed(1)+' '+(view.cy-h*view.s/2).toFixed(1)+' '+(w*view.s).toFixed(1)+' '+(h*view.s).toFixed(1));}
+function setVB(){const r=svg.getBoundingClientRect();const w=r.width||600,h=r.height||400;if(mode==='3d'||mode==='salt'){svg.setAttribute('viewBox','0 0 '+w.toFixed(0)+' '+h.toFixed(0));return;}svg.setAttribute('viewBox',(view.cx-w*view.s/2).toFixed(1)+' '+(view.cy-h*view.s/2).toFixed(1)+' '+(w*view.s).toFixed(1)+' '+(h*view.s).toFixed(1));}
 function fit(){
+  if(mode==='salt'){sv.rx=.35;sv.ry=.55;sv.zoom=1;setVB();draw();return;}
   if(mode==='3d'){v3.rx=0.35;v3.ry=0.55;v3.zoom=1;setVB();draw();return;}
   const r=svg.getBoundingClientRect();const w=r.width||600,h=r.height||400;
   if(!mol.atoms.length){view={cx:0,cy:0,s:0.8};setVB();draw();return;}
@@ -2157,7 +2460,7 @@ function ensureVisible(){
 }
 function world(e){const r=svg.getBoundingClientRect();return {x:view.cx+(e.clientX-r.left-r.width/2)*view.s,y:view.cy+(e.clientY-r.top-r.height/2)*view.s};}
 /* ---------- Zeichnen ---------- */
-let preview='';
+let preview='',lastHs=[];
 function draw3(){
   const key=mol.atoms.map(a=>a.el+a.charge).join(',')+'|'+mol.bonds.map(b=>b.a+'-'+b.b+'-'+b.o).join(',');
   if(key!==key3||!M3){key3=key;M3=mol.atoms.length?embed3D(mol):null;}
@@ -2215,9 +2518,10 @@ function pointer3(e,kind){
 }
 function draw_(){}
 function draw(){
+  if(mode==='salt'){drawSalt();return;}
   if(mode==='3d'){draw3();return;}
   const o={theme:'dark',style:opts.style,showH:opts.showH,showLP:opts.showLP,selected:sel,numbering:(opts.num&&info.numbering)?info.numbering:null};
-  const d=drawMol(mol,o);
+  const d=drawMol(mol,o);lastHs=d.hs||[];
   svg.innerHTML=d.inner+preview;
 }
 function update(){compute();draw();synState();$('undoBtn').disabled=!undoS.length;$('redoBtn').disabled=!redoS.length;$('delSel').disabled=sel==null;}
@@ -2244,13 +2548,26 @@ function snapPos(a,p){const ang=Math.atan2(p.y-a.y,p.x-a.x);const t=Math.round(a
 function snapUndoPop(){undoS.pop();}
 function usedBond(){if(bondSel!==1){bondSel=1;document.querySelectorAll('#bondRow .btn').forEach(x=>x.classList.toggle('on',x.dataset.b==='1'));}}
 function setBond(a,t){const k=mol.findBond(a,t);if(k>=0){mol.bonds[k].o=(mol.bonds[k].o===bondSel)?(bondSel%3)+1:bondSel;}else mol.addBond(a,t,bondSel);usedBond();}
+function hitH(p){let b=-1,bd=Math.max(11,13*view.s);for(const h of lastHs){const d=Math.hypot(h.x-p.x,h.y-p.y);if(d<bd){bd=d;b=h.i;}}return b;}
+/* H⁺ abspalten (d=-1: Atom wird negativer) bzw. anfügen (d=+1) */
+function protonStep(i,d){
+  const a=mol.atoms[i],h0=mol.hCount(i);snap();a.charge=(a.charge||0)+d;
+  if(mol.hCount(i)!==h0+d){a.charge-=d;snapUndoPop();$('buildSel').innerHTML='<span style="color:var(--danger)">'+(d<0?'An diesem Atom lässt sich kein H⁺ abspalten.':'An dieses Atom lässt sich kein H⁺ anfügen (Wertigkeit).')+'</span>';return;}
+  sel=null;update();showBuild();
+}
 /* ---------- Zeigerereignisse ---------- */
 let drag=null;
 svg.addEventListener('pointerdown',e=>{
   e.preventDefault();try{svg.setPointerCapture(e.pointerId);}catch(_){}
+  if(mode==='salt'){pointerS(e,'down');return;}
   if(mode==='3d'){pointer3(e,'down');return;}
   const p=world(e),a=hitAtom(p),b=a<0?hitBond(p):-1;
   const base={px:e.clientX,py:e.clientY,moved:false,p};
+  if(tool==='erase'||tool==='hplus'){
+    const hh=tool==='erase'?hitH(p):-1;
+    if(hh>=0){protonStep(hh,-1);drag=null;return;}
+    if(tool==='hplus'){if(a>=0)protonStep(a,1);drag=null;return;}
+  }
   if(tool==='erase'){
     if(a>=0){snap();mol.removeAtom(a);sel=null;update();}
     else if(b>=0){snap();mol.removeBond(b);update();}
@@ -2262,6 +2579,7 @@ svg.addEventListener('pointerdown',e=>{
 });
 svg.addEventListener('pointermove',e=>{
   if(!drag)return;
+  if(mode==='salt'){pointerS(e,'move');return;}
   if(mode==='3d'){pointer3(e,'move');return;}
   const dpx=Math.hypot(e.clientX-drag.px,e.clientY-drag.py);
   if(dpx>6)drag.moved=true;
@@ -2297,10 +2615,10 @@ function endDrag(e,cancel){
     sel=mol.addAtom(elSel,p.x,p.y,0);
     update();ensureVisible();}
 }
-svg.addEventListener('pointerup',e=>{if(mode==='3d')pointer3(e,'up');else endDrag(e,false);});
-svg.addEventListener('pointercancel',e=>{if(mode==='3d')pointer3(e,'cancel');else endDrag(e,true);});
+svg.addEventListener('pointerup',e=>{if(mode==='salt')pointerS(e,'up');else if(mode==='3d')pointer3(e,'up');else endDrag(e,false);});
+svg.addEventListener('pointercancel',e=>{if(mode==='salt')pointerS(e,'cancel');else if(mode==='3d')pointer3(e,'cancel');else endDrag(e,true);});
 svg.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.12:1/1.12);},{passive:false});
-function zoom(f){if(mode==='3d'){v3.zoom=Math.max(0.3,Math.min(4,v3.zoom/f));draw();return;}view.s=Math.max(0.3,Math.min(4,view.s*f));setVB();draw();}
+function zoom(f){if(mode==='salt'){sv.zoom=Math.max(0.3,Math.min(4,sv.zoom/f));draw();return;}if(mode==='3d'){v3.zoom=Math.max(0.3,Math.min(4,v3.zoom/f));draw();return;}view.s=Math.max(0.3,Math.min(4,view.s*f));setVB();draw();}
 /* ---------- Gruppen / Ringe / Ketten ---------- */
 function mergeFree(f,pos){
   layoutMol(f,L);let ox=0,oy=0;
@@ -2331,6 +2649,8 @@ function mkBtns(host,list,fn){list.forEach(g=>{const b=document.createElement('b
 function chgOn(){return $('chgEl').checked&&!frag&&tool==='draw';}
 function convAtom(a){if(a>=0&&mol.atoms[a]&&mol.atoms[a].el!==elSel){snap();mol.atoms[a].el=elSel;mol.atoms[a].charge=0;sel=a;update();}else if(a>=0){sel=a;draw();}}
 function showBuild(){const el=$('buildSel');
+  if(tool==='erase'){el.innerHTML='Löschen: Atom, Bindung oder ein angezeigtes <b>H</b> anklicken (H wird als H⁺ abgespalten, das Atom wird negativer geladen)';return;}
+  if(tool==='hplus'){el.innerHTML='Atom anklicken: ein <b>H⁺</b> wird angefügt (Ladung +1), z. B. NH₃ → NH₄⁺';return;}
   if($('chgEl').checked&&!frag){el.innerHTML='Anklicken eines Atoms wandelt es um in: <b>'+elSel+'</b>';return;}
   const t=frag?'<b>'+esc(frag.label)+'</b>':'Atom <b>'+elSel+'</b>';
   el.innerHTML='Beim Ziehen entsteht: '+t;}
@@ -2343,7 +2663,7 @@ mkBtns($('ringPal'),RINGS,(g,b)=>pickFrag(b,{smi:g[1],ord:1,label:'Ring '+g[0]})
 };
   $('elPal').appendChild(b);});
 $('chainGo').onclick=()=>{const n=Math.max(1,Math.min(20,parseInt($('chainN').value)||1));pickFrag($('chainGo'),{smi:'C'.repeat(n),ord:1,label:n+'-C-Kette'});};
-function setTool(t){tool=t;document.querySelectorAll('#toolRow .btn').forEach(x=>x.classList.toggle('on',x.dataset.tool===t));svg.style.cursor=(t==='draw'||t==='bond')?'crosshair':t==='move'?'grab':'not-allowed';}
+function setTool(t){tool=t;showBuild();document.querySelectorAll('#toolRow .btn').forEach(x=>x.classList.toggle('on',x.dataset.tool===t));svg.style.cursor=(t==='draw'||t==='bond')?'crosshair':t==='move'?'grab':t==='hplus'?'copy':'not-allowed';}
 document.querySelectorAll('#toolRow .btn').forEach(b=>b.onclick=()=>setTool(tool===b.dataset.tool?'draw':b.dataset.tool));
 document.querySelectorAll('#bondRow .btn').forEach(b=>b.onclick=()=>{bondSel=+b.dataset.b;document.querySelectorAll('#bondRow .btn').forEach(x=>x.classList.toggle('on',x===b));});
 /* ---------- Werkzeugleiste ---------- */
@@ -2360,28 +2680,38 @@ $('oLP').onchange=e=>{opts.showLP=e.target.checked;draw();};
 $('oNum').onchange=e=>{opts.num=e.target.checked;draw();};
 window.addEventListener('resize',()=>{setVB();draw();});
 /* ---------- 2D / 3D ---------- */
+let lastCmp='2d';
 function setMode(m){
-  mode=m;$('m2').classList.toggle('on',m==='2d');$('m3').classList.toggle('on',m==='3d');
-  $('t3d').hidden=m==='2d';$('sty3').hidden=m==='2d';$('sty3').style.display=m==='3d'?'':'none';$('t3d').style.display=m==='3d'?'contents':'none';$('hint3').hidden=m==='2d';
+  const S=m==='salt',D3=m==='3d'||S;
+  mode=m;$('m2').classList.toggle('on',m==='2d');$('m3').classList.toggle('on',m==='3d');$('m2').hidden=S;$('m3').hidden=S;document.querySelector('input[name=kind][value='+(S?'salt':'cmp')+']').checked=true;if(!S)lastCmp=m;
+  $('t3d').hidden=!D3;$('sty3').hidden=m!=='3d';$('sty3').style.display=m==='3d'?'':'none';$('t3d').style.display=D3?'contents':'none';$('hint3').hidden=m!=='3d';
+  $('tSalt').hidden=!S;$('tSalt').style.display=S?'contents':'none';$('t2d').style.display=S?'none':'contents';$('t2e').style.display=S?'none':'contents';
+  document.querySelectorAll('.orgp').forEach(p=>{p.hidden=S;});$('saltPanel').hidden=!S;$('hintS').hidden=!S;
+  $('resH').textContent=S?'Salz':'Strukturformel → Name';$('toSynRow').hidden=S;
   document.querySelector('.canvaswrap').classList.toggle('l3',m==='3d');
-  if(m==='2d'){auto=false;$('autoBtn').textContent='▶ Rotieren';}
-  svg.style.cursor=(tool==='draw'||tool==='bond')?'crosshair':tool==='move'?'grab':'not-allowed';
+  auto=false;$('autoBtn').textContent='▶ Rotieren';
+  if(S&&!curSalt)setSalt(sv.cat,sv.an,true);
+  if(S)saltUI();
+  svg.style.cursor=S?'grab':(tool==='draw'||tool==='bond')?'crosshair':tool==='move'?'grab':'not-allowed';
   setVB();update();
 }
 $('m2').onclick=()=>setMode('2d');$('m3').onclick=()=>setMode('3d');
 $('sty3').onchange=e=>{v3.style=e.target.value;draw();};
-function spin(){if(!auto||mode!=='3d')return;v3.ry+=0.012;draw();requestAnimationFrame(spin);}
+function spin(){if(!auto||(mode!=='3d'&&!(mode==='salt'&&sv.view==='lat')))return;if(mode==='salt')sv.ry+=0.012;else v3.ry+=0.012;draw();requestAnimationFrame(spin);}
 $('autoBtn').onclick=()=>{auto=!auto;$('autoBtn').textContent=auto?'■ Anhalten':'▶ Rotieren';if(auto)spin();};
 /* ---------- Eingaben ---------- */
-function loadMol(m){snap();mol=m;layoutMol(mol,L);sel=null;update();fit();}
+function loadMol(m){if(mode==='salt')setMode('2d');snap();mol=m;layoutMol(mol,L);sel=null;update();fit();}
+function trySalt(s,M){const S=SALT.parse(s);if(!S)return false;if(mode!=='salt')setMode('salt');setSalt(S.cat.k,S.an.k);M.className='msg ok';M.textContent='Als Salz erkannt: '+S.name+' (Ionenbindung).';return true;}
 function doName(){
   const s=$('nameIn').value.trim(),M=$('nameMsg');if(!s){M.className='msg err';M.textContent='Bitte einen Namen eingeben.';return;}
+  if(trySalt(s,M))return;
   try{const r=nameToMol(s);loadMol(r.mol);M.className='msg ok';M.textContent='Gezeichnet.'+(r.notes&&r.notes.length?' '+r.notes.join(' '):'')+' (Rückgängig möglich)';}
   catch(e){M.className='msg err';M.textContent=e.message||'Der Name konnte nicht gelesen werden.';}
 }
 function doFormula(){
   let s=$('fIn').value.trim(),M=$('fMsg');if(!s){M.className='msg err';M.textContent='Bitte eine Formel eingeben.';return;}
   s=s.replace(/[₀-₉]/g,c=>String(c.charCodeAt(0)-0x2080));
+  if(trySalt(s,M))return;
   const tries=/H|CO|N|O.*\d/.test(s)&&/[A-Z]H|COOH|CHO|CH\d|\bH/.test(s)?[parseCondensed,parseSmiles]:[parseSmiles,parseCondensed];
   let err=null;
   for(const fn of tries){try{const m=fn(s);loadMol(m);M.className='msg ok';M.textContent='Gezeichnet. (Rückgängig möglich)';return;}catch(e){if(!err)err=e;}}
@@ -2406,7 +2736,7 @@ function renderColl(){
 $('addColl').onclick=()=>{if(!mol.atoms.length)return;coll.push(ser(mol));renderColl();};
 /* ---------- Zwischenstand ---------- */
 $('saveBtn').onclick=()=>{
-  const data={app:'Molekülbaukasten',version:'1.0',mol:ser(mol),coll:coll,opts:opts};
+  const data={app:'Molekülbaukasten',version:'1.2',mol:ser(mol),salt:{c:sv.cat,a:sv.an,view:sv.view,type:sv.type,n:sv.n,sty:sv.sty,on:mode==='salt'},coll:coll,opts:opts};
   const b=new Blob([JSON.stringify(data)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='molekuelbaukasten-zwischenstand.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
   $('fileMsg').className='msg ok';$('fileMsg').textContent='Datei wurde heruntergeladen.';
 };
@@ -2417,7 +2747,8 @@ $('loadFile').onchange=e=>{
     const ok=o=>o&&Array.isArray(o.a)&&Array.isArray(o.b);
     snap();mol=des(d.mol);coll=(d.coll||[]).filter(ok);
     if(d.opts){opts=Object.assign(opts,d.opts);document.querySelector('input[name=sty][value='+(opts.style==='skeleton'?'skeleton':'valence')+']').checked=true;$('oH').checked=!!opts.showH;$('oLP').checked=!!opts.showLP;$('oNum').checked=!!opts.num;}
-    sel=null;update();renderColl();fit();$('fileMsg').className='msg ok';$('fileMsg').textContent='Zwischenstand geladen.';}
+    if(d.salt&&SALT.make(d.salt.c,d.salt.a)){Object.assign(sv,{view:d.salt.view==='lat'?'lat':'bind',type:d.salt.type||sv.type,n:[1,2,3].includes(d.salt.n)?d.salt.n:2,sty:d.salt.sty==='space'?'space':'ball'});sv.autoType=d.salt.c+'|'+d.salt.a;setSalt(d.salt.c,d.salt.a,true);if(d.salt.type)$('latType').value=sv.type;$('latN').value=sv.n;$('stySel').value=sv.sty;}
+    sel=null;if(d.salt&&d.salt.on)setMode('salt');else if(mode==='salt')setMode('2d');update();renderColl();fit();$('fileMsg').className='msg ok';$('fileMsg').textContent='Zwischenstand geladen.';}
     catch(_){$('fileMsg').className='msg err';$('fileMsg').textContent='Die Datei ist kein gültiger Zwischenstand dieses Werkzeugs.';}
     e.target.value='';};
   r.readAsText(f);
@@ -2442,8 +2773,9 @@ const TOP=[
 ['Darstellungsformen','<table><tr><th>Form</th><th>Beispiel (Ethanol)</th><th>Merkmal</th></tr><tr><td>Summenformel</td><td>C<sub>2</sub>H<sub>6</sub>O</td><td>nur Atomzahlen</td></tr><tr><td>Halbstrukturformel</td><td>CH<sub>3</sub>–CH<sub>2</sub>–OH</td><td>Gruppen zusammengefasst</td></tr><tr><td>Valenzstrichformel</td><td>alle Atome, Bindungen und freie Paare</td><td>vollständig</td></tr><tr><td>Skelettformel</td><td>Zickzacklinie mit OH</td><td>C und H an C weggelassen</td></tr><tr><td>3D-Modell</td><td>Kugel-Stab- oder Kalottenmodell</td><td>Raumstruktur, drehbar</td></tr></table>'],
 ['Funktionelle Gruppen','<table><tr><th>Stoffklasse</th><th>Gruppe</th><th>Endung / Vorsilbe</th></tr><tr><td>Alkene / Alkine</td><td>C=C / C≡C</td><td>-en / -in</td></tr><tr><td>Alkohole</td><td>–OH</td><td>-ol / hydroxy-</td></tr><tr><td>Aldehyde</td><td>–CHO</td><td>-al / formyl-</td></tr><tr><td>Ketone</td><td>C=O in der Kette</td><td>-on / oxo-</td></tr><tr><td>Carbonsäuren</td><td>–COOH</td><td>-säure</td></tr><tr><td>Ester</td><td>–COO–</td><td>-oat (Alkyl…oat)</td></tr><tr><td>Amine</td><td>–NH<sub>2</sub></td><td>-amin / amino-</td></tr><tr><td>Amide</td><td>–CONH<sub>2</sub></td><td>-amid</td></tr><tr><td>Nitrile</td><td>–C≡N</td><td>-nitril / cyan-</td></tr><tr><td>Ether</td><td>C–O–C</td><td>Alkoxy- (z. B. methoxy-)</td></tr><tr><td>Halogenalkane</td><td>–F, –Cl, –Br, –I</td><td>fluor-, chlor-, brom-, iod-</td></tr></table>'],
 ['IUPAC-Regeln im Überblick','<ol><li><b>Hauptgruppe wählen:</b> Es gilt die Rangfolge Säure &gt; Ester &gt; Amid &gt; Nitril &gt; Aldehyd &gt; Keton &gt; Alkohol &gt; Amin. Sie bestimmt die Endung.</li><li><b>Hauptkette:</b> Sie enthält die Hauptgruppe und möglichst viele Mehrfachbindungen, dann ist sie so lang wie möglich.</li><li><b>Stammname:</b> meth, eth, prop, but, pent, hex, hept, oct, non, dec …</li><li><b>Nummerieren:</b> so, dass die Hauptgruppe, dann Mehrfachbindungen, dann Substituenten die kleinsten Ziffern erhalten.</li><li><b>Substituenten</b> stehen alphabetisch vor dem Stamm; gleiche werden mit di-, tri-, tetra- zusammengefasst.</li></ol><p>Beispiel: CH<sub>3</sub>–CH(CH<sub>3</sub>)–CH<sub>2</sub>–COOH heißt <b>3-Methylbutansäure</b>.</p>'],
+['Salze und Ionengitter','<p>In <b>Salzen</b> halten Kationen (positiv) und Anionen (negativ) durch die elektrostatische Anziehung der <b>Ionenbindung</b> zusammen. Metallatome geben Elektronen ab, Nichtmetallatome nehmen sie auf, bis Edelgaskonfiguration erreicht ist.</p><p><b>Verhältnisformel:</b> Die Ladungen müssen sich ausgleichen. Beispiel Al<sup>3+</sup> und O<sup>2–</sup>: 2 · (+3) + 3 · (–2) = 0, also Al<sub>2</sub>O<sub>3</sub>. Molekül-Ionen wie SO<sub>4</sub><sup>2–</sup> stehen bei Mehrfachzahl in Klammern: (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>.</p><p><b>Ionengitter:</b> Salze bilden keine Moleküle, sondern ein regelmäßiges Gitter, in dem jedes Ion von entgegengesetzt geladenen Ionen umgeben ist. Die <b>Koordinationszahl</b> gibt an, wie viele das sind. Sie hängt vom Radienverhältnis und vom Ionenverhältnis ab (NaCl-Typ 6:6, CsCl-Typ 8:8, Fluorit-Typ 8:4).</p><p>Die <b>Formeleinheit</b> (z. B. NaCl) ist das kleinste Verhältnis der Ionen im Gitter, nicht ein Molekül. Die molare Masse bezieht sich auf diese Formeleinheit.</p>'],
 ['Eingabeformen','<p><b>Name:</b> deutsche IUPAC-Namen wie <code>2-Methylbutan-1-ol</code>, auch die ältere Schreibweise <code>2-Propanol</code> sowie einige Trivialnamen (z. B. Essigsäure, Aceton).</p><p><b>Halbstrukturformel:</b> <code>CH3-CH2-OH</code>, <code>CH3CH(CH3)COOH</code>, <code>CH3-COO-CH2-CH3</code>. Klammern bedeuten eine Verzweigung oder eine Wiederholung, z. B. <code>CH3(CH2)3CH3</code>.</p>'],
-['Grenzen des Werkzeugs','<ul><li>Benannt werden Verbindungen aus C, H, O, N und Halogenen.</li><li>Stereochemie (E/Z, R/S, Spiegelbilder) wird nicht dargestellt und nicht benannt.</li><li>Anellierte Ringsysteme und Heterocyclen werden nicht benannt.</li><li>Mehrere Estergruppen oder Ester zusammen mit einer Säure werden abgelehnt.</li><li>Bei gleichwertigen Möglichkeiten wird eine regelkonforme Variante gewählt; Trivialnamen werden nur als Hinweis gezeigt.</li></ul><p>Bei Zweifeln den Namen mit einem Nachschlagewerk oder einer Datenbank prüfen.</p>']
+['Grenzen des Werkzeugs','<ul><li>Benannt werden organische Verbindungen aus C, H, O, N und Halogenen. Salze stellt der Salzmodus aus einer festen Auswahl häufiger Ionen dar.</li><li>Im Salzmodus sind Gitter vereinfachte Modelle: Es werden Gittertypen mit idealen Positionen gezeigt, keine Verzerrungen und keine Messwerte der realen Kristalle.</li><li>Stereochemie (E/Z, R/S, Spiegelbilder) wird nicht dargestellt und nicht benannt.</li><li>Anellierte Ringsysteme und Heterocyclen werden nicht benannt.</li><li>Mehrere Estergruppen oder Ester zusammen mit einer Säure werden abgelehnt.</li><li>Bei gleichwertigen Möglichkeiten wird eine regelkonforme Variante gewählt; Trivialnamen werden nur als Hinweis gezeigt.</li></ul><p>Bei Zweifeln den Namen mit einem Nachschlagewerk oder einer Datenbank prüfen.</p>']
 ];
 let gi=0;
 TOP.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='btn sm';b.style.textAlign='left';b.textContent=(i+1)+'. '+t[0];b.onclick=()=>{gi=i;gShow();openM('mGrund');};$('gList').appendChild(b);});
@@ -2451,6 +2783,93 @@ function gShow(){$('gTitle').textContent=TOP[gi][0];$('gBody').innerHTML=TOP[gi]
 function gGo(d){gi=Math.max(0,Math.min(TOP.length-1,gi+d));gShow();}
 $('gPrev').onclick=()=>gGo(-1);$('gNext').onclick=()=>gGo(1);
 $('gBtn').onclick=()=>{const h=$('gList').hidden;$('gList').hidden=!h;$('gBtn').setAttribute('aria-expanded',h);$('gBtn').textContent=(h?'▾':'▸')+' Grundlagen';};
+/* ---------- Salze ---------- */
+function setSalt(c,a,quiet){
+  const S=SALT.make(c,a);if(!S)return false;
+  sv.cat=c;sv.an=a;curSalt=S;
+  const ty=SALT.types(S);if(!ty.some(t=>t.k===sv.type)||sv.autoType!==c+'|'+a){sv.type=SALT.defType(S);sv.autoType=c+'|'+a;}
+  $('selCat').value=c;$('selAn').value=a;
+  const lt=$('latType');lt.innerHTML='';ty.forEach(t=>{const o=document.createElement('option');o.value=t.k;o.textContent=t.n;lt.appendChild(o);});lt.value=sv.type;lt.style.display=ty.length>1?'':'none';
+  if(!quiet){auto=false;$('autoBtn').textContent='▶ Rotieren';update();}
+  return true;
+}
+function saltUI(){
+  const lat=sv.view==='lat';$('latOpts').hidden=!lat;$('latOpts').style.display=lat?'contents':'none';$('svSel').value=sv.view;$('stySel').value=sv.sty;$('t3d').style.display=lat?'contents':'none';
+  $('hintS').textContent=lat?'Ziehen dreht das Gitter, „Rotieren“ lässt es kreisen, +/− und Mausrad zoomen. Die gestrichelten Linien umranden die Elementarzellen.':'Oben: Elektronenübergang vom Metall zum Nichtmetall bzw. Molekül-Ionen. Unten: die Ionen im Verhältnis der Formel. Zwischen entgegengesetzt geladenen Ionen wirkt die Ionenbindung.';
+}
+function drawSalt(){
+  const S=curSalt;
+  if(!S){svg.setAttribute('viewBox','0 0 600 300');svg.innerHTML='';return;}
+  const r=svg.getBoundingClientRect(),W=r.width||600,H=r.height||400;
+  if(sv.view==='bind'){const b=SALT.bindSvg(S,'dark');svg.setAttribute('viewBox','0 -64 '+b.w.toFixed(0)+' '+(b.h+64).toFixed(0));svg.innerHTML=b.inner;}
+  else{svg.setAttribute('viewBox','0 0 '+W.toFixed(0)+' '+H.toFixed(0));
+    svg.innerHTML=SALT.latSvg(SALT.lattice(S,sv.type,sv.n),S,{W:W,H:H,rx:sv.rx,ry:sv.ry,zoom:sv.zoom,sty:sv.sty,uid:'lt'});}
+}
+function saltRows(S,L){
+  const c=S.cat,a=S.an,f=x=>x.replace(/\d/g,d=>SALT.subU(d));
+  const rr=(c.r/a.r).toFixed(2).replace('.',',');
+  let h='<table class="st">';
+  h+='<tr><td>Verhältnisformel</td><td>'+S.fhtml+'</td></tr>';
+  h+='<tr><td>Kation</td><td>'+(S.nc>1?S.nc+' × ':'')+esc(f(c.f)+SALT.supU(c.q,1))+' ('+esc(SALT.ionName(c))+')</td></tr>';
+  h+='<tr><td>Anion</td><td>'+(S.na>1?S.na+' × ':'')+esc(f(a.f)+SALT.supU(a.q,-1))+' ('+esc(SALT.ionName(a))+')</td></tr>';
+  h+='<tr><td>Ladungsbilanz</td><td>'+esc(S.bilanz)+'</td></tr>';
+  h+='<tr><td>Stoffklasse</td><td>Salz ('+esc(S.cls)+')</td></tr>';
+  h+='<tr><td>Molare Masse</td><td>'+S.mass.toFixed(2).replace('.',',')+' g/mol (je Formeleinheit)</td></tr>';
+  if(!c.poly&&!a.poly)h+='<tr><td>Ionenradien (Richtwerte)</td><td>r('+esc(c.f+SALT.supU(c.q,1))+') ≈ '+c.r+' pm, r('+esc(a.f+SALT.supU(a.q,-1))+') ≈ '+a.r+' pm, Quotient r<sub>+</sub>/r<sub>–</sub> ≈ '+rr+'</td></tr>';
+  if(L){const k=L.kz,fm=x=>Number.isInteger(x)?String(x):String(Math.round(x*10)/10).replace('.',',');
+    h+='<tr><td>Gittertyp</td><td>'+esc(L.name)+'</td></tr>';
+    h+='<tr><td>Koordinationszahlen</td><td>Kation '+fm(k.c)+', Anion '+fm(k.a)+'</td></tr>';
+    if(L.Z)h+='<tr><td>Formeleinheiten je Elementarzelle</td><td>'+L.Z+'</td></tr>';}
+  return h+'</table>';
+}
+function computeSalt(){
+  const S=curSalt,cn=$('cvName'),R=$('res');
+  if(!S){cn.innerHTML='';R.innerHTML='';return;}
+  cn.innerHTML=esc(S.name)+'<small>'+S.fhtml+'</small>';
+  const L=sv.view==='lat'?SALT.lattice(S,sv.type,sv.n):null;
+  let h='<div class="resname">'+esc(S.name)+'</div>';
+  if(S.trivial)h+='<div class="resalt">Trivialname: '+esc(S.trivial)+'</div>';
+  if(sv.view==='lat'){
+    const sc=x=>(x.poly?SALT.subU(x.f):x.f);
+    h+='<div style="margin-top:8px"><span class="lg"><i style="background:'+S.cat.col+'"></i>'+esc(sc(S.cat)+SALT.supU(S.cat.q,1))+'</span><span class="lg"><i style="background:'+S.an.col+'"></i>'+esc(sc(S.an)+SALT.supU(S.an.q,-1))+'</span></div>';
+  }
+  h+=saltRows(S,L);
+  if(L&&SALT.latNote(S))h+='<div class="msg err" style="font-size:13px;margin-top:6px">'+esc(SALT.latNote(S))+'</div>';
+  if(L)h+='<div class="resalt" style="margin-top:6px">Ausschnitt: '+L.cnt.c+' Kationen und '+L.cnt.a+' Anionen (Ionen am Rand gehören zu mehreren Elementarzellen).</div>';
+  R.innerHTML=h;
+}
+function pointerS(e,kind){
+  if(sv.view!=='lat')return;
+  if(kind==='down'){sd={px:e.clientX,py:e.clientY};svg.style.cursor='grabbing';return;}
+  if(kind==='move'){if(!sd)return;sv.ry+=(e.clientX-sd.px)*0.01;sv.rx+=(e.clientY-sd.py)*0.01;sd.px=e.clientX;sd.py=e.clientY;draw();return;}
+  sd=null;svg.style.cursor='grab';
+}
+(function(){
+  document.querySelectorAll('input[name=kind]').forEach(r=>r.onchange=()=>{if(r.value==='salt'){if(mode!=='salt')setMode('salt');}else if(mode==='salt')setMode(lastCmp);});
+  SALT.CATS.forEach(c=>{const o=document.createElement('option');o.value=c.k;o.textContent=SALT.catLabel(c);$('selCat').appendChild(o);});
+  SALT.ANS.forEach(a=>{const o=document.createElement('option');o.value=a.k;o.textContent=SALT.anLabel(a);$('selAn').appendChild(o);});
+  $('selCat').onchange=()=>setSalt($('selCat').value,sv.an);
+  $('selAn').onchange=()=>setSalt(sv.cat,$('selAn').value);
+  $('svSel').onchange=()=>{sv.view=$('svSel').value;auto=false;$('autoBtn').textContent='▶ Rotieren';saltUI();setVB();update();};
+  $('stySel').onchange=()=>{sv.sty=$('stySel').value;update();};
+  $('latType').onchange=e=>{sv.type=e.target.value;update();};
+  $('latN').onchange=e=>{sv.n=+e.target.value;update();};
+  $('saltPdf').onclick=()=>{
+    if(!curSalt)return;const H=$('pdfSel');H.innerHTML='';
+    [['sb','Ionenbindung'],['sg','Ionengitter']].forEach(x=>{const l=document.createElement('label');l.className='opt';l.innerHTML='<input type="checkbox" data-i="'+x[0]+'" checked> '+x[1]+' – '+esc(curSalt.name);H.appendChild(l);});
+    openM('mPdf');
+  };
+})();
+function saltPrint(sel,nm,ku,ds){
+  const S=curSalt,L=SALT.lattice(S,sv.type,sv.n);
+  let h='<h1>Molekülbaukasten und Nomenklaturhilfe – Auswertung</h1><div class="pmeta">'+(nm?'Name: '+esc(nm)+' · ':'')+(ku?'Kurs: '+esc(ku)+' · ':'')+'Datum: '+ds+'</div>';
+  h+='<div class="pn">'+esc(S.name)+(S.trivial?' – '+esc(S.trivial):'')+'</div>'+saltRows(S,sel.includes('sg')?L:null);
+  if(sel.includes('sb')){const b=SALT.bindSvg(S,'light');h+='<div style="break-inside:avoid;margin-top:12px"><b>Ionenbindung</b><svg xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" viewBox="0 0 '+b.w.toFixed(0)+' '+b.h.toFixed(0)+'" style="width:100%;max-height:330px;display:block">'+b.inner+'</svg></div>';}
+  if(sel.includes('sg')){h+='<div style="break-inside:avoid;margin-top:12px"><b>Ionengitter – '+esc(L.name)+'</b><svg xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" viewBox="0 0 600 440" style="width:100%;max-height:420px;display:block">'+SALT.latSvg(L,S,{W:600,H:440,rx:sv.rx,ry:sv.ry,zoom:1,sty:sv.sty,uid:'pt'})+'</svg>';
+    h+='<div style="font-size:9.5pt;margin-top:4px"><span class="lg"><i style="background:'+S.cat.col+'"></i>Kation</span><span class="lg"><i style="background:'+S.an.col+'"></i>Anion</span></div></div>';}
+  h+='<div class="pfoot">Molekülbaukasten und Nomenklaturhilfe V1.2 · Bastian Baumgart · chemie.mail-baumgart.de · Lizenz CC BY-NC-SA 4.0</div>';
+  $('print').innerHTML=h;closeM('mPdf');setTimeout(()=>{try{window.print();}catch(e){}},60);
+}
 /* ---------- PDF ---------- */
 $('pdfBtn').onclick=()=>{
   const H=$('pdfSel');H.innerHTML='';
@@ -2461,6 +2880,7 @@ $('pdfBtn').onclick=()=>{
   openM('mPdf');
 };
 $('pdfGo').onclick=()=>{
+  if(mode==='salt'){const sel=[...document.querySelectorAll('#pdfSel input:checked')].map(c=>c.dataset.i);if(!sel.length)return;const d=new Date();saltPrint(sel,$('pName').value.trim(),$('pKurs').value.trim(),String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear());return;}
   const items=[];document.querySelectorAll('#pdfSel input:checked').forEach(c=>{const i=c.dataset.i;items.push(i==='cur'?mol:des(coll[+i]));});
   if(!items.length)return;
   const nm=$('pName').value.trim(),ku=$('pKurs').value.trim();const d=new Date();
@@ -2473,7 +2893,7 @@ $('pdfGo').onclick=()=>{
      +(inf.classes.length?'<tr><td>Stoffklasse</td><td>'+inf.classes.map(esc).join(', ')+'</td></tr>':'')
      +'<tr><td>Summenformel</td><td>'+inf.formula+'</td></tr><tr><td>Molare Masse</td><td>'+inf.mass.toFixed(2).replace('.',',')+' g/mol</td></tr>'
      +(inf.cond?'<tr><td>Halbstruktur</td><td>'+(C2D.svg(m,inf.numbering,{color:'#000',size:13})||'')+'</td></tr>':'')+'</table></div></div>';});
-  h+='<div class="pfoot">Molekülbaukasten und Nomenklaturhilfe V1.1 · Bastian Baumgart · chemie.mail-baumgart.de · Lizenz CC BY-NC-SA 4.0</div>';
+  h+='<div class="pfoot">Molekülbaukasten und Nomenklaturhilfe V1.2 · Bastian Baumgart · chemie.mail-baumgart.de · Lizenz CC BY-NC-SA 4.0</div>';
   $('print').innerHTML=h;closeM('mPdf');setTimeout(()=>{try{window.print();}catch(e){}},60);
 };
 /* ---------- Übergabe an die Synthesewege ---------- */
@@ -2503,7 +2923,7 @@ if(synRet){
 }
 /* ---------- Start ---------- */
 
-window.__mk={get scr(){const J=project3D(M3,o3());return J.X.slice(0,M3.n).map((x,i)=>[x,J.Y[i]]);},get mol(){return mol;},get info(){return info;},attach,doName,doFormula};
+window.__mk={get scr(){const J=project3D(M3,o3());return J.X.slice(0,M3.n).map((x,i)=>[x,J.Y[i]]);},get mol(){return mol;},get info(){return info;},attach,doName,doFormula,SALT,sv,setSalt,setMode,get cur(){return curSalt;}};
 update();fit();renderColl();showBuild();
 })();
 
