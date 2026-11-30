@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Oxidationszahlen bestimmen</title>
+<title>Oxidationszahlen bestimmen (Übung)</title>
 <style>
 :root{
   --bg:#14171a; --panel:#1b1f23; --panel-alt:#20252a; --raise:#262c32;
@@ -529,6 +529,7 @@ header>.tag{flex:1 1 160px;min-width:0}
 .bk-sheet table.bk-meta{border-collapse:collapse;width:100%;margin:2pt 0 10pt}
 .bk-sheet table.bk-meta td{border:0!important;padding:3pt 10pt 3pt 0!important;font-size:11pt;background:none!important}
 .bk-sheet .bk-line{border-bottom:1px solid #000;min-width:120pt;display:inline-block}
+.bk-sheet .bk-run + .bk-run{break-before:page;page-break-before:always}
 .bk-sheet .bk-sec{margin:0 0 10pt;break-inside:avoid;page-break-inside:avoid}
 .bk-sheet .bk-sec.bk-long{break-inside:auto;page-break-inside:auto}
 .bk-sheet h2.bk-h2{font-size:12.5pt;margin:12pt 0 4pt;padding-bottom:2pt;border-bottom:1px solid #999;font-weight:700;color:#000;break-after:avoid;page-break-after:avoid}
@@ -577,7 +578,7 @@ header>.tag{flex:1 1 160px;min-width:0}
 
 <header>
   <a href="../index.html" class="back-btn" title="Zur Übersicht aller Simulationen"><span class="ar" aria-hidden="true">←</span>Zur Übersicht</a>
-  <h1>Oxidationszahlen bestimmen</h1>
+  <h1>Oxidationszahlen bestimmen (Übung)</h1>
   <span class="tag">Anorganische und organische Verbindungen – Regeln, Strukturformeln &amp; Redoxreaktionen</span>
   <a href="#" class="guide-link" id="btnGuide">Anleitung</a>
   <span class="status idle" id="statusBadge"><span class="dot"></span><span id="statusText">Auswahl offen</span></span>
@@ -2076,6 +2077,7 @@ function ensure(){
     <div class="bk-dhead"><h2 id="bkDlgT">Auswertung als PDF</h2><button type="button" class="bk-x" aria-label="Schließen">×</button></div>
     <div class="bk-dh" id="bkSelH"></div>
     <div id="bkSel"></div>
+    <div class="bk-runs" id="bkOpts"></div>
     <div class="bk-dh">Angaben (optional)</div>
     <div class="bk-row"><input id="bkName" placeholder="Name" autocomplete="off" maxlength="60" aria-label="Name"><input id="bkKurs" placeholder="Kurs" autocomplete="off" maxlength="40" aria-label="Kurs"></div>
     <p class="bk-hint" id="bkHint"></p>
@@ -2095,6 +2097,8 @@ BK.open=over=>{
   const sel=dlg.querySelector('#bkSel'),btn=dlg.querySelector('#bkGo');
   dlg.querySelector('#bkSelH').textContent=C.sim?'Welche Läufe sollen ins PDF?':'Statistik';
   sel.className=C.sim?'bk-runs':'bk-stat';
+  const oe=dlg.querySelector('#bkOpts');
+  oe.innerHTML=C.sim&&C.opts?C.opts.map(o=>`<label><input type="checkbox" data-opt="${o.id}"${o.checked===false?'':' checked'}><span>${o.label}</span></label>`).join(''):'';
   dlg.querySelector('#bkHint').innerHTML=C.hint||'';
   if(C.sim){
     cur=runList();
@@ -2118,8 +2122,9 @@ async function go(){
     if(c.sim){
       const ids=[...dlg.querySelectorAll('#bkSel input:checked')].map(i=>i.value);
       const runs=cur.filter(r=>ids.includes(String(r.id)));
-      if(c.pre)body+=await c.pre(runs);
-      for(const r of runs){const h=await (typeof r.html==='function'?r.html():r.html);body+=`<h2 class="bk-h2">${r.label}</h2>${h||''}`}
+      const opts={};dlg.querySelectorAll('#bkOpts input').forEach(i=>{opts[i.dataset.opt]=i.checked});
+      if(c.pre)body+=await c.pre(runs,opts);
+      for(const r of runs){const h=await (typeof r.html==='function'?r.html():r.html);body+=`<div class="bk-run"><h2 class="bk-h2">${r.label}</h2>${h||''}</div>`}
       if(c.extra)body+=await c.extra(runs);
     }else{
       const s=c.stats();

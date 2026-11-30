@@ -198,6 +198,7 @@ table.gt .rm{background:none;border:0;color:var(--text-faint);cursor:pointer;fon
         <optgroup label="Einführungsphase"><option value="treibhauseffekt">Treibhauseffekt</option></optgroup>
         <optgroup label="Q1"><option value="kalorimetrie">Kalorimetrie</option><option value="reaktionsgeschwindigkeit">Reaktionsgeschwindigkeit</option><option value="gleichgewicht">Chemisches Gleichgewicht</option></optgroup>
         <optgroup label="Q2"><option value="titration">Titration</option></optgroup>
+        <optgroup label="Q4"><option value="aminosaeuren">Aminosäuren (pH-Wert und Ladung)</option></optgroup>
       </select></label>
     <div class="row"><button class="btn sm" id="jumpGo" type="button" disabled>Simulation öffnen ▸</button></div>
     <div id="jumpInfo" class="msg">Öffnet die Simulation in einem neuen Tab. Dort Messwerte aufnehmen und „Messwerte übernehmen ▸“ tippen – die Werte erscheinen hier (je nach „Beim Laden“ unter „Daten“ ersetzt oder ergänzt).</div>
@@ -326,7 +327,7 @@ table.gt .rm{background:none;border:0;color:var(--text-faint);cursor:pointer;fon
 </div>
 <footer>
   <p class="footer-note">Werkzeug zum Zeichnen und Auswerten von Graphen. Ausgleichsrechnungen und Steigungen beruhen auf den eingegebenen Werten (Näherungen); die Ergebnisse ersetzen keine Fehlerbetrachtung.</p>
-  <p class="footer-credit">Bastian Baumgart · Graphen zeichnen und auswerten V1.0 · <a href="#" id="vLink">Versionshinweise</a> · <a href="../impressum.html#impressum">Impressum</a> · <a href="../impressum.html#datenschutz">Datenschutz</a></p>
+  <p class="footer-credit">Bastian Baumgart · Graphen zeichnen und auswerten V1.1 · <a href="#" id="vLink">Versionshinweise</a> · <a href="../impressum.html#impressum">Impressum</a> · <a href="../impressum.html#datenschutz">Datenschutz</a></p>
 </footer>
 
 <div class="modal" id="mHelp" hidden><div class="mbox"><button class="x" data-close aria-label="Schließen">×</button>
@@ -350,6 +351,9 @@ table.gt .rm{background:none;border:0;color:var(--text-faint);cursor:pointer;fon
 
 <div class="modal" id="mVer" hidden><div class="mbox"><button class="x" data-close aria-label="Schließen">×</button>
 <h2>Versionshinweise</h2>
+<h3>V1.1 · 30.11.2026</h3>
+<ul><li>Auswahlmenü „Messwerte aus einer Simulation“: neue Gruppe Q4 mit „Aminosäuren (pH-Wert und Ladung)“. Die Seite öffnet sich direkt bei der Titration; nach „Messwerte übernehmen ▸“ erscheinen die pH-Kurven hier.</li>
+<li>Werte, die die Aminosäuren-Seite über ihren Knopf schickt, werden mit Namen der Quelle angezeigt.</li></ul>
 <h3>V1.0 · 26.11.2026</h3>
 <ul><li>Erste Fassung von „Graphen zeichnen und auswerten“.</li>
 <li>Messreihen zeichnen, mit zwei y-Achsen, Linien und Linearisierung (ln, lg, 1/…).</li>
@@ -1603,7 +1607,7 @@ $('bCsv').onclick=()=>{
   download('Graphen_Daten.csv','﻿'+t,'text/csv;charset=utf-8');
 };
 $('bSave').onclick=()=>{
-  const st={app:'Graphen',version:'1.0',xName:S.xName,xUnit:S.xUnit,tx:S.tx,ty:S.ty,celsius:S.celsius,grid:S.grid,cross:S.cross,auto:S.auto,rng:S.rng,lbl:S.lbl,
+  const st={app:'Graphen',version:'1.1',xName:S.xName,xUnit:S.xUnit,tx:S.tx,ty:S.ty,celsius:S.celsius,grid:S.grid,cross:S.cross,auto:S.auto,rng:S.rng,lbl:S.lbl,
     series:S.series.map(s=>({name:s.name,unit:s.unit,axis:s.axis,line:s.line,marks:s.marks,visible:s.visible,ci:s.ci,pts:s.pts.map(p=>[isFinite(p.x)?p.x:null,isFinite(p.y)?p.y:null])})),
     objs:S.objs.map(o=>({type:o.type,si:S.series.findIndex(s=>s.id===o.sid),ci:o.ci,x1:o.x1,x2:o.x2,x0:o.x0,kind:o.kind||null,through0:!!o.through0,expr:o.expr||null})),
     active:S.series.findIndex(s=>s.id===S.active)};
@@ -1679,13 +1683,13 @@ $('pdfGo').onclick=()=>{
     const V=s.pts.filter(p=>isFinite(p.x)&&isFinite(p.y));
     h+='<div class="ptb'+(V.length>40?' long':'')+'"><h2>Wertetabelle: '+esc(s.name)+'</h2><table class="pt"><tr><th>'+esc(xLabelRaw())+'</th><th>'+esc(s.name+(s.unit?' in '+s.unit:''))+'</th></tr>'+V.map(p=>'<tr><td>'+fmtPlain(+p.x.toPrecision(8))+'</td><td>'+fmtPlain(+p.y.toPrecision(8))+'</td></tr>').join('')+'</table></div>';
   });
-  h+='<div class="pfoot">Graphen zeichnen und auswerten V1.0 · Bastian Baumgart · chemie.mail-baumgart.de · Lizenz CC BY-NC-SA 4.0</div>';
+  h+='<div class="pfoot">Graphen zeichnen und auswerten V1.1 · Bastian Baumgart · chemie.mail-baumgart.de · Lizenz CC BY-NC-SA 4.0</div>';
   $('print').innerHTML=h;closeM('mPdf');setTimeout(()=>{try{window.print();}catch(e){}},80);
 };
 
 /* ====================== Übernahme aus anderen Seiten (postMessage) ====================== */
 const Q=new URLSearchParams(location.search);
-const SRC_NAMES={kalorimetrie:'Kalorimetrie',reaktionsgeschwindigkeit:'Reaktionsgeschwindigkeit',titration:'Titration',gleichgewicht:'Chemisches Gleichgewicht',treibhauseffekt:'Treibhauseffekt'};
+const SRC_NAMES={kalorimetrie:'Kalorimetrie',reaktionsgeschwindigkeit:'Reaktionsgeschwindigkeit',titration:'Titration',gleichgewicht:'Chemisches Gleichgewicht',treibhauseffekt:'Treibhauseffekt',aminosaeuren:'Aminosäuren (pH-Wert und Ladung)'};
 let srcWin=null;
 try{srcWin=window.opener&&!window.opener.closed&&Q.get('from')?window.opener:null;}catch(e){srcWin=null;}
 const TGT=location.protocol==='file:'?'*':location.origin;
@@ -1704,13 +1708,13 @@ function cleanDs(d){
 }
 let askTimer=0,gotData=false;
 /* Simulation aus dem Werkzeug öffnen (Auswahlmenü) – Rückgabe per postMessage */
-const SIM_URL={treibhauseffekt:'../EP/EP-Treibhauseffekt.html',kalorimetrie:'../Q1/1-Kalorimetrie.html',reaktionsgeschwindigkeit:'../Q1/1-Reaktionsgeschwindigkeit.html',gleichgewicht:'../Q1/1-Chemisches_Gleichgewicht.html',titration:'../Q2/2-Titration.html'};
+const SIM_URL={treibhauseffekt:'../EP/EP-Treibhauseffekt.html',kalorimetrie:'../Q1/1-Kalorimetrie.html',reaktionsgeschwindigkeit:'../Q1/1-Reaktionsgeschwindigkeit.html',gleichgewicht:'../Q1/1-Chemisches_Gleichgewicht.html',titration:'../Q2/2-Titration.html',aminosaeuren:'../Q4/4-Aminosaeuren_Proteine.html#ph'};
 const jumpWins=new Map();
 function jumpMsg(cls,t){$('jumpInfo').className='msg'+(cls?' '+cls:'');$('jumpInfo').textContent=t;}
 $('jumpSel').onchange=()=>{$('jumpGo').disabled=!$('jumpSel').value;};
 $('jumpGo').onclick=()=>{
   const k=$('jumpSel').value;if(!SIM_URL[k]){jumpMsg('err','Wähle zuerst eine Simulation.');return;}
-  let w=null;try{w=window.open(SIM_URL[k]+'?ret=graph','_blank');}catch(e){w=null;}
+  let w=null;const u=SIM_URL[k].split('#');try{w=window.open(u[0]+'?ret=graph'+(u[1]?'#'+u[1]:''),'_blank');}catch(e){w=null;}
   if(!w){jumpMsg('err','Bitte Pop-ups für diese Seite erlauben.');return;}
   jumpWins.set(w,k);
   jumpMsg('','„'+SRC_NAMES[k]+'“ wurde in einem neuen Tab geöffnet. Nimm dort Messwerte auf und tippe auf „Messwerte übernehmen ▸“. Deine Daten hier bleiben erhalten.');
