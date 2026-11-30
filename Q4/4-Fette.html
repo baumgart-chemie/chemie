@@ -162,6 +162,14 @@ footer .footer-credit{margin-top:8px;color:var(--text-dim)}
 footer button.lk{background:none;border:0;border-bottom:1px solid var(--line);color:var(--text-dim);font-size:11.5px;padding:0;cursor:pointer}
 @media (max-width:600px){footer{padding:16px 16px 30px}header{padding:12px 16px}}
 
+#acidTip{position:fixed;z-index:900;pointer-events:none;background:var(--panel);border:1px solid var(--teal);border-radius:8px;padding:8px 10px;box-shadow:0 8px 24px rgba(0,0,0,.5);max-width:calc(100vw - 16px)}
+#acidTip .tth{font-size:13px;color:var(--text-dim);margin-bottom:4px}#acidTip .tth b{color:var(--text)}
+#acidTip svg{display:block;max-width:100%;height:auto}
+#acidTip.pin{pointer-events:auto;padding:10px 12px}
+#acidTip .ttb{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:13px}
+.acid.peek{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal) inset}
+@media print{#acidTip{display:none!important}}
+
 </style>
 <style id="bk-style">
 /* ===== Baustein QR-Code + Auswertung als PDF (einheitlich nach Leitfaden) ===== */
@@ -388,6 +396,8 @@ header>.tag{flex:1 1 160px;min-width:0}
       <h2>Glycerin + drei Fettsäuren</h2>
       <div class="slots" id="bauSlots"></div>
       <div class="pal" id="bauPal"></div>
+      <h3 id="bauAcidH" style="margin:14px 0 6px"></h3>
+      <div class="svgbox" id="bauAcidSvg"></div>
       <div class="row" style="margin-top:14px">
         <button class="btn pri" id="bauEster" type="button">Verestern ▸</button>
         <button class="btn" id="bauBack" type="button" disabled>Edukte zeigen</button>
@@ -770,9 +780,9 @@ function openGL(i){
 $('btnAnl').addEventListener('click',()=>openModal(`<h2>Anleitung</h2>
 <p>Die Seite besteht aus zwei Teilen mit je einer Simulation und einer Übung. Wähle auf der Startseite eine Kachel; „◂ Zur Auswahl“ führt zurück. Die <b>Grundlagen</b> oben links erklären die Fachinhalte (blättern mit den Pfeiltasten).</p>
 <h3>Teil 1 · Fettbaukasten (Simulation)</h3>
-<p>Tippe eine Position (1–3) des Glycerins an und wähle dann eine Fettsäure. Mit „Verestern ▸“ wird gezeigt, wie aus Glycerin und den drei Fettsäuren unter Abspaltung von drei Wassermolekülen das Fett entsteht. Danach kannst du die Fettsäuren weiter austauschen. Rechts stehen Name, Kennzahlen und die Schmelztemperatur, darunter zeigt das Teilchenmodell, ob das Fett bei der eingestellten Temperatur fest oder flüssig ist. Unter „Bedingungen variieren“ lassen sich die Temperatur, weitere Fettsäuren und Erklärungen freischalten. Gebaute Fette kannst du in die Vergleichstabelle übernehmen und als PDF ausgeben.</p>
+<p>Tippe eine Position (1–3) des Glycerins an und wähle dann eine Fettsäure; unter den Fettsäuren erscheint die Strukturformel der gewählten Fettsäure. Mit „Verestern ▸“ wird gezeigt, wie aus Glycerin und den drei Fettsäuren unter Abspaltung von drei Wassermolekülen das Fett entsteht. Danach kannst du die Fettsäuren weiter austauschen. Rechts stehen Name, Kennzahlen und die Schmelztemperatur, darunter zeigt das Teilchenmodell, ob das Fett bei der eingestellten Temperatur fest oder flüssig ist. Unter „Bedingungen variieren“ lassen sich die Temperatur, weitere Fettsäuren und Erklärungen freischalten. Gebaute Fette kannst du in die Vergleichstabelle übernehmen und als PDF ausgeben.</p>
 <h3>Teil 1 · Übung „Fette bauen“</h3>
-<p>Wähle Aufgabentypen und Schwierigkeit, dann „Neue Aufgabe“. Setze das verlangte Fett aus den Fettsäuren zusammen und tippe auf „Prüfen“. Positionen 1 und 3 sind gleichwertig. „Tipp“ hilft weiter (die Aufgabe zählt dann „mit Hilfen“), „Lösung zeigen“ setzt die Lösung ein.</p>
+<p>Wähle Aufgabentypen und Schwierigkeit, dann „Neue Aufgabe“. Setze das verlangte Fett aus den Fettsäuren zusammen und tippe auf „Prüfen“. Positionen 1 und 3 sind gleichwertig. Fährst du mit der Maus über eine Fettsäure, erscheint ihre Strukturformel; auf dem Tablet zeigt das erste Antippen die Strukturformel, mit „Übernehmen“ oder erneutem Antippen wird die Fettsäure eingesetzt. „Tipp“ hilft weiter (die Aufgabe zählt dann „mit Hilfen“), „Lösung zeigen“ setzt die Lösung ein.</p>
 <h3>Teil 2 · Verseifung (Simulation)</h3>
 <p>Wähle links ein Fett (auch das zuletzt im Baukasten gebaute) und starte den Versuch: Das Fett wird mit Lauge erhitzt, die Esterbindungen werden gespalten, es entstehen Glycerin und Seife. Diagramm, Teilchenebene und Messwerte zeigen den Verlauf. Nach dem Versuch kannst du die Seife aussalzen und eine Schaumprobe machen. Jeder abgeschlossene Lauf erscheint in der Tabelle „Läufe“ und kann ins PDF übernommen werden. Unter „Bedingungen variieren“ lassen sich Temperatur, Konzentration und Art der Lauge sowie der Lösungsvermittler Ethanol ändern.</p>
 <h3>Teil 2 · Übung „Verseifung“</h3>
@@ -787,7 +797,8 @@ $('btnVers').addEventListener('click',()=>openModal(`<h2>Versionshinweise</h2>
 <li>Übung „Fette bauen“: Aufgaben nach Namen, Eigenschaften oder Strukturformel in drei Schwierigkeitsstufen.</li>
 <li>Simulation „Verseifung“: Versuchsaufbau mit Rückflusskühler, Teilchenebene, Diagramm (Umsatz bzw. Stoffmengen), Aussalzen und Schaumprobe, Reaktionsgleichung in Strukturformeln, Läufe vergleichen, Messwerte als CSV, PDF mit Übersichtstabelle.</li>
 <li>Übung „Verseifung“: Produkte bestimmen, Stoffmengen und Massen schrittweise berechnen (mit Folgefehler-Prüfung), Fett aus den Produkten erschließen.</li>
-<li>Grundlagen mit 12 Themen, Zusammenfassung als PDF, Zwischenstand als Datei, QR-Code.</li>
+<li>Strukturformeln der Fettsäuren: im Fettbaukasten wird die Strukturformel der gerade gewählten bzw. angetippten Fettsäure angezeigt, in den Grundlagen (Thema „Fettsäuren“) stehen alle neun Fettsäuren als Strukturformel. In den Übungen zeigt ein Popup die Strukturformel einer Fettsäure (mit der Maus beim Überfahren, auf dem Tablet beim ersten Antippen mit „Übernehmen“).</li>
+<li>Grundlagen mit 12 Themen, Zusammenfassung als PDF, Zwischenstand als Datei, QR-Code; Baustein <code>bk-kit</code> und <code>bk-frac</code>.</li>
 </ul>`));
 
 /* ----- Übungen: gemeinsamer Verlauf und Bilanz ----- */
@@ -836,19 +847,51 @@ $('fileLoad').addEventListener('change',ev=>{const f=ev.target.files[0];if(!f)re
   ev.target.value='';};r.readAsText(f);});
 
 /* ===== Baustein-Auswahl (Glycerin + 3 Positionen) ===== */
+/* Popup mit Strukturformel: Maus = beim Überfahren; Berührung/Stift = 1. Tippen zeigt die Formel, „Übernehmen“ oder 2. Tippen setzt die Fettsäure ein */
+let acidTipEl=null,acidTipPin=null;
+function acidTipMake(){if(!acidTipEl){acidTipEl=document.createElement('div');acidTipEl.id='acidTip';acidTipEl.hidden=true;document.body.appendChild(acidTipEl);
+  addEventListener('scroll',()=>{if(acidTipPin)acidTipAnchor();},true);addEventListener('resize',()=>{if(acidTipPin)acidTipAnchor();});
+  document.addEventListener('pointerdown',e=>{if(acidTipPin&&!acidTipEl.contains(e.target)&&!e.target.closest('.acid'))acidTipHide();});
+  document.addEventListener('keydown',e=>{if(acidTipPin&&e.key==='Escape')acidTipHide();});}
+  return acidTipEl;}
+function acidTipHead(k){const a=AC[k];return '<div class="tth"><b>'+a.n+'</b> <span class="num">'+shortN(k)+'</span>'+(a.ndb?' · ω-'+a.omega:'')+'</div>';}
+function acidTipHide(){if(acidTipEl){acidTipEl.hidden=true;acidTipEl.classList.remove('pin');}
+  if(acidTipPin&&acidTipPin.el)acidTipPin.el.classList.remove('peek');acidTipPin=null;}
+function acidTipPos(e){const t=acidTipEl,w=t.offsetWidth,h=t.offsetHeight,vw=innerWidth,vh=innerHeight;
+  let x=e.clientX+16,y=e.clientY+18;if(x+w>vw-8)x=Math.max(8,e.clientX-w-16);if(y+h>vh-8)y=Math.max(8,e.clientY-h-14);
+  t.style.left=x+'px';t.style.top=y+'px';}
+function acidTipAnchor(){const t=acidTipEl,r=acidTipPin.el.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight,vw=innerWidth,vh=innerHeight;
+  let x=Math.min(Math.max(8,r.left+r.width/2-w/2),vw-w-8),y=r.bottom+8;if(y+h>vh-8&&r.top-h-8>=8)y=r.top-h-8;
+  t.style.left=x+'px';t.style.top=y+'px';}
+function acidTipBind(el,getK){
+  el.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||acidTipPin)return;const k=getK();if(!k)return acidTipHide();
+    const t=acidTipMake();t.classList.remove('pin');t.innerHTML=acidTipHead(k)+acidSVG(k);t.hidden=false;acidTipPos(e);});
+  el.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!acidTipPin&&acidTipEl&&!acidTipEl.hidden)acidTipPos(e);});
+  el.addEventListener('pointerleave',()=>{if(!acidTipPin)acidTipHide();});}
+function acidTipShowPin(el,k,take){acidTipHide();const t=acidTipMake();
+  t.innerHTML=acidTipHead(k)+acidSVG(k)+'<div class="ttb"><button type="button" class="btn pri" data-a="take">Übernehmen</button><button type="button" class="btn ghost" data-a="close">Schließen</button><span class="faint">oder eine andere Fettsäure antippen</span></div>';
+  t.classList.add('pin');t.hidden=false;acidTipPin={el,k};el.classList.add('peek');acidTipAnchor();
+  t.querySelector('[data-a="take"]').addEventListener('click',()=>{acidTipHide();take();});
+  t.querySelector('[data-a="close"]').addEventListener('click',acidTipHide);}
 function Builder(slotsEl,palEl,opt){this.s=slotsEl;this.p=palEl;this.o=opt;this.arr=opt.start?opt.start.slice():[null,null,null];this.sel=0;this.marks=null;this.lock=false;this.render();}
-Builder.prototype.render=function(){
+Builder.prototype.render=function(){acidTipHide();
   const me=this;
   let h='<div class="glyc">Glycerin</div>';
   for(let i=0;i<3;i++){const k=this.arr[i],a=k?AC[k]:null,m=this.marks?this.marks[i]:'';
     h+='<button type="button" class="slot'+(i===this.sel&&!this.lock?' sel':'')+(m?' '+m:'')+'" data-i="'+i+'"><span class="pn">Position '+(i+1)+'</span><span class="sw" style="background:'+(a?a.col:'var(--line)')+'"></span><span>'+(a?'<span class="snm">'+a.n+'</span><br><span class="ssh">'+shortN(k)+'</span>':'<span class="faint">antippen und Fettsäure wählen</span>')+'</span></button>';}
   this.s.innerHTML=h;
-  this.s.querySelectorAll('.slot').forEach(b=>b.addEventListener('click',()=>{if(me.lock)return;me.sel=+b.dataset.i;me.render();}));
+  if(this.o.tip){this.s.querySelectorAll('.slot').forEach((b,i)=>acidTipBind(b,()=>me.arr[i]));}
+  this.s.querySelectorAll('.slot').forEach(b=>b.addEventListener('click',()=>{if(me.lock)return;me.sel=+b.dataset.i;me.render();if(me.o.onSelect)me.o.onSelect(me.arr[me.sel]);}));
   const pool=this.o.pool();
   this.p.innerHTML=pool.map(k=>{const a=AC[k];return '<button type="button" class="acid" data-k="'+k+'"><span class="sw" style="background:'+a.col+'"></span><span><b>'+a.n+'</b><span class="am">'+shortN(k)+'</span></span></button>';}).join('');
-  this.p.querySelectorAll('.acid').forEach(b=>b.addEventListener('click',()=>{if(me.lock)return;me.arr[me.sel]=b.dataset.k;me.marks=null;
-    const nxt=[1,2,0].map(d=>(me.sel+d)%3).find(i=>!me.arr[i]);me.sel=nxt!=null?nxt:(me.sel+1)%3;me.render();if(me.o.onChange)me.o.onChange();}));
+  if(this.o.tip)this.p.querySelectorAll('.acid').forEach(b=>acidTipBind(b,()=>b.dataset.k));
+  this.p.querySelectorAll('.acid').forEach(b=>{let pt='';b.addEventListener('pointerdown',e=>{pt=e.pointerType;});
+    b.addEventListener('click',()=>{if(me.lock)return;const kk=b.dataset.k,touch=pt==='touch'||pt==='pen';pt='';
+      if(me.o.tip&&touch&&!(acidTipPin&&acidTipPin.el===b)){acidTipShowPin(b,kk,()=>me.pick(kk));return;}
+      me.pick(kk);});});
 };
+Builder.prototype.pick=function(kk){const me=this;if(me.lock)return;me.arr[me.sel]=kk;me.marks=null;
+  const nxt=[1,2,0].map(d=>(me.sel+d)%3).find(i=>!me.arr[i]);me.sel=nxt!=null?nxt:(me.sel+1)%3;me.render();if(me.o.onChange)me.o.onChange();if(me.o.onSelect)me.o.onSelect(kk);};
 Builder.prototype.set=function(arr){this.arr=arr.slice();this.marks=null;this.sel=0;this.render();};
 Builder.prototype.full=function(){return this.arr.every(k=>!!k);};
 
@@ -858,9 +901,10 @@ let bauB=null;
 function bauPool(){return ACIDS.filter(a=>!a.ext||BAU.ext).map(a=>a.k);}
 function bauPresets(){const sel=$('bauPreset');sel.innerHTML='<option value="">– Beispiel wählen –</option>'+PRESETS.map((p,i)=>(!p.ext||BAU.ext)?'<option value="'+i+'">'+p.t+'</option>':'').join('');}
 function bauInit(){
-  bauB=new Builder($('bauSlots'),$('bauPal'),{start:['S','S','S'],pool:bauPool,onChange:bauUpdate});
+  bauB=new Builder($('bauSlots'),$('bauPal'),{start:['S','S','S'],pool:bauPool,onChange:bauUpdate,onSelect:bauAcid});
+  bauAcid('S');
   bauPresets();
-  $('bauPreset').addEventListener('change',()=>{const v=$('bauPreset').value;if(v==='')return;bauB.set(PRESETS[+v].a);bauUpdate();$('bauPreset').value='';});
+  $('bauPreset').addEventListener('change',()=>{const v=$('bauPreset').value;if(v==='')return;bauB.set(PRESETS[+v].a);bauUpdate();bauAcid(bauB.arr[0]);$('bauPreset').value='';});
   $('bauEster').addEventListener('click',bauEsterify);
   $('bauBack').addEventListener('click',()=>{if(BAU.anim)return;BAU.state='edukt';bauUpdate();});
   $('bauVar').addEventListener('change',()=>{BAU.var=$('bauVar').checked;['bauT','bauExt','bauExp','bauStd'].forEach(id=>$(id).disabled=!BAU.var);$('bauTBox').classList.toggle('off',!BAU.var);if(!BAU.var)bauStd();});
@@ -873,6 +917,9 @@ function bauInit(){
   $('bauPdf').addEventListener('click',bauPdf);
   bauTable();
 }
+function bauAcid(k){if(!k)return;const a=AC[k];
+  $('bauAcidH').innerHTML='Strukturformel: <span style="color:var(--text)">'+a.n+'</span> <span class="faint num" style="font-size:13px">'+shortN(k)+(a.ndb?' · ω-'+a.omega:'')+' · M = '+fmt(acidM(k),2)+' g/mol</span>';
+  $('bauAcidSvg').innerHTML=acidSVG(k);}
 function bauStd(){BAU.T=25;$('bauT').value=25;$('bauTOut').textContent='25 °C';if(BAU.ext){BAU.ext=false;$('bauExt').checked=false;if(bauB.arr.some(k=>AC[k].ext))bauB.set(bauB.arr.map(k=>AC[k].ext?'S':k));bauB.render();bauPresets();}BAU.exp=false;$('bauExp').checked=false;bauUpdate();}
 function bauEsterify(){
   if(BAU.anim)return;if(BAU.state==='fat'){return;}
@@ -1044,7 +1091,7 @@ TASKDEF.bau={kind:'Fette bauen',short:T=>(T.type==='name'?'Name':T.type==='struc
     return (T.type==='prop'?(a===T.target?'mögliche Lösung: ':'eigene Lösung: '):'')+'<b>'+esc(fatName(a))+'</b> ('+code(a)+(fatTrivial(a)?', '+fatTrivial(a):'')+') – '+a.map((k,i)=>(i+1)+': '+AC[k].n).join(', ')+'<div style="margin-top:1.5mm">'+fatSVG(a,{theme:'light',scale:0.5})+'</div>';},
   valid:T=>T&&Array.isArray(T.target)&&T.target.length===3&&T.target.every(k=>AC[k])&&['name','struct','prop'].includes(T.type)&&(T.type!=='prop'||(Array.isArray(T.cons)&&T.cons.every(c=>CONS[c.k])))};
 function uebInit(){
-  UEB.builder=new Builder($('uebSlots'),$('uebPal'),{pool:()=>poolLvl(UEB.lvl),onChange:uebOwn});
+  UEB.builder=new Builder($('uebSlots'),$('uebPal'),{pool:()=>poolLvl(UEB.lvl),onChange:uebOwn,tip:true});
   segInit('uebLvl',v=>{UEB.lvl=+v;uebNew();});
   document.querySelectorAll('.uebType').forEach(c=>c.addEventListener('change',()=>{if(![...document.querySelectorAll('.uebType')].some(x=>x.checked))c.checked=true;uebNew();}));
   $('uebNew').addEventListener('click',uebNew);$('uebCheck').addEventListener('click',uebCheck);$('uebTip').addEventListener('click',uebTip);$('uebSol').addEventListener('click',uebSol);
@@ -1529,7 +1576,7 @@ function vsuFill(show){const e=VSU.cur;if(e.status!=='new')return;const d=calcDe
 /* Fett erschließen */
 function vsuFettUI(){const T=VSU.cur.task;
   $('vsuWork').innerHTML='<h2>Dein Fett</h2><div class="slots" id="vsuSlots"></div><div class="pal" id="vsuPal"></div><div class="svgbox" id="vsuOwn" style="margin-top:12px"></div>'+vsuButtons();
-  VSU.builder=new Builder($('vsuSlots'),$('vsuPal'),{pool:()=>poolLvl(VSU.lvl),onChange:()=>{$('vsuOwn').innerHTML=fatSVG(VSU.builder.arr,{labels:true});}});
+  VSU.builder=new Builder($('vsuSlots'),$('vsuPal'),{pool:()=>poolLvl(VSU.lvl),onChange:()=>{$('vsuOwn').innerHTML=fatSVG(VSU.builder.arr,{labels:true});},tip:true});
   $('vsuOwn').innerHTML=fatSVG(VSU.builder.arr,{labels:true});
   $('vsuCheck').onclick=vsuFettCheck;
   $('vsuTip').onclick=()=>vsuTip('Jedes Seifen-Anion stammt aus einem Fettsäure-Rest: aus '+saltName(T.fat[0],T.cat)+' wird der '+AC[T.fat[0]].n+'-Rest. Das Stoffmengenverhältnis gibt an, wie oft jeder Rest im Fett vorkommt.'+(T.cons.length?' '+T.cons.map(c=>CONS[c.k].tip).join(' '):''));
@@ -1559,7 +1606,9 @@ const GL=[
  {t:'Fettsäuren',h:()=>`<p><b>Fettsäuren</b> sind unverzweigte Monocarbonsäuren mit meist gerader Anzahl an C-Atomen (in Fetten überwiegend 16 oder 18). <b>Gesättigte</b> Fettsäuren enthalten nur C–C-Einfachbindungen, <b>ungesättigte</b> zusätzlich eine (einfach ungesättigt) oder mehrere (mehrfach ungesättigt) C=C-Doppelbindungen.</p>
 <p><b>Kurzschreibweise:</b> C18:2 (cis-9,12) bedeutet 18 C-Atome, 2 C=C-Doppelbindungen, die am 9. und 12. C-Atom beginnen; gezählt wird ab dem C-Atom der Carboxygruppe (C1). Die <b>ω-Zählung</b> gibt an, am wievielten C-Atom vom Kettenende (Methylgruppe) aus die letzte Doppelbindung liegt: Linolensäure ist eine ω-3-, Linolsäure eine ω-6-Fettsäure. Linol- und Linolensäure kann der Mensch nicht selbst herstellen (essenzielle Fettsäuren).</p>
 <div class="tblwrap"><table class="grid"><tr><th>Name</th><th>systematischer Name</th><th>Kurzschreibweise</th><th>Kürzel</th><th>M in g/mol</th><th>Smp. der Säure</th><th>ω</th><th>Vorkommen</th></tr>${ACIDS.map(a=>'<tr><td>'+a.n+'</td><td>'+a.sys+'</td><td class="num">'+shortN(a.k)+'</td><td>'+a.k+'</td><td class="n">'+fmt(acidM(a.k),2)+'</td><td class="n">'+fmt(a.am,0)+' °C</td><td>'+(a.ndb?'ω-'+a.omega:'–')+'</td><td>'+OCC[a.k]+'</td></tr>').join('')}</table></div>
-<h3>Ölsäure als Strukturformel</h3><div class="svgbox">${acidSVG('O')}</div><p class="hint">Schmelztemperaturen gerundet; Kürzel nach der in der Lebensmittelchemie üblichen Schreibweise.</p>`},
+<p class="hint">Schmelztemperaturen gerundet; Kürzel nach der in der Lebensmittelchemie üblichen Schreibweise.</p>
+<h3>Strukturformeln der Fettsäuren</h3><p class="hint">Gezählt wird ab dem C-Atom der Carboxygruppe (C1). Bei cis-Doppelbindungen stehen beide H-Atome auf derselben Seite, bei der trans-Doppelbindung der Elaidinsäure auf verschiedenen Seiten.</p>
+${ACIDS.map(a=>'<div style="margin:10px 0 14px"><div style="margin-bottom:4px"><b>'+a.n+'</b> <span class="faint">('+a.sys+')</span> · <span class="num" style="color:var(--amber)">'+shortN(a.k)+'</span>'+(a.ndb?' · ω-'+a.omega:'')+(a.ext?' <span class="badge">bei „Bedingungen variieren“</span>':'')+'</div><div class="svgbox">'+acidSVG(a.k)+'</div></div>').join('')}`},
  {t:'cis- und trans-Doppelbindungen',h:()=>`<p>An einer C=C-Doppelbindung ist keine freie Drehbarkeit möglich. Stehen die beiden H-Atome auf <b>derselben Seite</b> der Doppelbindung, spricht man von der <b>cis-Form</b> (Z), stehen sie auf <b>verschiedenen Seiten</b>, von der <b>trans-Form</b> (E).</p>
 <div class="two"><div><h3>Ölsäure (cis)</h3><div class="svgbox">${acidSVG('O')}</div></div><div><h3>Elaidinsäure (trans)</h3><div class="svgbox">${acidSVG('E')}</div></div></div>
 <p>In natürlichen Fetten sind die Doppelbindungen fast immer <b>cis</b>-konfiguriert. Eine cis-Doppelbindung erzeugt einen <b>Knick</b> von etwa 30° in der Kette: Die Moleküle können sich nicht mehr dicht aneinanderlegen, die Van-der-Waals-Kräfte werden schwächer, die Schmelztemperatur sinkt. Eine trans-Doppelbindung ändert die gestreckte Form kaum.</p>
