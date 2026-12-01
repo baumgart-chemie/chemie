@@ -85,22 +85,17 @@ footer .footer-credit{margin-top:8px;color:var(--text-dim);}
 .field{display:block;margin:8px 0}.field span{display:block;font-size:12.5px;color:var(--text-dim);margin-bottom:3px}
 .sel{display:flex;flex-direction:column;gap:2px;margin:6px 0 10px}
 code{background:var(--screen);padding:1px 5px;border-radius:3px;font-size:13px}
-#print{display:none}
-@page{size:A4;margin:14mm}
-@media print{
-  body>*:not(#print){display:none!important}
-  body{background:#fff;color:#000}
-  #print{display:block;color:#000;font:11pt/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  #print h1{font-size:17pt;margin:0 0 4px}
-  #print .pmeta{font-size:10pt;color:#333;border-bottom:1px solid #999;padding-bottom:6px;margin-bottom:10px}
-  #print .pitem{break-inside:avoid;border:1px solid #bbb;border-radius:4px;padding:8px 10px;margin-bottom:10px;display:flex;gap:14px;align-items:center}
-  #print .pitem .pm{flex:0 0 auto;background:#fff}
-  #print .pitem .pt{flex:1;font-size:10pt}
-  #print .pn{font-size:13pt;font-weight:600}
-  #print table{border-collapse:collapse;font-size:9.5pt;margin-top:4px}
-  #print td{padding:1px 8px 1px 0;vertical-align:top}#print td:first-child{color:#444}
-  #print .pfoot{margin-top:12px;border-top:1px solid #999;padding-top:5px;font-size:8.5pt;color:#444}
-}
+/* Ausdruck über den Baustein (bk-kit): seitenbezogene Regeln */
+.bk-sheet .pitem{break-inside:avoid;page-break-inside:avoid;border:1px solid #bbb;border-radius:4px;padding:8px 10px;margin-bottom:10px;display:flex;gap:14px;align-items:center}
+.bk-sheet .pitem .pm{flex:0 0 auto;background:#fff}
+.bk-sheet .pitem .pt{flex:1;font-size:10pt}
+.bk-sheet .pitem table{border-collapse:collapse;font-size:9.5pt;margin-top:4px}
+.bk-sheet .pitem td{padding:1px 8px 1px 0;vertical-align:top}.bk-sheet .pitem td:first-child{color:#444}
+/* Werkzeug: gewählte Strukturen nacheinander (nicht jede auf einer neuen Seite) */
+.bk-sheet div.bk-run + div.bk-run{break-before:auto;page-break-before:auto}
+.bk-sheet div.bk-run{break-inside:avoid;page-break-inside:avoid}
+.bk-sheet div.bk-run h2.bk-h2{margin-top:8pt}
+.bk-sheet .sfig{break-inside:avoid;page-break-inside:avoid;margin-top:6pt}
 
 .cvname{position:absolute;left:12px;right:12px;top:10px;z-index:2;pointer-events:none;font-size:20px;font-weight:600;color:var(--amber);text-shadow:0 1px 3px rgba(0,0,0,.6);line-height:1.25;word-break:break-word}
 .cvname small{display:block;font-size:12.5px;font-weight:400;color:var(--text-dim)}
@@ -119,7 +114,7 @@ code{background:var(--screen);padding:1px 5px;border-radius:3px;font-size:13px}
 .st{border-collapse:collapse;font-size:14px;margin-top:8px}.st td{padding:3px 14px 3px 0;vertical-align:top}.st td:first-child{color:var(--text-dim)}
 .lg{display:inline-flex;align-items:center;gap:6px;margin-right:16px}.lg i{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.4)}
 .saltw select{width:100%;margin-bottom:8px}
-#print .st td:first-child{color:#444}#print .lg i{border-color:#666}
+.bk-sheet .st td:first-child{color:#444}.bk-sheet .lg i{border-color:#666}
 .stbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px}.stbtns .btn{padding:6px 4px;font-size:13.5px;min-height:38px}
 #stRow .btn{flex:1 1 0}
 .rtab .sth td{padding-top:12px;color:var(--amber);font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;border-top:1px solid var(--line)}
@@ -138,7 +133,99 @@ code{background:var(--screen);padding:1px 5px;border-radius:3px;font-size:13px}
 .gex{background:var(--screen);border:1px solid var(--line);border-radius:6px;padding:8px 10px;text-align:center;min-width:120px}
 .gex svg{display:block;margin:0 auto;max-width:100%;height:auto}
 .gcap{font-size:12.5px;color:var(--text-dim);margin-top:4px}
-@media print{#print .pfis{margin-top:4px}#print .pfis svg{display:block}}
+.bk-sheet .pfis{margin-top:4px}.bk-sheet .pfis svg{display:block}
+</style><style id="bk-style">
+/* ===== Baustein QR-Code + Auswertung als PDF (einheitlich nach Leitfaden) ===== */
+.bk-qr{display:flex;align-items:center;gap:7px;background:var(--panel,#1b1f23);border:1px solid var(--line,#31383e);border-radius:4px;padding:2px 8px 2px 2px;color:var(--text-dim,#9aa2a9);font:inherit;font-size:10px;line-height:1.2;text-align:left;cursor:pointer;min-height:0;touch-action:manipulation}
+.bk-qr:hover{border-color:var(--teal,#4fd1c5);color:var(--text,#e7e4dd)}
+.bk-qr b{display:block;color:var(--text,#e7e4dd);font-weight:600;font-size:10.5px}
+.bk-qr svg{width:30px;height:30px;display:block;border-radius:2px}
+.bk-hr{display:flex;align-items:center;gap:12px;margin-left:auto;align-self:center;flex-wrap:wrap;justify-content:flex-end}
+header .back-btn{align-self:baseline}
+header>.tag{flex:1 1 160px;min-width:0}
+.bk-hr .status,.bk-hr #statusBadge,.bk-hr #status{margin-left:0!important}
+.bk-ov{display:none;position:fixed;inset:0;z-index:1000;background:rgba(8,10,12,.82);align-items:center;justify-content:center;padding:20px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.bk-ov.open{display:flex}
+.bk-qrbox{background:var(--panel,#1b1f23);border:1px solid var(--line,#31383e);border-radius:6px;padding:22px 24px 20px;text-align:center;max-width:94vw}
+.bk-qrbox svg{width:min(62vh,80vw,520px);height:auto;display:block;margin:0 auto;border-radius:4px}
+.bk-qrbox .bk-url{font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace;font-size:clamp(14px,2.2vw,22px);color:var(--text,#e7e4dd);margin:16px 0 4px;word-break:break-all}
+.bk-qrbox .bk-qhint{font-size:13px;color:var(--text-dim,#9aa2a9);margin:0 0 14px}
+.bk-b{font:inherit;font-size:14px;color:var(--text,#e7e4dd);background:var(--panel-alt,#20252a);border:1px solid var(--line,#31383e);border-radius:8px;padding:8px 18px;min-height:44px;cursor:pointer;touch-action:manipulation}
+.bk-b:hover{border-color:var(--text-faint,#5f6870)}
+.bk-b.pri{background:var(--teal,#4fd1c5);border-color:var(--teal,#4fd1c5);color:#0e1113;font-weight:650}
+.bk-b:disabled{opacity:.4;cursor:default}
+.bk-dlg{background:var(--panel,#1b1f23);border:1px solid var(--line,#31383e);border-radius:6px;width:min(620px,100%);max-height:90vh;overflow:auto;padding:18px 22px 20px;color:var(--text,#e7e4dd);font-size:14px;line-height:1.5}
+.bk-dhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.bk-dhead h2{font-size:18px;margin:0;font-weight:650;color:var(--text,#e7e4dd)}
+.bk-x{background:none;border:0;color:var(--text-dim,#9aa2a9);font-size:24px;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
+.bk-x:hover{color:var(--text,#e7e4dd)}
+.bk-dh{color:var(--amber,#ffb454);font-weight:650;font-size:15px;margin:14px 0 8px}
+.bk-dh:first-of-type{margin-top:2px}
+.bk-runs label{display:flex;align-items:center;gap:12px;border:1px solid var(--line,#31383e);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:var(--panel-alt,#20252a);min-height:48px;cursor:pointer}
+.bk-runs input{width:22px;height:22px;accent-color:var(--teal,#4fd1c5);flex:none;margin:0}
+.bk-runs i{width:16px;height:4px;border-radius:2px;flex:none}
+.bk-none{color:var(--text-dim,#9aa2a9);font-size:13.5px;margin:0}
+.bk-stat{display:grid;grid-template-columns:1fr auto;gap:4px 12px;border:1px solid var(--line,#31383e);border-radius:8px;padding:10px 12px;background:var(--panel-alt,#20252a);font-size:14px}
+.bk-stat span:nth-child(even){font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace;color:var(--amber,#ffb454);text-align:right}
+.bk-row{display:flex;gap:10px}
+.bk-row input{flex:1;min-width:0;font:inherit;font-size:15px;color:var(--text,#e7e4dd);background:var(--screen,#0e1113);border:1px solid var(--line,#31383e);border-radius:8px;padding:10px 12px;min-height:44px}
+.bk-row input::placeholder{color:var(--text-faint,#5f6870)}
+.bk-hint{color:var(--text-dim,#9aa2a9);font-size:13.5px;margin:14px 0 0}
+.bk-hint b{color:var(--text,#e7e4dd)}
+.bk-btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.bk-pdfrow{display:flex;justify-content:flex-end;gap:10px;margin-top:10px;flex-wrap:wrap}
+.bk-print-host{display:none}
+@media (max-width:600px){.bk-qr span:last-child{display:none}.bk-qr{padding:4px}.bk-row{flex-direction:column}}
+@media print{
+  @page{size:A4;margin:14mm}
+  :root,html,body.bk-pr{background:#fff!important;color:#000!important;color-scheme:light!important}
+  body.bk-pr > *:not(.bk-print-host){display:none!important}
+  body.bk-pr .bk-print-host{display:block!important;position:static!important}
+}
+.bk-sheet{--text:#111;--text-dim:#333;--text-faint:#555;--amber:#9a5b00;--teal:#0f766e;--good:#2e7d32;--danger:#b23c17;--line:#999;--line-soft:#bbb;--bg:#fff;--panel:#fff;--panel-alt:#fff;--screen:#fff;color:#000;background:#fff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5pt;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact;text-align:left}
+.bk-sheet *{color:inherit;text-shadow:none!important;box-shadow:none!important}
+.bk-sheet h1.bk-h1{font-size:17pt;margin:0 0 6pt;font-weight:700;color:#000}
+.bk-sheet .bk-kick{font-size:9pt;text-transform:uppercase;letter-spacing:.06em;color:#555}
+.bk-sheet table.bk-meta{border-collapse:collapse;width:100%;margin:2pt 0 10pt}
+.bk-sheet table.bk-meta td{border:0!important;padding:3pt 10pt 3pt 0!important;font-size:11pt;background:none!important}
+.bk-sheet .bk-line{border-bottom:1px solid #000;min-width:120pt;display:inline-block}
+.bk-sheet .bk-run + .bk-run{break-before:page;page-break-before:always}
+.bk-sheet .bk-sec{margin:0 0 10pt;break-inside:avoid;page-break-inside:avoid}
+.bk-sheet .bk-sec.bk-long{break-inside:auto;page-break-inside:auto}
+.bk-sheet h2.bk-h2{font-size:12.5pt;margin:12pt 0 4pt;padding-bottom:2pt;border-bottom:1px solid #999;font-weight:700;color:#000;break-after:avoid;page-break-after:avoid}
+.bk-sheet h3.bk-h3{font-size:11pt;margin:8pt 0 3pt;font-weight:700;color:#000;break-after:avoid;page-break-after:avoid}
+.bk-sheet table.bk-t{border-collapse:collapse;width:100%;margin:3pt 0 6pt;break-inside:avoid;page-break-inside:avoid}
+/* Tabellen nie mitten durchtrennen: passt sie nicht mehr auf die Seite, beginnt sie auf der nächsten; nur eine Tabelle, die länger als eine Seite ist, bricht zwischen den Zeilen um */
+.bk-sheet table.bk-t tr{break-inside:avoid;page-break-inside:avoid}
+.bk-sheet table.bk-t th,.bk-sheet table.bk-t td{border:1px solid #888!important;padding:3pt 6pt!important;text-align:left;vertical-align:middle;font-size:9.5pt;white-space:normal!important;background:#fff!important;color:#000!important}
+.bk-sheet table.bk-t th{background:#eee!important;font-weight:700}
+.bk-sheet table.bk-t td *{color:#000!important}
+.bk-sheet table.bk-sum{border-collapse:collapse;margin:2pt 0 4pt}
+.bk-sheet table.bk-sum td{border:0!important;padding:2pt 14pt 2pt 0!important;font-size:10.5pt;background:none!important}
+.bk-sheet .bk-small{font-size:8.5pt;color:#333}
+.bk-sheet .bk-img{display:block;max-width:100%;max-height:120mm;margin:4pt auto;border:1px solid #bbb}
+.bk-sheet .bk-leg{display:flex;flex-wrap:wrap;gap:4pt 14pt;font-size:9pt;margin:2pt 0 4pt}
+.bk-sheet .bk-leg i{display:inline-block;width:16pt;height:3pt;margin-right:5pt;vertical-align:middle;border-radius:1pt}
+.bk-sheet .bk-cond{margin:2pt 0 4pt}
+.bk-sheet svg{color:#000;max-width:100%}
+.bk-sheet{--oxy:#c0392b;--nitro:#1f5fbf;--hal:#2e7d32;--bond:#222;--amber-dim:#9a5b00;--teal-dim:#0f766e;--good-dim:#2e7d32}
+.bk-sheet .bk-task{border:1px solid #aaa;border-left:4pt solid #888;border-radius:3px;padding:5pt 8pt 6pt;margin:0 0 7pt}
+.bk-sheet .bk-task-ok{border-left-color:#2e7d32}.bk-sheet .bk-task-bad{border-left-color:#b23c17}.bk-sheet .bk-task-open{border-left-color:#999}
+.bk-sheet .bk-tk{display:flex;justify-content:space-between;align-items:baseline;gap:8pt;flex-wrap:wrap;font-size:10.5pt;margin-bottom:3pt}
+.bk-sheet .bk-v{font-weight:700;font-size:9.5pt;white-space:nowrap}
+.bk-sheet .bk-v-ok{color:#2e7d32}.bk-sheet .bk-v-bad{color:#b23c17}.bk-sheet .bk-v-open{color:#666}
+.bk-sheet .bk-tq{font-size:10pt;margin:0 0 4pt}
+.bk-sheet .bk-sol{background:#f4f6f5;border-radius:2px;padding:4pt 6pt;font-size:10pt}
+.bk-sheet .bk-sl{display:block;font-size:8pt;text-transform:uppercase;letter-spacing:.05em;color:#555;margin-bottom:2pt}
+.bk-sheet .bk-sb svg,.bk-sheet .bk-tq svg{max-width:100%;height:auto;max-height:60mm}
+.bk-sheet .bk-sb .figure,.bk-sheet .bk-tq .figure{max-width:100%!important;margin:2pt 0;background:none;border:0;padding:0}
+.bk-sheet .bk-sb p{margin:2pt 0}.bk-sheet .bk-sb ul{margin:2pt 0 2pt 14pt;padding:0}
+.bk-sheet .bk-eq{display:flex;flex-wrap:wrap;align-items:center;gap:3pt 8pt}
+.bk-sheet .bk-eq .co{font-weight:700;margin-right:2pt}
+.bk-sheet .bk-eq .sp{display:inline-flex;align-items:center;gap:2pt}
+.bk-sheet .bk-eq svg{max-height:32mm;width:auto}
+.bk-sheet .bk-tnote{font-size:9pt;color:#333;margin-top:3pt}
+.bk-sheet .bk-foot{margin-top:14pt;border-top:1px solid #888;padding-top:4pt;font-size:8.5pt;color:#444;text-align:center}
 </style><style id="bk-frac-style">
 /* Brüche wie im Chemie-Rechner */
 .bkfrac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .25em;line-height:1.25;text-align:center}
@@ -151,7 +238,6 @@ code{background:var(--screen);padding:1px 5px;border-radius:3px;font-size:13px}
   <h1>Molekülbaukasten und Nomenklaturhilfe</h1>
   <div class="tag">Organische Strukturen bauen, benennen und umwandeln – Stereochemie, Fischer- und Haworth-Formel, Salze</div>
   <button class="hl" id="helpLink" type="button">Anleitung</button>
-  <button class="qrbtn" id="qrBtn" type="button" aria-label="QR-Code vergrößern"><span class="q" id="qrSmall"></span><span class="t">Auf dem Mobilgerät öffnen – QR-Code antippen zum Vergrößern</span></button>
 </header>
 <div class="grid">
  <aside class="left">
@@ -218,8 +304,10 @@ code{background:var(--screen);padding:1px 5px;border-radius:3px;font-size:13px}
     <label class="opt"><input type="radio" name="sty" value="valence" checked> Valenzstrichformel</label>
     <label class="opt"><input type="radio" name="sty" value="skeleton"> Skelettformel</label>
     <label class="opt"><input type="checkbox" id="oH" checked> H-Atome zeigen</label>
+    <label class="opt"><input type="checkbox" id="oKek"> Benzolringe als Ring ohne C-Atome (Kekulé-Formel)</label>
     <label class="opt"><input type="checkbox" id="oLP" checked> freie Elektronenpaare</label>
     <label class="opt"><input type="checkbox" id="oNum" checked> Hauptkette nummerieren</label>
+    <label class="opt"><input type="checkbox" id="oGreek"> α-, β-, γ-C-Atome kennzeichnen</label>
     <label class="opt"><input type="checkbox" id="oStar" checked> Stereozentren markieren (*)</label>
     <label class="opt"><input type="checkbox" id="oDesc" checked> R/S und E/Z an der Formel</label>
     <label class="opt"><input type="checkbox" id="oPrio" checked> CIP-Prioritäten am markierten Stereozentrum</label>
@@ -248,6 +336,7 @@ code{background:var(--screen);padding:1px 5px;border-radius:3px;font-size:13px}
   </div>
  </aside>
  <main class="right">
+  <div class="panel synbar" id="rgBar" hidden><h2>Reaktionsgleichungen</h2><p id="rgTxt"></p><div class="row"><button class="btn pri" id="rgTakeL" type="button">Als Edukt übernehmen ▸</button><button class="btn pri" id="rgTakeR" type="button">Als Produkt übernehmen ▸</button><button class="btn" id="rgBack" type="button">Zurück ohne Übernahme</button></div><div class="msg" id="rgBarMsg"></div></div>
   <div class="panel synbar" id="synBar" hidden><h2>Synthesewege</h2><p id="synTxt"></p><div class="row"><button class="btn pri" id="synTake" type="button">Übernehmen ▸</button><button class="btn" id="synBack" type="button">Zurück ohne Übernahme</button></div><div class="msg" id="synMsg"></div></div>
   <div class="panel">
     <div class="tools">
@@ -301,6 +390,7 @@ code{background:var(--screen);padding:1px 5px;border-radius:3px;font-size:13px}
   <div class="panel" id="resPanel">
     <h2 id="resH">Strukturformel → Name</h2>
     <div id="res"></div>
+    <div class="row" id="toRgRow" style="margin-top:10px"><button class="btn sm" id="toRgL" type="button" title="Stoff als Edukt auf die Seite „Reaktionsgleichungen und Stöchiometrie“ übernehmen (neuer Tab)">Als Edukt in Reaktionsgleichung ▸</button><button class="btn sm" id="toRgR" type="button" title="Stoff als Produkt auf die Seite „Reaktionsgleichungen und Stöchiometrie“ übernehmen (neuer Tab)">Als Produkt in Reaktionsgleichung ▸</button></div><div class="msg" id="rgMsg"></div>
     <div class="row" id="toSynRow" style="margin-top:10px"><button class="btn sm" id="toSyn" type="button" title="Struktur als Zielprodukt in „Reaktionsgleichungen und Stöchiometrie → Synthesewege“ übernehmen">In Synthesewege übernehmen ▸</button></div>
   </div>
   <div class="panel orgp">
@@ -314,7 +404,7 @@ code{background:var(--screen);padding:1px 5px;border-radius:3px;font-size:13px}
 </div>
 <footer>
   <p class="footer-note">Werkzeug zum Bauen, Benennen und Umwandeln organischer Strukturformeln. Namen werden regelbasiert nach IUPAC erzeugt, Stereodeskriptoren nach den CIP-Regeln (vereinfachte Umsetzung) – bei Zweifeln im Nachschlagewerk prüfen. Die 3D-Modelle sind Näherungen.</p>
-  <p class="footer-credit">Bastian Baumgart · Molekülbaukasten und Nomenklaturhilfe V1.3 · <a href="#" id="vLink">Versionshinweise</a> · <a href="../impressum.html#impressum">Impressum</a> · <a href="../impressum.html#datenschutz">Datenschutz</a></p>
+  <p class="footer-credit">Bastian Baumgart · Molekülbaukasten und Nomenklaturhilfe V1.4 · <a href="#" id="vLink">Versionshinweise</a> · <a href="../impressum.html#impressum">Impressum</a> · <a href="../impressum.html#datenschutz">Datenschutz</a></p>
 </footer>
 
 <div class="modal" id="mHelp" hidden><div class="mbox"><button class="x" data-close aria-label="Schließen">×</button>
@@ -330,6 +420,10 @@ code{background:var(--screen);padding:1px 5px;border-radius:3px;font-size:13px}
 <li><b>3D:</b> „3D“ über der Zeichenfläche zeigt die Struktur räumlich, mit der festgelegten Konfiguration. Ziehen dreht das Molekül, „Rotieren“ lässt es kreisen. „Raumstruktur → 2D“ überträgt die räumliche Anordnung als Keile in die Zeichnung.</li>
 <li><b>Synthesewege:</b> „In Synthesewege übernehmen“ (unter dem Namen) übergibt die gezeichnete Struktur als Zielprodukt an die Synthesewege im Werkzeug „Reaktionsgleichungen und Stöchiometrie“. Kommst du von dort hierher, hat sich der Baukasten in einem neuen Tab geöffnet; oben erscheint eine Leiste mit „Übernehmen“ (schickt die Struktur zurück und schließt den Tab) und „Zurück ohne Übernahme“.</li>
 <li><b>Salze:</b> Gib Name oder Formel ganz normal oben links ein: Das Werkzeug erkennt, ob es ein Salz (<code>CaF2</code>, <code>Natriumchlorid</code>) oder eine Verbindung mit Elektronenpaarbindung ist, und schaltet die Darstellung um. Unter den Eingaben kannst du die Art auch von Hand wählen. Über der Zeichenfläche wählst du „Ionenbindung“ oder „Ionengitter“ (mit Gittertyp, Ausschnitt und Modell). Kation und Anion kannst du auch aus den Listen links wählen: Das Werkzeug gleicht die Ladungen aus und nennt Formel, Name und Masse. „Ionenbindung“ zeigt Elektronenübergang und Ionen, „Ionengitter“ ein drehbares Kristallgitter.</li>
+<li><b>Reaktionsgleichungen:</b> „Als Edukt in Reaktionsgleichung ▸“ bzw. „Als Produkt …“ öffnet die Seite „Reaktionsgleichungen und Stöchiometrie“ in einem neuen Tab und trägt den Stoff dort ein. Kommst du von dort, übernimmst du den Stoff mit den Knöpfen in der Leiste oben.</li>
+<li><b>Mehrere Stoffe aus der Gleichung:</b> Mit „Alle Produkte …“ bzw. „Alle Edukte im Molekülbaukasten ▸“ auf der Seite Reaktionsgleichungen liegen alle Stoffe hier in der Sammlung; der erste ist dargestellt.</li>
+<li><b>α, β, γ:</b> Unter „Anzeige“ kennzeichnet „α-, β-, γ-C-Atome kennzeichnen“ die C-Atome nach ihrem Abstand zur wichtigsten funktionellen Gruppe. Im Ergebnis stehen dazu Bezeichnungen wie α-Aminosäure oder β-Hydroxycarbonsäure. Namen wie „γ-Hydroxybuttersäure“ oder „alpha-Aminopropionsäure“ (auch ausgeschrieben, mit oder ohne Bindestrich) werden in systematische Namen umgesetzt und gezeichnet.</li>
+<li><b>Benzolringe:</b> Unter „Anzeige“ blendet „Benzolringe als Ring ohne C-Atome“ die C- und H-Atome im Ring aus (Kekulé-Formel).</li>
 <li><b>Sammlung:</b> Strukturen ablegen, später wieder laden oder als PDF ausgeben. „Zwischenstand“ speichert alles als Datei.</li>
 </ol>
 <p class="hint">Die Ziffern an der Struktur zeigen die Nummerierung der Hauptkette, auf die sich der Name bezieht.</p>
@@ -342,6 +436,14 @@ code{background:var(--screen);padding:1px 5px;border-radius:3px;font-size:13px}
 
 <div class="modal" id="mVer" hidden><div class="mbox"><button class="x" data-close aria-label="Schließen">×</button>
 <h2>Versionshinweise</h2>
+<h3>V1.4 · 01.12.2026</h3>
+<ul><li>Übergabe an die Seite „Reaktionsgleichungen und Stöchiometrie“: Gezeichnete Stoffe und Salze mit „Als Edukt …“ bzw. „Als Produkt in Reaktionsgleichung ▸“ übernehmen; Stoffe einer aufgestellten Gleichung lassen sich dort einzeln oder als Gruppe (alle Edukte, alle Produkte – dann in der Sammlung) im Molekülbaukasten anzeigen, verändern und zurückgeben (neuer Tab, Übergabe per postMessage, nichts wird gespeichert).</li>
+<li>Anzeige „Benzolringe als Ring ohne C-Atome (Kekulé-Formel)“.</li>
+<li>Stoffbibliothek erweitert: rund 200 weitere Stoffe mit Trivialnamen (Carbonsäuren und Fettsäuren, Aldehyde, Ketone, Aromaten, Aromastoffe, Fette, Aminosäuren, Zucker wie Saccharose, Maltose, Allose bis Talose, Desoxyribose, Ribulose, sowie anorganische Moleküle wie Wasser, Ammoniak, Schwefelsäure). Strukturen, die das Werkzeug noch nicht systematisch benennt (z. B. Acetylsalicylsäure, Caprolactam, Naphthalin, Harnstoff), erhalten den Namen aus der Bibliothek.</li>
+<li>Anzeige „α-, β-, γ-C-Atome kennzeichnen“ (bezogen auf die wichtigste funktionelle Gruppe) mit Bezeichnungen wie α-Aminosäure, β-Hydroxycarbonsäure, γ-Ketocarbonsäure im Ergebnis; Grundlagen-Thema „α-, β-, γ-C-Atome“.</li>
+<li>Weitere Stoffe mit Trivialnamen: Arzneistoffe (z. B. Ibuprofen, Diclofenac, Naproxen, Coffein, Lidocain, Benzocain, Adrenalin, Dopamin, Serotonin, Sulfanilamid, Nitroglycerin, Metformin, Diazepam, Vitamin C), Duft- und Naturstoffe (Eugenol, Thymol, Carvon, Campher, α-/β-Pinen, Indigo), Heterocyclen (Pyridin, Pyrrol, Furan, Indol) sowie β-Alanin, GABA, α-Ketoglutarsäure, γ-Butyrolacton, α-/β-Naphthol; auch mit „alpha“, „beta“ … eingebbar. Allgemein werden Namen aus griechischem Buchstaben, Substituent (Amino, Hydroxy, Keto/Oxo, Halogen, Methyl …) und Säure-Trivialnamen (Essig- bis Caprylsäure, Bernstein-, Glutar-, Adipinsäure) gelesen, z. B. γ-Hydroxybuttersäure → 4-Hydroxybutansäure.</li>
+<li>Formel-Eingabe auch als Summenformel einfacher Stoffe (z. B. H2O, CO2, C2H4, C6H12O6; bei mehreren Isomeren mit Hinweis).</li>
+<li>QR-Code und „Auswertung als PDF“ über den einheitlichen Baustein der Chemieseiten.</li></ul>
 <h3>V1.3 · 30.11.2026</h3>
 <ul><li>Stereochemie: Keil und Strichkeil, Stereozentren (*) mit R/S nach den CIP-Regeln (pseudoasymmetrische C-Atome mit r/s), E/Z und cis/trans an Doppelbindungen, CIP-Prioritäten am markierten Stereozentrum.</li>
 <li>Namen mit Stereodeskriptoren in beide Richtungen, z. B. (2R,3S)-…, (E)-But-2-en, cis-/trans-, D-/L-, meso-; Trivialnamen wie D-Glucose, L-Alanin, meso-Weinsäure, Fumarsäure und Maleinsäure.</li>
@@ -369,23 +471,6 @@ code{background:var(--screen);padding:1px 5px;border-radius:3px;font-size:13px}
 <div class="mfoot"><span class="hint" id="lFoot"></span><button class="btn" data-close type="button">Schließen</button></div>
 </div></div>
 
-<div class="modal" id="mQr" hidden><div class="mbox" style="text-align:center"><button class="x" data-close aria-label="Schließen">×</button>
-<h2>Auf dem Mobilgerät öffnen</h2><div class="qrbig" id="qrBig"></div>
-<p class="mono" id="qrUrl" style="font-size:13px"></p>
-<p class="hint">Mit der Kamera scannen und den Link öffnen.</p>
-<button class="btn" data-close type="button">Schließen</button></div></div>
-
-<div class="modal" id="mPdf" hidden><div class="mbox"><button class="x" data-close aria-label="Schließen">×</button>
-<h2>Auswertung als PDF</h2>
-<h3>Auswahl</h3><div class="sel" id="pdfSel"></div>
-<h3>Angaben (optional)</h3>
-<label class="field"><span>Name</span><input type="text" id="pName" autocomplete="off"></label>
-<label class="field"><span>Kurs</span><input type="text" id="pKurs" autocomplete="off"></label>
-<p class="hint">Die Angaben erscheinen nur im Ausdruck und werden nicht gespeichert.</p>
-<p class="hint">So speichert du das PDF: Im Druckdialog als Drucker „Als PDF speichern“ (bzw. „PDF“) wählen und bestätigen.</p>
-<div class="row" style="margin-top:10px"><button class="btn pri" id="pdfGo" type="button">PDF erstellen</button><button class="btn" data-close type="button">Abbrechen</button></div>
-</div></div>
-<div id="print"></div>
 <script>
 /* ===================== KERN: Elemente, Molekülgraph ===================== */
 const ELEM = {
@@ -420,6 +505,19 @@ class Mol{
   netCharge(){return this.atoms.reduce((s,a)=>s+a.charge,0);}
 }
 /* ---------- Ringe (SSSR) ---------- */
+/* C-Atome in Benzolringen (Kekulé-Formel: Sechsring aus C mit abwechselnden Doppelbindungen, auch anelliert) */
+function kekuleSet(mol){
+  const out=new Set();let R;try{R=findRings(mol);}catch(e){return out;}
+  const A=mol.adj(),cand=R.filter(r=>r.length===6&&r.every(i=>mol.atoms[i].el==='C'&&!mol.atoms[i].charge));
+  const inCand=new Set();cand.forEach(r=>r.forEach(i=>inCand.add(i)));
+  const dbl=i=>A[i].filter(e=>e.o===2);
+  for(const r of cand){
+    const ok=r.every(i=>{const d=dbl(i);return d.length===1&&inCand.has(d[0].j)&&A[i].every(e=>e.o<3);});
+    const inner=r.filter((i,k)=>{const j=r[(k+1)%6];const b=mol.findBond(i,j);return b>=0&&mol.bonds[b].o===2;}).length;
+    if(ok&&inner>=2)r.forEach(i=>out.add(i));
+  }
+  return out;
+}
 function findRings(mol){
   const A=mol.adj(),n=mol.atoms.length,nb=mol.bonds.length;if(!nb)return [];
   const comps=mol.components().length,need=nb-n+comps;if(need<=0)return [];
@@ -1086,13 +1184,110 @@ const TRIVIAL=[
   ['NCC(=O)O','Glycin'],['CC(N)C(=O)O','Alanin'],['CCCC(=O)O','Buttersäure'],['CCC(=O)O','Propionsäure'],['CC(C)C','Isobutan'],['CC(C)CC','Isopentan'],['CC(C)(C)C','Neopentan'],
   ['CC(=O)OCC','Essigsäureethylester'],['CC(=O)OC','Essigsäuremethylester'],['c1ccccc1O','Phenol'],['Nc1ccccc1','Anilin'],['OC(=O)c1ccccc1','Benzoesäure'],['O=Cc1ccccc1','Benzaldehyd'],
   ['CC(=O)c1ccccc1','Acetophenon'],['COc1ccccc1','Anisol'],['OC(=O)CC(O)(CC(=O)O)C(=O)O','Citronensäure'],['CC(C)=C','Isobuten'],['C=CC=C','Butadien'],['C=CC(C)=C','Isopren'],
-  ['CC(=O)Nc1ccc(O)cc1','Paracetamol'],['CC(=O)Oc1ccccc1C(=O)O','Acetylsalicylsäure'],['OC(=O)c1ccccc1O','Salicylsäure']
+  ['CC(=O)Nc1ccc(O)cc1','Paracetamol'],['CC(=O)Oc1ccccc1C(=O)O','Acetylsalicylsäure (Aspirin)','2-(Acetyloxy)benzoesäure'],['OC(=O)c1ccccc1O','Salicylsäure'],
+  /* Carbonsäuren */
+  ['CCCCC(=O)O','Valeriansäure'],['CCCCCC(=O)O','Capronsäure'],['CCCCCCCC(=O)O','Caprylsäure'],['CCCCCCCCCCCC(=O)O','Laurinsäure'],['CCCCCCCCCCCCCC(=O)O','Myristinsäure'],
+  ['CCCCCCCCCCCCCCCC(=O)O','Palmitinsäure'],['CCCCCCCCCCCCCCCCCC(=O)O','Stearinsäure'],['C=CC(=O)O','Acrylsäure'],['CC(=C)C(=O)O','Methacrylsäure'],['CC=CC=CC(=O)O','Sorbinsäure'],
+  ['CC(=O)C(=O)O','Brenztraubensäure'],['CC(=O)CC(=O)O','Acetessigsäure'],['OC(=O)CC(=O)O','Malonsäure'],['OC(=O)CCCC(=O)O','Glutarsäure'],['OC(=O)CCCCC(=O)O','Adipinsäure'],
+  ['OC(=O)CC(O)C(=O)O','Äpfelsäure'],['OCC(=O)O','Glykolsäure'],['OC(=O)CCl','Chloressigsäure'],['OC(=O)C(Cl)(Cl)Cl','Trichloressigsäure'],['OC(=O)C=Cc1ccccc1','Zimtsäure'],
+  ['OC(=O)c1ccccc1C(=O)O','Phthalsäure'],['OC(=O)c1ccc(cc1)C(=O)O','Terephthalsäure'],['OC(=O)O','Kohlensäure','Kohlensäure'],['CC(=O)OC(C)=O','Essigsäureanhydrid','Ethansäureanhydrid'],
+  /* Aldehyde und Ketone */
+  ['CCC=O','Propionaldehyd'],['CCCC=O','Butyraldehyd'],['O=CC=O','Glyoxal'],['C=CC=O','Acrolein'],['CCC(C)=O','Methylethylketon'],['O=C(c1ccccc1)c1ccccc1','Benzophenon'],
+  ['COc1cc(C=O)ccc1O','Vanillin'],
+  /* Alkohole, Ether */
+  ['CC(O)CO','Propylenglykol'],['OCC(O)C(O)C(O)C(O)CO','Sorbit'],['CC(C)CCO','Isoamylalkohol'],['CC(C)(C)O','tert-Butanol'],['OCc1ccccc1','Benzylalkohol'],['COC(C)(C)C','MTBE (Methyl-tert-butylether)'],
+  ['C1CO1','Ethylenoxid','Oxiran'],['C1CCOC1','Tetrahydrofuran (THF)','Oxolan'],['C1COCCO1','1,4-Dioxan','1,4-Dioxan'],['CC(C)C1CCC(C)CC1O','Menthol'],['CC1=CCC(CC1)C(C)=C','Limonen'],
+  /* Aromaten */
+  ['Cc1ccccc1C','o-Xylol'],['Cc1cccc(C)c1','m-Xylol'],['Cc1ccc(C)cc1','p-Xylol'],['CC(C)c1ccccc1','Cumol'],['CCc1ccccc1','Ethylbenzol'],['c1ccc2ccccc2c1','Naphthalin','Naphthalin'],
+  ['Oc1ccccc1O','Brenzcatechin'],['Oc1cccc(O)c1','Resorcin'],['Oc1ccc(O)cc1','Hydrochinon'],['Cc1ccccc1O','o-Kresol'],['Cc1cccc(O)c1','m-Kresol'],['Cc1ccc(O)cc1','p-Kresol'],
+  ['Oc1c(cc(cc1[N+](=O)[O-])[N+](=O)[O-])[N+](=O)[O-]','Pikrinsäure'],['OS(=O)(=O)c1ccccc1','Benzolsulfonsäure','Benzolsulfonsäure'],
+  /* Ester (Aromastoffe), Fette */
+  ['CC(=O)OCCC(C)C','Isoamylacetat (Bananenaroma)'],['CCCCOC(C)=O','Butylacetat'],['CCCC(=O)OCC','Buttersäureethylester (Ananasaroma)'],['CCCC(=O)OC','Buttersäuremethylester (Apfelaroma)'],
+  ['COC(=O)c1ccccc1O','Salicylsäuremethylester (Wintergrünöl)'],['COC(=O)C(C)=C','Methylmethacrylat'],['CC(=O)OC=C','Vinylacetat'],
+  ['CCCCCCCCCCCCCCCCCC(=O)OCC(COC(=O)CCCCCCCCCCCCCCCCC)OC(=O)CCCCCCCCCCCCCCCCC','Tristearin (Glycerintristearat, ein Fett)','Propan-1,2,3-triyltrioctadecanoat'],
+  ['CCCCCCCCCCCCCCCC(=O)OCC(COC(=O)CCCCCCCCCCCCCCC)OC(=O)CCCCCCCCCCCCCCC','Tripalmitin (Glycerintripalmitat, ein Fett)','Propan-1,2,3-triyltrihexadecanoat'],
+  /* Stickstoff- und Schwefelverbindungen */
+  ['NCCN','Ethylendiamin'],['NCCCCCCN','Hexamethylendiamin'],['O=C1CCCCCN1','ε-Caprolactam','Azepan-2-on'],['CC(N)=O','Acetamid'],['CN(C)C=O','Dimethylformamid (DMF)'],['OCCN','Ethanolamin'],
+  ['CC#N','Acetonitril'],['C=CC#N','Acrylnitril'],['CS(C)=O','DMSO (Dimethylsulfoxid)','Methylsulfinylmethan'],['CCS','Ethanthiol','Ethanthiol'],['CS','Methanthiol','Methanthiol'],
+  /* Vinyl- und Halogenverbindungen */
+  ['C=CCl','Vinylchlorid'],['FC(F)=C(F)F','Tetrafluorethylen'],['ClCCl','Methylenchlorid (Dichlormethan)'],['FC(F)(Cl)Cl','Freon 12 (FCKW)'],['C=CC=C(C)Cl','Chloropren'],
+  /* Aminosäuren (ohne Stereo-Angabe) */
+  ['OCC(N)C(=O)O','Serin'],['CC(C)C(N)C(=O)O','Valin'],['CC(C)CC(N)C(=O)O','Leucin'],['CCC(C)C(N)C(=O)O','Isoleucin'],['CC(O)C(N)C(=O)O','Threonin'],['NC(Cc1ccccc1)C(=O)O','Phenylalanin'],
+  ['NC(CC(=O)O)C(=O)O','Asparaginsäure'],['NC(CCC(=O)O)C(=O)O','Glutaminsäure'],['NCCCCC(N)C(=O)O','Lysin'],['NC(=O)CC(N)C(=O)O','Asparagin'],['NC(=O)CCC(N)C(=O)O','Glutamin'],
+  ['NC(Cc1ccc(O)cc1)C(=O)O','Tyrosin'],['NC(CS)C(=O)O','Cystein','2-Amino-3-sulfanylpropansäure'],['CSCCC(N)C(=O)O','Methionin','2-Amino-4-(methylsulfanyl)butansäure'],
+  ['OC(=O)C1CCCN1','Prolin','Pyrrolidin-2-carbonsäure'],['NC(N)=NCCCC(N)C(=O)O','Arginin','2-Amino-5-guanidinopentansäure'],['NCC(=O)NCC(=O)O','Glycylglycin (Dipeptid)'],
+  /* Zucker und Verwandte */
+  ['OCC(=O)CO','Dihydroxyaceton'],['OCC1OC(O)C(O)C(O)C1O','Aldohexose in Ringform (Pyranose, z. B. Glucose)','Aldohexopyranose'],
+  ['OCC1OC(OC2(CO)OC(CO)C(O)C2O)C(O)C(O)C1O','Saccharose (Rohrzucker)','Saccharose'],
+  ['OCC1OC(OC2C(CO)OC(O)C(O)C2O)C(O)C(O)C1O','Maltose bzw. Lactose oder Cellobiose (Disaccharid; die Stereochemie unterscheidet sie)','Disaccharid aus zwei Hexopyranosen'],
+  ['NC(N)=O','Harnstoff','Kohlensäurediamid'],['C#N','Blausäure (Cyanwasserstoff)'],
+  /* Arzneistoffe */
+  ['CC(C)Cc1ccc(cc1)C(C)C(=O)O','Ibuprofen (Schmerzmittel)'],['OC(=O)Cc1ccccc1Nc1c(Cl)cccc1Cl','Diclofenac (Schmerzmittel)'],
+  ['COc1ccc2cc(ccc2c1)C(C)C(=O)O','Naproxen (Schmerzmittel)','2-(6-Methoxynaphthalin-2-yl)propansäure'],
+  ['CN1C=NC2=C1C(=O)N(C)C(=O)N2C','Coffein (Koffein)','1,3,7-Trimethyl-3,7-dihydro-1H-purin-2,6-dion'],['CN1C=NC2=C1C(=O)NC(=O)N2C','Theobromin (im Kakao)','3,7-Dimethyl-3,7-dihydro-1H-purin-2,6-dion'],
+  ['CN1CCCC1C1=CN=CC=C1','Nicotin (Nikotin)','3-(1-Methylpyrrolidin-2-yl)pyridin'],
+  ['CCN(CC)CC(=O)Nc1c(C)cccc1C','Lidocain (Lokalanästhetikum)'],['CCN(CC)CCOC(=O)c1ccc(N)cc1','Procain (Lokalanästhetikum)'],['CCOC(=O)c1ccc(N)cc1','Benzocain (Lokalanästhetikum)'],
+  ['CCOc1ccc(NC(C)=O)cc1','Phenacetin'],['CNCC(O)c1ccc(O)c(O)c1','Adrenalin (Epinephrin)'],['NCC(O)c1ccc(O)c(O)c1','Noradrenalin (Norepinephrin)'],['NCCc1ccc(O)c(O)c1','Dopamin'],
+  ['NCCC1=CNC2=C1C=C(O)C=C2','Serotonin','3-(2-Aminoethyl)-1H-indol-5-ol'],['NCCC1=CNC=N1','Histamin','2-(1H-Imidazol-4-yl)ethanamin'],['CC(NC)C(O)c1ccccc1','Ephedrin'],
+  ['CC(C)(C)NCC(O)c1ccc(O)c(CO)c1','Salbutamol (Asthmamittel)'],['CC(C)NCC(O)COc1cccc2ccccc12','Propranolol (Betablocker)','1-(Naphthalin-1-yloxy)-3-(propan-2-ylamino)propan-2-ol'],
+  ['Nc1ccc(cc1)S(N)(=O)=O','Sulfanilamid (Sulfonamid, Antibiotikum)','4-Aminobenzolsulfonamid'],['O=[N+]([O-])OCC(CO[N+](=O)[O-])O[N+](=O)[O-]','Nitroglycerin (Glycerintrinitrat)','Propan-1,2,3-triyltrinitrat'],
+  ['CN(C)C(=N)NC(N)=N','Metformin (Diabetesmittel)','N,N-Dimethylbiguanid'],['CN1C(=O)CN=C(c2ccccc2)c2cc(Cl)ccc12','Diazepam (Beruhigungsmittel)','7-Chlor-1-methyl-5-phenyl-1,3-dihydro-2H-1,4-benzodiazepin-2-on'],
+  ['OCC(O)C1OC(=O)C(O)=C1O','Ascorbinsäure (Vitamin C)','5-(1,2-Dihydroxyethyl)-3,4-dihydroxyfuran-2(5H)-on'],['OC(=O)C1=CN=CC=C1','Nicotinsäure (Niacin, Vitamin B3)','Pyridin-3-carbonsäure'],
+  ['NC(=O)C1=CN=CC=C1','Nicotinamid','Pyridin-3-carboxamid'],
+  /* Duft-, Aroma- und Naturstoffe */
+  ['CC(C)=CCCC(C)CC=O','Citronellal'],['CC(C)=CCCC(C)=CCO','Geraniol'],['COc1cc(CC=C)ccc1O','Eugenol (Nelkenöl)'],['Cc1ccc(C(C)C)c(O)c1','Thymol (Thymian)'],['Cc1ccc(C(C)C)cc1O','Carvacrol (Oregano)'],
+  ['CC1=CCC(CC1=O)C(C)=C','Carvon (Minze, Kümmel)'],['CC1(C)C2CCC1(C)C(=O)C2','Campher','1,7,7-Trimethylbicyclo[2.2.1]heptan-2-on'],
+  ['CC1=CCC2CC1C2(C)C','α-Pinen (Kiefernduft)','2,6,6-Trimethylbicyclo[3.1.1]hept-2-en'],['C=C1CCC2CC1C2(C)C','β-Pinen','6,6-Dimethyl-2-methylidenbicyclo[3.1.1]heptan'],
+  ['O=CC=Cc1ccccc1','Zimtaldehyd'],['COc1ccc(C=CC)cc1','Anethol (Anis)'],['CC(=C)C=C','Isopren'],['O=Cc1ccccc1O','Salicylaldehyd'],['OC(=O)c1ccccc1N','Anthranilsäure'],
+  ['OC(=O)c1cc(O)c(O)c(O)c1','Gallussäure'],['Oc1ccc(cc1)C(=O)O','p-Hydroxybenzoesäure'],['CC(C)(C)c1cc(C)cc(C(C)(C)C)c1O','Butylhydroxytoluol (BHT, Antioxidans)'],
+  ['OC(=O)CN(CC(=O)O)CCN(CC(=O)O)CC(=O)O','EDTA (Ethylendiamintetraessigsäure)'],['CC(=O)CCC(=O)O','Lävulinsäure'],['NCCS(=O)(=O)O','Taurin','2-Aminoethansulfonsäure'],
+  ['CN(CC(=O)O)C(N)=N','Kreatin','N-Carbamimidoyl-N-methylglycin'],['O=C1C(=C2Nc3ccccc3C2=O)Nc2ccccc12','Indigo (Farbstoff)','2-(3-Oxo-1,3-dihydro-2H-indol-2-yliden)-1,2-dihydro-3H-indol-3-on'],
+  ['O=[N+]([O-])c1ccccc1','Nitrobenzol'],
+  /* Heterocyclen */
+  ['C1=CC=NC=C1','Pyridin','Pyridin'],['C1=CNC=C1','Pyrrol','Pyrrol'],['C1=COC=C1','Furan','Furan'],['C1=CSC=C1','Thiophen','Thiophen'],['C1=CN=CN1','Imidazol','Imidazol'],
+  ['C1=CC=C2NC=CC2=C1','Indol','Indol'],['C1CCNCC1','Piperidin','Piperidin'],['C1CCNC1','Pyrrolidin','Pyrrolidin'],
+  /* Bezeichnungen mit α, β, γ, δ */
+  ['NCCC(=O)O','β-Alanin'],['NCCCC(=O)O','γ-Aminobuttersäure (GABA)'],['OC(=O)CCC(=O)C(=O)O','α-Ketoglutarsäure'],['CC(O)CC(=O)O','β-Hydroxybuttersäure'],
+  ['O=C1CCCO1','γ-Butyrolacton','Oxolan-2-on'],['O=C1CCCCO1','δ-Valerolacton','Oxan-2-on'],['CCC(=O)C(=O)O','α-Ketobuttersäure'],['OCCCC(=O)O','γ-Hydroxybuttersäure'],['CC(N)CC(=O)O','β-Aminobuttersäure'],['CC(Cl)C(=O)O','α-Chlorpropionsäure'],['CC(O)CCC(=O)O','γ-Hydroxyvaleriansäure'],
+  ['Oc1cccc2ccccc12','α-Naphthol (1-Naphthol)','Naphthalin-1-ol'],['Oc1ccc2ccccc2c1','β-Naphthol (2-Naphthol)','Naphthalin-2-ol'],
+  /* anorganische Moleküle (Name aus der Stoffbibliothek) */
+  ['O','Wasser','Wasser'],['[H][H]','Wasserstoff','Wasserstoff'],['O=O','Sauerstoff','Sauerstoff'],['N#N','Stickstoff','Stickstoff'],['FF','Fluor','Fluor'],['ClCl','Chlor','Chlor'],['BrBr','Brom','Brom'],['II','Iod','Iod'],
+  ['[O-][O+]=O','Ozon','Ozon'],['O=C=O','Kohlenstoffdioxid','Kohlenstoffdioxid'],['[C-]#[O+]','Kohlenstoffmonooxid','Kohlenstoffmonooxid'],['N','Ammoniak','Ammoniak'],['NN','Hydrazin','Hydrazin'],
+  ['F','Fluorwasserstoff','Fluorwasserstoff'],['Cl','Chlorwasserstoff (in Wasser: Salzsäure)','Chlorwasserstoff'],['Br','Bromwasserstoff','Bromwasserstoff'],['I','Iodwasserstoff','Iodwasserstoff'],
+  ['S','Schwefelwasserstoff','Schwefelwasserstoff'],['O=S=O','Schwefeldioxid','Schwefeldioxid'],['O=S(=O)=O','Schwefeltrioxid','Schwefeltrioxid'],['OS(=O)(=O)O','Schwefelsäure','Schwefelsäure'],['OS(=O)O','Schweflige Säure','Schweflige Säure'],
+  ['O[N+](=O)[O-]','Salpetersäure','Salpetersäure'],['ON=O','Salpetrige Säure','Salpetrige Säure'],['OO','Wasserstoffperoxid','Wasserstoffperoxid'],['OP(=O)(O)O','Phosphorsäure','Phosphorsäure']
 ];
-let TRIV_MAP=null;
+/* Summenformeln, zu denen eine Struktur gezeichnet werden kann (anorganische Moleküle eindeutig; organische mit Hinweis auf Isomere) */
+const MOLF={H2O:['O'],H2:['[H][H]'],O2:['O=O'],N2:['N#N'],F2:['FF'],Cl2:['ClCl'],Br2:['BrBr'],I2:['II'],O3:['[O-][O+]=O'],CO2:['O=C=O'],CO:['[C-]#[O+]'],NH3:['N'],N2H4:['NN'],
+ HF:['F'],HCl:['Cl'],HBr:['Br'],HI:['I'],H2S:['S'],SO2:['O=S=O'],SO3:['O=S(=O)=O'],H2SO4:['OS(=O)(=O)O'],H2SO3:['OS(=O)O'],HNO3:['O[N+](=O)[O-]'],HNO2:['ON=O'],H2O2:['OO'],H3PO4:['OP(=O)(O)O'],H2CO3:['OC(=O)O'],HCN:['C#N'],
+ C2H4:['C=C'],C2H2:['C#C'],C3H6:['CC=C','Gezeichnet ist Propen (Isomer: Cyclopropan).'],C3H4:['CC#C','Gezeichnet ist Propin (Isomer: Propadien).'],C6H6:['c1ccccc1'],
+ CH4O:['CO'],CH2O:['C=O'],CH2O2:['O=CO'],C2H6O:['CCO','Gezeichnet ist Ethanol (Isomer: Dimethylether).'],C2H4O:['CC=O','Gezeichnet ist Ethanal (Isomer: Oxiran).'],C2H4O2:['CC(=O)O','Gezeichnet ist Essigsäure (Isomere z. B.: Methylmethanoat).'],
+ C3H8O3:['OCC(O)CO','Gezeichnet ist Glycerin.'],C2H6O2:['OCCO','Gezeichnet ist Ethandiol.'],CH4N2O:['NC(N)=O'],C7H8:['Cc1ccccc1'],C6H5OH:['Oc1ccccc1'],C6H5NH2:['Nc1ccccc1'],C6H5CH3:['Cc1ccccc1'],
+ C6H12O6:['@D-Glucose','Zur Summenformel C₆H₁₂O₆ gibt es viele Isomere (z. B. Fructose, Galactose) – gezeichnet ist D-Glucose (offenkettig).'],C12H22O11:['@Saccharose','Gezeichnet ist Saccharose (Isomere: z. B. Maltose, Lactose).'],
+ C9H8O4:['@Acetylsalicylsäure','Gezeichnet ist Acetylsalicylsäure.'],'C3H5(OH)3':['OCC(O)CO'],'C2H4(OH)2':['OCCO'],'C6H5COOH':['OC(=O)c1ccccc1'],'C2H5COOH':['CCC(=O)O'],C2H5OH:['CCO'],CH3OH:['CO']};
+function molFormula(t){t=String(t).replace(/\s+/g,'');if(Object.prototype.hasOwnProperty.call(MOLF,t))return MOLF[t];
+  const m=/^C(\d*)H(\d+)$/.exec(t);if(m){const n=+(m[1]||1),h=+m[2];if(n>=2&&n<=20&&h===2*n+2)return ['C'.repeat(n),n>3?'Zu '+t+' gibt es mehrere Isomere – gezeichnet ist das unverzweigte Alkan.':''];}
+  return null;}
+/* Namen, unter denen die Bibliotheksstoffe auch eingegeben werden können */
+const TRIV_ALIAS={'aspirin':'CC(=O)Oc1ccccc1C(=O)O','ass':'CC(=O)Oc1ccccc1C(=O)O','rohrzucker':'OCC1OC(OC2(CO)OC(CO)C(O)C2O)C(O)C(O)C1O','haushaltszucker':'OCC1OC(OC2(CO)OC(CO)C(O)C2O)C(O)C(O)C1O','sucrose':'OCC1OC(OC2(CO)OC(CO)C(O)C2O)C(O)C(O)C1O',
+ 'maltose':'OCC1OC(OC2C(CO)OC(O)C(O)C2O)C(O)C(O)C1O','malzzucker':'OCC1OC(OC2C(CO)OC(O)C(O)C2O)C(O)C(O)C1O','lactose':'OCC1OC(OC2C(CO)OC(O)C(O)C2O)C(O)C(O)C1O','laktose':'OCC1OC(OC2C(CO)OC(O)C(O)C2O)C(O)C(O)C1O','milchzucker':'OCC1OC(OC2C(CO)OC(O)C(O)C2O)C(O)C(O)C1O','cellobiose':'OCC1OC(OC2C(CO)OC(O)C(O)C2O)C(O)C(O)C1O',
+ 'sorbitol':'OCC(O)C(O)C(O)C(O)CO','glucit':'OCC(O)C(O)C(O)C(O)CO','mannit':'OCC(O)C(O)C(O)C(O)CO','mannitol':'OCC(O)C(O)C(O)C(O)CO','caprolactam':'O=C1CCCCCN1','thf':'C1CCOC1','dmf':'CN(C)C=O','dmso':'CS(C)=O','mtbe':'COC(C)(C)C',
+ 'mek':'CCC(C)=O','methylmethacrylat':'COC(=O)C(C)=C','mma':'COC(=O)C(C)=C','pikrinsäure':'Oc1c(cc(cc1[N+](=O)[O-])[N+](=O)[O-])[N+](=O)[O-]','glycerintristearat':'CCCCCCCCCCCCCCCCCC(=O)OCC(COC(=O)CCCCCCCCCCCCCCCCC)OC(=O)CCCCCCCCCCCCCCCCC',
+ 'glycerintripalmitat':'CCCCCCCCCCCCCCCC(=O)OCC(COC(=O)CCCCCCCCCCCCCCC)OC(=O)CCCCCCCCCCCCCCC','kohlensäure':'OC(=O)O','wintergrünöl':'COC(=O)c1ccccc1O','bananenaroma':'CC(=O)OCCC(C)C','isopentylacetat':'CC(=O)OCCC(C)C','vinylchlorid':'C=CCl',
+ 'freon12':'FC(F)(Cl)Cl','dichlordifluormethan':'FC(F)(Cl)Cl','ethylalkohol':'CCO','methylalkohol':'CO','holzgeist':'CO','weingeist':'CCO','glycylglycin':'NCC(=O)NCC(=O)O','benzen':'c1ccccc1','toluen':'Cc1ccccc1','styren':'C=Cc1ccccc1',
+ 'kaffein':'CN1C=NC2=C1C(=O)N(C)C(=O)N2C','caffein':'CN1C=NC2=C1C(=O)N(C)C(=O)N2C','vitaminc':'OCC(O)C1OC(=O)C(O)=C1O','niacin':'OC(=O)C1=CN=CC=C1','vitaminb3':'OC(=O)C1=CN=CC=C1','kampfer':'CC1(C)C2CCC1(C)C(=O)C2',
+ 'betaalanin':'NCCC(=O)O','beta-alanin':'NCCC(=O)O','gammaaminobuttersäure':'NCCCC(=O)O','gamma-aminobuttersäure':'NCCCC(=O)O','gaba':'NCCCC(=O)O','alphaketoglutarsäure':'OC(=O)CCC(=O)C(=O)O','alpha-ketoglutarsäure':'OC(=O)CCC(=O)C(=O)O',
+ 'betahydroxybuttersäure':'CC(O)CC(=O)O','beta-hydroxybuttersäure':'CC(O)CC(=O)O','gammabutyrolacton':'O=C1CCCO1','gamma-butyrolacton':'O=C1CCCO1','butyrolacton':'O=C1CCCO1','deltavalerolacton':'O=C1CCCCO1','delta-valerolacton':'O=C1CCCCO1',
+ 'alphapinen':'CC1=CCC2CC1C2(C)C','alpha-pinen':'CC1=CCC2CC1C2(C)C','pinen':'CC1=CCC2CC1C2(C)C','betapinen':'C=C1CCC2CC1C2(C)C','beta-pinen':'C=C1CCC2CC1C2(C)C','alphanaphthol':'Oc1cccc2ccccc12','alpha-naphthol':'Oc1cccc2ccccc12','betanaphthol':'Oc1ccc2ccccc2c1','beta-naphthol':'Oc1ccc2ccccc2c1',
+ 'epsiloncaprolactam':'O=C1CCCCCN1','epsilon-caprolactam':'O=C1CCCCCN1','alphaketobuttersäure':'CCC(=O)C(=O)O','alpha-ketobuttersäure':'CCC(=O)C(=O)O','bht':'CC(C)(C)c1cc(C)cc(C(C)(C)C)c1O','edta':'OC(=O)CN(CC(=O)O)CCN(CC(=O)O)CC(=O)O',
+ 'nikotin':'CN1CCCC1C1=CN=CC=C1','glycerintrinitrat':'O=[N+]([O-])OCC(CO[N+](=O)[O-])O[N+](=O)[O-]','epinephrin':'CNCC(O)c1ccc(O)c(O)c1','norepinephrin':'NCC(O)c1ccc(O)c(O)c1'};
+let TRIV_MAP=null,TRIV_SYS=null;
 function trivialOf(mol){
-  if(!TRIV_MAP){TRIV_MAP=new Map();for(const [s,n] of TRIVIAL){try{TRIV_MAP.set(canonSmiles(parseSmiles(s)),n);}catch(e){}}}
+  if(!TRIV_MAP){TRIV_MAP=new Map();TRIV_SYS=new Map();for(const [s,n,y] of TRIVIAL){try{const k=canonSmiles(parseSmiles(s));if(!TRIV_MAP.has(k))TRIV_MAP.set(k,n);if(y)TRIV_SYS.set(k,y);}catch(e){}}}
   return TRIV_MAP.get(canonSmiles(mol))||null;
 }
+/* Ersatzname aus der Stoffbibliothek, wenn die systematische Benennung (noch) nicht möglich ist */
+function trivialFallback(mol){const t=trivialOf(mol);if(!t)return null;let k;try{k=canonSmiles(mol);}catch(e){return null;}const y=TRIV_SYS.get(k);return {name:y||t.replace(/\s*\(.*\)\s*$/,''),trivial:y&&y!==t?t:''};}
 function acidToEster(name){
   let s=name;
   if(/benzoesäure$/.test(s))return s.replace(/benzoesäure$/,'benzoat');
@@ -1147,12 +1342,16 @@ const P_TRIV={
  'salicylsäure':'OC(=O)c1ccccc1O','acetylsalicylsäure':'CC(=O)Oc1ccccc1C(=O)O','paracetamol':'CC(=O)Nc1ccc(O)cc1','anilin':'Nc1ccccc1','phenol':'Oc1ccccc1','benzoesäure':'OC(=O)c1ccccc1','benzaldehyd':'O=Cc1ccccc1','benzol':'c1ccccc1',
  'biphenyl':'c1ccccc1-c1ccccc1','methylamin':'CN','dimethylamin':'CNC','trimethylamin':'CN(C)C','ethylamin':'CCN','diethylether':'CCOCC','dimethylether':'COC','ether':'CCOCC','wasser':null
 };
+function P_TRIV_FILL(){const add=(k,v)=>{k=normName(k).replace(/\s+/g,'');if(k&&!Object.prototype.hasOwnProperty.call(P_TRIV,k))P_TRIV[k]=v;};
+  for(const [sm,n] of TRIVIAL){add(n,sm);const m=/^(.*?)\s*\((.*)\)\s*$/.exec(n);if(m){add(m[1],sm);m[2].split(/,|;/).forEach(x=>{x=x.trim();if(x&&!/\s/.test(x)&&!/^z\.|^ein/.test(x))add(x,sm);});}}
+  for(const k in TRIV_ALIAS)add(k,TRIV_ALIAS[k]);}
 class ParseError extends Error{}
 function normName(s){
   s=s.trim().toLowerCase().replace(/[–—−‐]/g,'-').replace(/saeure/g,'säure').replace(/\s*-\s*/g,'-').replace(/[{]/g,'(').replace(/[}]/g,')').replace(/\s*,\s*/g,',')
     .replace(/chloro\b/g,'chlor').replace(/bromo\b/g,'brom').replace(/fluoro\b/g,'fluor').replace(/iodo\b/g,'iod').replace(/sek-butyl/g,'sec-butyl').replace(/tertbutyl/g,'tert-butyl').replace(/secbutyl/g,'sec-butyl');
   return s;
 }
+P_TRIV_FILL();
 function* gLocs(s,i){
   const i0=(i>0&&s[i]==='-')?i+1:i;
   const m=/^((?:\d+|n'?)(?:,(?:\d+|n'?))*)-/.exec(s.slice(i0));
@@ -1462,7 +1661,27 @@ function finishMol(mol){
   }
   return mol;
 }
+/* Namen mit griechischen Buchstaben (α-Hydroxypropionsäure, gamma-Aminobuttersäure, β-Ketovaleriansäure …)
+   in systematische Namen umsetzen: α = C-2, β = C-3, γ = C-4, δ = C-5, ε = C-6 der Säure */
+const GREEK_ACID={essig:'ethan',propion:'propan',butter:'butan',valerian:'pentan',capron:'hexan',önanth:'heptan',capryl:'octan',bernstein:'butandi',glutar:'pentandi',adipin:'hexandi'};
+const GREEK_SUB={amino:'amino',hydroxy:'hydroxy',keto:'oxo',oxo:'oxo',chlor:'chlor',brom:'brom',fluor:'fluor',iod:'iod',jod:'iod',methyl:'methyl',ethyl:'ethyl',phenyl:'phenyl'};
+function greekName(t){
+  let x=String(t||'').trim().toLowerCase().replace(/\s+/g,'');
+  const G={'α':2,'alpha':2,'β':3,'beta':3,'γ':4,'gamma':4,'δ':5,'delta':5,'ε':6,'epsilon':6};
+  const parts=[];let m;
+  const re=/^(α|alpha|β|beta|γ|gamma|δ|delta|ε|epsilon)-?(amino|hydroxy|keto|oxo|chlor|brom|fluor|iod|jod|methyl|ethyl|phenyl)/;
+  while((m=re.exec(x))){parts.push([G[m[1]],GREEK_SUB[m[2]]]);x=x.slice(m[0].length).replace(/^-/,'');}
+  if(!parts.length)return null;
+  m=/^(essig|propion|butter|valerian|capron|önanth|capryl|bernstein|glutar|adipin)säure$/.exec(x);if(!m)return null;
+  const base=GREEK_ACID[m[1]],len={ethan:2,propan:3,butan:4,pentan:5,hexan:6,heptan:7,octan:8,butandi:4,pentandi:5,hexandi:6}[base];
+  if(parts.some(p=>p[0]>len))return null;
+  const by={};parts.forEach(([l,g])=>{(by[g]=by[g]||[]).push(l);});
+  const MULT=['','','di','tri','tetra'];
+  const pre=Object.keys(by).sort().map(g=>{const L=by[g].sort((a,b)=>a-b);return L.join(',')+'-'+MULT[L.length]+g;}).join('-');
+  return pre.charAt(0).toUpperCase()+pre.slice(1)+base+'säure';
+}
 function nameToMol(input){
+  {const gn=greekName(input);if(gn&&!P_TRIV[normName(input).replace(/\s+/g,'')])input=gn;}
   const orig=input;
   let s=normName(input);
   if(!s)throw new ParseError('Bitte einen Namen eingeben.');
@@ -1709,72 +1928,6 @@ function toCondensed(mol){
   return wr(start,-1);
 }
 
-/* ===================== QR-Code (Byte-Modus, Korrektur L, Version 1–10) ===================== */
-const QR=(function(){
-  const ECC_PER_BLOCK=[0,7,10,15,20,26,18,20,24,30,18],NUM_BLOCKS=[0,1,1,1,1,1,2,2,2,2,4];
-  function rawModules(v){let r=(16*v+128)*v+64;if(v>=2){const na=Math.floor(v/7)+2;r-=(25*na-10)*na-55;if(v>=7)r-=36;}return r;}
-  function dataCodewords(v){return Math.floor(rawModules(v)/8)-ECC_PER_BLOCK[v]*NUM_BLOCKS[v];}
-  function gfMul(x,y){let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x;}return z;}
-  function rsDivisor(deg){const r=new Array(deg).fill(0);r[deg-1]=1;let root=1;for(let i=0;i<deg;i++){for(let j=0;j<deg;j++){r[j]=gfMul(r[j],root);if(j+1<deg)r[j]^=r[j+1];}root=gfMul(root,2);}return r;}
-  function rsRemainder(data,div){const r=div.map(()=>0);for(const b of data){const f=b^r.shift();r.push(0);div.forEach((c,i)=>{r[i]^=gfMul(c,f);});}return r;}
-  function encode(text){
-    const bytes=Array.from(new TextEncoder().encode(text));
-    let ver=1;for(;ver<=10;ver++){const cc=ver<10?8:16;if(4+cc+bytes.length*8<=dataCodewords(ver)*8)break;}
-    if(ver>10)throw new Error('Text zu lang für QR');
-    const bits=[];const put=(val,len)=>{for(let i=len-1;i>=0;i--)bits.push((val>>>i)&1);};
-    put(4,4);put(bytes.length,ver<10?8:16);bytes.forEach(b=>put(b,8));
-    const cap=dataCodewords(ver)*8;put(0,Math.min(4,cap-bits.length));put(0,(8-bits.length%8)%8);
-    for(let pad=0xEC;bits.length<cap;pad^=0xEC^0x11)put(pad,8);
-    const data=[];for(let i=0;i<bits.length;i+=8){let b=0;for(let j=0;j<8;j++)b=(b<<1)|bits[i+j];data.push(b);}
-    // Blöcke
-    const nb=NUM_BLOCKS[ver],ecl=ECC_PER_BLOCK[ver],raw=Math.floor(rawModules(ver)/8);
-    const shortLen=Math.floor(raw/nb)-ecl,numShort=nb-raw%nb;
-    const blocks=[],div=rsDivisor(ecl);
-    for(let i=0,k=0;i<nb;i++){const len=shortLen+(i<numShort?0:1);const d=data.slice(k,k+len);k+=len;const e=rsRemainder(d,div);if(i<numShort)d.push(0);blocks.push(d.concat(e));}
-    const all=[];for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!==shortLen||j>=numShort)all.push(b[i]);});
-    // Matrix
-    const size=ver*4+17;const M=Array.from({length:size},()=>new Array(size).fill(false)),F=Array.from({length:size},()=>new Array(size).fill(false));
-    const set=(x,y,d)=>{M[y][x]=d;F[y][x]=true;};
-    for(let i=0;i<size;i++){set(6,i,i%2===0);set(i,6,i%2===0);}
-    const finder=(cx,cy)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy)),x=cx+dx,y=cy+dy;if(x>=0&&x<size&&y>=0&&y<size)set(x,y,d!==2&&d!==4);}};
-    finder(3,3);finder(size-4,3);finder(3,size-4);
-    if(ver>=2){const na=Math.floor(ver/7)+2;const step=ver===32?26:Math.ceil((ver*4+4)/(na*2-2))*2;const pos=[6];for(let p=size-7;pos.length<na;p-=step)pos.splice(1,0,p);
-      for(let i=0;i<na;i++)for(let j=0;j<na;j++){if((i===0&&j===0)||(i===0&&j===na-1)||(i===na-1&&j===0))continue;
-        for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(pos[i]+dx,pos[j]+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1);}}
-    const fmt=(mask)=>{const d=(1<<3)|mask;let rem=d;for(let i=0;i<10;i++)rem=(rem<<1)^((rem>>>9)*0x537);const b=((d<<10)|rem)^0x5412;const g=i=>((b>>>i)&1)!==0;
-      for(let i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));
-      for(let i=0;i<8;i++)set(size-1-i,8,g(i));for(let i=8;i<15;i++)set(8,size-15+i,g(i));set(8,size-8,true);};
-    fmt(0);
-    if(ver>=7){let rem=ver;for(let i=0;i<12;i++)rem=(rem<<1)^((rem>>>11)*0x1F25);const b=(ver<<12)|rem;
-      for(let i=0;i<18;i++){const bit=((b>>>i)&1)!==0,a=size-11+i%3,c=Math.floor(i/3);set(a,c,bit);set(c,a,bit);}}
-    // Daten
-    let bi=0;const total=all.length*8;
-    for(let right=size-1;right>=1;right-=2){if(right===6)right=5;
-      for(let vert=0;vert<size;vert++)for(let j=0;j<2;j++){const x=right-j,upward=((right+1)&2)===0,y=upward?size-1-vert:vert;
-        if(!F[y][x]&&bi<total){M[y][x]=((all[bi>>>3]>>>(7-(bi&7)))&1)!==0;bi++;}}}
-    // Maske wählen
-    const maskFn=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
-    function penalty(G){let p=0;for(let y=0;y<size;y++){let run=1;for(let x=1;x<size;x++){if(G[y][x]===G[y][x-1]){run++;if(run===5)p+=3;else if(run>5)p++;}else run=1;}}
-      for(let x=0;x<size;x++){let run=1;for(let y=1;y<size;y++){if(G[y][x]===G[y-1][x]){run++;if(run===5)p+=3;else if(run>5)p++;}else run=1;}}
-      for(let y=0;y<size-1;y++)for(let x=0;x<size-1;x++){const c=G[y][x];if(c===G[y][x+1]&&c===G[y+1][x]&&c===G[y+1][x+1])p+=3;}
-      let dark=0;for(const r of G)for(const c of r)if(c)dark++;p+=Math.floor(Math.abs(dark*20-size*size*10)/(size*size))*10;return p;}
-    let best=null,bm=0;
-    for(let m=0;m<8;m++){const G=M.map((r,y)=>r.map((c,x)=>F[y][x]?c:(c!==maskFn[m](x,y))));
-      // Formatbits für diese Maske in G schreiben
-      const save=M.map(r=>r.slice());
-      for(let y=0;y<size;y++)for(let x=0;x<size;x++)M[y][x]=G[y][x];fmt(m);const G2=M.map(r=>r.slice());
-      for(let y=0;y<size;y++)for(let x=0;x<size;x++)M[y][x]=save[y][x];
-      const p=penalty(G2);if(best===null||p<best.p){best={p,G:G2};bm=m;}}
-    return best.G;
-  }
-  function svg(text,opts){
-    opts=opts||{};const G=encode(text),n=G.length,q=opts.quiet===undefined?2:opts.quiet,dark=opts.dark||'#000',light=opts.light||'#fff';
-    let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(G[y][x])d+='M'+(x+q)+','+(y+q)+'h1v1h-1z';
-    const t=n+2*q;
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+t+' '+t+'" shape-rendering="crispEdges"><rect width="'+t+'" height="'+t+'" fill="'+light+'"/><path d="'+d+'" fill="'+dark+'"/></svg>';
-  }
-  return {encode,svg};
-})();
 
 /* ===================== Zeichnen (SVG) ===================== */
 const COL={
@@ -1800,7 +1953,8 @@ function drawMol(mol,o){
   let out='';let minx=1e9,miny=1e9,maxx=-1e9,maxy=-1e9;
   const ext=(x,y,r)=>{minx=Math.min(minx,x-r);maxx=Math.max(maxx,x+r);miny=Math.min(miny,y-r);maxy=Math.max(maxy,y+r);};
   const val=style==='valence';
-  const labeled=i=>{const a=mol.atoms[i];return val||a.el!=='C'||a.charge!==0||A[i].length===0;};
+  const kek=(val&&o.kekule)?kekuleSet(mol):null;
+  const labeled=i=>{const a=mol.atoms[i];if(kek&&kek.has(i))return false;return val||a.el!=='C'||a.charge!==0||A[i].length===0;};
   const hOf=i=>mol.hCount(i);
   const colOf=el=>th[el]||th.C;
   const edge=(hw,hh,ux,uy)=>1/Math.sqrt((ux/hw)*(ux/hw)+(uy/hh)*(uy/hh))+1.5;
@@ -1810,7 +1964,7 @@ function drawMol(mol,o){
   for(let i=0;i<n;i++){
     const a=mol.atoms[i];ext(a.x,a.y,12);
     const h=hOf(i),lp=(val&&showLP)?mol.lonePairs(i):0;
-    const nH=(val&&showH)?h:0;
+    const nH=(val&&showH&&!(kek&&kek.has(i)))?h:0;
     if(nH+lp>0){
       const items=itemAngles(mol,A,i,nH,lp);
       for(const it of items){extra.push({i,t:it.t,ang:it.ang});}
@@ -1868,22 +2022,37 @@ function drawMol(mol,o){
     if(mol.overValence(i))marks+='<circle cx="'+a.x.toFixed(1)+'" cy="'+a.y.toFixed(1)+'" r="17" fill="none" stroke="'+th.bad+'" stroke-width="2.2"/>';
     if(o.selected===i)marks+='<circle cx="'+a.x.toFixed(1)+'" cy="'+a.y.toFixed(1)+'" r="19" fill="'+th.sel+'" fill-opacity="0.13" stroke="'+th.sel+'" stroke-width="2" stroke-dasharray="4 3"/>';
   }
-  const numAng={};
+  const numAng={},labPos=[];
   if(o.numbering){
     o.numbering.forEach((ai,idx)=>{const a=mol.atoms[ai];if(!a)return;
       const used=A[ai].map(e=>Math.atan2(mol.atoms[e.j].y-a.y,mol.atoms[e.j].x-a.x));
       for(const e of extra)if(e.i===ai)used.push(e.ang);
       let bestA=-Math.PI/2,bestS=-1;
       for(let k=0;k<16;k++){const th=-Math.PI/2+k*Math.PI/8;let sp=9;for(const u of used)sp=Math.min(sp,Math.abs(angDiff(th,u)));if(sp>bestS+1e-6){bestS=sp;bestA=th;}}
-      numAng[ai]=bestA;const r=val?(showH||showLP?27:22):17;const tx=a.x+r*Math.cos(bestA),ty=a.y+r*Math.sin(bestA);ext(tx,ty,8);
+      numAng[ai]=bestA;const r=val?(showH||showLP?27:22):17;const tx=a.x+r*Math.cos(bestA),ty=a.y+r*Math.sin(bestA);ext(tx,ty,8);labPos.push([tx,ty]);
       marks+='<text x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" text-anchor="middle" dy=".35em" font-size="13" font-weight="700" fill="'+th.num+'" stroke="'+th.bg+'" stroke-width="3.5" paint-order="stroke">'+(idx+1)+'</text>';});
   }
+  const grkAng={};
+  if(o.greek){const gc=o.theme==='light'?'#2e7d32':'#7fd68a';
+    Object.keys(o.greek).forEach(k=>{const ai=+k,a=mol.atoms[ai];if(!a)return;
+      const used=A[ai].map(e=>Math.atan2(mol.atoms[e.j].y-a.y,mol.atoms[e.j].x-a.x));for(const e of extra)if(e.i===ai)used.push(e.ang);if(numAng[ai]!=null)used.push(numAng[ai]);
+      const r=val?(showH||showLP?21:20):17;let bestA=Math.PI/2,bestS=-1e9;
+      for(let kk=0;kk<24;kk++){const t=Math.PI/2+kk*Math.PI/12;let sp=9;for(const u of used)sp=Math.min(sp,Math.abs(angDiff(t,u)));
+        const px=a.x+r*Math.cos(t),py=a.y+r*Math.sin(t);let pen=0;
+        for(let j=0;j<n;j++){if(j===ai)continue;const d=Math.hypot(mol.atoms[j].x-px,mol.atoms[j].y-py);if(d<22)pen+=(22-d)*0.2;}
+        for(const e of extra){if(e.i===ai)continue;const ea=mol.atoms[e.i],hx=ea.x+L*0.6*Math.cos(e.ang),hy=ea.y+L*0.6*Math.sin(e.ang);const d=Math.hypot(hx-px,hy-py);if(d<16)pen+=(16-d)*0.2;}
+        for(const q of labPos){const d=Math.hypot(q[0]-px,q[1]-py);if(d<18)pen+=(18-d)*0.25;}
+        const sc=sp-pen;if(sc>bestS+1e-6){bestS=sc;bestA=t;}}
+      grkAng[ai]=bestA;const tx=a.x+r*Math.cos(bestA),ty=a.y+r*Math.sin(bestA);ext(tx,ty,8);labPos.push([tx,ty]);
+      marks+='<text x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" text-anchor="middle" dy=".35em" font-size="14" font-style="italic" font-weight="700" fill="'+gc+'" stroke="'+th.bg+'" stroke-width="3.5" paint-order="stroke">'+o.greek[k]+'</text>';});}
   if(o.st){
     const S=o.st;
-    const freeAng=(ai,extraUsed)=>{const a=mol.atoms[ai];const used=A[ai].map(e=>Math.atan2(mol.atoms[e.j].y-a.y,mol.atoms[e.j].x-a.x));for(const e of extra)if(e.i===ai)used.push(e.ang);if(numAng[ai]!=null)used.push(numAng[ai]);(extraUsed||[]).forEach(u=>used.push(u));
-      let bestA=-Math.PI/4,bestS=-1;for(let k=0;k<16;k++){const t=-Math.PI/4+k*Math.PI/8;let sp=9;for(const u of used)sp=Math.min(sp,Math.abs(angDiff(t,u)));if(sp>bestS+1e-6){bestS=sp;bestA=t;}}return bestA;};
+    const freeAng=(ai,extraUsed)=>{const a=mol.atoms[ai];const used=A[ai].map(e=>Math.atan2(mol.atoms[e.j].y-a.y,mol.atoms[e.j].x-a.x));for(const e of extra)if(e.i===ai)used.push(e.ang);if(numAng[ai]!=null)used.push(numAng[ai]);if(grkAng[ai]!=null)used.push(grkAng[ai]);(extraUsed||[]).forEach(u=>used.push(u));
+      const rr=val&&(showH||showLP)?28:val?23:18;let bestA=-Math.PI/4,bestS=-1e9;for(let k=0;k<16;k++){const t=-Math.PI/4+k*Math.PI/8;let sp=9;for(const u of used)sp=Math.min(sp,Math.abs(angDiff(t,u)));
+        const px=a.x+rr*Math.cos(t),py=a.y+rr*Math.sin(t);for(const q of labPos){const d=Math.hypot(q[0]-px,q[1]-py);if(d<20)sp-=(20-d)*0.25;}
+        if(sp>bestS+1e-6){bestS=sp;bestA=t;}}return bestA;};
     for(const c of S.centers){const a=mol.atoms[c.atom];if(!a)continue;let t='';if(S.star)t+='*';if(S.desc&&c.d)t+=(c.d==='?'?'?':c.d);if(!t)continue;
-      const ang=freeAng(c.atom);const r=(val&&(showH||showLP)?28:val?23:18)+(t.length>1?3:0);const tx=a.x+r*Math.cos(ang),ty=a.y+r*Math.sin(ang);ext(tx,ty,10);
+      const ang=freeAng(c.atom);const r=(val&&(showH||showLP)?28:val?23:18)+(t.length>1?3:0);const tx=a.x+r*Math.cos(ang),ty=a.y+r*Math.sin(ang);ext(tx,ty,10);labPos.push([tx,ty]);
       marks+='<text x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" text-anchor="middle" dy=".35em" font-size="14" font-weight="700" fill="'+(c.d==='?'?th.bad:th.st)+'" stroke="'+th.bg+'" stroke-width="3.5" paint-order="stroke">'+t+'</text>';}
     if(S.desc)for(const d of S.dbs){if(!d.d)continue;const a=mol.atoms[d.a],b=mol.atoms[d.b];if(!a||!b)continue;const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;let px=-(b.y-a.y),py=b.x-a.x;const l=Math.hypot(px,py)||1;px/=l;py/=l;
       const near=(x,y)=>{let m=1e9;mol.atoms.forEach(q=>{m=Math.min(m,Math.hypot(q.x-x,q.y-y));});for(const h of hs)m=Math.min(m,Math.hypot(h.x-x,h.y-y));return m;};
@@ -1903,6 +2072,43 @@ function molSvgString(mol,o,maxW,maxH){
   const w=b.maxx-b.minx+2*pad,h=b.maxy-b.miny+2*pad;
   const sc=Math.min(maxW/w,maxH/h,1);
   return '<svg xmlns="http://www.w3.org/2000/svg" width="'+(w*sc).toFixed(0)+'" height="'+(h*sc).toFixed(0)+'" viewBox="'+(b.minx-pad).toFixed(1)+' '+(b.miny-pad).toFixed(1)+' '+w.toFixed(1)+' '+h.toFixed(1)+'" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">'+d.inner+'</svg>';
+}
+/* α-, β-, γ-C-Atome: bezogen auf die wichtigste funktionelle Gruppe.
+   C-haltige Gruppen (–COOH, –COOR, –CONH₂, –CN, –CHO, >C=O): α-C ist das C-Atom neben dem C-Atom der Gruppe.
+   Gruppen ohne eigenes C (–OH, –NH₂, Halogen): α-C ist das C-Atom, das die Gruppe trägt. */
+const GREEK_L=['α','β','γ','δ','ε'];
+function greekPos(mol){
+  const n=mol.atoms.length;if(!n)return null;const A=mol.adj(),el=i=>mol.atoms[i].el;
+  const dbl=(i,e)=>A[i].some(x=>x.o===2&&el(x.j)===e),sgl=(i,e,h)=>A[i].filter(x=>x.o===1&&el(x.j)===e&&(h==null||mol.hCount(x.j)>=h));
+  const cand=[];
+  for(let i=0;i<n;i++){if(el(i)!=='C'||mol.atoms[i].charge)continue;
+    const cN=A[i].filter(x=>el(x.j)==='C').length;
+    if(dbl(i,'O')&&sgl(i,'O',1).length)cand.push({p:1,c:i,g:'Carboxygruppe'});
+    else if(dbl(i,'O')&&sgl(i,'O').length)cand.push({p:2,c:i,g:'Estergruppe'});
+    else if(dbl(i,'O')&&sgl(i,'N').length)cand.push({p:3,c:i,g:'Amidgruppe'});
+    else if(A[i].some(x=>x.o===3&&el(x.j)==='N'))cand.push({p:4,c:i,g:'Nitrilgruppe'});
+    else if(dbl(i,'O')&&cN<=1)cand.push({p:5,c:i,g:'Aldehydgruppe'});
+    else if(dbl(i,'O')&&cN===2)cand.push({p:6,c:i,g:'Carbonylgruppe (Keton)'});}
+  if(!cand.length)for(let i=0;i<n;i++){if(el(i)!=='C')continue;
+    if(sgl(i,'O',1).length)cand.push({p:7,a:i,g:'Hydroxygruppe'});
+    else if(sgl(i,'N').length&&A[i].every(x=>x.o===1))cand.push({p:8,a:i,g:'Aminogruppe'});
+    else if(A[i].some(x=>/^(F|Cl|Br|I)$/.test(el(x.j))))cand.push({p:9,a:i,g:'Halogenatom'});}
+  if(!cand.length)return null;
+  const best=Math.min(...cand.map(c=>c.p)),top=cand.filter(c=>c.p===best);
+  const dist=new Array(n).fill(-1),q=[],refs=new Set(top.filter(c=>c.c!=null).map(c=>c.c));
+  top.forEach(c=>{if(c.c!=null){A[c.c].forEach(x=>{if(el(x.j)==='C'&&!refs.has(x.j)&&dist[x.j]<0){dist[x.j]=0;q.push(x.j);}});}else if(dist[c.a]<0){dist[c.a]=0;q.push(c.a);}});
+  while(q.length){const i=q.shift();if(dist[i]>=GREEK_L.length-1)continue;A[i].forEach(x=>{if(el(x.j)==='C'&&!refs.has(x.j)&&dist[x.j]<0){dist[x.j]=dist[i]+1;q.push(x.j);}});}
+  const lab={};let any=false;for(let i=0;i<n;i++)if(dist[i]>=0){lab[i]=GREEK_L[dist[i]];any=true;}
+  if(!any)return null;
+  /* Bezeichnungen wie α-Aminosäure, β-Hydroxycarbonsäure, γ-Ketocarbonsäure */
+  const kinds=[];
+  if(best===1){const sub=(test,word)=>{for(let i=0;i<n;i++)if(lab[i]&&test(i))kinds.push(lab[i]+'-'+word);};
+    sub(i=>sgl(i,'N').some(x=>mol.hCount(x.j)>=1&&A[x.j].every(y=>y.o===1)&&!dbl(i,'O')),'Aminocarbonsäure'+'');
+    sub(i=>sgl(i,'O',1).length>0&&!dbl(i,'O')&&A[i].filter(x=>el(x.j)==='O').length===1,'Hydroxycarbonsäure');
+    sub(i=>dbl(i,'O')&&!sgl(i,'O').length&&!sgl(i,'N').length,'Ketocarbonsäure (Oxocarbonsäure)');
+    sub(i=>A[i].some(x=>/^(F|Cl|Br|I)$/.test(el(x.j))),'Halogencarbonsäure');}
+  const uniq=[...new Set(kinds)].map(k=>k.replace('Aminocarbonsäure','Aminosäure'));
+  return {lab,group:top[0].g,n:top.length,kinds:uniq};
 }
 /* Stoffklassen */
 function classesOf(mol){
@@ -2741,10 +2947,9 @@ return {V4,perceive,describe,analyze,centerSign,dbInfo,setCenter,setDb,clearMark
 /* ===================== Oberfläche ===================== */
 (function(){
 const $=id=>document.getElementById(id);
-const QR_URL='https://chemie.mail-baumgart.de/Werkzeuge/0-Molekuelbaukasten.html';
 const L=44;
 let mol=new Mol(),sel=null,tool='draw',elSel='C',bondSel=1;
-let opts={style:'valence',showH:true,showLP:true,num:true,star:true,desc:true,prio:true};
+let opts={style:'valence',showH:true,showLP:true,num:true,star:true,desc:true,prio:true,kek:false,greek:false};
 let fv={rot:0},fz=1,hv={ring:'p',ano:'b',nums:true},fHits=[],fVB=null;
 let undoS=[],redoS=[],coll=[],info={empty:true};
 let view={cx:0,cy:0,s:0.8};
@@ -3023,6 +3228,11 @@ function des(o){const m=new Mol();o.a.forEach(a=>{const i=m.addAtom(a[0],a[1],a[
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 function snap(){undoS.push(JSON.stringify(ser(mol)));if(undoS.length>100)undoS.shift();redoS=[];}
 /* ---------- Auswertung ---------- */
+function greekRows(inf){const G=inf&&inf.greek;if(!G)return '';
+  const cnt={};Object.values(G.lab).forEach(l=>{cnt[l]=(cnt[l]||0)+1;});
+  let h='<tr><td>α-, β-, γ-C-Atome</td><td>bezogen auf die '+esc(G.group)+(G.n>1?' (mehrere gleichrangige Gruppen)':'')+': '+GREEK_L.filter(l=>cnt[l]).map(l=>cnt[l]+' × '+l+'-C').join(', ')+'</td></tr>';
+  if(G.kinds.length)h+='<tr><td>Bezeichnung</td><td>'+G.kinds.map(esc).join(', ')+'</td></tr>';
+  return h;}
 function infoOf(m){
   const r={};if(!m.atoms.length){r.empty=true;return r;}
   r.bad=[];m.atoms.forEach((a,i)=>{if(m.overValence(i))r.bad.push(i);});
@@ -3038,8 +3248,11 @@ function infoOf(m){
       try{return nameMolecule(s).name;}catch(e){return '(nicht benennbar)';}});
   }else{
     let nm=null;
+    try{r.greek=greekPos(m);}catch(e){r.greek=null;}
     try{nm=nameMolecule(m);r.name=n_(nm.name);r.nameBase=nm.name;r.alt=nm.alt||[];r.trivial=nm.trivial||'';r.numbering=nm.numbering;}
-    catch(e){r.err=e.message||'Dieses Molekül kann ich nicht benennen.';}
+    catch(e){const fb=trivialFallback(m);
+      if(fb){r.name=fb.name;r.nameBase=fb.name;r.alt=[];r.trivial=fb.trivial;r.libName=true;}
+      else r.err=e.message||'Dieses Molekül kann ich nicht benennen.';}
     try{r.st=STEREO.analyze(m,nm);if(r.st.numbering)r.numbering=r.st.numbering;if(r.name&&r.st.prefix)r.name=r.st.prefix+r.nameBase;
       const tv=stTrivial(m,r);if(tv)r.trivial=tv;
       r.iso=STEREO.enumerate(m,r.st.st,{list:false});
@@ -3068,10 +3281,19 @@ const ST_TRIV=[
  ['OC(=O)C(O)C(O)C(=O)O','2R,3R','L-Weinsäure'],['OC(=O)C(O)C(O)C(=O)O','2S,3S','D-Weinsäure'],['OC(=O)C(O)C(O)C(=O)O','2R,3S','meso-Weinsäure'],
  ['OC(=O)C=CC(=O)O','2E','Fumarsäure'],['OC(=O)C=CC(=O)O','2Z','Maleinsäure'],
  ['CCCCCCCCC=CCCCCCCCC(=O)O','9Z','Ölsäure'],['CCCCCCCCC=CCCCCCCCC(=O)O','9E','Elaidinsäure'],
+ ['OCC(O)C(O)C(O)C(O)C=O','2R,3R,4R,5R','D-Allose'],['OCC(O)C(O)C(O)C(O)C=O','2S,3R,4R,5R','D-Altrose'],['OCC(O)C(O)C(O)C(O)C=O','2R,3R,4S,5R','D-Gulose'],
+ ['OCC(O)C(O)C(O)C(O)C=O','2S,3R,4S,5R','D-Idose'],['OCC(O)C(O)C(O)C(O)C=O','2S,3S,4S,5R','D-Talose'],
+ ['OCC(O)C(O)C(O)C=O','2S,3S,4R','D-Lyxose'],['OCC(O)C(O)C(O)C=O','2R,3S,4S','L-Arabinose'],['OCC(O)C(O)C(O)C=O','2S,3R,4S','L-Xylose'],
+ ['OCC(O)C(O)C(O)C(=O)CO','3R,4R,5R','D-Psicose'],['OCC(O)C(O)C(O)C(=O)CO','3S,4S,5R','D-Sorbose'],['OCC(O)C(O)C(O)C(=O)CO','3R,4S,5R','D-Tagatose'],
+ ['OCC(O)C(O)C(=O)CO','3R,4R','D-Ribulose'],['OCC(O)C(O)C(=O)CO','3S,4R','D-Xylulose'],['OCC(O)C(O)CC=O','3S,4R','2-Desoxy-D-ribose'],
+ ['NCCCCC(N)C(=O)O','2S','L-Lysin'],['NC(=O)CC(N)C(=O)O','2S','L-Asparagin'],['NC(=O)CCC(N)C(=O)O','2S','L-Glutamin'],['NC(Cc1ccc(O)cc1)C(=O)O','2S','L-Tyrosin'],
  ['CC(=O)OC(C)CC(=O)O','',''],
 ];
 const ST_DEFAULT={glucose:'D-Glucose',mannose:'D-Mannose',galactose:'D-Galactose',fructose:'D-Fructose',ribose:'D-Ribose',arabinose:'D-Arabinose',xylose:'D-Xylose',erythrose:'D-Erythrose',threose:'D-Threose',glycerinaldehyd:'D-Glycerinaldehyd',
- alanin:'L-Alanin',serin:'L-Serin',valin:'L-Valin',leucin:'L-Leucin',isoleucin:'L-Isoleucin',threonin:'L-Threonin',phenylalanin:'L-Phenylalanin',asparaginsäure:'L-Asparaginsäure',glutaminsäure:'L-Glutaminsäure'};
+ alanin:'L-Alanin',serin:'L-Serin',valin:'L-Valin',leucin:'L-Leucin',isoleucin:'L-Isoleucin',threonin:'L-Threonin',phenylalanin:'L-Phenylalanin',asparaginsäure:'L-Asparaginsäure',glutaminsäure:'L-Glutaminsäure',
+ allose:'D-Allose',altrose:'D-Altrose',gulose:'D-Gulose',idose:'D-Idose',talose:'D-Talose',lyxose:'D-Lyxose',psicose:'D-Psicose',sorbose:'D-Sorbose',tagatose:'D-Tagatose',ribulose:'D-Ribulose',xylulose:'D-Xylulose',
+ desoxyribose:'2-Desoxy-D-ribose','2-desoxyribose':'2-Desoxy-D-ribose',deoxyribose:'2-Desoxy-D-ribose','2-deoxyribose':'2-Desoxy-D-ribose',
+ lysin:'L-Lysin',asparagin:'L-Asparagin',glutamin:'L-Glutamin',tyrosin:'L-Tyrosin',traubenzucker:'D-Glucose',fruchtzucker:'D-Fructose',dextrose:'D-Glucose'};
 const ST_CONST={weinsäure:'OC(=O)C(O)C(O)C(=O)O',milchsäure:'CC(O)C(=O)O'};
 function stLocWant(m,list,P){
   let num=P;if(!num){try{const nm=nameMolecule(m);num=STEREO.analyze(m,nm).numbering||nm.numbering;}catch(e){num=null;}}
@@ -3180,12 +3402,14 @@ function compute(){
   let h='';
   if(info.name){h+='<div class="resname" id="rName">'+esc(info.name)+'</div>';
     if(info.alt&&info.alt.length)h+='<div class="resalt">Auch: '+info.alt.map(esc).join('; ')+'</div>';
-    if(info.trivial)h+='<div class="resalt">Trivialname: '+esc(info.trivial)+'</div>';}
+    if(info.trivial)h+='<div class="resalt">Trivialname: '+esc(info.trivial)+'</div>';
+    if(info.libName)h+='<div class="resalt">Name aus der Stoffbibliothek – diese Struktur kann das Werkzeug noch nicht schrittweise systematisch benennen.</div>';}
   else{h+='<div class="msg err" style="font-size:14px">'+esc(info.err)+'</div>';
     if(info.parts)h+='<div class="resalt">Teilchen: '+info.parts.map(esc).join(' · ')+'</div>';}
   if(info.classes.length)h+='<div class="chips">'+info.classes.map(c=>'<span class="chip cls">'+esc(c)+'</span>').join('')+'</div>';
   h+='<table class="rtab"><tr><td>Summenformel</td><td>'+info.formula+'</td></tr><tr><td>Molare Masse</td><td>'+info.mass.toFixed(2).replace('.',',')+' g/mol</td></tr>'
    +'<tr><td>Halbstrukturformel</td><td>'+(info.c2d?info.c2d:'– (bei Ringen oder mehreren Teilchen nicht angegeben)')+'</td></tr>';
+  h+=greekRows(info);
   const SS=stSummary(info);
   if(SS){h+='<tr class="sth"><td colspan="2">Stereochemie</td></tr>';SS.rows.forEach(r=>{h+='<tr><td>'+esc(r[0])+'</td><td class="stv">'+esc(r[1])+'</td></tr>';});}
   h+='</table>';
@@ -3313,11 +3537,11 @@ function draw(){
   if(mode==='3d'){draw3();return;}
   if(mode==='fischer'){drawFischer();return;}
   if(mode==='haworth'){drawHaworth();return;}
-  const o={theme:'dark',style:opts.style,showH:opts.showH,showLP:opts.showLP,selected:sel,numbering:(opts.num&&info.numbering)?info.numbering:null,st:stOpt(info,sel)};
+  const o={theme:'dark',style:opts.style,showH:opts.showH,showLP:opts.showLP,kekule:opts.kek,selected:sel,numbering:(opts.num&&info.numbering)?info.numbering:null,greek:(opts.greek&&info.greek)?info.greek.lab:null,st:stOpt(info,sel)};
   const d=drawMol(mol,o);lastHs=d.hs||[];
   svg.innerHTML=d.inner+preview;
 }
-function update(){compute();draw();synState();$('undoBtn').disabled=!undoS.length;$('redoBtn').disabled=!redoS.length;$('delSel').disabled=sel==null;}
+function update(){compute();draw();synState();rgState();$('undoBtn').disabled=!undoS.length;$('redoBtn').disabled=!redoS.length;$('delSel').disabled=sel==null;}
 /* ---------- Treffer ---------- */
 function hitAtom(p,skip){const R=Math.max(16,22*view.s);let b=-1,bd=R;mol.atoms.forEach((a,i)=>{if(i===skip)return;const d=Math.hypot(a.x-p.x,a.y-p.y);if(d<bd){bd=d;b=i;}});return b;}
 function hitBond(p){const R=Math.max(8,12*view.s);let b=-1,bd=R;mol.bonds.forEach((t,k)=>{const A=mol.atoms[t.a],B=mol.atoms[t.b];const dx=B.x-A.x,dy=B.y-A.y,l2=dx*dx+dy*dy||1;let u=((p.x-A.x)*dx+(p.y-A.y)*dy)/l2;u=Math.max(0,Math.min(1,u));const d=Math.hypot(A.x+u*dx-p.x,A.y+u*dy-p.y);if(d<bd){bd=d;b=k;}});return b;}
@@ -3478,7 +3702,9 @@ document.addEventListener('keydown',e=>{if((e.key==='Delete'||e.key==='Backspace
 document.querySelectorAll('input[name=sty]').forEach(r=>r.onchange=()=>{opts.style=r.value;draw();});
 $('oH').onchange=e=>{opts.showH=e.target.checked;draw();};
 $('oLP').onchange=e=>{opts.showLP=e.target.checked;draw();};
+$('oKek').onchange=e=>{opts.kek=e.target.checked;draw();renderColl();};
 $('oNum').onchange=e=>{opts.num=e.target.checked;draw();};
+$('oGreek').onchange=e=>{opts.greek=e.target.checked;draw();};
 $('oStar').onchange=e=>{opts.star=e.target.checked;draw();};
 $('oDesc').onchange=e=>{opts.desc=e.target.checked;draw();};
 $('oPrio').onchange=e=>{opts.prio=e.target.checked;draw();};
@@ -3618,6 +3844,9 @@ function doFormula(){
   let s=$('fIn').value.trim(),M=$('fMsg');if(!s){M.className='msg err';M.textContent='Bitte eine Formel eingeben.';return;}
   s=s.replace(/[₀-₉]/g,c=>String(c.charCodeAt(0)-0x2080));
   if(trySalt(s,M))return;
+  const mf=molFormula(s);
+  if(mf){if(mf[0][0]==='@'){$('nameIn').value=mf[0].slice(1);doName();M.className='msg ok';M.textContent=(mf[1]||'Gezeichnet.')+' (Rückgängig möglich)';return;}
+    try{const m=parseSmiles(mf[0]);loadMol(m);M.className='msg ok';M.textContent='Gezeichnet.'+(mf[1]?' '+mf[1]:'')+' (Rückgängig möglich)';return;}catch(e){}}
   const tries=/H|CO|N|O.*\d/.test(s)&&/[A-Z]H|COOH|CHO|CH\d|\bH/.test(s)?[parseCondensed,parseSmiles]:[parseSmiles,parseCondensed];
   let err=null;
   for(const fn of tries){try{const m=fn(s);loadMol(m);M.className='msg ok';M.textContent='Gezeichnet. (Rückgängig möglich)';return;}catch(e){if(!err)err=e;}}
@@ -3628,7 +3857,7 @@ $('nameIn').addEventListener('keydown',e=>{if(e.key==='Enter')doName();});
 $('fIn').addEventListener('keydown',e=>{if(e.key==='Enter')doFormula();});
 function exChips(host,list,inp,go){list.forEach(t=>{const c=document.createElement('button');c.type='button';c.className='chip';c.textContent=t;c.onclick=()=>{$(inp).value=t;go();};host.appendChild(c);});}
 /* ---------- Sammlung ---------- */
-function thumb(m){let st=null;try{const a=STEREO.analyze(m,null);st={centers:a.centers,dbs:a.dbs,star:false,desc:false};}catch(e){}return molSvgString(m,{theme:'dark',style:opts.style,showH:opts.showH,showLP:false,st},160,96);}
+function thumb(m){let st=null;try{const a=STEREO.analyze(m,null);st={centers:a.centers,dbs:a.dbs,star:false,desc:false};}catch(e){}return molSvgString(m,{theme:'dark',style:opts.style,showH:opts.showH,showLP:false,kekule:opts.kek,st},160,96);}
 function renderColl(){
   const H=$('coll');H.innerHTML='';$('collHint').hidden=coll.length>0;
   coll.forEach((o,i)=>{const m=des(o);const inf=infoOf(m);
@@ -3643,7 +3872,7 @@ function renderColl(){
 $('addColl').onclick=()=>{if(!mol.atoms.length)return;coll.push(ser(mol));renderColl();};
 /* ---------- Zwischenstand ---------- */
 $('saveBtn').onclick=()=>{
-  const data={app:'Molekülbaukasten',version:'1.3',mol:ser(mol),salt:{c:sv.cat,a:sv.an,view:sv.view,type:sv.type,n:sv.n,sty:sv.sty,on:mode==='salt'},coll:coll,opts:opts};
+  const data={app:'Molekülbaukasten',version:'1.4',mol:ser(mol),salt:{c:sv.cat,a:sv.an,view:sv.view,type:sv.type,n:sv.n,sty:sv.sty,on:mode==='salt'},coll:coll,opts:opts};
   const b=new Blob([JSON.stringify(data)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='molekuelbaukasten-zwischenstand.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
   $('fileMsg').className='msg ok';$('fileMsg').textContent='Datei wurde heruntergeladen.';
 };
@@ -3653,7 +3882,7 @@ $('loadFile').onchange=e=>{
   r.onload=()=>{try{const d=JSON.parse(r.result);if(d.app!=='Molekülbaukasten'||!d.mol||!Array.isArray(d.mol.a))throw 0;
     const ok=o=>o&&Array.isArray(o.a)&&Array.isArray(o.b);
     snap();mol=des(d.mol);coll=(d.coll||[]).filter(ok);
-    if(d.opts){opts=Object.assign(opts,d.opts);document.querySelector('input[name=sty][value='+(opts.style==='skeleton'?'skeleton':'valence')+']').checked=true;$('oH').checked=!!opts.showH;$('oLP').checked=!!opts.showLP;$('oNum').checked=!!opts.num;['star','desc','prio'].forEach(k=>{if(opts[k]===undefined)opts[k]=true;});$('oStar').checked=!!opts.star;$('oDesc').checked=!!opts.desc;$('oPrio').checked=!!opts.prio;}
+    if(d.opts){opts=Object.assign(opts,d.opts);document.querySelector('input[name=sty][value='+(opts.style==='skeleton'?'skeleton':'valence')+']').checked=true;$('oH').checked=!!opts.showH;$('oLP').checked=!!opts.showLP;$('oNum').checked=!!opts.num;$('oGreek').checked=!!opts.greek;$('oKek').checked=!!opts.kek;['star','desc','prio'].forEach(k=>{if(opts[k]===undefined)opts[k]=true;});$('oStar').checked=!!opts.star;$('oDesc').checked=!!opts.desc;$('oPrio').checked=!!opts.prio;}
     if(d.salt&&SALT.make(d.salt.c,d.salt.a)){Object.assign(sv,{view:d.salt.view==='lat'?'lat':'bind',type:d.salt.type||sv.type,n:[1,2,3].includes(d.salt.n)?d.salt.n:2,sty:d.salt.sty==='space'?'space':'ball'});sv.autoType=d.salt.c+'|'+d.salt.a;setSalt(d.salt.c,d.salt.a,true);if(d.salt.type)$('latType').value=sv.type;$('latN').value=sv.n;$('stySel').value=sv.sty;}
     sel=null;if(d.salt&&d.salt.on)setMode('salt');else if(mode==='salt')setMode('2d');update();renderColl();fit();$('fileMsg').className='msg ok';$('fileMsg').textContent='Zwischenstand geladen.';}
     catch(_){$('fileMsg').className='msg err';$('fileMsg').textContent='Die Datei ist kein gültiger Zwischenstand dieses Werkzeugs.';}
@@ -3672,8 +3901,6 @@ document.addEventListener('keydown',e=>{
 });
 $('helpLink').onclick=()=>openM('mHelp');
 $('vLink').onclick=e=>{e.preventDefault();openM('mVer');};
-$('qrSmall').innerHTML=QR.svg(QR_URL,{quiet:1,dark:'#000',light:'#fff'});
-$('qrBtn').onclick=()=>{$('qrBig').innerHTML=QR.svg(QR_URL,{quiet:2,dark:'#000',light:'#fff'});$('qrUrl').textContent=QR_URL;openM('mQr');};
 /* ---------- Grundlagen ---------- */
 const TOP=[
 ['Bindigkeit und Valenzstriche','<p>Jedes Atom bildet in Verbindungen eine feste Zahl von Bindungen: <b>C vierbindig, N dreibindig, O zweibindig, Halogene (F, Cl, Br, I) und H einbindig</b>.</p><p>In der <b>Valenzstrichformel</b> steht jeder Strich für ein bindendes Elektronenpaar. Doppel- und Dreifachbindungen werden durch zwei bzw. drei Striche gezeichnet. <b>Freie Elektronenpaare</b> stehen als kurze Striche am Atom: O hat zwei, N eines, jedes Halogen drei.</p><p>Im Baukasten werden fehlende Bindungen automatisch mit H-Atomen aufgefüllt. Ist ein Atom überbunden, wird es rot umrandet.</p>'],
@@ -3687,9 +3914,10 @@ const TOP=[
 ['Fischer-Projektion und D/L','<p>In der <b>Fischer-Projektion</b> steht die Hauptkette senkrecht, das C-Atom mit der höchsten Oxidationsstufe (C-1, z. B. CHO oder COOH) oben. An jedem Stereozentrum gilt: <b>senkrechte Bindungen zeigen nach hinten, waagerechte nach vorn</b> zum Betrachter.</p><div class="gexrow"><div class="gex" data-name="D-Glycerinaldehyd" data-view="fischer"></div><div class="gex" data-name="L-Glycerinaldehyd" data-view="fischer"></div><div class="gex" data-name="L-Alanin" data-view="fischer"></div></div><p><b>D/L:</b> Steht die OH-Gruppe am untersten Stereozentrum (bei Aminosäuren die NH<sub>2</sub>-Gruppe am α-C-Atom) rechts, liegt die <b>D-Form</b> vor, links die <b>L-Form</b>. Natürliche Zucker sind meist D-, natürliche Aminosäuren L-konfiguriert. D/L und R/S sind verschiedene Systeme: L-Alanin ist (S)-Alanin, L-Cystein dagegen (R).</p><p><b>Regeln für den Umgang:</b></p><ul><li>Drehung um 180° in der Papierebene: Die Konfiguration bleibt erhalten.</li><li>Drehung um 90°: nicht erlaubt – das Bild zeigt dann das Enantiomer.</li><li>Zwei Gruppen an einem Stereozentrum tauschen: Die Konfiguration kehrt sich um; zweimal tauschen ergibt wieder dasselbe Molekül.</li></ul><p><b>R/S aus der Fischer-Projektion:</b> Steht die Gruppe mit Priorität 4 (meist H) senkrecht, gilt die abgelesene Drehrichtung 1 → 2 → 3 direkt. Steht sie waagerecht (der übliche Fall), kehrt man das Ergebnis um.</p>'],
 ['Enantiomere, Diastereomere, meso','<p>Mit n Stereoelementen (Stereozentren und E/Z-Doppelbindungen) gibt es höchstens <b>2<sup>n</sup> Stereoisomere</b>. Beispiel Aldohexosen: 4 Stereozentren, also 16 Stereoisomere (8 D- und 8 L-Formen, darunter D-Glucose, D-Mannose und D-Galactose).</p><p>Bei symmetrisch gebauten Molekülen sind es weniger: Eine <b>meso-Verbindung</b> besitzt Stereozentren, ist aber wegen einer inneren Spiegelebene achiral und mit ihrem Spiegelbild identisch.</p><div class="gexrow"><div class="gex" data-name="L-Weinsäure" data-view="fischer"></div><div class="gex" data-name="D-Weinsäure" data-view="fischer"></div><div class="gex" data-name="meso-Weinsäure" data-view="fischer"></div></div><p>Weinsäure (2,3-Dihydroxybutandisäure) hat 2 Stereozentren, aber nur 3 Stereoisomere: L- und D-Weinsäure sind Enantiomere, die meso-Weinsäure ist zu beiden diastereomer.</p><table><tr><th>Beziehung</th><th>Merkmal</th></tr><tr><td>identisch</td><td>alle Stereozentren (und E/Z) gleich – oder durch Symmetrie deckungsgleich</td></tr><tr><td>Enantiomere</td><td>alle Stereozentren umgekehrt, E/Z gleich</td></tr><tr><td>Diastereomere</td><td>nur ein Teil der Stereozentren umgekehrt oder E/Z verschieden</td></tr></table><p>Im Werkzeug lassen sich Strukturen in der Sammlung ablegen und mit „Vergleichen“ prüfen.</p>'],
 ['Zucker: Ringform und Haworth-Formel','<p>Zucker mit fünf oder sechs C-Atomen liegen in Lösung überwiegend als Ring vor. Bei Glucose reagiert die OH-Gruppe an C-5 mit der Aldehydgruppe an C-1 zu einem <b>Halbacetal</b>: Es entsteht ein Sechsring mit einem O-Atom (<b>Pyranose</b>). Reagiert die OH-Gruppe an C-4, entsteht ein Fünfring (<b>Furanose</b>). Bei Fructose (Ketose) reagiert die Ketogruppe an C-2.</p><div class="gexrow"><div class="gex" data-name="D-Glucose" data-view="haworth" data-ano="a" data-cap="α-D-Glucopyranose"></div><div class="gex" data-name="D-Glucose" data-view="haworth" data-ano="b" data-cap="β-D-Glucopyranose"></div></div><p>Dabei wird C-1 zu einem neuen Stereozentrum, dem <b>anomeren C-Atom</b>: <b>α</b> = OH-Gruppe an C-1 auf der anderen Seite als die CH<sub>2</sub>OH-Gruppe (bei D-Zuckern unten), <b>β</b> = auf derselben Seite (oben). In Wasser wandeln sich α- und β-Form über die offenkettige Form ineinander um (<b>Mutarotation</b>); bei Glucose überwiegt im Gleichgewicht die β-Form.</p><p><b>Von Fischer zu Haworth:</b> Gruppen, die in der Fischer-Projektion rechts stehen, zeigen in der Haworth-Formel nach unten, linke nach oben. Bei D-Zuckern zeigt die CH<sub>2</sub>OH-Gruppe nach oben.</p><p>Aus vielen verknüpften Glucose-Ringen bestehen <b>Stärke</b> (α-1,4-glykosidisch verknüpft) und <b>Cellulose</b> (β-1,4-glykosidisch verknüpft).</p>'],
+['α-, β-, γ-C-Atome','<p>Mit griechischen Buchstaben gibt man an, wie weit ein C-Atom von der <b>wichtigsten funktionellen Gruppe</b> entfernt ist: α (alpha) = 1. Nachbar, β (beta) = 2., γ (gamma) = 3., δ (delta) = 4.</p><ul><li><b>Gruppe mit eigenem C-Atom</b> (–COOH, –CHO, &gt;C=O, –COOR, –CONH₂, –CN): Das α-C ist das C-Atom <i>neben</i> dem C-Atom der Gruppe. Beispiel: In der Propansäure CH₃–CH₂–COOH ist CH₂ das α-C, CH₃ das β-C.</li><li><b>Gruppe ohne eigenes C-Atom</b> (–OH, –NH₂, Halogen): Das α-C trägt die Gruppe selbst. Beispiel: Bei der Eliminierung aus 2-Brombutan wird ein H-Atom von einem β-C abgespalten (β-Eliminierung).</li></ul><p><b>Bezeichnungen:</b> α-Aminosäuren (Bausteine der Proteine, NH₂ am α-C), β-Alanin, γ-Aminobuttersäure (GABA), α-Hydroxycarbonsäuren (z. B. Milchsäure), β-Hydroxybuttersäure, α-Ketoglutarsäure; Lactone und Lactame nach der Ringgröße: γ-Butyrolacton (Fünfring), δ-Valerolacton, ε-Caprolactam.</p><p>Nicht verwechseln: α und β bei Zuckern (α-/β-D-Glucose) bezeichnen die Stellung der OH-Gruppe am anomeren C-Atom in der Ringform, α- und β-Pinen oder α-/β-Naphthol unterscheiden Isomere.</p>'],
 ['Salze und Ionengitter','<p>In <b>Salzen</b> halten Kationen (positiv) und Anionen (negativ) durch die elektrostatische Anziehung der <b>Ionenbindung</b> zusammen. Metallatome geben Elektronen ab, Nichtmetallatome nehmen sie auf, bis Edelgaskonfiguration erreicht ist.</p><p><b>Verhältnisformel:</b> Die Ladungen müssen sich ausgleichen. Beispiel Al<sup>3+</sup> und O<sup>2–</sup>: 2 · (+3) + 3 · (–2) = 0, also Al<sub>2</sub>O<sub>3</sub>. Molekül-Ionen wie SO<sub>4</sub><sup>2–</sup> stehen bei Mehrfachzahl in Klammern: (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>.</p><p><b>Ionengitter:</b> Salze bilden keine Moleküle, sondern ein regelmäßiges Gitter, in dem jedes Ion von entgegengesetzt geladenen Ionen umgeben ist. Die <b>Koordinationszahl</b> gibt an, wie viele das sind. Sie hängt vom Radienverhältnis und vom Ionenverhältnis ab (NaCl-Typ 6:6, CsCl-Typ 8:8, Fluorit-Typ 8:4).</p><p>Die <b>Formeleinheit</b> (z. B. NaCl) ist das kleinste Verhältnis der Ionen im Gitter, nicht ein Molekül. Die molare Masse bezieht sich auf diese Formeleinheit.</p>'],
 ['Eingabeformen','<p><b>Name:</b> deutsche IUPAC-Namen wie <code>2-Methylbutan-1-ol</code>, auch die ältere Schreibweise <code>2-Propanol</code> sowie einige Trivialnamen (z. B. Essigsäure, Aceton).</p><p><b>Stereo-Angaben im Namen:</b> <code>(R)-Butan-2-ol</code>, <code>(2R,3S)-2,3-Dihydroxybutandisäure</code>, <code>(Z)-But-2-en</code>, <code>cis-But-2-en</code>, <code>D-Glucose</code>, <code>L-Alanin</code>, <code>meso-Weinsäure</code>. Ohne E/Z-Angabe wird das E-Isomer gezeichnet, Stereozentren ohne Angabe bleiben offen. Zucker ohne D/L erscheinen in der natürlichen D-Form, Aminosäuren in der L-Form.</p><p><b>Halbstrukturformel:</b> <code>CH3-CH2-OH</code>, <code>CH3CH(CH3)COOH</code>, <code>CH3-COO-CH2-CH3</code>. Klammern bedeuten eine Verzweigung oder eine Wiederholung, z. B. <code>CH3(CH2)3CH3</code>.</p>'],
-['Grenzen des Werkzeugs','<ul><li>Benannt werden organische Verbindungen aus C, H, O, N und Halogenen. Salze stellt der Salzmodus aus einer festen Auswahl häufiger Ionen dar.</li><li>Im Salzmodus sind Gitter vereinfachte Modelle: Es werden Gittertypen mit idealen Positionen gezeigt, keine Verzerrungen und keine Messwerte der realen Kristalle.</li><li>Stereochemie: R/S nach den CIP-Regeln in vereinfachter Umsetzung (Regeln 1, 3 und 5), E/Z an C=C-Doppelbindungen außerhalb kleiner Ringe. Nicht erfasst sind cis/trans-Isomerie an Ringen ohne Stereozentren (z. B. 1,4-Dimethylcyclohexan), axiale Chiralität (Allene, Biaryle) und Stereozentren an N, P oder S.</li><li>Fischer-Projektion nur für offenkettige Moleküle, Haworth-Formel nur für Aldosen und Ketosen (C<sub>4</sub>–C<sub>7</sub>). Ringformen werden gezeichnet, aber nicht systematisch benannt (nur Trivialnamen wie β-D-Glucopyranose).</li><li>Konstitutionsisomere: höchstens 9 Atome außer H und höchstens 400 Ergebnisse.</li><li>Anellierte Ringsysteme und Heterocyclen werden nicht benannt.</li><li>Mehrere Estergruppen oder Ester zusammen mit einer Säure werden abgelehnt.</li><li>Bei gleichwertigen Möglichkeiten wird eine regelkonforme Variante gewählt; Trivialnamen werden nur als Hinweis gezeigt.</li></ul><p>Bei Zweifeln den Namen mit einem Nachschlagewerk oder einer Datenbank prüfen.</p>']
+['Grenzen des Werkzeugs','<ul><li>Benannt werden organische Verbindungen aus C, H, O, N und Halogenen. Weitere Stoffe (z. B. mit S oder P, Heterocyclen, anellierte Ringe, Zucker in Ringform) erhalten ihren Namen aus der Stoffbibliothek, wenn sie dort stehen. Salze stellt der Salzmodus aus einer festen Auswahl häufiger Ionen dar.</li><li>Im Salzmodus sind Gitter vereinfachte Modelle: Es werden Gittertypen mit idealen Positionen gezeigt, keine Verzerrungen und keine Messwerte der realen Kristalle.</li><li>Stereochemie: R/S nach den CIP-Regeln in vereinfachter Umsetzung (Regeln 1, 3 und 5), E/Z an C=C-Doppelbindungen außerhalb kleiner Ringe. Nicht erfasst sind cis/trans-Isomerie an Ringen ohne Stereozentren (z. B. 1,4-Dimethylcyclohexan), axiale Chiralität (Allene, Biaryle) und Stereozentren an N, P oder S.</li><li>Fischer-Projektion nur für offenkettige Moleküle, Haworth-Formel nur für Aldosen und Ketosen (C<sub>4</sub>–C<sub>7</sub>). Ringformen werden gezeichnet, aber nicht systematisch benannt (nur Trivialnamen wie β-D-Glucopyranose).</li><li>Konstitutionsisomere: höchstens 9 Atome außer H und höchstens 400 Ergebnisse.</li><li>Anellierte Ringsysteme und Heterocyclen werden nicht benannt.</li><li>Mehrere Estergruppen oder Ester zusammen mit einer Säure werden abgelehnt.</li><li>Bei gleichwertigen Möglichkeiten wird eine regelkonforme Variante gewählt; Trivialnamen werden nur als Hinweis gezeigt.</li></ul><p>Bei Zweifeln den Namen mit einem Nachschlagewerk oder einer Datenbank prüfen.</p>']
 ];
 let gi=0;
 TOP.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='btn sm';b.style.textAlign='left';b.textContent=(i+1)+'. '+t[0];b.onclick=()=>{gi=i;gShow();openM('mGrund');};$('gList').appendChild(b);});
@@ -3747,7 +3975,7 @@ function saltRows(S,L){
   return h+'</table>';
 }
 function computeSalt(){
-  const S=curSalt,cn=$('cvName'),R=$('res');
+  const S=curSalt,cn=$('cvName'),R=$('res');setTimeout(()=>{try{rgState();}catch(e){}},0);
   if(!S){cn.innerHTML='';R.innerHTML='';return;}
   cn.innerHTML=esc(S.name)+'<small>'+S.fhtml+'</small>';
   const L=sv.view==='lat'?SALT.lattice(S,sv.type,sv.n):null;
@@ -3778,51 +4006,36 @@ function pointerS(e,kind){
   $('stySel').onchange=()=>{sv.sty=$('stySel').value;update();};
   $('latType').onchange=e=>{sv.type=e.target.value;update();};
   $('latN').onchange=e=>{sv.n=+e.target.value;update();};
-  $('saltPdf').onclick=()=>{
-    if(!curSalt)return;const H=$('pdfSel');H.innerHTML='';
-    [['sb','Ionenbindung'],['sg','Ionengitter']].forEach(x=>{const l=document.createElement('label');l.className='opt';l.innerHTML='<input type="checkbox" data-i="'+x[0]+'" checked> '+x[1]+' – '+esc(curSalt.name);H.appendChild(l);});
-    openM('mPdf');
-  };
 })();
-function saltPrint(sel,nm,ku,ds){
-  const S=curSalt,L=SALT.lattice(S,sv.type,sv.n);
-  let h='<h1>Molekülbaukasten und Nomenklaturhilfe – Auswertung</h1><div class="pmeta">'+(nm?'Name: '+esc(nm)+' · ':'')+(ku?'Kurs: '+esc(ku)+' · ':'')+'Datum: '+ds+'</div>';
-  h+='<div class="pn">'+esc(S.name)+(S.trivial?' – '+esc(S.trivial):'')+'</div>'+saltRows(S,sel.includes('sg')?L:null);
-  if(sel.includes('sb')){const b=SALT.bindSvg(S,'light');h+='<div style="break-inside:avoid;margin-top:12px"><b>Ionenbindung</b><svg xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" viewBox="0 0 '+b.w.toFixed(0)+' '+b.h.toFixed(0)+'" style="width:100%;max-height:330px;display:block">'+b.inner+'</svg></div>';}
-  if(sel.includes('sg')){h+='<div style="break-inside:avoid;margin-top:12px"><b>Ionengitter – '+esc(L.name)+'</b><svg xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" viewBox="0 0 600 440" style="width:100%;max-height:420px;display:block">'+SALT.latSvg(L,S,{W:600,H:440,rx:sv.rx,ry:sv.ry,zoom:1,sty:sv.sty,uid:'pt'})+'</svg>';
-    h+='<div style="font-size:9.5pt;margin-top:4px"><span class="lg"><i style="background:'+S.cat.col+'"></i>Kation</span><span class="lg"><i style="background:'+S.an.col+'"></i>Anion</span></div></div>';}
-  h+='<div class="pfoot">Molekülbaukasten und Nomenklaturhilfe V1.3 · Bastian Baumgart · chemie.mail-baumgart.de · Lizenz CC BY-NC-SA 4.0</div>';
-  $('print').innerHTML=h;closeM('mPdf');setTimeout(()=>{try{window.print();}catch(e){}},60);
-}
-/* ---------- PDF ---------- */
-$('pdfBtn').onclick=()=>{
-  const H=$('pdfSel');H.innerHTML='';
-  const add=(label,checked,id)=>{const l=document.createElement('label');l.className='opt';l.innerHTML='<input type="checkbox" data-i="'+id+'"'+(checked?' checked':'')+'> '+esc(label);H.appendChild(l);};
-  if(mol.atoms.length)add('Aktuelle Zeichnung'+(info.name?' – '+info.name:''),true,'cur');
-  coll.forEach((o,i)=>{const inf=infoOf(des(o));add('Sammlung '+(i+1)+': '+(inf.name||inf.formula.replace(/<[^>]+>/g,'')),true,i);});
-  if(!H.children.length){H.innerHTML='<div class="hint">Nichts zum Ausgeben vorhanden – zeichne zuerst eine Struktur.</div>';}
-  openM('mPdf');
-};
-$('pdfGo').onclick=()=>{
-  if(mode==='salt'){const sel=[...document.querySelectorAll('#pdfSel input:checked')].map(c=>c.dataset.i);if(!sel.length)return;const d=new Date();saltPrint(sel,$('pName').value.trim(),$('pKurs').value.trim(),String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear());return;}
-  const items=[];document.querySelectorAll('#pdfSel input:checked').forEach(c=>{const i=c.dataset.i;items.push(i==='cur'?mol:des(coll[+i]));});
-  if(!items.length)return;
-  const nm=$('pName').value.trim(),ku=$('pKurs').value.trim();const d=new Date();
-  const ds=String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear();
-  let h='<h1>Molekülbaukasten und Nomenklaturhilfe – Auswertung</h1><div class="pmeta">'+(nm?'Name: '+esc(nm)+' · ':'')+(ku?'Kurs: '+esc(ku)+' · ':'')+'Datum: '+ds+'</div>';
-  items.forEach(m=>{const inf=infoOf(m);const m2=m.clone();
-    h+='<div class="pitem"><div class="pm">'+molSvgString(m2,{theme:'light',style:opts.style,showH:opts.showH,showLP:opts.showLP,numbering:(opts.num&&inf.numbering)?inf.numbering:null,st:inf.st?{centers:inf.st.centers,dbs:inf.st.dbs,star:opts.star,desc:opts.desc}:null},300,190)+'</div><div class="pt">'
-     +'<div class="pn">'+esc(inf.name||'(ohne Namen)')+'</div>'+(inf.err?'<div>'+esc(inf.err)+'</div>':'')
+/* ---------- Auswertung als PDF (Baustein bk-kit) ---------- */
+function pdfItem(m){
+  const inf=infoOf(m);const m2=m.clone();
+  return '<div class="pitem"><div class="pm">'+molSvgString(m2,{theme:'light',style:opts.style,showH:opts.showH,showLP:opts.showLP,kekule:opts.kek,numbering:(opts.num&&inf.numbering)?inf.numbering:null,greek:(opts.greek&&inf.greek)?inf.greek.lab:null,st:inf.st?{centers:inf.st.centers,dbs:inf.st.dbs,star:opts.star,desc:opts.desc}:null},300,190)+'</div><div class="pt">'
+     +(inf.err?'<div>'+esc(inf.err)+'</div>':'')
      +'<table>'+(inf.alt&&inf.alt.length?'<tr><td>Auch</td><td>'+inf.alt.map(esc).join('; ')+'</td></tr>':'')+(inf.trivial?'<tr><td>Trivialname</td><td>'+esc(inf.trivial)+'</td></tr>':'')
-     +(inf.classes.length?'<tr><td>Stoffklasse</td><td>'+inf.classes.map(esc).join(', ')+'</td></tr>':'')
+     +(inf.classes.length?'<tr><td>Stoffklasse</td><td>'+inf.classes.map(esc).join(', ')+'</td></tr>':'')+greekRows(inf)
      +'<tr><td>Summenformel</td><td>'+inf.formula+'</td></tr><tr><td>Molare Masse</td><td>'+inf.mass.toFixed(2).replace('.',',')+' g/mol</td></tr>'
      +(inf.cond?'<tr><td>Halbstruktur</td><td>'+(C2D.svg(m,inf.numbering,{color:'#000',size:13})||'')+'</td></tr>':'')
      +(()=>{const SS=stSummary(inf);if(!SS)return '';return SS.rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join('')+SS.notes.map(n=>'<tr><td></td><td>'+esc(n.t)+'</td></tr>').join('');})()
      +'</table>'+(()=>{const F=inf.F;if(!F||!F.ok||!inf.st||!inf.st.centers.length)return '';const d=STEREO.fischerSvg(F,{theme:'light',showD:true,dl:F.dl});const b=d.bbox,pad=12,w=b.maxx-b.minx+2*pad,h=b.maxy-b.miny+2*pad,sc=Math.min(1,150/h,260/w);
-       return '<div class="pfis"><b style="font-size:9.5pt">Fischer-Projektion'+(F.dl?' ('+F.dl.dl+'-Form)':'')+'</b><svg xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" width="'+(w*sc).toFixed(0)+'" height="'+(h*sc).toFixed(0)+'" viewBox="'+(b.minx-pad).toFixed(1)+' '+(b.miny-pad).toFixed(1)+' '+w.toFixed(1)+' '+h.toFixed(1)+'">'+d.inner+'</svg></div>';})()+'</div></div>';});
-  h+='<div class="pfoot">Molekülbaukasten und Nomenklaturhilfe V1.3 · Bastian Baumgart · chemie.mail-baumgart.de · Lizenz CC BY-NC-SA 4.0</div>';
-  $('print').innerHTML=h;closeM('mPdf');setTimeout(()=>{try{window.print();}catch(e){}},60);
-};
+       return '<div class="pfis"><b style="font-size:9.5pt">Fischer-Projektion'+(F.dl?' ('+F.dl.dl+'-Form)':'')+'</b><svg xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" width="'+(w*sc).toFixed(0)+'" height="'+(h*sc).toFixed(0)+'" viewBox="'+(b.minx-pad).toFixed(1)+' '+(b.miny-pad).toFixed(1)+' '+w.toFixed(1)+' '+h.toFixed(1)+'">'+d.inner+'</svg></div>';})()+'</div></div>';
+}
+function pdfRuns(){const L=[];
+  if(mol.atoms.length&&mode!=='salt'){const m=mol.clone();L.push({id:'cur',label:'Aktuelle Zeichnung'+(info.name?' – '+esc(info.name):''),html:()=>pdfItem(m)});}
+  coll.forEach((o,i)=>{const m=des(o),inf=infoOf(m);L.push({id:'c'+i,label:'Sammlung '+(i+1)+': '+esc(inf.name||inf.formula.replace(/<[^>]+>/g,'')),html:()=>pdfItem(m)});});
+  return L;}
+function saltFig(S,which){
+  if(which==='sb'){const b=SALT.bindSvg(S,'light');return '<div class="sfig"><svg xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" viewBox="0 0 '+b.w.toFixed(0)+' '+b.h.toFixed(0)+'" style="width:100%;max-height:330px;display:block">'+b.inner+'</svg></div>';}
+  const L=SALT.lattice(S,sv.type,sv.n);
+  return '<div class="sfig"><div>'+esc(L.name)+'</div><svg xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" viewBox="0 0 600 440" style="width:100%;max-height:420px;display:block">'+SALT.latSvg(L,S,{W:600,H:440,rx:sv.rx,ry:sv.ry,zoom:1,sty:sv.sty,uid:'pt'})+'</svg>'
+   +'<div style="font-size:9.5pt;margin-top:4px"><span class="lg"><i style="background:'+S.cat.col+'"></i>Kation</span><span class="lg"><i style="background:'+S.an.col+'"></i>Anion</span></div></div>';}
+function pdfOpen(over){if(typeof BK==='undefined'||!BK.cfg)return;BK.open(over);const h=document.getElementById('bkSelH');if(h)h.textContent=(over&&over.selH)||'Welche Strukturen sollen ins PDF?';}
+window.MK_PDF={runs:pdfRuns};
+$('pdfBtn').onclick=()=>pdfOpen({});
+$('saltPdf').onclick=()=>{if(!curSalt)return;const S=curSalt;
+  pdfOpen({selH:'Welche Darstellungen sollen ins PDF?',hint:'Das PDF enthält Name, Verhältnisformel, Ionen, Ladungsbilanz und molare Masse des Salzes sowie die gewählten Darstellungen (Gitter in der aktuellen Drehung).',
+    runs:()=>[{id:'sb',label:'Ionenbindung – '+esc(S.name),html:()=>saltFig(S,'sb')},{id:'sg',label:'Ionengitter – '+esc(S.name),html:()=>saltFig(S,'sg')}],
+    pre:runs=>'<h2 class="bk-h2">'+esc(S.name)+(S.trivial?' – '+esc(S.trivial):'')+'</h2>'+saltRows(S,runs.some(r=>r.id==='sg')?SALT.lattice(S,sv.type,sv.n):null)});};
 /* ---------- Übergabe an die Synthesewege ---------- */
 const SYN_URL='0-Reaktionsgleichungen.html';
 const SQ=(()=>{const o={};try{new URLSearchParams(location.search).forEach((v,k)=>{o[k]=v;});}catch(e){}return o;})();
@@ -3848,12 +4061,341 @@ if(synRet){
   const pre=synRole==='start'?SQ.s:SQ.t;
   if(pre){setTimeout(()=>{$('nameIn').value=pre;try{const r=nameToMol(pre);loadMol(r.mol);}catch(e){$('fIn').value=pre;try{doFormula();}catch(_){}}},0);}
 }
+/* ---------- Übergabe an die Reaktionsgleichungen (neuer Tab, postMessage; Leitfaden Abschnitt 7) ---------- */
+const RG_URL='0-Reaktionsgleichungen.html';
+const rgRet=SQ.ret==='rg';
+const rgTab=(()=>{try{return rgRet&&!!window.opener&&!window.opener.closed;}catch(e){return false;}})();
+/* Formel für die Reaktionsgleichung: Halbstrukturformel ohne Bindungsstriche, sonst Summenformel; Salze als Verhältnisformel */
+function rgSpec(){
+  if(mode==='salt')return curSalt?{f:curSalt.ftxt,name:curSalt.name}:null;
+  if(info.empty||info.err||!info.name||(info.bad&&info.bad.length))return null;
+  const sum=(info.formula||'').replace(/<[^>]+>/g,'');
+  let f=info.cond?String(info.cond).replace(/[\s\-–—=≡#]/g,''):'';
+  if(!f||!/^C/.test(f))f=sum;
+  {const m=/^([^O()]+)OCO([^O()]+)$/.exec(f);if(m){const g=m[1].match(/C(H\d*)?/g)||[];if(g.join('')===m[1])f=m[2]+'COO'+g.reverse().join('');}}  /* Ester wie üblich R-COO-R' schreiben */
+  const fx=molfKey(info.smiles);
+  return {f:fx&&(!/C/.test(fx.replace(/Cl/g,''))||['CO','CO2','HCN','H2CO3'].includes(fx))?fx:(f||sum),name:info.trivial&&info.libName?info.name:(info.trivial||info.nameBase||info.name)};
+}
+let MOLF_CANON=null;
+function molfKey(smi){if(!smi)return null;if(!MOLF_CANON){MOLF_CANON=new Map();for(const k in MOLF){const v=MOLF[k][0];if(v[0]==='@')continue;try{const c=canonSmiles(parseSmiles(v));if(!MOLF_CANON.has(c))MOLF_CANON.set(c,k);}catch(e){}}}return MOLF_CANON.get(smi)||null;}
+function rgState(){const sp=rgSpec();$('toRgL').disabled=$('toRgR').disabled=!sp;
+  if(rgRet){$('rgTakeL').disabled=$('rgTakeR').disabled=!sp;$('rgBarMsg').className='msg'+(sp?' ok':'');$('rgBarMsg').textContent=sp?'Übernommen wird: '+sp.name+' ('+sp.f+')':(info.empty&&mode!=='salt'?'Noch kein Stoff gezeichnet.':'Der Stoff braucht einen gültigen Namen (ein zusammenhängendes Teilchen).');}}
+function rgPost(d){if(!rgTab)return false;try{window.opener.postMessage(Object.assign({type:'chemXfer',kind:'rgsp'},d),synTgt);window.close();return true;}catch(e){return false;}}
+function rgGo(side){const sp=rgSpec();if(!sp)return;
+  if(rgPost({side:side,f:sp.f,name:sp.name}))return;
+  const u=RG_URL+'?xfer=1&mk=1&side='+side+'&f='+encodeURIComponent(sp.f)+'&n='+encodeURIComponent(sp.name);let w=null;try{w=window.open(u,'_blank');}catch(e){}
+  const M=$('rgMsg');M.className='msg'+(w?' ok':' err');M.textContent=w?'Die Seite „Reaktionsgleichungen“ wurde in einem neuen Tab geöffnet. '+sp.f+' steht dort als '+(side==='L'?'Edukt':'Produkt')+'. Deine Eingaben hier bleiben erhalten.':'Bitte Pop-ups für diese Seite erlauben.';}
+$('toRgL').onclick=()=>rgGo('L');$('toRgR').onclick=()=>rgGo('R');
+/* Stoff aus der Reaktionsgleichung anzeigen: erst als Formel, sonst als Name */
+function rgLoad(q){q=String(q||'').slice(0,200).trim();if(!q)return;$('fIn').value=q;doFormula();
+  if($('fMsg').classList.contains('err')){$('nameIn').value=q;doName();if(!$('nameMsg').classList.contains('err')){$('fMsg').className='msg';$('fMsg').textContent='';}}}
+if(rgRet){
+  $('rgBar').hidden=false;
+  $('rgTxt').innerHTML=SQ.q?'Du kommst von den <b>Reaktionsgleichungen</b>: <b>'+esc(SQ.n||SQ.q)+'</b> ist dargestellt. Du kannst den Stoff verändern und ihn als Edukt oder Produkt in die Gleichung übernehmen.':'Du kommst von den <b>Reaktionsgleichungen</b>: Zeichne einen Stoff (oder gib Name bzw. Formel ein) und übernimm ihn als Edukt oder Produkt.';
+  $('rgTakeL').onclick=()=>rgGo('L');$('rgTakeR').onclick=()=>rgGo('R');
+  if(SQ.side==='L'||SQ.side==='R'){const P=SQ.side==='R';$(P?'rgTakeL':'rgTakeR').hidden=true;
+    if(!SQ.q&&!SQ.qs)$('rgTxt').innerHTML='Du kommst von den <b>Reaktionsgleichungen</b> und möchtest ein <b>'+(P?'Produkt':'Edukt')+'</b> zeichnen. Zeichne den Stoff (oder gib Name bzw. Formel ein) und übernimm ihn mit „Als '+(P?'Produkt':'Edukt')+' übernehmen ▸“.';}
+  $('rgBack').onclick=()=>{if(rgPost({cancel:true}))return;location.href=RG_URL;};
+  if(SQ.qs){const L=String(SQ.qs).split('|').map(x=>x.trim()).filter(Boolean).slice(0,12);
+    $('rgTxt').innerHTML='Du kommst von den <b>Reaktionsgleichungen</b>: Die '+esc(SQ.what||'Produkte')+' <b>'+L.map(esc).join(', ')+'</b> liegen in der <b>Sammlung</b> (unten), '+esc(L[0])+' ist dargestellt. Mit „Laden“ in der Sammlung wechselst du den Stoff; übernehmen kannst du ihn als Edukt oder Produkt.';
+    setTimeout(()=>{const salts=[];L.forEach(q=>{rgLoad(q);if(mode==='salt'){if(curSalt)salts.push(curSalt.name);}else if(mol.atoms.length)coll.push(ser(mol));});
+      renderColl();rgLoad(L[0]);
+      if(salts.length){const M=$('rgBarMsg');setTimeout(()=>{M.textContent+=' · Salze ('+salts.join(', ')+') stehen nicht in der Sammlung – Formel oben eingeben, um sie anzuzeigen.';},0);}},0);}
+  else if(SQ.q)setTimeout(()=>rgLoad(SQ.q),0);
+  if(window.innerWidth<1000)setTimeout(()=>{try{$('rgBar').scrollIntoView({block:'start'});}catch(e){}},350);
+}
+if(rgRet||synRet){try{history.replaceState(null,'',location.pathname);}catch(e){}}
 /* ---------- Start ---------- */
 
 window.__mk={get scr(){const J=project3D(M3,o3());return J.X.slice(0,M3.n).map((x,i)=>[x,J.Y[i]]);},get mol(){return mol;},get info(){return info;},attach,doName,doFormula,SALT,sv,setSalt,setMode,get cur(){return curSalt;}};
 update();fit();renderColl();showBuild();
 })();
 
+</script><script id="bk-kit">
+/* ===== Baustein QR-Code + Auswertung als PDF (einheitlich nach Leitfaden, keine Bibliotheken) ===== */
+(()=>{
+'use strict';
+const QR=(()=>{
+  const ECC=[7,10,15,20,26,18,20,24,30,18],NB=[1,1,1,1,1,2,2,2,2,4];
+  const raw=v=>{let r=(16*v+128)*v+64;if(v>=2){const n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36}return r};
+  const dataCw=v=>Math.floor(raw(v)/8)-ECC[v-1]*NB[v-1];
+  const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z};
+  const divisor=d=>{const r=new Array(d).fill(0);r[d-1]=1;let root=1;for(let i=0;i<d;i++){for(let j=0;j<d;j++){r[j]=mul(r[j],root);if(j+1<d)r[j]^=r[j+1]}root=mul(root,2)}return r};
+  const rem=(data,div)=>{const r=new Array(div.length).fill(0);for(const b of data){const f=b^r.shift();r.push(0);div.forEach((c,i)=>{r[i]^=mul(c,f)})}return r};
+  const bit=(x,i)=>((x>>>i)&1)!==0;
+  function make(text){
+    const bytes=[...new TextEncoder().encode(text)];
+    let ver=0;for(let v=1;v<=10;v++){if(4+(v<10?8:16)+8*bytes.length<=dataCw(v)*8){ver=v;break}}
+    if(!ver)throw new Error('Text zu lang');
+    const bits=[];const put=(val,n)=>{for(let i=n-1;i>=0;i--)bits.push((val>>>i)&1)};
+    put(4,4);put(bytes.length,ver<10?8:16);bytes.forEach(b=>put(b,8));
+    const cap=dataCw(ver)*8;put(0,Math.min(4,cap-bits.length));put(0,(8-bits.length%8)%8);
+    for(let p=0xEC;bits.length<cap;p^=0xEC^0x11)put(p,8);
+    const data=[];for(let i=0;i<bits.length;i+=8){let b=0;for(let j=0;j<8;j++)b=(b<<1)|bits[i+j];data.push(b)}
+    const nb=NB[ver-1],el=ECC[ver-1],rc=Math.floor(raw(ver)/8),ns=nb-rc%nb,sl=Math.floor(rc/nb),div=divisor(el),blocks=[];
+    for(let i=0,k=0;i<nb;i++){const d=data.slice(k,k+sl-el+(i<ns?0:1));k+=d.length;const e=rem(d,div);if(i<ns)d.push(0);blocks.push(d.concat(e))}
+    const all=[];for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!==sl-el||j>=ns)all.push(b[i])});
+    const size=ver*4+17,m=[],fn=[];for(let i=0;i<size;i++){m.push(new Array(size).fill(false));fn.push(new Array(size).fill(false))}
+    const sf=(x,y,d)=>{m[y][x]=d;fn[y][x]=true};
+    for(let i=0;i<size;i++){sf(6,i,i%2===0);sf(i,6,i%2===0)}
+    const finder=(x,y)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy)),xx=x+dx,yy=y+dy;if(xx>=0&&xx<size&&yy>=0&&yy<size)sf(xx,yy,d!==2&&d!==4)}};
+    finder(3,3);finder(size-4,3);finder(3,size-4);
+    let pos=[];if(ver>1){const n=Math.floor(ver/7)+2,step=Math.ceil((ver*4+4)/(n*2-2))*2;pos=[6];for(let p=size-7;pos.length<n;p-=step)pos.splice(1,0,p)}
+    pos.forEach((px,i)=>pos.forEach((py,j)=>{if((i===0&&j===0)||(i===0&&j===pos.length-1)||(i===pos.length-1&&j===0))return;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)sf(px+dx,py+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}));
+    const fmt=mask=>{const d=(1<<3)|mask;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=((d<<10)|r)^0x5412;
+      for(let i=0;i<=5;i++)sf(8,i,bit(b,i));sf(8,7,bit(b,6));sf(8,8,bit(b,7));sf(7,8,bit(b,8));for(let i=9;i<15;i++)sf(14-i,8,bit(b,i));
+      for(let i=0;i<8;i++)sf(size-1-i,8,bit(b,i));for(let i=8;i<15;i++)sf(8,size-15+i,bit(b,i));sf(8,size-8,true)};
+    fmt(0);
+    if(ver>=7){let r=ver;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=(ver<<12)|r;for(let i=0;i<18;i++){const c=bit(b,i),a=size-11+i%3,bb=Math.floor(i/3);sf(a,bb,c);sf(bb,a,c)}}
+    let k=0;for(let right=size-1;right>=1;right-=2){if(right===6)right=5;for(let v=0;v<size;v++)for(let j=0;j<2;j++){const x=right-j,up=((right+1)&2)===0,y=up?size-1-v:v;if(!fn[y][x]&&k<all.length*8){m[y][x]=bit(all[k>>>3],7-(k&7));k++}}}
+    const MF=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+    const apply=mk=>{for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!fn[y][x]&&MF[mk](x,y))m[y][x]=!m[y][x]};
+    const pen=()=>{let p=0;
+      for(let t=0;t<2;t++)for(let a=0;a<size;a++){let run=1;for(let b=1;b<size;b++){const c=t?m[b][a]:m[a][b],d=t?m[b-1][a]:m[a][b-1];if(c===d){run++;if(run===5)p+=3;else if(run>5)p++}else run=1}}
+      for(let y=0;y<size-1;y++)for(let x=0;x<size-1;x++){const c=m[y][x];if(c===m[y][x+1]&&c===m[y+1][x]&&c===m[y+1][x+1])p+=3}
+      let dark=0;m.forEach(r=>r.forEach(c=>{if(c)dark++}));p+=Math.floor(Math.abs(dark*20-size*size*10)/(size*size))*10;return p};
+    let best=0,bp=1e9;for(let mk=0;mk<8;mk++){apply(mk);fmt(mk);const p=pen();if(p<bp){bp=p;best=mk}apply(mk)}
+    apply(best);fmt(best);return m;
+  }
+  function svg(text,px){const m=make(text),n=m.length,q=4,tot=n+2*q;let d='';
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(m[y][x])d+=`M${x+q},${y+q}h1v1h-1z`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 ${tot} ${tot}" shape-rendering="crispEdges" role="img" aria-label="QR-Code"><rect width="${tot}" height="${tot}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`}
+  return{make,svg};
+})();
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
+const today=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()};
+const BK={runs:[],cfg:null,nm:'',ku:'',esc,today,_id:0};
+window.BK=BK;
+
+/* ---------- Diagramme für den Ausdruck: Helligkeit umkehren (weißer Hintergrund, dunkle Linien) ---------- */
+function invertCanvas(src){
+  const w=src.width,h=src.height;if(!w||!h)return '';
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+  x.drawImage(src,0,0);
+  let d;try{d=x.getImageData(0,0,w,h)}catch(_){return ''}
+  const p=d.data;
+  for(let i=0;i<p.length;i+=4){
+    if(p[i+3]===0)continue;
+    const r=p[i],g=p[i+1],b=p[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+    if(mx<46&&mx-mn<16){p[i]=p[i+1]=p[i+2]=255;continue}          // dunkler Hintergrund → weiß
+    const s=255-(mx+mn);                                             // Helligkeit spiegeln, Farbton behalten
+    const R=r+s,G=g+s,B=b+s;
+    p[i]=R<0?0:R>255?255:R;p[i+1]=G<0?0:G>255?255:G;p[i+2]=B<0?0:B>255?255:B;
+  }
+  x.putImageData(d,0,0);
+  return c.toDataURL('image/png');
+}
+/* Linienfarbe wie im invertierten Diagramm (für Legenden) */
+BK.ink=hex=>{const m=/^#?([0-9a-f]{6})$/i.exec(String(hex).trim());if(!m)return hex;const n=parseInt(m[1],16),r=n>>16,g=(n>>8)&255,b=n&255,s=255-(Math.max(r,g,b)+Math.min(r,g,b));
+  return '#'+[r+s,g+s,b+s].map(v=>Math.max(0,Math.min(255,v)).toString(16).padStart(2,'0')).join('')};
+BK.cimg=cv=>{try{return cv&&cv.width?invertCanvas(cv):''}catch(_){return ''}};
+const SVGP=['fill','stroke','stroke-width','stroke-dasharray','stroke-linecap','stroke-linejoin','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','font-style','text-anchor','dominant-baseline','visibility','display','letter-spacing'];
+BK.simg=svg=>new Promise(res=>{
+  try{
+    const r=svg.getBoundingClientRect(),W=Math.max(1,Math.round(r.width||svg.clientWidth||300)),H=Math.max(1,Math.round(r.height||svg.clientHeight||200));
+    const cl=svg.cloneNode(true),a=[svg,...svg.querySelectorAll('*')],b=[cl,...cl.querySelectorAll('*')];
+    a.forEach((n,i)=>{const cs=getComputedStyle(n);b[i].setAttribute('style',SVGP.map(k=>k+':'+cs.getPropertyValue(k)).join(';'))});
+    cl.setAttribute('width',W);cl.setAttribute('height',H);cl.setAttribute('xmlns','http://www.w3.org/2000/svg');
+    if(!cl.getAttribute('viewBox')&&svg.viewBox&&svg.viewBox.baseVal&&svg.viewBox.baseVal.width){const v=svg.viewBox.baseVal;cl.setAttribute('viewBox',`${v.x} ${v.y} ${v.width} ${v.height}`)}
+    const im=new Image(),sc=2;
+    im.onload=()=>{const c=document.createElement('canvas');c.width=W*sc;c.height=H*sc;const x=c.getContext('2d');x.scale(sc,sc);x.drawImage(im,0,0,W,H);res(invertCanvas(c))};
+    im.onerror=()=>res('');
+    im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl));
+  }catch(_){res('')}
+});
+BK.imgTag=(src,alt)=>src?`<img class="bk-img" src="${src}" alt="${esc(alt||'Diagramm')}">`:'<p class="bk-small">Diagramm nicht verfügbar.</p>';
+BK.leg=items=>items&&items.length?`<div class="bk-leg">${items.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>`:'';
+/* Tabelle der Seite sauber übernehmen (ohne Knöpfe, Eingaben als Text) */
+BK.tbl=(t,opt)=>{
+  opt=opt||{};if(!t)return '';
+  const c=t.cloneNode(true);
+  c.querySelectorAll('button,script,.empty-hint').forEach(n=>{const tr=n.closest('tr');if(n.classList.contains('empty-hint')&&tr)tr.remove();else n.remove()});
+  c.querySelectorAll('input,select,textarea').forEach(n=>{const v=n.tagName==='SELECT'?(n.options[n.selectedIndex]||{}).text:(n.type==='checkbox'?(n.checked?'✓':''):n.value);n.replaceWith(document.createTextNode(v||''))});
+  c.querySelectorAll('[style]').forEach(n=>{n.style.color='';n.style.background='';n.style.backgroundColor=''});
+  c.removeAttribute('id');c.className='bk-t';
+  if(opt.reverse){const tb=c.tBodies[0];if(tb)[...tb.rows].reverse().forEach(r=>tb.appendChild(r))}
+  const rows=c.tBodies[0]?c.tBodies[0].rows.length:0;
+  if(!rows&&opt.emptyText)return `<p class="bk-small">${opt.emptyText}</p>`;
+  return c.outerHTML;
+};
+BK.condRows=list=>`<table class="bk-t"><tbody>${list.filter(x=>x&&x[1]!==''&&x[1]!=null).map(([k,v])=>`<tr><th style="width:42%">${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>`;
+BK.sec=(h,body,long)=>`<div class="bk-sec${long?' bk-long':''}">${h?`<h3 class="bk-h3">${h}</h3>`:''}${body}</div>`;
+
+/* Reiter kurz sichtbar machen, Diagramme neu zeichnen lassen (resize), fn ausführen, zurücksetzen */
+BK.showing=(panels,fn)=>{
+  panels=(Array.isArray(panels)?panels:[panels]).map(p=>typeof p==='string'?document.querySelector(p):p).filter(Boolean);
+  const keep=panels.map(p=>p.style.display);panels.forEach(p=>p.style.display='block');
+  window.dispatchEvent(new Event('resize'));
+  let r;try{r=fn()}finally{panels.forEach((p,i)=>p.style.display=keep[i]);window.dispatchEvent(new Event('resize'))}
+  return r;
+};
+BK.ro=sel=>[...document.querySelectorAll(sel||'.readout')].filter(r=>r.querySelector('.k')&&r.querySelector('.v')).map(r=>[r.querySelector('.k').innerHTML,r.querySelector('.v').innerHTML]);
+BK.COL=['#4fd1c5','#ffb454','#7fd68a','#e4785b','#b79cf2','#6cb6ff','#f2a3c7','#c9d36a'];
+
+/* Einstellungen der linken Spalte als Tabelle (sichtbare Bereiche, ohne Grundlagen/Darstellung/Beispiele) */
+BK.side=(root,skip)=>{
+  root=typeof root==='string'?document.querySelector(root):(root||document.querySelector('.sidebar'));const rows=[];if(!root)return rows;
+  skip=skip||/^(Darstellung|Beispiel|Diagramm|Grundlagen)/;
+  const vis=e=>e&&e.offsetParent!==null&&!e.closest('[hidden]');
+  root.querySelectorAll('section.block').forEach(sec=>{
+    if(!vis(sec)||sec.querySelector('.gl-toggle'))return;
+    const h2=sec.querySelector('h2'),h=h2?h2.firstChild.textContent.trim():'';if(skip.test(h))return;
+    sec.querySelectorAll('.mode-toggle,.seg').forEach(mt=>{if(!vis(mt))return;const a=mt.querySelector('button.active,button.on');if(a)rows.push([h,a.textContent.trim()])});
+    sec.querySelectorAll('select').forEach(x=>{if(!vis(x))return;const lab=x.id&&sec.querySelector('label[for="'+x.id+'"]');rows.push([(lab?lab.textContent:h).trim(),x.selectedOptions[0]?x.selectedOptions[0].text:''])});
+    sec.querySelectorAll('.row').forEach(r=>{if(!vis(r))return;const l=r.querySelector('label'),v=r.querySelector('.val');if(l&&v)rows.push([l.textContent.trim(),v.textContent.trim()])});
+    sec.querySelectorAll('label.sw').forEach(sw=>{if(!vis(sw))return;const i=sw.querySelector('input'),t=sw.querySelector('.sw-text');if(!i||!t)return;rows.push([t.childNodes[0].textContent.trim(),i.checked?'ein':'aus'])});
+  });
+  return rows.map(([k,v])=>[BK.esc(k),BK.esc(v)]);
+};
+
+/* ---------- QR-Schaltfläche ---------- */
+BK.qr=(url,what)=>{
+  const hd=document.querySelector('header');if(!hd||document.querySelector('.bk-qr'))return;
+  const b=el('button','bk-qr','<span class="bk-qs"></span><span><b>Auf dem Mobilgerät öffnen</b>QR-Code antippen zum Vergrößern</span>');
+  b.type='button';b.title='QR-Code vergrößern';b.setAttribute('aria-haspopup','dialog');
+  const st=hd.querySelector('#statusBadge,#status,.status'),grp=el('div','bk-hr');
+  if(st&&st.parentNode===hd){hd.insertBefore(grp,st);grp.appendChild(b);grp.appendChild(st)}else{hd.appendChild(grp);grp.appendChild(b)}
+  b.querySelector('.bk-qs').innerHTML=QR.svg(url,66);
+  const ov=el('div','bk-ov',`<div class="bk-qrbox" role="dialog" aria-modal="true" aria-label="QR-Code zu dieser Seite"><div class="bk-qbig"></div><p class="bk-url">${esc(decodeURI(url.replace(/^https?:\/\//,'')))}</p><p class="bk-qhint">Mit der Kamera scannen, um diese ${esc(what||'Simulation')} auf dem eigenen Gerät zu öffnen.</p><button type="button" class="bk-b bk-qclose">Schließen</button></div>`);
+  document.body.appendChild(ov);ov.querySelector('.bk-qbig').innerHTML=QR.svg(url,520);
+  const open=()=>{ov.classList.add('open');ov.querySelector('.bk-qclose').focus()},shut=()=>{ov.classList.remove('open');b.focus()};
+  b.addEventListener('click',open);ov.querySelector('.bk-qclose').addEventListener('click',shut);
+  ov.addEventListener('click',e=>{if(e.target===ov)shut()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('open'))shut()});
+};
+
+/* ---------- Läufe ---------- */
+BK.addRun=r=>{if(!r)return;r.id=++BK._id;BK.runs.push(r);if(BK.runs.length>(BK.cfg&&BK.cfg.maxRuns||16))BK.runs.shift();return r};
+BK.clearRuns=()=>{BK.runs=[]};
+
+/* ---------- Dialog „Auswertung als PDF“ ---------- */
+let dlg,C=null,cur=[];
+function hostEl(){
+  let h=C.printHost?document.querySelector(C.printHost):document.getElementById('bkPrint');
+  if(!h){h=el('div');h.id='bkPrint';document.body.appendChild(h)}
+  h.classList.add('bk-print-host');return h;
+}
+function ensure(){
+  if(dlg)return;
+  dlg=el('div','bk-ov',`<div class="bk-dlg" role="dialog" aria-modal="true" aria-labelledby="bkDlgT">
+    <div class="bk-dhead"><h2 id="bkDlgT">Auswertung als PDF</h2><button type="button" class="bk-x" aria-label="Schließen">×</button></div>
+    <div class="bk-dh" id="bkSelH"></div>
+    <div id="bkSel"></div>
+    <div class="bk-runs" id="bkOpts"></div>
+    <div class="bk-dh">Angaben (optional)</div>
+    <div class="bk-row"><input id="bkName" placeholder="Name" autocomplete="off" maxlength="60" aria-label="Name"><input id="bkKurs" placeholder="Kurs" autocomplete="off" maxlength="40" aria-label="Kurs"></div>
+    <p class="bk-hint" id="bkHint"></p>
+    <p class="bk-hint"><b>So speicherst du das PDF:</b> Nach „PDF erstellen“ öffnet sich der Druckdialog des Browsers. Dort als Drucker bzw. Ziel <b>„Als PDF speichern“</b> wählen und auf „Speichern“ tippen (am iPad: Teilen → „In Dateien sichern“). Es wird nichts gedruckt oder übertragen.</p>
+    <div class="bk-btns"><button type="button" class="bk-b pri" id="bkGo">PDF erstellen</button><button type="button" class="bk-b" id="bkCancel">Abbrechen</button></div></div>`);
+  document.body.appendChild(dlg);
+  const shut=()=>dlg.classList.remove('open');
+  dlg.querySelector('.bk-x').addEventListener('click',shut);dlg.querySelector('#bkCancel').addEventListener('click',shut);
+  dlg.addEventListener('click',e=>{if(e.target===dlg)shut()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('open')){e.stopPropagation();shut()}},true);
+  dlg.querySelector('#bkSel').addEventListener('change',()=>{if(C&&C.sim)dlg.querySelector('#bkGo').disabled=!dlg.querySelector('#bkSel input:checked')});
+  dlg.querySelector('#bkGo').addEventListener('click',go);
+  window.addEventListener('afterprint',()=>document.body.classList.remove('bk-pr'));
+}
+BK.open=over=>{
+  C=Object.assign({},BK.cfg,over||{});ensure();
+  const sel=dlg.querySelector('#bkSel'),btn=dlg.querySelector('#bkGo');
+  dlg.querySelector('#bkSelH').textContent=C.sim?'Welche Läufe sollen ins PDF?':'Statistik';
+  sel.className=C.sim?'bk-runs':'bk-stat';
+  const oe=dlg.querySelector('#bkOpts');
+  oe.innerHTML=C.sim&&C.opts?C.opts.map(o=>`<label><input type="checkbox" data-opt="${o.id}"${o.checked===false?'':' checked'}><span>${o.label}</span></label>`).join(''):'';
+  dlg.querySelector('#bkHint').innerHTML=C.hint||'';
+  if(C.sim){
+    cur=runList();
+    sel.innerHTML=cur.length?cur.map(r=>`<label><input type="checkbox" value="${esc(r.id)}" checked><i style="background:${r.color||'var(--teal,#4fd1c5)'}"></i><span>${r.label}</span></label>`).join(''):`<p class="bk-none">${C.noRuns||'Noch kein Lauf abgeschlossen.'}</p>`;
+    btn.disabled=!cur.length;
+  }else{
+    const s=C.stats();
+    sel.innerHTML=s.items.map(([k,v])=>`<span>${k}</span><span>${v}</span>`).join('');
+    btn.disabled=!s.ready;
+  }
+  dlg.querySelector('#bkName').value=BK.nm;dlg.querySelector('#bkKurs').value=BK.ku;
+  dlg.classList.add('open');setTimeout(()=>btn.focus(),30);
+};
+const runList=()=>{let l=C.runs?C.runs():BK.runs.slice();if(C.live){const lv=C.live();if(lv){lv.id=lv.id||'live';l=l.concat([lv])}}return l};
+async function go(){
+  const c=C,btn=dlg.querySelector('#bkGo');
+  BK.nm=dlg.querySelector('#bkName').value.trim().slice(0,60);BK.ku=dlg.querySelector('#bkKurs').value.trim().slice(0,40);
+  btn.disabled=true;
+  let body='';
+  try{
+    if(c.sim){
+      const ids=[...dlg.querySelectorAll('#bkSel input:checked')].map(i=>i.value);
+      const runs=cur.filter(r=>ids.includes(String(r.id)));
+      const opts={};dlg.querySelectorAll('#bkOpts input').forEach(i=>{opts[i.dataset.opt]=i.checked});
+      if(c.pre)body+=await c.pre(runs,opts);
+      for(const r of runs){const h=await (typeof r.html==='function'?r.html():r.html);body+=`<div class="bk-run"><h2 class="bk-h2">${r.label}</h2>${h||''}</div>`}
+      if(c.extra)body+=await c.extra(runs);
+    }else{
+      const s=c.stats();
+      body+=`<h2 class="bk-h2">Statistik</h2><table class="bk-sum"><tbody>${s.items.map(([k,v],i)=>i%2?'':`<tr><td>${k}:</td><td><b>${v}</b></td>${s.items[i+1]?`<td>${s.items[i+1][0]}:</td><td><b>${s.items[i+1][1]}</b></td>`:''}</tr>`).join('')}</tbody></table>`;
+      if(s.note)body+=`<p class="bk-small">${s.note}</p>`;
+      body+=await c.build();
+    }
+  }catch(err){body+=`<p>Fehler beim Erstellen: ${esc(err.message)}</p>`}
+  const host=hostEl();
+  host.innerHTML=`<div class="bk-sheet"><div class="bk-kick">${esc(c.kick||(c.sim?'Simulation':'Übung'))}</div><h1 class="bk-h1">${c.printTitle}</h1>
+  <table class="bk-meta"><tr><td>Name: <span class="bk-line">${esc(BK.nm)}&nbsp;</span></td><td>Kurs: <span class="bk-line">${esc(BK.ku)}&nbsp;</span></td><td>Datum: <span class="bk-line">${today()}&nbsp;</span></td></tr></table>
+  ${body}
+  <div class="bk-foot">${c.footName} V${c.version} · Bastian Baumgart · chemie.mail-baumgart.de · Lizenz CC BY-NC-SA 4.0${c.sim||c.simNote?' · Simulierte Daten zu Lehrzwecken':''}</div></div>`;
+  dlg.classList.remove('open');btn.disabled=false;
+  document.body.classList.add('bk-pr');
+  const imgs=[...host.querySelectorAll('img')].filter(i=>!i.complete);
+  await Promise.all(imgs.map(i=>new Promise(r=>{i.onload=i.onerror=r})));
+  setTimeout(()=>window.print(),80);
+}
+
+/* ---------- Einrichtung ---------- */
+BK.button=(p,over)=>{
+  const c=Object.assign({},BK.cfg,over||{});
+  const b=el('button',(p.cls||c.btnClass||'btn')+' bk-pdfbtn',p.label||(c.sim?'Ausgabe als PDF':'Zusammenfassung als PDF'));b.type='button';
+  b.addEventListener('click',()=>BK.open(over));
+  const ref=typeof p.ref==='string'?document.querySelector(p.ref):p.ref;if(!ref)return b;
+  if(p.wrap){const w=el('div','bk-pdfrow');w.appendChild(b);ref.insertAdjacentElement(p.pos||'afterend',w)}
+  else ref.insertAdjacentElement(p.pos||'afterend',b);
+  return b;
+};
+BK.setup=cfg=>{
+  BK.cfg=cfg;
+  if(cfg.url)BK.qr(cfg.url,cfg.what||(cfg.sim?'Simulation':'Übung'));
+  (cfg.buttons||[]).forEach(p=>BK.button(p,p.over));
+};
+
+/* Aufgaben mit richtiger Lösung und Vermerk, ob richtig gelöst */
+const VERD={first:['ok','✓ richtig gelöst – im 1. Versuch'],clean:['ok','✓ richtig gelöst – ohne Fehlversuch'],ok:['ok','✓ richtig gelöst – nach Fehlversuch'],help:['ok','✓ richtig gelöst – mit Hilfen'],
+  shown:['bad','✗ nicht selbst gelöst – Lösung angesehen'],selfbad:['bad','✗ nicht richtig gelöst (Selbstkontrolle: Fehler)'],bad:['bad','✗ nicht richtig gelöst'],open:['open','– nicht beendet (abgebrochen)']};
+BK.verdict=(st,tries)=>{const v=VERD[st]||['open',String(st||'–')];let t=v[1];if(st==='ok'&&tries>1)t='✓ richtig gelöst – nach '+(tries-1)+' Fehlversuch'+(tries>2?'en':'');return {cls:v[0],txt:t}};
+BK.tasks=list=>{
+  list=(list||[]).filter(Boolean).slice().sort((a,b)=>(a.no||0)-(b.no||0));
+  if(!list.length)return '<p class="bk-small">Keine Aufgaben bearbeitet.</p>';
+  const n={ok:0,bad:0,open:0};list.forEach(i=>n[BK.verdict(i.st,i.tries).cls]++);
+  return `<h2 class="bk-h2">Aufgaben mit Lösung</h2><p class="bk-small">${list.length} Aufgabe${list.length>1?'n':''}: ${n.ok} richtig gelöst · ${n.bad} nicht richtig gelöst bzw. Lösung angesehen · ${n.open} nicht beendet. Zu jeder Aufgabe steht die richtige Lösung.</p>`
+   +list.map(i=>{const v=BK.verdict(i.st,i.tries);return `<div class="bk-sec bk-task bk-task-${v.cls}"><div class="bk-tk"><span><b>Aufgabe ${i.no}</b>${i.kind?' · '+i.kind:''}</span><span class="bk-v bk-v-${v.cls}">${v.txt}</span></div>
+     ${i.task?`<div class="bk-tq">${i.task}</div>`:''}<div class="bk-sol"><span class="bk-sl">Richtige Lösung</span><div class="bk-sb">${i.sol||'–'}</div></div>${i.note?`<div class="bk-tnote">${i.note}</div>`:''}</div>`}).join('');
+};
+
+/* ---------- Trainer mit Zählern und Verlauf (DOM-basiert) ---------- */
+BK.trainer=o=>{
+  const $=id=>document.getElementById(id),n=id=>{const e=$(id);return e?(parseInt(e.textContent,10)||0):0};
+  const fid=o.firstId||'roFirst';
+  const stats=()=>{
+    const so=n('roSolved'),fi=n(fid),se=n('roStreak'),sh=n('roShown'),done=so+sh,q=done?Math.round(fi/done*100):null;
+    return{ready:done>0,items:[['Aufgaben gelöst',so],[o.firstLabel||'beim 1. Versuch richtig',fi],['Serie',se],['Lösung angesehen',sh],['<b>Erfolgsquote</b>',q===null?'–':q+' %']],
+      note:`Erfolgsquote = Anteil der abgeschlossenen Aufgaben (gelöst oder Lösung angesehen), die ${o.firstLabel?'„'+o.firstLabel+'“ waren':'beim ersten Prüfen richtig waren'}. Aufgaben mit „Lösung zeigen“ zählen nicht als richtig.`};
+  };
+  const hb=$(o.histId||'histBody');
+  const bar=$('roSolved')&&$('roSolved').closest('.readout-bar');
+  BK.setup(Object.assign({sim:false,stats,
+    hint:'Die Auswertung enthält alle bearbeiteten Aufgaben aus dem Verlauf mit Ergebnis und Bewertung sowie die Statistik mit der Erfolgsquote.',
+    buttons:bar?[{ref:bar,wrap:true}]:[],
+    build:()=>(o.items?BK.tasks(o.items()):`<h2 class="bk-h2">Bearbeitete Aufgaben</h2><div class="bk-sec bk-long">${BK.tbl(hb&&hb.closest('table'),{reverse:o.reverse!==false,emptyText:'Keine Aufgaben im Verlauf.'})}</div>`)+(o.after?o.after():'')},o));
+};
+})();
 </script><script id="bk-frac">
 /* Bruchdarstellung: setzt „a / b“ (Schrägstrich mit Leerzeichen) in Formeln als Bruch mit Bruchstrich – wie im Chemie-Rechner. */
 (function(){
@@ -4055,5 +4597,16 @@ window.BKFRAC={conv:conv,scan:scan,isCand:isCand,proc:proc,done:done,flush:flush
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 
+</script>
+<script id="bk-page">
+/* Seitenbezogene Einrichtung des Bausteins */
+BK.setup({url:'https://chemie.mail-baumgart.de/Werkzeuge/0-Molekuelbaukasten.html',what:'Seite',sim:true,kick:'Werkzeug',
+  footName:'Molekülbaukasten und Nomenklaturhilfe',version:'1.4',printTitle:'Molekülbaukasten und Nomenklaturhilfe – Auswertung',
+  hint:'Zu jeder gewählten Struktur: Strukturformel, Name, Stoffklasse, Summenformel, molare Masse, Halbstrukturformel und Stereochemie (bei Stereozentren mit Fischer-Projektion).',
+  noRuns:'Nichts zum Ausgeben vorhanden – zeichne zuerst eine Struktur oder lege Strukturen in der Sammlung ab.',
+  runs:()=>window.MK_PDF?window.MK_PDF.runs():[]});
+/* Werkzeug ohne simulierte Messwerte: Hinweis „Simulierte Daten“ im Fuß des Ausdrucks entfällt */
+(()=>{let h=document.getElementById('bkPrint');if(!h){h=document.createElement('div');h.id='bkPrint';document.body.appendChild(h);}
+  new MutationObserver(()=>{h.querySelectorAll('.bk-foot').forEach(f=>{if(f.textContent.indexOf(' · Simulierte Daten zu Lehrzwecken')>=0)f.textContent=f.textContent.replace(' · Simulierte Daten zu Lehrzwecken','');});}).observe(h,{childList:true});})();
 </script>
 </body></html>
