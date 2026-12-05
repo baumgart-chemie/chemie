@@ -741,9 +741,9 @@ function okx(x){return celOn()?(x+273.15)!==0:TFS[S.tx].ok(x);}
 const wrapU=u=>/[\/·\s]/.test(u)?'('+u+')':u;
 function invUnit(u){
   if(!u)return '';
+  const m1=/^1\/(.+)$/.exec(u);if(m1)return m1[1];
   const m=/^([^\/()·\s]+)\/([^\/()·\s]+)$/.exec(u);
   if(m)return m[2]+'/'+m[1];
-  const m1=/^1\/(.+)$/.exec(u);if(m1)return m1[1];
   return '1/'+wrapU(u);
 }
 function divUnit(a,b){
@@ -1005,12 +1005,12 @@ function dot(m,o,x,y,axis,hollow){
 function vline(m,o,x){const c=m.ctx;c.strokeStyle=objCol(m,o);c.lineWidth=1;c.setLineDash([4,4]);c.beginPath();c.moveTo(m.X(x),m.pt);c.lineTo(m.X(x),m.pb);c.stroke();c.setLineDash([]);}
 function rateHint(s,unitSlope,val,kind){
   if(S.tx==='none'&&S.ty==='none'&&timeLike()&&/mol/.test(s.unit||'')){
-    return '<div class="note">'+(kind==='avg'?'Durchschnittsgeschwindigkeit der Reaktion':'Momentangeschwindigkeit der Reaktion')+': v = |Δc/Δt| = <b>'+fmt(Math.abs(val))+(unitSlope?' '+unitSlope:'')+'</b> (Betrag, bezogen auf den Stoff dieser Reihe)</div>';
+    return '<div class="note">'+(kind==='avg'?'Durchschnittsgeschwindigkeit der Reaktion':'Momentangeschwindigkeit der Reaktion')+': v = |<span class="bkfrac"><span class="bkn">Δc</span><span class="bkd">Δt</span></span>| = <b>'+fmt(Math.abs(val))+(unitSlope?' '+unitSlope:'')+'</b> (Betrag, bezogen auf den Stoff dieser Reihe)</div>';
   }
   return '';
 }
 const OBJ_NAMES={fit:'Ausgleichsgerade',curve:'Ausgleichskurve',avg:'Steigung zwischen zwei Stellen (Durchschnitt)',inst:'Steigung an einer Stelle (Momentan)',area:'Fläche unter der Kurve',steep:'Steilster Punkt',ext:'Maximum und Minimum',order:'Reaktionsordnung testen',func:'Funktion'};
-const CURVE_NAMES={p2:'Parabel (Polynom 2. Grades)',p3:'Polynom 3. Grades',sat:'Exponentiell mit Grenzwert: y = A + B·e^(−k·x)',expo:'Exponentiell: y = a·e^(b·x)',pow:'Potenzfunktion: y = a·x^b',logf:'Logarithmisch: y = a + b·ln x'};
+const CURVE_NAMES={p2:'Parabel (Polynom 2. Grades)',p3:'Polynom 3. Grades',sat:'Exponentiell mit Grenzwert: y = A + B·e⁻ᵏˣ',expo:'Exponentiell: y = a·eᵇˣ',pow:'Potenzfunktion: y = a·xᵇ',logf:'Logarithmisch: y = a + b·ln x'};
 
 function computeObj(o){
   if(o.type==='func')return cFunc(o);
@@ -1042,7 +1042,7 @@ function cFit(o,s,P){
   let note='';
   if(timeLike()&&S.tx==='none'&&S.ty==='ln'){
     const k=-r.m,ku=ux?'1/'+wrapU(S.xUnit):'';
-    note='Reaktion 1. Ordnung (wenn die Punkte auf der Geraden liegen): k = −m = <b>'+fmt(k)+(S.xUnit?' '+invUnit(S.xUnit):'')+'</b>'+(k>0?', Halbwertszeit t<sub>½</sub> = ln 2/k = <b>'+fmt(Math.LN2/k)+(S.xUnit?' '+S.xUnit:'')+'</b>':'')+(o.through0?'':', Anfangswert = e<sup>b</sup> = <b>'+fmt(Math.exp(r.b))+(s.unit?' '+s.unit:'')+'</b>');
+    note='Reaktion 1. Ordnung (wenn die Punkte auf der Geraden liegen): k = −m = <b>'+fmt(k)+(S.xUnit?' '+invUnit(S.xUnit):'')+'</b>'+(k>0?', Halbwertszeit t<sub>½</sub> = <span class="bkfrac"><span class="bkn">ln 2</span><span class="bkd">k</span></span> = <b>'+fmt(Math.LN2/k)+(S.xUnit?' '+S.xUnit:'')+'</b>':'')+(o.through0?'':', Anfangswert = e<sup>b</sup> = <b>'+fmt(Math.exp(r.b))+(s.unit?' '+s.unit:'')+'</b>');
   }else if(timeLike()&&S.tx==='none'&&S.ty==='inv'){
     const ku=divUnit(invUnit(s.unit),S.xUnit);
     note='Reaktion 2. Ordnung (wenn die Punkte auf der Geraden liegen): k = m = <b>'+fmt(r.m)+(ku?' '+ku:'')+'</b>'+(!o.through0&&r.b>0?', Anfangswert c₀ = 1/b = <b>'+fmt(1/r.b)+(s.unit?' '+s.unit:'')+'</b>':'');
@@ -1071,24 +1071,24 @@ function cCurve(o,s,P){
   }else if(k==='sat'){
     const r=satfit(Q);if(!r)return E('Die Anpassung braucht mindestens 4 Punkte mit erkennbarem Verlauf.');
     f=r.f;const B=r.B*Math.exp(r.k*r.x0);
-    eq='y = '+fmt(r.A)+' '+sgnTxt(B)+' '+fmt(Math.abs(B))+' · e^(−'+fmt(r.k)+' · x)';
-    extra='Grenzwert (x → ∞'+(r.k>0?'':', hier wachsend, daher kein Grenzwert')+'): y<sub>∞</sub> = <b>'+fmt(r.A)+'</b>'+(r.k>0&&timeLike()?'; Halbwertszeit der Annäherung = ln 2/k = <b>'+fmt(Math.LN2/r.k)+(S.xUnit?' '+S.xUnit:'')+'</b>':'');
+    eq='y = '+fmt(r.A)+' '+sgnTxt(B)+' '+fmt(Math.abs(B))+' · e<sup>'+(r.k<0?'':'−')+fmt(Math.abs(r.k))+' · x</sup>';
+    extra='Grenzwert (x → ∞'+(r.k>0?'':', hier wachsend, daher kein Grenzwert')+'): y<sub>∞</sub> = <b>'+fmt(r.A)+'</b>'+(r.k>0&&timeLike()?'; Halbwertszeit der Annäherung = <span class="bkfrac"><span class="bkn">ln 2</span><span class="bkd">k</span></span> = <b>'+fmt(Math.LN2/r.k)+(S.xUnit?' '+S.xUnit:'')+'</b>':'');
   }else if(k==='expo'){
-    const T=Q.filter(p=>p.y>0).map(p=>({x:p.x,y:Math.log(p.y)}));if(T.length<2)return E('Für y = a·e^(b·x) müssen die y-Werte positiv sein.');
+    const T=Q.filter(p=>p.y>0).map(p=>({x:p.x,y:Math.log(p.y)}));if(T.length<2)return E('Für y = a·e<sup>b·x</sup> müssen die y-Werte positiv sein.');
     const l=linreg(T);if(!l)return E('Die Anpassung ist mit diesen Werten nicht möglich.');
-    const a=Math.exp(l.b),b=l.m;f=x=>a*Math.exp(b*x);eq='y = '+fmt(a)+' · e^('+fmt(b)+' · x)';
-    extra='Näherung über ln y (lineare Ausgleichsrechnung)'+(b<0&&timeLike()?'; Halbwertszeit t<sub>½</sub> = ln 2/|b| = <b>'+fmt(Math.LN2/(-b))+(S.xUnit?' '+S.xUnit:'')+'</b>':'');
+    const a=Math.exp(l.b),b=l.m;f=x=>a*Math.exp(b*x);eq='y = '+fmt(a)+' · e<sup>'+fmt(b)+' · x</sup>';
+    extra='Näherung über ln y (lineare Ausgleichsrechnung)'+(b<0&&timeLike()?'; Halbwertszeit t<sub>½</sub> = <span class="bkfrac"><span class="bkn">ln 2</span><span class="bkd">|b|</span></span> = <b>'+fmt(Math.LN2/(-b))+(S.xUnit?' '+S.xUnit:'')+'</b>':'');
   }else if(k==='pow'){
-    const T=Q.filter(p=>p.x>0&&p.y>0).map(p=>({x:Math.log(p.x),y:Math.log(p.y)}));if(T.length<2)return E('Für y = a·x^b müssen x und y positiv sein.');
+    const T=Q.filter(p=>p.x>0&&p.y>0).map(p=>({x:Math.log(p.x),y:Math.log(p.y)}));if(T.length<2)return E('Für y = a·x<sup>b</sup> müssen x und y positiv sein.');
     const l=linreg(T);if(!l)return E('Die Anpassung ist mit diesen Werten nicht möglich.');
-    const a=Math.exp(l.b),b=l.m;f=x=>x>0?a*Math.pow(x,b):NaN;eq='y = '+fmt(a)+' · x^'+fmt(b);extra='Näherung über ln y gegen ln x';
+    const a=Math.exp(l.b),b=l.m;f=x=>x>0?a*Math.pow(x,b):NaN;eq='y = '+fmt(a)+' · x<sup>'+fmt(b)+'</sup>';extra='Näherung über ln y gegen ln x';
   }else if(k==='logf'){
     const T=Q.filter(p=>p.x>0).map(p=>({x:Math.log(p.x),y:p.y}));if(T.length<2)return E('Für y = a + b·ln x muss x positiv sein.');
     const l=linreg(T);if(!l)return E('Die Anpassung ist mit diesen Werten nicht möglich.');
     f=x=>x>0?l.b+l.m*Math.log(x):NaN;eq='y = '+fmt(l.b)+' '+sgnTxt(l.m)+' '+fmt(Math.abs(l.m))+' · ln x';
   }
   r2=rSquared(Q.filter(p=>isFinite(f(p.x))),f);
-  L.push('<b>'+CURVE_NAMES[k]+'</b>');
+  L.push('<b>'+CURVE_NAMES[k].replace('e⁻ᵏˣ','e<sup>−k·x</sup>').replace('eᵇˣ','e<sup>b·x</sup>').replace('xᵇ','x<sup>b</sup>')+'</b>');
   L.push('Gleichung: <b>'+eq+'</b>');
   L.push('Bestimmtheitsmaß R² = <b>'+r2.toFixed(4).replace('.',',')+'</b> · '+Q.length+' Punkte');
   if(extra)L.push(extra);
@@ -1109,7 +1109,7 @@ function cAvg(o,s,P){
   const dx=o.x2-o.x1,dy=y2-y1,m=dy/dx,mu=divUnit(yUnitT(s),xUnitT());
   const L=['Stelle 1: x = <b>'+fmt(o.x1)+'</b>, y = <b>'+fmt(y1)+'</b>','Stelle 2: x = <b>'+fmt(o.x2)+'</b>, y = <b>'+fmt(y2)+'</b>',
     'Δx = <b>'+fmt(dx)+(xUnitT()?' '+xUnitT():'')+'</b>, Δy = <b>'+fmt(dy)+(yUnitT(s)?' '+yUnitT(s):'')+'</b>',
-    'Durchschnittliche Steigung Δy / Δx = <b>'+fmt(m)+(mu?' '+mu:'')+'</b>'];
+    'Durchschnittliche Steigung <span class="bkfrac"><span class="bkn">Δy</span><span class="bkd">Δx</span></span> = <b>'+fmt(m)+(mu?' '+mu:'')+'</b>'];
   return {lines:L,note:rateHint(s,mu,m,'avg'),
     draw(mp){lineAcross(mp,o,mp.R.x.min,y1+m*(mp.R.x.min-o.x1),mp.R.x.max,y1+m*(mp.R.x.max-o.x1),s.axis,[7,4]);dot(mp,o,o.x1,y1,s.axis,true);dot(mp,o,o.x2,y2,s.axis,true);}};
 }
@@ -1256,9 +1256,9 @@ const TOP=[
 ['Ausgleichsgerade und R²','<p>Liegen die Punkte ungefähr auf einer Geraden, bestimmt man die <b>Ausgleichsgerade</b> y = m · x + b. Sie wird so gelegt, dass die Summe der <b>Quadrate</b> der senkrechten Abweichungen aller Punkte möglichst klein ist (Methode der kleinsten Quadrate).</p><ul><li><b>Steigung m</b> = Δy / Δx, hat die Einheit „Einheit von y durch Einheit von x“.</li><li><b>Achsenabschnitt b</b> = y-Wert bei x = 0.</li><li>Das <b>Bestimmtheitsmaß R²</b> liegt zwischen 0 und 1; je näher an 1, desto besser beschreibt die Gerade die Punkte. Ein hoher Wert beweist aber nicht, dass der Zusammenhang wirklich linear ist: Schau dir immer auch das Diagramm an.</li><li>„Durch den Ursprung“ ist nur sinnvoll, wenn bei x = 0 sicher y = 0 gilt (z. B. Kalibrierung ohne Blindwert).</li></ul>'],
 ['Durchschnittliche und momentane Steigung','<p>Die <b>Steigung</b> einer Kurve gibt an, wie schnell sich y mit x ändert.</p><ul><li><b>Zwischen zwei Stellen</b> (Durchschnitt): m = Δy / Δx = (y₂ − y₁) / (x₂ − x₁).</li><li><b>An einer Stelle</b> (momentan): Man legt eine Gerade an, die die Kurve an dieser Stelle gerade berührt; ihre Steigung ist die Änderungsrate genau zu diesem Zeitpunkt.</li></ul><p>Für die Reaktionsgeschwindigkeit gilt: <b>Durchschnittsgeschwindigkeit</b> v̄ = −Δc / Δt (Edukt, daher das Minuszeichen), <b>Momentangeschwindigkeit</b> v = −dc / dt. Bei fallenden Kurven ist die Steigung negativ; die Geschwindigkeit gibt man als Betrag an. Mit dieser Seite wird die momentane Steigung aus einer kleinen Ausgleichsparabel durch die benachbarten Messpunkte bestimmt.</p>'],
 ['Fläche unter der Kurve','<p>Die Fläche zwischen Kurve und x-Achse entspricht dem Integral ∫ y dx. Ihre Einheit ist das <b>Produkt</b> der Einheiten von y und x.</p><ul><li>Chromatographie: Die <b>Peakfläche</b> ist ein Maß für die Stoffmenge im Peak.</li><li>Leistung gegen Zeit: Die Fläche ist die Energie (W · s = J).</li><li>Stromstärke gegen Zeit: Die Fläche ist die Ladung (A · s = C).</li></ul><p>Hier wird die Fläche als Summe von <b>Trapezen</b> zwischen den Messpunkten berechnet. Je dichter die Punkte liegen, desto genauer ist das Ergebnis.</p>'],
-['Linearisieren und Reaktionsordnung','<p>Welche Reaktionsordnung vorliegt, erkennt man daran, in welcher Auftragung die Messpunkte auf einer Geraden liegen (für eine Reaktion A → Produkte):</p><table><tr><th>Ordnung</th><th>Auftragung</th><th>Steigung</th><th>Halbwertszeit</th></tr><tr><td>0.</td><td>c gegen t</td><td>−k</td><td>c₀ / (2 · k)</td></tr><tr><td>1.</td><td>ln c gegen t</td><td>−k</td><td>ln 2 / k</td></tr><tr><td>2.</td><td>1/c gegen t</td><td>+k</td><td>1 / (k · c₀)</td></tr></table><p>Mit „x darstellen als“ und „y darstellen als“ (ln, 1/…) rechnet die Seite die Werte um. „Reaktionsordnung testen“ vergleicht alle drei Auftragungen über das Bestimmtheitsmaß R². Bei nur wenigen oder stark streuenden Punkten ist die Entscheidung unsicher.</p>'],
+['Linearisieren und Reaktionsordnung','<p>Welche Reaktionsordnung vorliegt, erkennt man daran, in welcher Auftragung die Messpunkte auf einer Geraden liegen (für eine Reaktion A → Produkte):</p><table><tr><th>Ordnung</th><th>Auftragung</th><th>Steigung</th><th>Halbwertszeit</th></tr><tr><td>0.</td><td>c gegen t</td><td>−k</td><td><span class="bkfrac"><span class="bkn">c₀</span><span class="bkd">2 · k</span></span></td></tr><tr><td>1.</td><td>ln c gegen t</td><td>−k</td><td><span class="bkfrac"><span class="bkn">ln 2</span><span class="bkd">k</span></span></td></tr><tr><td>2.</td><td>1/c gegen t</td><td>+k</td><td><span class="bkfrac"><span class="bkn">1</span><span class="bkd">k · c₀</span></span></td></tr></table><p>Mit „x darstellen als“ und „y darstellen als“ (ln, 1/…) rechnet die Seite die Werte um. „Reaktionsordnung testen“ vergleicht alle drei Auftragungen über das Bestimmtheitsmaß R². Bei nur wenigen oder stark streuenden Punkten ist die Entscheidung unsicher.</p>'],
 ['Arrhenius-Auftragung und Aktivierungsenergie','<p>Die Geschwindigkeitskonstante hängt von der Temperatur ab: k = A · e<sup>−E<sub>A</sub> / (R · T)</sup>. Logarithmiert ergibt sich eine Geradengleichung:</p><p><b>ln k = ln A − (E<sub>A</sub> / R) · (1 / T)</b></p><p>Trägt man ln k gegen 1/T auf, ist die Steigung m = −E<sub>A</sub> / R. Daraus folgt <b>E<sub>A</sub> = −m · R</b> mit R = 8,314 J/(mol · K).</p><ul><li>T muss in <b>Kelvin</b> angegeben werden: T / K = ϑ / °C + 273,15. Die Seite rechnet °C auf Wunsch selbst um.</li><li>Man braucht mindestens drei, besser fünf Temperaturen.</li><li>Das Ergebnis erscheint in kJ/mol.</li></ul>'],
-['Titrationskurve, Wendepunkt und Äquivalenzpunkt','<p>Bei der Titration ändert sich der pH-Wert nahe dem <b>Äquivalenzpunkt</b> sprunghaft. Dort ist die Kurve am steilsten (<b>Wendepunkt</b>). „Steilster Punkt“ sucht diese Stelle; das zugehörige Volumen ist das Äquivalenzvolumen V<sub>eq</sub>.</p><ul><li>Die <b>Steigungskurve</b> (ΔpH / ΔV) hat dort ein Maximum.</li><li>Starke Säure und starke Base: pH = 7 am Äquivalenzpunkt (25 °C). Schwache Säure mit starker Base: pH &gt; 7.</li><li>Bei einer schwachen Säure gilt am <b>Halbäquivalenzpunkt</b> (V = V<sub>eq</sub> / 2): pH = pK<sub>S</sub>.</li></ul><p>Die Genauigkeit der Bestimmung hängt vom Abstand der Messpunkte ab; kleine Volumenschritte nahe dem Sprung verbessern sie.</p>'],
+['Titrationskurve, Wendepunkt und Äquivalenzpunkt','<p>Bei der Titration ändert sich der pH-Wert nahe dem <b>Äquivalenzpunkt</b> sprunghaft. Dort ist die Kurve am steilsten (<b>Wendepunkt</b>). „Steilster Punkt“ sucht diese Stelle; das zugehörige Volumen ist das Äquivalenzvolumen V<sub>eq</sub>.</p><ul><li>Die <b>Steigungskurve</b> (<span class="bkfrac"><span class="bkn">ΔpH</span><span class="bkd">ΔV</span></span>) hat dort ein Maximum.</li><li>Starke Säure und starke Base: pH = 7 am Äquivalenzpunkt (25 °C). Schwache Säure mit starker Base: pH &gt; 7.</li><li>Bei einer schwachen Säure gilt am <b>Halbäquivalenzpunkt</b> (V = V<sub>eq</sub> / 2): pH = pK<sub>S</sub>.</li></ul><p>Die Genauigkeit der Bestimmung hängt vom Abstand der Messpunkte ab; kleine Volumenschritte nahe dem Sprung verbessern sie.</p>'],
 ['Welche Ausgleichskurve passt?','<p>Die Form der Kurve soll zum chemischen Zusammenhang passen, nicht nur zu den Punkten.</p><ul><li><b>Gerade:</b> gleichbleibende Änderung (z. B. Kalibrierung, 0. Ordnung).</li><li><b>Exponentiell y = a · e<sup>b·x</sup>:</b> Abnahme oder Zunahme proportional zum Bestand (1. Ordnung, radioaktiver Zerfall).</li><li><b>Exponentiell mit Grenzwert y = A + B · e<sup>−k·x</sup>:</b> Annäherung an einen Endwert (Einstellen eines Gleichgewichts, Aufladen).</li><li><b>Parabel / Polynom:</b> nur zum Glätten oder zum Bestimmen eines Scheitelpunkts, ohne chemische Bedeutung der Koeffizienten.</li></ul><p>Eine Ausgleichskurve gilt nur im Bereich der Messwerte; über diesen Bereich hinaus (Extrapolation) wird sie schnell unzuverlässig.</p>']
 ];
 let gi=0;

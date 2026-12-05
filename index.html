@@ -154,10 +154,10 @@ const rubriken = [
   { id: "werkzeuge", kurz: "WZ", titel: "Werkzeuge", eintraege: [
       {
         titel: "Reaktionsgleichungen und Stöchiometrie",
-        beschreibung: "Reaktionsgleichungen aus Namen oder Formeln aufstellen und ausgleichen – mit Reaktionsart, Oxidationszahlen, Struktur- und Lewis-Formeln, Reaktionsmechanismen mit Elektronenpfeilen, Eduktsuche und Kunststoffsynthesen; Synthesewege der organischen Chemie (auch Kunststoffe und Aminosäuren) mit Strukturformeln; dazu stöchiometrische Berechnungen mit limitierendem Edukt und Ausbeute.",
+        beschreibung: "Reaktionsgleichungen aus Namen oder Formeln aufstellen und ausgleichen – mit Reaktionsart, Oxidationszahlen, Struktur- und Lewis-Formeln, Reaktionsmechanismen mit Elektronenpfeilen (auch für Namensreaktionen), Eduktsuche und Kunststoffsynthesen; Synthesewege der organischen Chemie (auch komplexe Aromaten, Kunststoffe und Aminosäuren) mit Strukturformeln; Stoffe im Molekülbaukasten zeichnen und übernehmen; dazu stöchiometrische Berechnungen mit limitierendem Edukt und Ausbeute.",
         link: "Werkzeuge/0-Reaktionsgleichungen.html",
-        version: "1.2",
-        neu: "Reaktionsgleichungen aus Titration, Reaktionsenthalpie und Verbrennungsenthalpie heraus aufstellen und dorthin übernehmen"
+        version: "1.5",
+        neu: "Mechanismen der Namensreaktionen, Synthesewege für komplexe Stoffe (z. B. Ibuprofen), Übergabe aus dem und in den Molekülbaukasten"
       },
       {
         titel: "Chemie-Rechner",
@@ -168,14 +168,14 @@ const rubriken = [
       },
       {
         titel: "Molekülbaukasten und Nomenklaturhilfe",
-        beschreibung: "Organische Moleküle in 2D und 3D (Kugel-Stab- und Kalottenmodell) bauen – Name → Strukturformel, Halbstrukturformel → Strukturformel und gezeichnete Struktur → IUPAC-Name, mit Nummerierung, Sammlung und Auswertung als PDF. Dazu Salze aus Name oder Formel als Ionenbindung (Elektronenübergang, Ionen) und als drehbares Ionengitter.",
+        beschreibung: "Organische Moleküle in 2D und 3D (Kugel-Stab- und Kalottenmodell) bauen – Name → Strukturformel, Halbstrukturformel → Strukturformel und gezeichnete Struktur → IUPAC-Name, mit Nummerierung, Sammlung und Auswertung als PDF. Stereochemie (R/S, E/Z, Fischer- und Haworth-Projektion, Isomere), mehrere Verbindungen und zwischenmolekulare Wechselwirkungen. Dazu Salze aus Name oder Formel als Ionenbindung (Elektronenübergang, Ionen) und als drehbares Ionengitter.",
         link: "Werkzeuge/0-Molekuelbaukasten.html",
-        version: "1.3",
-        neu: "Stereochemie: Keile, R/S und E/Z, Fischer- und Haworth-Projektion, Stereoisomere sowie alle Konstitutionsisomere zu einer Summenformel"
+        version: "1.4",
+        neu: "Übergabe an Reaktionsgleichungen und Synthesewege, Oxidationszahlen, Kekulé-Formel für Benzolringe, größere Stoffbibliothek"
       },
       {
         titel: "Graphen zeichnen und auswerten",
-        beschreibung: "Messwerte eintragen, einfügen oder aus den Simulationen (Kalorimetrie, Reaktionsgeschwindigkeit, Titration, Chemisches Gleichgewicht, Treibhauseffekt) übernehmen – Diagramm mit Ausgleichskurve, Steigung zwischen zwei Stellen und an einer Stelle, steilster Punkt, Fläche unter der Kurve, Reaktionsordnung, Arrhenius-Auftragung; Auswertung als PDF.",
+        beschreibung: "Messwerte eintragen, einfügen oder aus den Simulationen (Kalorimetrie, Reaktionsgeschwindigkeit, Titration, Chemisches Gleichgewicht, Treibhauseffekt, Aminosäuren) übernehmen – Diagramm mit Ausgleichskurve, Steigung zwischen zwei Stellen und an einer Stelle, steilster Punkt, Fläche unter der Kurve, Reaktionsordnung, Arrhenius-Auftragung; Auswertung als PDF.",
         link: "Werkzeuge/0-Graphen.html",
         version: "1.1",
         neu: "Messwerte auch aus der Seite „Aminosäuren, Peptide und Proteine“ (Titration) übernehmen"
@@ -211,17 +211,17 @@ const rubriken = [
       },
       {
         titel: "Reaktionsgleichungen (Übung)",
-        beschreibung: "Reaktionsgleichungen aufstellen und ausgleichen.",
+        beschreibung: "Reaktionsgleichungen aufstellen und ausgleichen – auch geführt Schritt für Schritt.",
         link: "SekI/SekI-Reaktionsgleichungen.html",
-        version: "1.2",
-        neu: "QR-Code und einheitliche Auswertung als PDF"
+        version: "1.3",
+        neu: "Übungsart „Schritt für Schritt“ mit Leitfragen; die Atombilanz ist beim Start ausgeschaltet und zählt als Hilfe"
       },
       {
         titel: "Bindungsarten bestimmen (Übung)",
         beschreibung: "Elektronegativität im PSE ablesen, ΔEN berechnen und die Bindungsart bestimmen – unpolare & polare Atombindung oder Ionenbindung (Grenzen 0,5 und 1,7).",
         link: "SekI/SekI-Bindungsarten.html",
-        version: "1.4",
-        neu: "Ladungen beider Atome bestimmen (δ+/δ−, Kation/Anion) mit Rückmeldung je Atom"
+        version: "1.5",
+        neu: "Ladung der Ionen als „Kation (positive Ladung)“ bzw. „Anion (negative Ladung)“ wählen"
       },
       {
         titel: "Chemisches Rechnen (Übung)",
@@ -270,7 +270,7 @@ const rubriken = [
   ]},
   { id: "q1", kurz: "Q1", titel: "Qualifikationsphase 1. Semester", eintraege: [
       {
-        titel: "Kalorimetrie (Simulation)",
+        titel: "Kalorimetrie (Simulation & Übung)",
         beschreibung: "Verbrennungskalorimetrie (Alkanole, Holz, Kerzenwachs, Holzkohle) und Kalorimetrie in Lösung (Lösungsenthalpien, Neutralisationen, Redoxreaktionen): Massen wiegen, Temperatur am Thermometer ablesen, Q, ΔH und molare Reaktionsenthalpie Schritt für Schritt berechnen – mit Formeln, Tipps und PDF-Zusammenfassung.",
         link: "Q1/1-Kalorimetrie.html",
         version: "1.2",
@@ -299,10 +299,10 @@ const rubriken = [
       },
       {
         titel: "Chemisches Gleichgewicht (Simulation & Übung)",
-        beschreibung: "Drei Bereiche: Gleichgewicht von acht Reaktionen (Temperatur, Druck & Konzentration – Le Chatelier, Kc und Qc), Haber-Bosch-Synthese mit Anlagenschema, Teilchenmodell im Reaktor und Gleichgewichtsdiagramm sowie Aufgaben zum Massenwirkungsgesetz, Löslichkeits- und Druckgleichgewicht (Kc, KL, Kp) in drei Stufen.",
+        beschreibung: "Drei Bereiche: Gleichgewicht von acht Reaktionen (Temperatur, Druck & Konzentration – Le Chatelier, Kc und Qc), Haber-Bosch-Synthese mit Anlagenschema, Teilchenebene für alle Anlagenteile und Gleichgewichtsdiagramm sowie Aufgaben zum Massenwirkungsgesetz, Löslichkeits- und Druckgleichgewicht (Kc, KL, Kp) in drei Stufen, auch Textaufgaben und Löslichkeit berechnen.",
         link: "Q1/1-Chemisches_Gleichgewicht.html",
-        version: "1.4",
-        neu: "Messwerte im Graphen-Werkzeug auswerten"
+        version: "1.7",
+        neu: "Haber-Bosch: Vergrößerung auf Molekülebene für alle Anlagenteile; Aufgabenart „Löslichkeit berechnen“"
       }
   ]},
   { id: "q2", kurz: "Q2", titel: "Qualifikationsphase 2. Semester", eintraege: [
@@ -314,7 +314,7 @@ const rubriken = [
       },
       {
         titel: "Neutralisationsgleichungen aufstellen (Übung)",
-        beschreibung: "Vollständige Neutralisation als Teilchengleichung nach Brönsted – anorganische und organische Säuren und Basen in drei Stufen (leicht, mittel, schwer), optional mit Zuschauerionen, Formeleingabe, Teilchenauswahl bzw. Strukturformeln, pKs/pKb-Tabelle, Auswertung als PDF.",
+        beschreibung: "Vollständige Neutralisation als Teilchengleichung nach Brönsted – anorganische und organische Säuren und Basen in drei Stufen (leicht, mittel, schwer), optional mit Zuschauerionen, Formeleingabe, Teilchenauswahl bzw. Strukturformeln, pKs- und pKb-Werte zuschaltbar, Auswertung als PDF.",
         link: "Q2/2-Neutralisationsgleichungen.html",
         version: "1.0"
       },
@@ -333,7 +333,7 @@ const rubriken = [
       },
       {
         titel: "Galvanische Zelle (Simulation & Übung)",
-        beschreibung: "Halbzellen kombinieren – Elektrodenvorgänge, Nernst-Gleichung & Zellspannung.",
+        beschreibung: "Halbzellen kombinieren – Elektrodenvorgänge, Nernst-Gleichung & Zellspannung, mit Übung „Zellspannung berechnen“.",
         link: "Q2/2-Galvanische_Zelle.html",
         version: "1.3",
         neu: "Neue Übung „Zellspannung berechnen“, auch mit Nernst-Gleichung und Konzentrationszellen"
@@ -388,11 +388,11 @@ const rubriken = [
         neu: "QR-Code und einheitliche Auswertung als PDF"
       },
       {
-        titel: "Polymerisation & Kunststoffe (Übung)",
-        beschreibung: "Monomer ↔ Polymer, radikalische Polymerisation, Polykondensation & Polyaddition sowie Struktur & Eigenschaften von Thermoplasten, Elastomeren und Duroplasten.",
+        titel: "Polymerisation & Kunststoffe (Simulation und Übung)",
+        beschreibung: "Zwei Simulationen zu den Mechanismen (nach Edukten bzw. Produkten und nach Reaktionstyp) mit Elektronenpfeilen Schritt für Schritt sowie eine Übung zu Monomer ↔ Polymer, radikalischer Polymerisation, Polykondensation & Polyaddition und zu Struktur & Eigenschaften von Thermoplasten, Elastomeren und Duroplasten.",
         link: "Q3/3-Polymere.html",
-        version: "1.4",
-        neu: "QR-Code und einheitliche Auswertung als PDF"
+        version: "1.5",
+        neu: "Simulationen zu den Polymerisationsmechanismen, mehr Monomere und Polymere"
       },
       {
         titel: "Kunststoffrecycling (Simulation)",
@@ -403,15 +403,21 @@ const rubriken = [
   ]},
   { id: "q4", kurz: "Q4", titel: "Qualifikationsphase 4. Semester", eintraege: [
       {
-        titel: "Fette",
+        titel: "Fette (Simulation & Übung)",
         beschreibung: "Fettbaukasten: Glycerin mit drei Fettsäuren verestern – vollständige Strukturformel, Name, Iod- und Verseifungszahl, Schmelztemperatur und Teilchenmodell; Simulation der Verseifung mit Teilchenebene, Aussalzen und Schaumprobe; Übungen „Fette bauen“ und „Verseifung“ (Produkte, Stoffmengen und Massen, Fett erschließen).",
         link: "Q4/4-Fette.html",
         version: "1.0"
       },
       {
-        titel: "Aminosäuren, Peptide und Proteine",
-        beschreibung: "Aminosäure-Steckbriefe, pH-Wert und Ladung mit Titration, Peptidbindung mit Mechanismus, Proteinstruktur und Denaturierung, Elektrophorese und Nachweisreaktionen – dazu ein Trainer zu Ladungszuständen, Peptiden, Sequenzen und Wechselwirkungen.",
+        titel: "Aminosäuren, Peptide und Proteine (Simulation & Übung)",
+        beschreibung: "Aminosäure-Steckbriefe, pH-Wert und Ladung mit Titration, Peptidbindung mit Mechanismus, Proteinstruktur und Denaturierung, Elektrophorese, Nachweisreaktionen und Enzyme (Aktivität, Wirkungsweise, Schulversuche) – dazu ein Trainer zu Ladungszuständen, Peptiden, Sequenzen, Wechselwirkungen und Enzymen.",
         link: "Q4/4-Aminosaeuren_Proteine.html",
+        version: "1.0"
+      },
+      {
+        titel: "Zucker (Simulation & Übung)",
+        beschreibung: "Mono-, Di- und Polysaccharide: Strukturen und Ringschluss (Fischer- und Haworth-Formeln), Stärke und Cellulose, Polarimeter (Mutarotation, Hydrolyse) und Nachweisreaktionen (Fehling, Tollens, GOD, Seliwanoff, Iod, Chlorzinkiod) – dazu ein Trainer und eine Nachweis-Übung, in der Proben identifiziert werden.",
+        link: "Q4/4-Zucker.html",
         version: "1.0"
       }
   ]}

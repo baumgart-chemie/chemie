@@ -242,6 +242,33 @@ footer .footer-credit{margin-top:8px; color:var(--text-dim);}
 .bil-empty{font-size:12px; color:var(--text-faint);}
 
 .stepbox.hidden{display:none;}
+.mode-toggle.big button{line-height:1.25;}
+/* Schritt für Schritt */
+.sbx-prog{display:flex; gap:3px; margin:-2px 0 10px;}
+.sbx-prog i{flex:1; height:4px; border-radius:2px; background:var(--line);}
+.sbx-prog i.d{background:var(--good);}
+.sbx-prog i.a{background:var(--amber);}
+.sbx-title{font-size:14px; color:var(--text); font-weight:600; margin:0 0 6px;}
+.sbx-title sub, .sbx-q sub{font-size:.75em;}
+.sbx-q{font-size:12.5px; color:var(--text-dim); line-height:1.5; margin:0 0 10px;}
+.sbx-q b{color:var(--text); font-weight:600;}
+.sbx-q .s{font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace; color:var(--amber);}
+.choice-row{display:flex; flex-direction:column; gap:6px; margin-bottom:10px;}
+.choice-row button{text-align:left; background:var(--panel-alt); border:1px solid var(--line); color:var(--text-dim); border-radius:var(--radius); padding:8px 10px; font-size:12.5px; cursor:pointer; font-family:inherit; line-height:1.35;}
+.choice-row button:hover{border-color:var(--text-faint);}
+.choice-row button.sel{border-color:var(--teal); color:var(--text); background:var(--teal-dim);}
+.choice-row button.bad{border-color:var(--danger); box-shadow:0 0 0 1px var(--danger-dim);}
+.choice-row button.ok{border-color:var(--teal); box-shadow:0 0 0 1px var(--teal-dim);}
+.choice-row button:focus-visible{outline:2px solid var(--teal); outline-offset:1px;}
+.cnt-tbl{width:100%; border-collapse:collapse; margin-bottom:4px;}
+.cnt-tbl th{font-size:10.5px; color:var(--text-faint); font-weight:500; padding:0 4px 5px; text-align:center;}
+.cnt-tbl th:first-child{text-align:left;}
+.cnt-tbl td{padding:3px 4px;}
+.cnt-tbl td.el{font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace; font-weight:600; color:var(--text); width:36px;}
+.cnt-tbl input.num-in{font-size:15px; padding:6px 8px; text-align:center;}
+.sbx-done{font-size:13px; color:var(--good); line-height:1.5;}
+.sbx-done.shown{color:var(--text-dim);}
+.btn.step-check.hidden{display:none;}
 .btn.step-check{width:100%; margin-top:12px;}
 input.num-in.fin{font-size:16px;}
 .field label sub, .stp .l sub{font-size:.75em;}
@@ -439,8 +466,9 @@ header>.tag{flex:1 1 160px;min-width:0}
       <h3>Worum es geht</h3>
       <p>Eine Reaktionsgleichung beschreibt eine chemische Reaktion mit Formeln. Links stehen die <strong>Ausgangsstoffe</strong>, rechts die <strong>Reaktionsprodukte</strong>. Weil bei einer Reaktion keine Atome verloren gehen oder entstehen, muss von jedem Element links und rechts die <strong>gleiche Anzahl an Atomen</strong> stehen.</p>
 
-      <h3>Zwei Übungsarten</h3>
+      <h3>Drei Übungsarten</h3>
       <ol>
+        <li><strong>Schritt für Schritt:</strong> Du wirst durch das Aufstellen geführt. Zu jedem Stoff beantwortest du Leitfragen (Element einzeln oder zweiatomig? Wertigkeiten?) und schreibst die Formel. Danach zählst du die Atome und gleichst Element für Element aus, zum Schluss wird bei Bedarf gekürzt. Jeder Schritt wird mit „Schritt prüfen“ kontrolliert.</li>
         <li><strong>Nur ausgleichen:</strong> Die Formeln sind vorgegeben. Du stellst nur die Koeffizienten (Zahlen vor den Formeln) ein.</li>
         <li><strong>Komplett aufstellen:</strong> Du bekommst die Wortgleichung. In Schritt 1 schreibst du die Formeln aller Stoffe, in Schritt 2 gleichst du aus. Schritt 2 wird freigeschaltet, sobald alle Formeln stimmen.</li>
       </ol>
@@ -464,7 +492,7 @@ header>.tag{flex:1 1 160px;min-width:0}
       <p>Die Koeffizienten stellst du mit <strong>+</strong> und <strong>−</strong> ein. Geprüft wird mit den Buttons <strong>„Formeln prüfen“</strong> und <strong>„Gleichung prüfen“</strong> im jeweiligen Kasten, in einem Formelfeld auch mit <strong>Enter</strong>.</p>
 
       <h3>Einstellungen</h3>
-      <p>Die <strong>Stufe</strong> bestimmt die Reaktionen: <strong>leicht</strong> sind Synthesen und Zerlegungen mit wenigen Stoffen, <strong>mittel</strong> Verbrennungen und Redoxreaktionen, <strong>schwer</strong> Reaktionen mit großen Koeffizienten, organischen Stoffen oder Klammern in der Formel. Die <strong>Atombilanz</strong> zeigt dir laufend, ob die Atomzahlen links und rechts übereinstimmen. Schalte sie aus, wenn du ohne Kontrolle üben möchtest.</p>
+      <p>Die <strong>Stufe</strong> bestimmt die Reaktionen: <strong>leicht</strong> sind Synthesen und Zerlegungen mit wenigen Stoffen, <strong>mittel</strong> Verbrennungen und Redoxreaktionen, <strong>schwer</strong> Reaktionen mit großen Koeffizienten, organischen Stoffen oder Klammern in der Formel. Die <strong>Atombilanz</strong> zeigt dir laufend, ob die Atomzahlen links und rechts übereinstimmen. Sie zählt als <strong>Hilfe</strong>: Ist sie beim Ausgleichen eingeblendet, gilt die Aufgabe nicht als „im 1. Versuch“, sondern als „mit Hilfen gelöst“. Schalte sie aus, wenn du ohne Kontrolle üben möchtest.</p>
 
       <h3>Tipp, Lösung, Auswertung</h3>
       <p>„Tipp“ hilft in Stufen, passend zum Schritt, in dem du gerade bist. Mit Tipp gelöste Aufgaben zählen nicht als „im 1. Versuch“. „Lösung zeigen“ beendet die Aufgabe ohne Wertung. Der Tab <strong>Lösungsweg</strong> erklärt jede Formel und das Ausgleichen, der <strong>Verlauf</strong> listet alle Aufgaben dieser Sitzung.</p>
@@ -480,6 +508,12 @@ header>.tag{flex:1 1 160px;min-width:0}
       <button class="modal-close" id="closeChangelog" aria-label="Schließen">×</button>
     </div>
     <div class="modal-body">
+      <div class="vh-ver"><span class="v">V1.3</span><span class="d">04.12.2026</span></div>
+      <ul>
+        <li><strong>Neue Übungsart „Schritt für Schritt“:</strong> geführtes Aufstellen mit Leitfragen je Stoff (Element einzeln oder zweiatomig, Wertigkeiten, Zahlwörter), Atome zählen, Ausgleichen Element für Element und Kürzen; eigener Kasten mit Fortschrittsleiste und „Schritt prüfen“, Tipps passend zum jeweiligen Schritt.</li>
+        <li><strong>Atombilanz</strong> ist beim Start ausgeschaltet.</li>
+        <li><strong>Atombilanz zählt als Hilfe:</strong> Ist die Atombilanz eingeblendet, während die Koeffizienten eingestellt oder geprüft werden, gilt die Aufgabe nicht als „im 1. Versuch“, sondern als „mit Hilfen gelöst“ (Verlauf, Zähler und PDF). Wird sie erst nach dem Lösen eingeblendet, ändert das nichts. Hinweis am Schalter und in der Anleitung.</li>
+      </ul>
       <div class="vh-ver"><span class="v">V1.2</span><span class="d">07.11.2026</span></div>
       <ul>
         <li><strong>QR-Schaltfläche</strong> in der Kopfzeile verkleinert.</li>
@@ -518,8 +552,9 @@ header>.tag{flex:1 1 160px;min-width:0}
       <h2>Aufgabe</h2>
       <p class="sub-label">Übungsart</p>
       <div class="mode-toggle big" id="modeToggle">
-        <button data-mode="aus" class="active">Nur ausgleichen</button>
-        <button data-mode="auf">Komplett aufstellen</button>
+        <button data-mode="stp">Schritt für Schritt</button>
+        <button data-mode="aus">Nur ausgleichen</button>
+        <button data-mode="auf" class="active">Komplett aufstellen</button>
       </div>
       <p class="sub-label">Stufe</p>
       <div class="mode-toggle" id="levelToggle">
@@ -528,7 +563,7 @@ header>.tag{flex:1 1 160px;min-width:0}
         <button data-lvl="3">Schwer</button>
         <button data-lvl="mix" class="active">Gemischt</button>
       </div>
-      <label class="check-row" for="chkBil"><input type="checkbox" id="chkBil" checked><span>Atombilanz zur Kontrolle anzeigen</span></label>
+      <label class="check-row" for="chkBil"><input type="checkbox" id="chkBil"><span>Atombilanz zur Kontrolle anzeigen (zählt als Hilfe)</span></label>
       <label class="check-row" for="chkNames"><input type="checkbox" id="chkNames" checked><span>Stoffnamen unter den Formeln anzeigen</span></label>
     </section>
 
@@ -585,6 +620,12 @@ header>.tag{flex:1 1 160px;min-width:0}
           </div>
         </div>
         <div class="inputs">
+          <div class="stepbox hidden" id="box0">
+            <div class="sh"><span><span class="n" id="sbxNum">1</span>Schritt für Schritt</span><span class="st" id="st0"></span></div>
+            <div class="sbx-prog" id="sbxProg"></div>
+            <div id="sbxBody"></div>
+            <button class="btn step-check" id="btnStep">Schritt prüfen</button>
+          </div>
           <div class="stepbox" id="box1">
             <div class="sh"><span><span class="n">1</span>Formeln aufstellen</span><span class="st" id="st1">offen</span></div>
             <div id="fWrap"></div>
@@ -629,7 +670,7 @@ header>.tag{flex:1 1 160px;min-width:0}
 
 <footer>
   <p class="footer-note">Reaktionsgleichungen ohne Zustandsangaben, Koeffizienten als kleinstmögliche ganze Zahlen. Vereinfachtes Schulmodell: Phosphor wird als P, Schwefel als S geschrieben, Phosphor(V)-oxid als P<sub>2</sub>O<sub>5</sub>.</p>
-  <p class="footer-credit">Bastian Baumgart · Reaktionsgleichungs-Trainer V1.2 · <a href="#" id="btnChangelog">Versionshinweise</a> · <a href="../impressum.html#impressum">Impressum</a> · <a href="../impressum.html#datenschutz">Datenschutz</a></p>
+  <p class="footer-credit">Bastian Baumgart · Reaktionsgleichungs-Trainer V1.3 · <a href="#" id="btnChangelog">Versionshinweise</a> · <a href="../impressum.html#impressum">Impressum</a> · <a href="../impressum.html#datenschutz">Datenschutz</a></p>
 </footer>
 
 <script>
@@ -831,7 +872,7 @@ header>.tag{flex:1 1 160px;min-width:0}
   }
 
   // ---------- Zustand ----------
-  let mode = "aus", level = "mix", showBil = true, showNames = true;
+  let mode = "auf", level = "mix", showBil = false, showNames = true;
   let task = null, taskCounter = 0;
   const stats = {solved:0, first:0, streak:0, shown:0};
   const history = [];
@@ -844,12 +885,14 @@ header>.tag{flex:1 1 160px;min-width:0}
     for(let i=0;i<30;i++){ r = pick(pool); if(!task || wordEq(r.sp)!==wordEq(task.r.sp)) break; }
     task = {num:++taskCounter, r, mode, okF: mode==="aus", okK:false,
             fin: r.sp.map(()=>""), fBad: r.sp.map(()=>false), k: r.sp.map(()=>1),
-            h1:0, h2:0, hintUsed:false, wrong:false, done:false, shown:false, touched:false};
+            h1:0, h2:0, hintUsed:false, bilUsed:false, wrong:false, done:false, shown:false, touched:false};
+    if(mode==="stp") stpInit(task);
     $("feedback").innerHTML = "";
     renderInputs();
     renderTask();
     renderWay();
     if(mode==="auf") setTimeout(()=>{ const f = document.querySelector("#fWrap input"); if(f) f.focus({preventScroll:true}); }, 0);
+    if(mode==="stp") stpFocus();
   }
 
   function renderTask(){
@@ -858,26 +901,31 @@ header>.tag{flex:1 1 160px;min-width:0}
     $("taskLevel").textContent = LVL[r.lvl][0];
     $("taskLevel").className = "chip " + LVL[r.lvl][1];
     $("taskCtx").textContent = t.done ? "Aufgabe abgeschlossen." :
-      t.mode==="aus" ? "Gleiche die Reaktionsgleichung aus." : "Stelle die Formeln auf und gleiche die Reaktionsgleichung aus.";
+      t.mode==="aus" ? "Gleiche die Reaktionsgleichung aus." : t.mode==="stp" ? "Stelle die Reaktionsgleichung Schritt für Schritt auf." : "Stelle die Formeln auf und gleiche die Reaktionsgleichung aus.";
     const ed = r.sp.filter(s=>s.side===0).map(s=>`<b>${s.name}</b>`).join(" + ");
     const pr = r.sp.filter(s=>s.side===1).map(s=>`<b>${s.name}</b>`).join(" + ");
     $("taskPrompt").innerHTML = `${ed}<span class="arr">→</span>${pr}`;
     $("taskElems").textContent = r.ctx;
     const st = ok => t.shown ? "Lösung" : ok ? "✓ richtig" : "offen";
-    $("box1").classList.toggle("hidden", t.mode==="aus");
+    $("box1").classList.toggle("hidden", t.mode!=="auf");
+    $("box0").classList.toggle("hidden", t.mode!=="stp");
     $("box1").classList.toggle("passed", t.okF && !t.shown);
     $("st1").textContent = st(t.okF);
     $("n2").textContent = t.mode==="aus" ? "1" : "2";
-    const locked = !t.okF;
+    $("n2").style.display = t.mode==="stp" ? "none" : "";
+    const locked = t.mode==="stp" ? !stpBalActive(t) && !t.done : !t.okF;
     $("box2").classList.toggle("locked", locked);
     $("box2").classList.toggle("passed", t.okK && !t.shown);
     $("st2").textContent = locked ? "gesperrt" : st(t.okK);
+    $("btnCheckK").classList.toggle("hidden", t.mode==="stp");
+    $("note2").textContent = t.mode==="stp" ? "Hier stellst du in den Ausgleich-Schritten die Koeffizienten ein. Geprüft wird mit „Schritt prüfen“." : "Stelle die Koeffizienten ein. Der Koeffizient 1 wird in der Gleichung nicht geschrieben.";
     renderSteppers();
     drawEq();
     $("btnCheckF").disabled = t.done || t.okF;
     $("btnCheckK").disabled = t.done || !t.okF;
     $("btnHint").disabled = t.done;
     $("btnSolve").disabled = t.done;
+    if(t.mode==="stp") stpRender();
     setStatus();
   }
   function setStatus(){
@@ -912,7 +960,7 @@ header>.tag{flex:1 1 160px;min-width:0}
 
   // ---------- Koeffizienten (Schritt 2) ----------
   function renderSteppers(){
-    const t = task, lock = t.done || !t.okF;
+    const t = task, lock = t.done || !t.okF || (t.mode==="stp" && !stpBalActive(t));
     let h = "", side = -1;
     t.r.sp.forEach((s,i)=>{
       if(s.side!==side){ side = s.side; h += `<span class="side-sep">${side===0?"Ausgangsstoffe":"Reaktionsprodukte"}</span>`; }
@@ -926,8 +974,11 @@ header>.tag{flex:1 1 160px;min-width:0}
     $("stpWrap").innerHTML = h;
     syncInputs();
   }
+  // Atombilanz als Hilfe erfassen: sichtbar, während die Koeffizienten bearbeitet bzw. geprüft werden
+  function noteBil(){ const t = task; if(t && showBil && t.okF && !t.done) t.bilUsed = true; }
   function changeK(i, d){
-    const t = task; if(t.done || !t.okF) return;
+    const t = task; if(t.done || !t.okF || (t.mode==="stp" && !stpBalActive(t))) return;
+    noteBil();
     const v = t.k[i] + d; if(v<1 || v>20) return;
     t.k[i] = v; t.touched = true; t.okK = false;
     renderSteppers(); drawEq();
@@ -1032,6 +1083,7 @@ header>.tag{flex:1 1 160px;min-width:0}
   }
 
   function checkCoeffs(){
+    noteBil();
     const t = task, sp = t.r.sp, B = balance(sp, t.k);
     const off = B.filter(x=>x.L!==x.R);
     if(!off.length){
@@ -1041,13 +1093,7 @@ header>.tag{flex:1 1 160px;min-width:0}
         $("feedback").innerHTML = fb("bad", `Die Gleichung ist ausgeglichen, aber nicht mit den kleinstmöglichen Koeffizienten. Alle Koeffizienten lassen sich durch ${g} teilen.`);
         renderTask(); updateStats(); return;
       }
-      t.okK = true; t.done = true;
-      const firstTry = !t.wrong && !t.hintUsed;
-      stats.solved++; if(firstTry) stats.first++; stats.streak++;
-      $("feedback").innerHTML = fb("good", `Richtig${firstTry?" im ersten Versuch":""}! <span class="nm">${eqHTML(sp, t.k)}</span>`) +
-        fb("info", "Kontrolle: " + B.map(x=>`${x.e} ${x.L} = ${x.R}`).join(" · ") + ". Für jedes Element stehen links und rechts gleich viele Atome.");
-      logHistory(t, firstTry ? "first" : (t.hintUsed ? "help" : "ok"));
-      renderTask(); renderWay(); updateStats();
+      completeTask();
       return;
     }
     t.wrong = true; stats.streak = 0;
@@ -1057,6 +1103,21 @@ header>.tag{flex:1 1 160px;min-width:0}
     if(t.k.every(v=>v===1)) msgs.push(fb("hint", "Ändere die Koeffizienten mit + und −. Die Indizes in den Formeln bleiben unverändert."));
     $("feedback").innerHTML = msgs.join("");
     renderTask(); updateStats();
+  }
+
+  function completeTask(){
+    const t = task, sp = t.r.sp, B = balance(sp, t.k);
+    {
+      t.okK = true; t.done = true;
+      const helped = t.hintUsed || t.bilUsed;
+      const firstTry = !t.wrong && !helped;
+      stats.solved++; if(firstTry) stats.first++; stats.streak++;
+      $("feedback").innerHTML = fb("good", `Richtig${firstTry?" im ersten Versuch":""}! <span class="nm">${eqHTML(sp, t.k)}</span>`) +
+        (helped ? fb("info", "Gewertet als „mit Hilfen gelöst“" + (t.bilUsed && t.hintUsed ? " (Tipp und Atombilanz)." : t.bilUsed ? " (Atombilanz angezeigt)." : " (Tipp genutzt).")) : "") +
+        fb("info", "Kontrolle: " + B.map(x=>`${x.e} ${x.L} = ${x.R}`).join(" · ") + ". Für jedes Element stehen links und rechts gleich viele Atome.");
+      logHistory(t, firstTry ? "first" : (helped ? "help" : "ok"));
+      renderTask(); renderWay(); updateStats();
+    }
   }
 
   // ---------- Tipps ----------
@@ -1109,10 +1170,11 @@ header>.tag{flex:1 1 160px;min-width:0}
     const t = task; if(t.done) return;
     t.hintUsed = true; t.touched = true;
     let out;
-    if(!t.okF){ t.h1 = Math.min(t.h1+1, 3); out = hintsFormulas(t.h1); }
+    if(t.mode==="stp"){ out = stpHints(); }
+    else if(!t.okF){ t.h1 = Math.min(t.h1+1, 3); out = hintsFormulas(t.h1); }
     else {
       t.h2 = Math.min(t.h2+1, 3); out = hintsCoeffs(t.h2);
-      if(!showBil){ showBil = true; $("chkBil").checked = true; drawEq(); }
+      if(!showBil){ showBil = true; $("chkBil").checked = true; noteBil(); drawEq(); }
     }
     $("feedback").innerHTML = out.map(m=>fb("hint", m)).join("");
   }
@@ -1123,9 +1185,254 @@ header>.tag{flex:1 1 160px;min-width:0}
     t.done = true; t.shown = true; t.okF = true; t.okK = true;
     stats.shown++; stats.streak = 0;
     sp.forEach((s,i)=>{ t.fin[i] = s.f; t.fBad[i] = false; t.k[i] = s.c; });
+    if(t.stp) t.stp.si = t.stp.steps.length;
     $("feedback").innerHTML = fb("info", `Lösung: <span class="nm">${eqHTML(sp, t.k)}</span>. Der Lösungsweg steht unten.`);
     logHistory(t, "shown");
     renderTask(); renderWay(); updateStats();
+  }
+
+
+  // ---------- Schritt für Schritt ----------
+  // Ablauf: Formel je Stoff (Element: Vorkommen + Formel; Verbindung: Wertigkeiten + Formel; Zahlwort: Formel)
+  // → Atome zählen (alle Koeffizienten 1) → je Element ausgleichen → ggf. kürzen
+  const RV = {I:1,II:2,III:3,IV:4,V:5,VI:6,VII:7,VIII:8};
+  function parseVal(str){
+    const s = String(str).trim().toUpperCase();
+    if(s==="") return null;
+    if(/^\d+$/.test(s)) return +s;
+    return RV[s] || NaN;
+  }
+  function fKind(s){
+    if(isElem(s)) return "elem";
+    if(PREFIX.test(s.name)) return "pre";
+    if(binVal(s)) return "val";
+    return "pre";
+  }
+  function balOrder(sp){
+    const els = elemOrder(sp), first = startElement(sp).e;
+    const inElemSp = e => sp.some(s=>isElem(s) && s.comp[e]);
+    const nSp = e => sp.filter(s=>s.comp[e]).length;
+    const rank = e => (inElemSp(e) ? 100 : 0) + (inElemSp(e) && DIATOMIC.has(e) ? 50 : 0) + (e==="O" ? 20 : 0) + (e==="H" ? 10 : 0) + nSp(e);
+    return [first].concat(els.filter(e=>e!==first).sort((a,b)=>rank(a)-rank(b) || els.indexOf(a)-els.indexOf(b)));
+  }
+  function stpInit(t){
+    const sp = t.r.sp, steps = [];
+    sp.forEach((s,i)=>steps.push({type:"f", i, kind:fKind(s)}));
+    steps.push({type:"count"});
+    t.stpOrder = balOrder(sp);
+    t.stpOrder.forEach((e,j)=>steps.push({type:"bal", e, j}));
+    t.stp = {steps, si:0, val:{}, bad:{}, h:0};
+  }
+  const stpCur = t => t.stp && t.stp.si < t.stp.steps.length ? t.stp.steps[t.stp.si] : null;
+  function stpBalActive(t){ const c = stpCur(t); return !!c && (c.type==="bal" || c.type==="kurz"); }
+  function stpFocus(){ setTimeout(()=>{ const f = document.querySelector("#sbxBody input"); if(f) f.focus({preventScroll:true}); }, 0); }
+  const elN = e => EL_NAME[e] || e;
+  const esc = v => String(v==null?"":v).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+  function stpRender(){
+    const t = task, S = t.stp, sp = t.r.sp;
+    const n = S.steps.length, cur = stpCur(t);
+    $("sbxProg").innerHTML = S.steps.map((x,i)=>`<i class="${i<S.si?"d":i===S.si&&!t.done?"a":""}"></i>`).join("");
+    $("sbxNum").textContent = t.done ? "✓" : String(S.si+1);
+    $("st0").textContent = t.done ? (t.shown ? "Lösung" : "✓ fertig") : `Schritt ${S.si+1} von ${n}`;
+    $("box0").classList.toggle("passed", t.done && !t.shown);
+    $("btnStep").classList.toggle("hidden", t.done);
+    if(t.done){
+      $("sbxBody").innerHTML = t.shown ? `<p class="sbx-done shown">Die Lösung wird angezeigt. Der Lösungsweg steht unten.</p>`
+        : `<p class="sbx-done">Alle Schritte geschafft: Die Reaktionsgleichung ist aufgestellt und ausgeglichen.</p>`;
+      return;
+    }
+    const v = S.val, bad = S.bad;
+    const inp = (k, ph, cls="") => `<input type="text" data-k="${k}" class="num-in fin${cls}${bad[k]?" bad":""}" value="${esc(v[k])}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${ph}">`;
+    let h = "";
+    if(cur.type==="f"){
+      const s = sp[cur.i], side = s.side===0 ? "Ausgangsstoff" : "Reaktionsprodukt";
+      h += `<p class="sbx-title">Formel von ${s.name}</p>`;
+      if(cur.kind==="elem"){
+        h += `<p class="sbx-q">${side} <b>${s.name}</b> ist ein Element. Wie liegt es als Element vor?</p>`;
+        h += `<div class="choice-row">` +
+             `<button type="button" data-ch="1" class="${v.ch==="1"?"sel":""}${bad.ch&&v.ch==="1"?" bad":""}">einzelne Atome<br><small>Metalle sowie C, S, P, Si – z. B. Fe</small></button>` +
+             `<button type="button" data-ch="2" class="${v.ch==="2"?"sel":""}${bad.ch&&v.ch==="2"?" bad":""}">zweiatomige Moleküle<br><small>H, N, O, F, Cl, Br, I – z. B. O<sub>2</sub></small></button></div>`;
+        h += `<div class="field"><label>Formel von <span class="s">${s.name}</span></label>${inp("f","Formel eingeben")}</div>`;
+      } else if(cur.kind==="val"){
+        const b = binVal(s);
+        h += `<p class="sbx-q">${side} <b>${s.name}</b> ist eine Verbindung aus ${elN(b.A)} (<span class="s">${b.A}</span>) und ${elN(b.B)} (<span class="s">${b.B}</span>). Bestimme zuerst die Wertigkeiten, dann die Formel über das kgV.</p>`;
+        h += `<div class="field"><label>Wertigkeit von <span class="s">${b.A}</span></label>${inp("va","z. B. III oder 3")}</div>`;
+        h += `<div class="field"><label>Wertigkeit von <span class="s">${b.B}</span></label>${inp("vb","z. B. II oder 2")}</div>`;
+        h += `<div class="field"><label>Formel von <span class="s">${s.name}</span></label>${inp("f","Formel eingeben")}</div>`;
+      } else {
+        const m = PREFIX.exec(s.name);
+        h += `<p class="sbx-q">${side} <b>${s.name}</b>` + (m ? `: Das Zahlwort <b>„${m[1]}“</b> gibt an, wie viele Sauerstoffatome auf ein Atom des anderen Elements kommen (mono = 1, di = 2, tri = 3).` : ` – schreibe die Formel.`) + `</p>`;
+        h += `<div class="field"><label>Formel von <span class="s">${s.name}</span></label>${inp("f","Formel eingeben")}</div>`;
+      }
+    } else if(cur.type==="count"){
+      h += `<p class="sbx-title">Atome zählen</p>`;
+      h += `<p class="sbx-q">Die Formeln stehen. Zähle in der noch <b>nicht ausgeglichenen</b> Gleichung (alle Koeffizienten 1) für jedes Element die Atome links und rechts. Steht ein Element in mehreren Formeln, zählst du zusammen.</p>`;
+      h += `<table class="cnt-tbl"><thead><tr><th>Element</th><th>links</th><th>rechts</th></tr></thead><tbody>`;
+      elemOrder(sp).forEach(e=>{ h += `<tr><td class="el">${e}</td><td>${inp("L_"+e,"")}</td><td>${inp("R_"+e,"")}</td></tr>`; });
+      h += `</tbody></table>`;
+    } else if(cur.type==="bal"){
+      const done = t.stpOrder.slice(0, cur.j);
+      const L = sp.filter(s=>s.side===0 && s.comp[cur.e]).map(s=>fH(s.f)).join(", ");
+      const R = sp.filter(s=>s.side===1 && s.comp[cur.e]).map(s=>fH(s.f)).join(", ");
+      h += `<p class="sbx-title">${elN(cur.e)} (${cur.e}) ausgleichen</p>`;
+      h += `<p class="sbx-q">${cur.e} steht links in <b>${L}</b> und rechts in <b>${R}</b>. Stelle unten die Koeffizienten so ein, dass links und rechts gleich viele ${cur.e}-Atome stehen.`;
+      if(cur.j===0) h += ` Tipp zur Methode: Bilde das kgV der Atomzahlen in den beiden Formeln.`;
+      if(done.length) h += ` Bereits ausgeglichen: <b>${done.join(", ")}</b> – das muss so bleiben. Kommt keine ganze Zahl heraus, verdopple alle bisherigen Koeffizienten.`;
+      h += `</p>`;
+    } else if(cur.type==="kurz"){
+      const g = t.k.reduce((a,b)=>gcd(a,b));
+      h += `<p class="sbx-title">Kürzen</p>`;
+      h += `<p class="sbx-q">Alle Elemente sind ausgeglichen. Die Koeffizienten lassen sich aber noch durch <b>${g}</b> teilen. Kürze sie auf die kleinstmöglichen ganzen Zahlen.</p>`;
+    }
+    $("sbxBody").innerHTML = h;
+  }
+
+  function valMsgB(s, which, val){
+    const b = binVal(s), e = which==="a" ? b.A : b.B, sol = which==="a" ? b.va : b.vb;
+    if(val===sol) return null;
+    if(val===null) return `Trage die Wertigkeit von ${elN(e)} ein.`;
+    if(isNaN(val) || val<1 || val>8) return `Gib die Wertigkeit von ${elN(e)} als Zahl (1–8) oder römische Zahl (I–VIII) an.`;
+    if(which==="a" && /\((I|II|III|IV|V|VI|VII)\)/.test(s.name)) return `Die römische Zahl im Namen ${s.name} gibt die Wertigkeit von ${elN(e)} an.`;
+    if(e==="H") return "Wasserstoff ist immer einwertig.";
+    if(e==="O") return "Sauerstoff ist (fast) immer zweiwertig.";
+    return `Die Wertigkeit von ${elN(e)} stimmt nicht. Metalle der I.–III. Hauptgruppe: Wertigkeit = Gruppennummer. Nichtmetalle hinten im Namen: 8 − Gruppennummer.`;
+  }
+
+  function stpNext(msg){
+    const t = task, S = t.stp;
+    S.si++; S.val = {}; S.bad = {}; S.h = 0;
+    const cur = stpCur(t);
+    if(!cur){ completeTask(); return; }
+    if(cur.type==="count" && !t.okF) t.okF = true;
+    $("feedback").innerHTML = fb("good", msg);
+    renderTask(); stpFocus();
+  }
+  function stpFail(msgs){
+    const t = task;
+    if(msgs.some(m=>m[0]==="bad")){ t.wrong = true; stats.streak = 0; }
+    $("feedback").innerHTML = msgs.map(m=>fb(m[0], m[1])).join("");
+    renderTask(); updateStats();
+  }
+
+  function stpCheck(){
+    const t = task; if(t.done || !t.stp) return;
+    const S = t.stp, cur = stpCur(t), sp = t.r.sp, v = S.val, msgs = [];
+    t.touched = true; S.bad = {};
+    if(cur.type==="f"){
+      const s = sp[cur.i];
+      if(cur.kind==="elem"){
+        const want = DIATOMIC.has(Object.keys(s.comp)[0]) ? "2" : "1";
+        if(!v.ch) msgs.push(["info", `Wähle aus, ob ${s.name} aus einzelnen Atomen oder aus zweiatomigen Molekülen besteht.`]);
+        else if(v.ch!==want){ S.bad.ch = true; msgs.push(["bad", want==="2" ? `${s.name} gehört zu den Elementen, die als zweiatomige Moleküle vorkommen (H, N, O, F, Cl, Br, I).` : `${s.name} kommt als einzelne Atome vor (Metalle sowie C, S, P, Si).`]); }
+      }
+      if(cur.kind==="val"){
+        const ma = valMsgB(s, "a", parseVal(v.va)), mb = valMsgB(s, "b", parseVal(v.vb));
+        if(ma){ S.bad.va = parseVal(v.va)!==null; msgs.push([S.bad.va?"bad":"info", ma]); }
+        if(mb){ S.bad.vb = parseVal(v.vb)!==null; msgs.push([S.bad.vb?"bad":"info", mb]); }
+      }
+      const r = formulaMsg(s, v.f||"");
+      if(r.st!=="ok"){ S.bad.f = r.st==="bad"; t.fBad[cur.i] = r.st==="bad"; msgs.push([r.st==="bad"?"bad":"info", r.m]); }
+      if(!msgs.length){ t.fin[cur.i] = s.f; t.fBad[cur.i] = false; stpNext(`Richtig: ${s.name} = <span class="nm">${fH(s.f)}</span>.`); return; }
+      stpFail(msgs); return;
+    }
+    if(cur.type==="count"){
+      const B = balance(sp, sp.map(()=>1));
+      B.forEach(x=>{
+        [["L",x.L,"links"],["R",x.R,"rechts"]].forEach(([side,sol,word])=>{
+          const raw = String(v[side+"_"+x.e]||"").trim();
+          if(raw===""){ msgs.push(["info", `Trage die Anzahl der ${x.e}-Atome ${word} ein.`]); return; }
+          if(+raw!==sol){ S.bad[side+"_"+x.e] = true; msgs.push(["bad", `${x.e} ${word} stimmt nicht. Index × Koeffizient (hier 1); steht ${x.e} in mehreren Formeln, zähle zusammen.`]); }
+        });
+      });
+      if(!msgs.length){
+        const off = B.filter(x=>x.L!==x.R).map(x=>x.e);
+        stpNext(`Richtig gezählt. ${off.length ? "Noch nicht ausgeglichen: " + off.join(", ") + ". Jetzt gleichst du Element für Element aus." : "Alle Elemente sind schon ausgeglichen – prüfe es in den nächsten Schritten."}`);
+        return;
+      }
+      stpFail(msgs); return;
+    }
+    noteBil();
+    const B = balance(sp, t.k), Bm = {}; B.forEach(x=>Bm[x.e] = x);
+    if(cur.type==="bal"){
+      const x = Bm[cur.e];
+      const prev = t.stpOrder.slice(0, cur.j).filter(e=>Bm[e].L!==Bm[e].R);
+      if(x.L!==x.R) msgs.push(["bad", `${cur.e} ist noch nicht ausgeglichen: links ${x.L}, rechts ${x.R}.`]);
+      prev.forEach(e=>msgs.push(["bad", `${e} ist dabei nicht mehr ausgeglichen (links ${Bm[e].L}, rechts ${Bm[e].R}). Passe die Koeffizienten so an, dass auch ${e} wieder stimmt.`]));
+      if(!msgs.length){
+        const last = cur.j===t.stpOrder.length-1;
+        if(last){
+          const g = t.k.reduce((a,b)=>gcd(a,b));
+          if(B.some(y=>y.L!==y.R)){ msgs.push(["bad", "Es sind noch nicht alle Elemente ausgeglichen."]); stpFail(msgs); return; }
+          if(g>1){ S.steps.push({type:"kurz"}); stpNext(`${cur.e} ist ausgeglichen. Jetzt stimmen alle Elemente – aber die Koeffizienten lassen sich noch kürzen.`); return; }
+          S.si = S.steps.length - 1; stpNext(""); return;
+        }
+        stpNext(`${cur.e} ist ausgeglichen: links ${x.L}, rechts ${x.R}.`);
+        return;
+      }
+      stpFail(msgs); return;
+    }
+    if(cur.type==="kurz"){
+      const g = t.k.reduce((a,b)=>gcd(a,b)), off = B.filter(y=>y.L!==y.R);
+      if(off.length) msgs.push(["bad", "Beim Kürzen ist die Gleichung nicht mehr ausgeglichen: " + off.map(y=>`${y.e} links ${y.L}, rechts ${y.R}`).join(" · ") + ". Teile alle Koeffizienten durch dieselbe Zahl."]);
+      else if(g>1) msgs.push(["bad", `Die Koeffizienten lassen sich noch durch ${g} teilen.`]);
+      if(!msgs.length){ stpNext(""); return; }
+      stpFail(msgs);
+    }
+  }
+
+  // Tipp für einen Ausgleich-Schritt aus dem aktuellen Stand berechnen
+  function balTip(t, cur){
+    const sp = t.r.sp, e = cur.e, k = t.k;
+    const prevEls = t.stpOrder.slice(0, cur.j);
+    const fixed = i => prevEls.some(p=>sp[i].comp[p]);
+    const idx = sp.map((s,i)=>i).filter(i=>sp[i].comp[e]);
+    const unf = idx.filter(i=>!fixed(i));
+    const tot = side => idx.filter(i=>sp[i].side===side).reduce((a,i)=>a + k[i]*sp[i].comp[e], 0);
+    if(unf.length===1){
+      const i = unf[0], s = sp[i], other = tot(1-s.side);
+      const same = idx.filter(j=>j!==i && sp[j].side===s.side).reduce((a,j)=>a + k[j]*sp[j].comp[e], 0);
+      const need = other - same, n = s.comp[e];
+      if(need>0 && need % n===0) return `Auf der anderen Seite stehen ${other} ${e}-Atome. Setze vor ${fH(s.f)} den Koeffizienten ${need/n}.`;
+      if(need>0){ const q = n/gcd(need, n); return `Vor ${fH(s.f)} müsste ${need}/${n} stehen – keine ganze Zahl. Multipliziere zuerst alle bisherigen Koeffizienten mit ${q}.`; }
+    }
+    if(unf.length===2 && idx.length===2 && sp[unf[0]].side!==sp[unf[1]].side){
+      const a = sp[unf[0]], b = sp[unf[1]], na = a.comp[e]*k[unf[0]], nb = b.comp[e]*k[unf[1]], L = lcm(a.comp[e], b.comp[e]);
+      if(k[unf[0]]===1 && k[unf[1]]===1) return `kgV der ${e}-Atomzahlen: kgV(${a.comp[e]}, ${b.comp[e]}) = ${L}. Also ${L/a.comp[e]} vor ${fH(a.f)} und ${L/b.comp[e]} vor ${fH(b.f)}.`;
+      return `Zurzeit stehen ${na} und ${nb} ${e}-Atome. Bilde das kgV und passe beide Koeffizienten an.`;
+    }
+    const N = idx.filter(i=>sp[i].side===0).reduce((a,i)=>a + sp[i].c*sp[i].comp[e], 0);
+    return `In der fertigen Gleichung stehen links und rechts je ${N} ${e}-Atome.`;
+  }
+  function stpHints(){
+    const t = task, S = t.stp, cur = stpCur(t), sp = t.r.sp;
+    S.h = Math.min(S.h+1, 3);
+    const out = [];
+    if(cur.type==="f"){
+      const s = sp[cur.i];
+      if(cur.kind==="elem"){
+        out.push("Tipp 1: Metalle sowie C, S, P und Si liegen als einzelne Atome vor. H, N, O, F, Cl, Br und I bilden zweiatomige Moleküle.");
+        if(S.h>=2) out.push(`Tipp 2: ${s.name} – ${formulaReason(s)}`);
+      } else if(cur.kind==="val"){
+        const b = binVal(s);
+        out.push("Tipp 1: Römische Zahl im Namen = Wertigkeit des Metalls. Metalle der I.–III. Hauptgruppe: Wertigkeit = Gruppennummer. H ist einwertig, O zweiwertig; Halogene (-id) einwertig, Schwefel (Sulfid) zweiwertig, Stickstoff (Nitrid) dreiwertig.");
+        if(S.h>=2) out.push(`Tipp 2: Wertigkeiten ${b.A} ${ROMAN[b.va]}, ${b.B} ${ROMAN[b.vb]}. kgV(${b.va}, ${b.vb}) = ${lcm(b.va,b.vb)}.`);
+        if(S.h>=3) out.push(`Tipp 3: ${formulaReason(s)}`);
+      } else {
+        out.push("Tipp 1: Zahlwörter im Namen: mono = 1, di = 2, tri = 3.");
+        if(S.h>=2) out.push(`Tipp 2: ${formulaReason(s)}`);
+      }
+    } else if(cur.type==="count"){
+      out.push("Tipp 1: Anzahl der Atome = Index (tiefgestellte Zahl, ohne Zahl = 1). Steht ein Element auf einer Seite in mehreren Formeln, zählst du zusammen.");
+      if(S.h>=2){ const B = balance(sp, sp.map(()=>1)); out.push("Tipp 2: " + B.map(x=>`${x.e}: links ${x.L}, rechts ${x.R}`).join(" · ")); }
+    } else if(cur.type==="bal"){
+      out.push("Tipp 1: " + balTip(t, cur));
+      if(S.h>=2) out.push("Tipp 2: In der fertigen Gleichung: " + sp.filter(s=>s.comp[cur.e]).map(s=>`${s.c} ${fH(s.f)}`).join(", ") + ".");
+    } else if(cur.type==="kurz"){
+      const g = t.k.reduce((a,b)=>gcd(a,b));
+      out.push(`Tipp: Teile jeden Koeffizienten durch ${g}.`);
+    }
+    return out;
   }
 
   // ---------- Lösungsweg ----------
@@ -1134,7 +1441,7 @@ header>.tag{flex:1 1 160px;min-width:0}
     if(!t.done){ $("wayBox").innerHTML = `<div class="empty-hint">Der Lösungsweg erscheint, sobald die Aufgabe gelöst oder die Lösung angezeigt wurde.</div>`; return; }
     const sp = t.r.sp, sol = sp.map(s=>s.c), one = sp.map(()=>1);
     const rows = [["Wortgleichung", wordEq(sp)]];
-    if(t.mode==="auf") rows.push(["Formeln", sp.map(s=>`<b>${s.name}</b>: ${formulaReason(s)}`).join("<br>")]);
+    if(t.mode!=="aus") rows.push(["Formeln", sp.map(s=>`<b>${s.name}</b>: ${formulaReason(s)}`).join("<br>")]);
     const B0 = balance(sp, one);
     rows.push(["Unausgeglichen", `${eqHTML(sp, one)}<br>` + B0.map(x=>`${x.e}: ${x.L} | ${x.R}${x.L===x.R?" ✓":` <span class="a">≠</span>`}`).join(" &nbsp;·&nbsp; ")]);
     const st = startElement(sp);
@@ -1156,7 +1463,7 @@ header>.tag{flex:1 1 160px;min-width:0}
   function logHistory(t, status){
     if(t.logged) return; t.logged = true;
     const sp = t.r.sp;
-    history.unshift({num:t.num, name:t.r.ctx || wordEq(sp), mode:t.mode==="aus"?"ausgleichen":"aufstellen", eq:eqHTML(sp, sp.map(s=>s.c)), status});
+    history.unshift({num:t.num, name:t.r.ctx || wordEq(sp), mode:{aus:"ausgleichen", auf:"aufstellen", stp:"Schritt für Schritt"}[t.mode], eq:eqHTML(sp, sp.map(s=>s.c)), status});
     const lbl = {first:["im 1. Versuch","s-first"], ok:["gelöst","s-ok"], help:["mit Hilfen gelöst","s-help"], shown:["Lösung angesehen","s-shown"], open:["abgebrochen","s-open"]};
     $("histBody").innerHTML = history.map(r=>`<tr><td class="mono">${r.num}</td><td>${r.name}</td><td>${r.mode}</td><td class="mono">${r.eq}</td><td class="${lbl[r.status][1]}">${lbl[r.status][0]}</td></tr>`).join("");
   }
@@ -1178,7 +1485,7 @@ header>.tag{flex:1 1 160px;min-width:0}
     $("levelToggle").querySelectorAll("button").forEach(x=>x.classList.toggle("active", x===b));
     level = b.dataset.lvl; newTask();
   });
-  $("chkBil").addEventListener("change", ev=>{ showBil = ev.target.checked; drawEq(); });
+  $("chkBil").addEventListener("change", ev=>{ showBil = ev.target.checked; noteBil(); drawEq(); });
   $("chkNames").addEventListener("change", ev=>{ showNames = ev.target.checked; drawEq(); });
 
   $("stpWrap").addEventListener("click", ev=>{ const b = ev.target.closest("button[data-i]"); if(b) changeK(+b.dataset.i, +b.dataset.d); });
@@ -1192,6 +1499,18 @@ header>.tag{flex:1 1 160px;min-width:0}
   $("fWrap").addEventListener("keydown", ev=>{ if(ev.key==="Enter" && ev.target.matches("input")) check(); });
   $("btnNew").addEventListener("click", newTask);
   $("btnCheckK").addEventListener("click", ()=>{ if(!task.done && task.okF){ task.touched = true; checkCoeffs(); } });
+  $("btnStep").addEventListener("click", ()=>stpCheck());
+  $("sbxBody").addEventListener("click", ev=>{
+    const b = ev.target.closest("button[data-ch]"); if(!b || !task.stp || task.done) return;
+    task.stp.val.ch = b.dataset.ch; task.stp.bad = {}; task.touched = true; stpRender();
+  });
+  $("sbxBody").addEventListener("input", ev=>{
+    const el = ev.target.closest("input[data-k]"); if(!el || !task.stp || task.done) return;
+    task.stp.val[el.dataset.k] = el.value; task.touched = true;
+    el.classList.remove("ok","bad");
+    if(el.dataset.k==="f"){ const st = task.stp.steps[task.stp.si]; task.fin[st.i] = el.value; task.fBad[st.i] = false; drawEq(); }
+  });
+  $("sbxBody").addEventListener("keydown", ev=>{ if(ev.key==="Enter" && ev.target.matches("input")) stpCheck(); });
   $("btnCheckF").addEventListener("click", ()=>{ if(!task.done && !task.okF){ task.touched = true; checkFormulas(); } });
   $("btnHint").addEventListener("click", hint);
   $("btnSolve").addEventListener("click", solve);
@@ -1569,7 +1888,7 @@ BK.trainer=o=>{
 
 </script>
 <script id="bk-page">
-BK.trainer({url:'https://chemie.mail-baumgart.de/SekI/SekI-Reaktionsgleichungen.html',footName:'Reaktionsgleichungs-Trainer',version:'1.2',printTitle:'Reaktionsgleichungs-Trainer – Zusammenfassung',
+BK.trainer({url:'https://chemie.mail-baumgart.de/SekI/SekI-Reaktionsgleichungen.html',footName:'Reaktionsgleichungs-Trainer',version:'1.3',printTitle:'Reaktionsgleichungs-Trainer – Zusammenfassung',
   hint:'Die Auswertung enthält jede bearbeitete Aufgabe mit der richtigen Lösung und dem Vermerk, ob sie richtig gelöst wurde, sowie die Statistik mit der Erfolgsquote.',
   items:()=>globalThis.__H.map(h=>({no:h.num,st:h.status,kind:'Gleichung '+h.mode,task:`${h.name}`,sol:`<b>${h.eq}</b>`}))});
 

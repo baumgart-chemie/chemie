@@ -329,7 +329,11 @@ canvas#hbPlant{height:310px; min-width:760px;}
 .modal-box.hbz{max-width:1180px; max-height:92vh;}
 .hbz-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:14px;}
 @media (max-width:900px){ .hbz-grid{grid-template-columns:1fr;} }
-canvas#hbZoom{height:440px;} canvas#hbZoomSurf{height:440px;}
+canvas#hbZoom{height:430px;} canvas#hbZoomSurf{height:430px;}
+.hb-partnav{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 10px;}
+.hb-partnav .btn{font-size:11.5px; padding:3px 10px;}
+.hb-partnav .btn.active{border-color:var(--teal); color:var(--teal); background:rgba(79,209,197,.12);}
+#hbZoomInfo p{margin:0 0 8px; font-size:12.5px; line-height:1.55; color:var(--text-dim);}
 canvas#hbPart{height:290px;}
 canvas#hbEq{height:290px;}
 canvas#hbEnergy{height:270px;}
@@ -399,6 +403,9 @@ canvas#hbEnergy{height:270px;}
 .seg.seg-multi button{border-left:none; border-top:1px solid var(--line); line-height:1.3;}
 .seg.seg-multi button:nth-child(-n+2){border-top:none;}
 .seg.seg-multi button:nth-child(even){border-left:1px solid var(--line);}
+.block h2 .h2-note{font-weight:400; color:var(--text-faint);}
+.ex-txt{border:1px solid var(--line-soft); border-left:3px solid var(--amber); background:var(--panel); border-radius:4px; padding:10px 14px; margin:2px 0 12px;}
+.ex-txt .ex-text{margin:4px 0 0;}
 .ex-req{border:1px dashed var(--line); border-radius:4px; padding:8px 12px 10px; margin:0 0 12px; background:var(--panel-alt);}
 .ex-req.done{border-style:solid; border-color:var(--good);}
 .ex-req .ex-mwg{margin:6px 0;}
@@ -534,12 +541,13 @@ header>.tag{flex:1 1 160px;min-width:0}
 
       <h3>2 · Haber-Bosch-Synthese</h3>
       <p>Das Anlagenbild zeigt den Weg des Gases: Frischgas (N₂ aus Luft, H₂ aus Erdgas) → Mischer → Verdichter → Vorwärmer → Reaktor mit Katalysatorschichten → Kühler → Abscheider (flüssiges NH₃) und den Kreislauf des nicht umgesetzten Gases. Mit <strong>Start/Pause</strong> läuft die Anlage, mit <strong>Katalysator</strong> wird der Eisen-Katalysator zu- oder abgeschaltet.</p>
-      <p>In der linken Spalte stellst du <strong>Druck</strong>, <strong>Temperatur</strong>, das <strong>Verhältnis H₂ : N₂</strong> und den <strong>Inertgasanteil</strong> ein. Alle Bewegungen hängen von den Einstellungen ab: Bei höherer Temperatur bewegen sich die Teilchen schneller, bei höherem Druck ist das Gas dichter, und das Tempo der Oberflächenreaktion folgt der Reaktionsgeschwindigkeit. <strong>Antippen des Reaktors</strong> (oder der Knopf „Reaktor vergrößern“) öffnet das Teilchenmodell: Gasteilchen strömen durch die Katalysatorschicht, an den Körnern entsteht NH₃; daneben zeigt eine weitere Vergrößerung die Reaktion an der Eisenoberfläche Schritt für Schritt (ohne Katalysator: keine Reaktion). Das <strong>Diagramm</strong> zeigt den NH₃-Anteil im Gleichgewicht für verschiedene Drücke und – mit Katalysator – den tatsächlich erreichten Anteil am Reaktorausgang. Daran lässt sich der technische Kompromiss aus Lage des Gleichgewichts und Reaktionsgeschwindigkeit ablesen. Der Reiter „Energiediagramm“ vergleicht den Verlauf mit und ohne Katalysator.</p>
+      <p>In der linken Spalte stellst du <strong>Druck</strong>, <strong>Temperatur</strong>, das <strong>Verhältnis H₂ : N₂</strong> und den <strong>Inertgasanteil</strong> ein. Alle Bewegungen hängen von den Einstellungen ab: Bei höherer Temperatur bewegen sich die Teilchen schneller, bei höherem Druck ist das Gas dichter, und das Tempo der Oberflächenreaktion folgt der Reaktionsgeschwindigkeit. <strong>Antippen eines Anlagenteils</strong> (oder einer der Schaltflächen unter dem Anlagenbild) öffnet eine Vergrößerung auf Molekülebene: N₂-Quelle (Luftzerlegung, N≡N-Molekül), H₂-Quelle (Dampfreformierung und Wassergas-Shift), Mischer (Durchmischung, Partialdrücke), Verdichter (Kolben, p-V-Diagramm mit Zwischenkühlung), Vorwärmer (Gegenstrom, Energieübertragung an der Metallwand), Reaktor (Katalysatorschüttung und Reaktion an der Eisenoberfläche Schritt für Schritt; ohne Katalysator: keine Reaktion), Kühler (Wasserstoffbrücken, Kondensation), Abscheider (Phasentrennung) und NH₃-Tank (Bau des NH₃-Moleküls). Oben im Fenster wechselst du zwischen den Anlagenteilen. Das <strong>Diagramm</strong> zeigt den NH₃-Anteil im Gleichgewicht für verschiedene Drücke und – mit Katalysator – den tatsächlich erreichten Anteil am Reaktorausgang. Daran lässt sich der technische Kompromiss aus Lage des Gleichgewichts und Reaktionsgeschwindigkeit ablesen. Der Reiter „Energiediagramm“ vergleicht den Verlauf mit und ohne Katalysator.</p>
 
       <h3>3 · Aufgaben zum Massenwirkungsgesetz</h3>
       <p>Wähle links die <strong>Aufgabenart</strong> (Gleichgewichtskonstante berechnen oder Konzentration berechnen) und die <strong>Schwierigkeit</strong> (Leicht, Mittel, Schwer). Voreingestellt sind „Gleichgewichtskonstante berechnen“ und „Leicht“. Jede Aufgabe ist in Schritte gegliedert, die nacheinander freigeschaltet werden; jeder Wert wird sofort geprüft. Im ersten Schritt trägst du die Formeln der Stoffe und die Exponenten in das vorgegebene Gerüst des Massenwirkungsgesetzes ein. Als Hilfe lässt sich stattdessen eine <strong>Auswahl</strong> von vier Ausdrücken anzeigen; die Aufgabe zählt dann als „mit Hilfe“ gelöst. „Tipp“ zeigt den Rechenweg mit deinen Zahlen, „Lösung zeigen“ setzt die Lösung ein (gekennzeichnet mit *). „Neue Aufgabe“ steht oben im Hauptfenster. Rechenbeispiele zu allen Aufgabenarten findest du unter „Grundlagen“.</p>
-      <p><strong>Weitere Aufgabenarten:</strong> „Löslichkeitsgleichgewicht“ (Löslichkeitsprodukt K<sub>L</sub> aus der Löslichkeit, Löslichkeit aus K<sub>L</sub>, Massenkonzentration in mg/L, gleichioniger Zusatz) und „Druckgleichgewicht“ (K<sub>p</sub> aus Partialdrücken, aus Gesamtdruck und Stoffmengenanteilen, aus Stoffmengen mit p = n·R·T/V und Umrechnung K<sub>p</sub> = K<sub>c</sub> · (R·T)<sup>Δn</sup>). Die Aufgabenarten sind mehrfach wählbar; die Aufgaben werden dann gemischt.</p>
-      <p><strong>Eingabe:</strong> Dezimalkomma oder -punkt, Zehnerpotenzen als 7,14·10^-4 oder 7,14e-4; geprüft wird auf drei gültige Ziffern (±3 %).</p>
+      <p><strong>Weitere Aufgabenarten:</strong> „Löslichkeitsprodukt (K<sub>L</sub>) berechnen“ (K<sub>L</sub> aus der Löslichkeit, auch aus der Massenkonzentration in mg/L), „Löslichkeit berechnen“ (Löslichkeit aus K<sub>L</sub>, gleichioniger Zusatz) und „Druckgleichgewicht“ (K<sub>p</sub> aus Partialdrücken, aus Gesamtdruck und Stoffmengenanteilen, aus Stoffmengen mit p = n · R · T / V und Umrechnung K<sub>p</sub> = K<sub>c</sub> · (R·T)<sup>Δn</sup>). Die Aufgabenarten sind mehrfach wählbar; die Aufgaben werden dann gemischt.</p>
+      <p><strong>Textaufgaben (alle Bereiche):</strong> Die breite Schaltfläche unter den vier Aufgabenarten mischt Textaufgaben mit Alltags- und Technikbezug zu allen Bereichen: Gleichgewichtskonstante, Konzentration, Löslichkeit, Druckgleichgewicht und Le Chatelier (Verschiebung des Gleichgewichts und Änderung der Gleichgewichtskonstante). Die Angaben stehen nur im Aufgabentext und müssen selbst herausgesucht werden.</p>
+      <p><strong>Eingabe:</strong> Dezimalkomma oder -punkt, Zehnerpotenzen als 7,14·10^-4 oder 7,14e-4; geprüft wird auf drei gültige Ziffern (±3 %). Formeln werden normal eingetippt (z. B. Cl2, SO42-, Fe3+); im Feld erscheinen die Indizes automatisch tiefgestellt und Ladungen hochgestellt (Cl₂, SO₄²⁻, Fe³⁺).</p>
 
       <h3>Auswertung als PDF</h3>
       <p>In den Simulationen erstellt „Ausgabe als PDF“ (in den Reitern „Protokoll“) eine Auswertung der gewählten Läufe. Ein Lauf endet mit „Zurücksetzen“ oder dem Wechsel der Reaktion. Bei den Aufgaben erstellt „Zusammenfassung als PDF“ eine Übersicht aller bearbeiteten Aufgaben mit Lösung und Statistik.</p>
@@ -557,6 +565,22 @@ header>.tag{flex:1 1 160px;min-width:0}
       <button class="modal-close" id="closeChangelog" aria-label="Schließen">×</button>
     </div>
     <div class="modal-body">
+      <div class="vh-ver"><span class="v">V1.7</span><span class="d">04.12.2026</span></div>
+      <ul>
+        <li><strong>Haber-Bosch – Vergrößerung auf Molekülebene für alle Anlagenteile:</strong> Antippen von N₂-Quelle, H₂-Quelle, Mischer, Verdichter, Vorwärmer, Reaktor, Kühler, Abscheider oder NH₃-Tank öffnet je zwei bewegte Abbildungen mit Erläuterung (z. B. Luftzerlegung, Dampfreformierung mit Bindungsumlagerung, Partialdrücke, p-V-Diagramm der Stufenverdichtung, Gegenstrom und Gitterschwingungen, Kondensation mit Wasserstoffbrücken, Phasengrenze, Bau des NH₃-Moleküls). Der Knopf „Reaktor vergrößern“ entfällt; unter dem Anlagenbild stehen Schaltflächen für alle Anlagenteile.</li>
+        <li><strong>Reaktor überarbeitet:</strong> Druckbehälter im Schnitt mit Behälterwand, drei Katalysatorschüttungen, Stützböden und Kaltgaseinspeisung; in der Vergrößerung unregelmäßige Katalysatorkörner, an der Eisenoberfläche zwei Atomlagen.</li>
+      </ul>
+      <div class="vh-ver"><span class="v">V1.6</span><span class="d">04.12.2026</span></div>
+      <ul>
+        <li><strong>Neue Aufgabenart „Löslichkeit berechnen“:</strong> steht neben „Löslichkeitsprodukt (K<sub>L</sub>) berechnen“; Löslichkeit aus K<sub>L</sub> (Leicht und Mittel in reinem Wasser, Schwer mit gleichionigem Zusatz). „Löslichkeitsprodukt berechnen“ enthält nur noch die Aufgaben, bei denen K<sub>L</sub> gesucht ist.</li>
+        <li><strong>Aufgabenarten:</strong> Die Kachel „Textaufgaben (alle Bereiche)“ ist jetzt so groß wie die anderen und steht in der letzten Zeile neben „Druckgleichgewicht“.</li>
+      </ul>
+      <div class="vh-ver"><span class="v">V1.5</span><span class="d">04.12.2026</span></div>
+      <ul>
+        <li><strong>Neue Aufgabenart „Textaufgaben (alle Bereiche)“:</strong> breite Schaltfläche unter den vier Aufgabenarten; Textaufgaben mit Alltags- und Technikbezug zu Gleichgewichtskonstante, Konzentration, Löslichkeit, Druckgleichgewicht und Le Chatelier (Verschiebung und Änderung der Gleichgewichtskonstante). Die Angaben stehen nur im Aufgabentext.</li>
+        <li><strong>Formeleingabe:</strong> Formeln werden normal eingetippt; Indizes erscheinen automatisch tiefgestellt, Ladungen hochgestellt (Cl2 → Cl₂, SO42- → SO₄²⁻). Auch Rückmeldungen und eingesetzte Lösungen zeigen die Formeln so.</li>
+        <li><strong>Aufgabenart:</strong> „(Mehrfachauswahl)“ steht direkt hinter der Überschrift; der Erklärtext darunter ist entfallen.</li>
+      </ul>
       <div class="vh-ver"><span class="v">V1.4</span><span class="d">26.11.2026</span></div>
       <ul>
         <li><strong>Verknüpfung mit „Graphen zeichnen und auswerten“:</strong> Neben dem Konzentrations-Zeit-Diagramm übergibt „Im Graphen auswerten“ den bisherigen Verlauf aller Stoffe an das Werkzeug; ausgeblendete Stoffe bleiben dort ausgeblendet. Das Werkzeug öffnet sich in einem neuen Tab, die Simulation bleibt geöffnet; es wird nichts gespeichert.</li>
@@ -567,7 +591,7 @@ header>.tag{flex:1 1 160px;min-width:0}
         <li><strong>Startauswahl:</strong> Beim Öffnen wählt man einen von drei Bereichen (Karten im Hauptfenster, „Bereich wählen“ in der linken Spalte). Die bisherige Simulation heißt jetzt „Simulation des Gleichgewichts spezifischer chemischer Reaktionen“.</li>
         <li><strong>Neu – Simulation Haber-Bosch-Synthese:</strong> Anlagenschema mit Verdichter, Reaktor, Kühler, Abscheider und Kreislauf, Teilchenmodell im Reaktor (Vergrößerung durch Antippen), Gleichgewichtsdiagramm (NH₃-Anteil gegen Temperatur für verschiedene Drücke), Energiediagramm; Druck, Temperatur, Verhältnis H₂ : N₂, Inertgasanteil und Katalysator einstellbar.</li>
         <li><strong>Neu – Aufgaben zum Massenwirkungsgesetz:</strong> „Gleichgewichtskonstante berechnen“ oder „Konzentration berechnen“ in den Stufen Leicht, Mittel und Schwer (Standard: Gleichgewichtskonstante berechnen, Leicht); das Massenwirkungsgesetz wird in ein vorgegebenes Gerüst eingetragen, eine Auswahl von Ausdrücken ist als Hilfe zuschaltbar; die Einheit wird direkt hinter dem Wert der Gleichgewichtskonstante eingetragen (mol/L vorgegeben, nur die Exponenten); bei „Konzentration berechnen“ gibt es ein freiwilliges Feld für die umgestellte Gleichung, das nach der richtigen Lösung angezeigt wird; neue Aufgabenarten „Löslichkeitsgleichgewicht“ (K<sub>L</sub>) und „Druckgleichgewicht“ (K<sub>p</sub>), alle Aufgabenarten mehrfach wählbar; schrittweise Prüfung, Tipps, Lösung zeigen, Verlauf und Zusammenfassung als PDF.</li>
-        <li><strong>Haber-Bosch – Teilchenbewegung:</strong> Die Bewegungen hängen von den Einstellungen ab: Temperatur → Geschwindigkeit der Teilchen, Druck → Teilchendichte und Drehzahl des Verdichters, Verhältnis H₂ : N₂ und Inertgas → Zusammensetzung, Temperatur, Druck und Katalysator → Tempo der Oberflächenreaktion. Im Reaktor strömen Teilchen durch die Katalysatorschichten; Antippen des Reaktors (oder „Reaktor vergrößern“) zeigt eine Vergrößerung mit Katalysatorkörnern und der Kornoberfläche.</li>
+        <li><strong>Haber-Bosch – Teilchenbewegung:</strong> Die Bewegungen hängen von den Einstellungen ab: Temperatur → Geschwindigkeit der Teilchen, Druck → Teilchendichte und Drehzahl des Verdichters, Verhältnis H₂ : N₂ und Inertgas → Zusammensetzung, Temperatur, Druck und Katalysator → Tempo der Oberflächenreaktion. Im Reaktor strömen Teilchen durch die Katalysatorschichten.</li>
         <li><strong>Bedienung:</strong> Knöpfe Start/Pause, Katalysator und Zurücksetzen über dem Hauptfenster. Die Reaktion startet erst auf Knopfdruck; vorher ruhen auch die Teilchen.</li>
         <li><strong>Grundlagen:</strong> sechs neue Themen (Haber-Bosch-Verfahren, Reaktion am Eisen-Katalysator, vier Rechenbeispiele zum Massenwirkungsgesetz).</li>
       </ul>
@@ -666,14 +690,13 @@ header>.tag{flex:1 1 160px;min-width:0}
 
     <div id="side-ex" hidden>
     <section class="block">
-      <h2>Aufgabenart</h2>
-      <div class="seg seg-multi" id="exArt" role="group" aria-label="Aufgabenarten (Mehrfachauswahl)"><button type="button" data-v="K" class="active">Gleichgewichts­konstante berechnen</button><button type="button" data-v="C">Konzentration berechnen</button><button type="button" data-v="L">Löslichkeits­gleichgewicht (K<sub>L</sub>)</button><button type="button" data-v="P">Druck­gleichgewicht (K<sub>p</sub>)</button></div>
-      <p class="hint" style="margin:0"><b>Mehrfachauswahl:</b> Die Aufgaben werden zufällig aus den gewählten Arten gemischt; mindestens eine Art bleibt gewählt. „Gleichgewichtskonstante berechnen“: aus den Konzentrationen. „Konzentration berechnen“: eine Gleichgewichtskonzentration aus der Gleichgewichtskonstante. „Löslichkeitsgleichgewicht“: Löslichkeitsprodukt und Löslichkeit schwer löslicher Salze. „Druckgleichgewicht“: Gleichgewichtskonstante aus Partialdrücken.</p>
+      <h2>Aufgabenart <span class="h2-note">(Mehrfachauswahl)</span></h2>
+      <div class="seg seg-multi" id="exArt" role="group" aria-label="Aufgabenarten (Mehrfachauswahl)"><button type="button" data-v="K" class="active">Gleichgewichts­konstante berechnen</button><button type="button" data-v="C">Konzentration berechnen</button><button type="button" data-v="L">Löslichkeits­produkt (K<sub>L</sub>) berechnen</button><button type="button" data-v="S">Löslichkeit berechnen</button><button type="button" data-v="P">Druck­gleichgewicht (K<sub>p</sub>)</button><button type="button" data-v="T">Textaufgaben (alle Bereiche)</button></div>
     </section>
     <section class="block">
       <h2>Schwierigkeit</h2>
       <div class="seg" id="exLv"><button type="button" data-v="L" class="active">Leicht</button><button type="button" data-v="M">Mittel</button><button type="button" data-v="S">Schwer</button></div>
-      <p class="hint" style="margin:0"><b>Leicht:</b> alle Faktoren 1, Werte direkt einsetzen. <b>Mittel:</b> Faktoren 2 (Exponenten, Wurzel), Stoffmengenanteile. <b>Schwer:</b> Umsatztabelle, quadratische Gleichung, Umrechnungen (mg/L, p = n·R·T/V, K<sub>c</sub> → K<sub>p</sub>) und gleichioniger Zusatz.</p>
+      <p class="hint" style="margin:0"><b>Leicht:</b> alle Faktoren 1, Werte direkt einsetzen. <b>Mittel:</b> Faktoren 2 (Exponenten, Wurzel), Stoffmengenanteile. <b>Schwer:</b> Umsatztabelle, quadratische Gleichung, Umrechnungen (mg/L, p = n · R · T / V, K<sub>c</sub> → K<sub>p</sub>) und gleichioniger Zusatz.</p>
     </section>
     <section class="block">
       <h2>Eingabe</h2>
@@ -782,7 +805,7 @@ header>.tag{flex:1 1 160px;min-width:0}
         <div>
           <p class="note" id="kinfo" style="margin-top:0"></p>
           <p class="note">Van-’t-Hoff-Gleichung (ΔH<sub>r</sub> als temperaturunabhängig angenommen):<br>
-          <span class="mono" style="color:var(--text-dim)">ln K(T) = ln K(T₀) − ΔH<sub>r</sub>/R · (1/T − 1/T₀)</span></p>
+          <span class="mono" style="color:var(--text-dim)">ln K(T) = ln K(T₀) − <span class="bkfrac"><span class="bkn">ΔH<sub>r</sub></span><span class="bkd">R</span></span> · (<span class="bkfrac"><span class="bkn">1</span><span class="bkd">T</span></span> − <span class="bkfrac"><span class="bkn">1</span><span class="bkd">T₀</span></span>)</span></p>
           <p class="note">Der Punkt markiert die aktuell eingestellte Temperatur.</p>
         </div>
       </div>
@@ -795,7 +818,6 @@ header>.tag{flex:1 1 160px;min-width:0}
         <button class="btn primary" id="hbStart">Start</button>
         <button class="btn" id="hbCat" title="Eisen-Katalysator zu- oder abschalten">Katalysator: aus</button>
         <button class="btn ghost" id="hbReset">Zurücksetzen</button>
-        <button class="btn" id="hbZoomBtn" title="Teilchenmodell im Reaktor vergrößert anzeigen">Reaktor vergrößern</button>
         <span class="title">Ammoniakanlage (Haber-Bosch-Verfahren)</span>
         <div class="speed-group">
           <button data-speed="0.5">×0,5</button>
@@ -804,6 +826,7 @@ header>.tag{flex:1 1 160px;min-width:0}
         </div>
       </div>
       <div class="hb-plantwrap"><canvas id="hbPlant"></canvas></div>
+      <div class="hb-partnav" id="hbPartBtns" aria-label="Anlagenteile vergrößern"></div>
       <div class="readout-bar" style="border-top:none;border-bottom:1px solid var(--line-soft);margin:6px 0 4px">
         <div class="readout"><span class="k">Druck</span><span class="v mono" id="hbRoP">–</span></div>
         <div class="readout"><span class="k">Temperatur</span><span class="v mono" id="hbRoT">–</span></div>
@@ -813,7 +836,7 @@ header>.tag{flex:1 1 160px;min-width:0}
         <div class="readout"><span class="k">Umsatz pro Durchgang</span><span class="v mono" id="hbRoU">–</span></div>
         <div class="readout"><span class="k">Produktionsleistung (rel.)</span><span class="v mono" id="hbRoRel">–</span></div>
       </div>
-      <div style="margin-top:10px"><div class="subt">NH₃-Anteil im Gleichgewicht und am Reaktorausgang · Teilchenmodell: Reaktor antippen oder „Reaktor vergrößern“</div><canvas id="hbEq"></canvas></div>
+      <div style="margin-top:10px"><div class="subt">NH₃-Anteil im Gleichgewicht und am Reaktorausgang · Anlagenteile antippen: Vergrößerung auf Molekülebene</div><canvas id="hbEq"></canvas></div>
     </div>
 
     <div class="eq-card">
@@ -884,17 +907,18 @@ header>.tag{flex:1 1 160px;min-width:0}
       <h2 id="hbZoomT">Blick in den Reaktor – Teilchenmodell</h2>
       <button class="modal-close" id="hbZoomClose" aria-label="Schließen">×</button>
     </div>
+    <div class="hb-partnav" id="hbPartNav" aria-label="Anlagenteil wählen"></div>
     <div class="hbz-grid">
-      <div style="min-width:0"><div class="subt">Ausschnitt einer Katalysatorschicht</div><canvas id="hbZoom"></canvas></div>
-      <div style="min-width:0"><div class="subt">Weitere Vergrößerung: Oberfläche eines Katalysatorkorns</div><canvas id="hbZoomSurf"></canvas></div>
+      <div style="min-width:0"><div class="subt" id="hbZ1T">Ausschnitt einer Katalysatorschicht</div><canvas id="hbZoom"></canvas></div>
+      <div style="min-width:0"><div class="subt" id="hbZ2T">Weitere Vergrößerung: Oberfläche eines Katalysatorkorns</div><canvas id="hbZoomSurf"></canvas></div>
     </div>
-    <p class="note" id="hbZoomInfo" style="max-width:none"></p>
+    <div class="note" id="hbZoomInfo" style="max-width:none"></div>
   </div>
 </div>
 
 <footer>
   <p class="footer-note">Simulierte Daten zu Lehrzwecken · Gasreaktionen im Zylinder mit arretiertem Kolben (konstantes Volumen, ideales Gas); Temperaturabhängigkeit nach Van ’t Hoff mit konstantem ΔH<sub>r</sub>. K<sub>c</sub>- und ΔH<sub>r</sub>-Werte gerundet, bei Eisen-thiocyanat und Cobalt-Komplex Modellwerte. Die Geschwindigkeit der Gleichgewichtseinstellung ist rein illustrativ. Haber-Bosch: K<sub>p</sub> nach Gillespie/Beattie für ideale Gase (Druck in bar ≈ atm); Annäherung an das Gleichgewicht im Reaktor und Produktionsleistung sind Modellwerte.</p>
-  <p class="footer-credit">Bastian Baumgart · Simulation „Chemisches Gleichgewicht“ V1.4 · <a href="#" id="btnChangelog">Versionshinweise</a> · <a href="../impressum.html#impressum">Impressum</a> · <a href="../impressum.html#datenschutz">Datenschutz</a></p>
+  <p class="footer-credit">Bastian Baumgart · Simulation „Chemisches Gleichgewicht“ V1.7 · <a href="#" id="btnChangelog">Versionshinweise</a> · <a href="../impressum.html#impressum">Impressum</a> · <a href="../impressum.html#datenschutz">Datenschutz</a></p>
 </footer>
 
 <script>
@@ -1762,6 +1786,7 @@ function drawPlant(){
   const tank={x:X(0.885),y:sy(0.70),w:Math.max(56,X(0.09)),h:sy(0.20)};
   const n2=[X(0.03),sy(0.30)], h2=[X(0.03),sy(0.72)];
   const rxIn=[rx.x+rx.w/2,rx.y], rxOut=[rx.x+rx.w/2,rx.y+rx.h];
+  H._hit=[];
   // Rohrleitungen
   const P={
     n2:[[n2[0]+X(0.07),n2[1]],[mix[0]-14,n2[1]],[mix[0]-14,mix[1]-6]],
@@ -1803,29 +1828,33 @@ function drawPlant(){
   rr(c,hx[0]-16,hx[1]-16,32,32,4); c.fillStyle="#1b2126"; c.fill(); c.strokeStyle=C.amber; c.lineWidth=1.5; c.stroke();
   c.strokeStyle=tempColor(H.T); c.lineWidth=1.5; c.beginPath(); for(let k=0;k<4;k++){ c.moveTo(hx[0]-10,hx[1]-9+k*6); c.lineTo(hx[0]+10,hx[1]-9+k*6); } c.stroke();
   label(c,"Vorwärmer",hx[0],hx[1]+28,{s:10});
-  // Reaktor
-  rr(c,rx.x,rx.y,rx.w,rx.h,rx.w/2.6); c.fillStyle="#161b20"; c.fill();
-  const beds=3;
-  for(let b=0;b<beds;b++){
-    const by=rx.y+rx.h*(0.15+b*0.27), bh=rx.h*0.17;
-    c.fillStyle=H.cat?tempColor(H.T,on?0.55:0.3):"#1d2328"; c.fillRect(rx.x+5,by,rx.w-10,bh);
-    if(H.cat){ c.fillStyle="rgba(20,22,25,.55)"; for(let k=0;k<14;k++){ const px=rx.x+8+hash(b*31+k)*(rx.w-16), py=by+3+hash(b*17+k*3)*(bh-6); c.beginPath(); c.arc(px,py,2.2,0,Math.PI*2); c.fill(); } }
-    else { c.strokeStyle="#3a434b"; c.setLineDash([3,3]); c.strokeRect(rx.x+5,by,rx.w-10,bh); c.setLineDash([]); }
-  }
-  // Teilchen im Reaktor (gleiche Teilchen wie in der Vergrößerung)
-  if(on){ c.save(); rr(c,rx.x+3,rx.y+3,rx.w-6,rx.h-6,rx.w/2.8); c.clip();
-    Z.p.forEach(q=>{ const px=rx.x+6+q.x*(rx.w-12), py=rx.y+8+q.y*(rx.h-16); c.beginPath(); c.arc(px,py,q.t==="A"?2.4:2,0,Math.PI*2); c.fillStyle=q.t==="A"?C.A:q.t==="N"?C.N:q.t==="I"?"#b79cf2":C.Hc; c.fill(); });
-    c.restore(); }
-  rr(c,rx.x,rx.y,rx.w,rx.h,rx.w/2.6); c.strokeStyle=on?tempColor(H.T):C.faint; c.lineWidth=2.5; c.stroke();
-  H._rx={x:rx.x-4,y:rx.y-4,w:rx.w+8,h:rx.h+8};
-  // Lupe: Vergrößerung durch Antippen
-  const lx=rx.x+rx.w+14, ly=rx.y+30;
-  c.strokeStyle=C.teal; c.lineWidth=2; c.beginPath(); c.arc(lx,ly,6,0,Math.PI*2); c.stroke(); c.beginPath(); c.moveTo(lx+4.5,ly+4.5); c.lineTo(lx+10,ly+10); c.stroke();
-  label(c,"antippen",lx+14,ly-3,{a:"left",s:9.5,col:C.teal}); label(c,"= Vergrößerung",lx+14,ly+9,{a:"left",s:9.5,col:C.teal});
-  label(c,"Reaktor",rx.x+rx.w+6,rx.y+6,{a:"left",b:1,col:C.text,s:12});
-  c.fillStyle="rgba(14,17,19,.85)"; rr(c,rx.x+rx.w/2-26,rx.y+rx.h*0.075-9,52,18,4); c.fill(); rr(c,rx.x+rx.w/2-30,rx.y+rx.h*0.93-9,60,18,4); c.fill();
-  label(c,H.T+" °C",rx.x+rx.w/2,rx.y+rx.h*0.075,{m:1,col:C.amber,b:1});
-  label(c,H.cat?"Fe-Kat.":"ohne Kat.",rx.x+rx.w/2,rx.y+rx.h*0.93,{s:10,col:H.cat?C.teal:C.danger,b:1});
+  // Reaktor: Druckbehälter im Schnitt mit drei Katalysatorschüttungen und Kaltgaseinspeisung
+  { const x=rx.x, y=rx.y, w=rx.w, h=rx.h, wl=6, dm=Math.min(w*0.42,26);
+    const vessel=(x0,y0,w0,h0,d0)=>{ c.beginPath(); c.moveTo(x0,y0+d0); c.quadraticCurveTo(x0,y0,x0+w0/2,y0); c.quadraticCurveTo(x0+w0,y0,x0+w0,y0+d0); c.lineTo(x0+w0,y0+h0-d0); c.quadraticCurveTo(x0+w0,y0+h0,x0+w0/2,y0+h0); c.quadraticCurveTo(x0,y0+h0,x0,y0+h0-d0); c.closePath(); };
+    const sg=c.createLinearGradient(x,0,x+w,0); sg.addColorStop(0,"#3a424a"); sg.addColorStop(.3,"#8a949d"); sg.addColorStop(.7,"#65707a"); sg.addColorStop(1,"#323940");
+    // Stutzen
+    c.fillStyle=pipeCol; c.fillRect(x+w/2-5,y-8,10,14); c.fillRect(x+w/2-5,y+h-6,10,14);
+    vessel(x,y,w,h,dm); c.fillStyle=sg; c.fill();
+    const ix=x+wl, iy=y+wl, iw=w-2*wl, ih=h-2*wl;
+    vessel(ix,iy,iw,ih,dm-3); c.fillStyle="#10151a"; c.fill();
+    c.save(); vessel(ix,iy,iw,ih,dm-3); c.clip();
+    const bedY=i=>iy+ih*(0.20+i*0.26), bedH=ih*0.15;
+    for(let b=0;b<3;b++){ const by=bedY(b);
+      c.fillStyle=H.cat?tempColor(H.T,on?0.42:0.22):"#171d22"; c.fillRect(ix,by,iw,bedH);
+      if(H.cat){ for(let k=0;k<Math.round(iw*bedH/55);k++){ const px=ix+3+hash(b*31+k)*(iw-6), py=by+3+hash(b*17+k*3)*(bedH-6), r0=1.8+hash(k+b*5)*1.3; c.beginPath(); for(let q=0;q<6;q++){ const a=q/6*6.283, rr3=r0*(0.8+0.4*hash(k*3+q+b)); q?c.lineTo(px+Math.cos(a)*rr3,py+Math.sin(a)*rr3):c.moveTo(px+Math.cos(a)*rr3,py+Math.sin(a)*rr3); } c.closePath(); c.fillStyle=hash(k+b)>.5?"#4a443d":"#6a6258"; c.fill(); } }
+      else { c.strokeStyle="#3a434b"; c.setLineDash([3,3]); c.strokeRect(ix+1,by,iw-2,bedH); c.setLineDash([]); }
+      c.strokeStyle="#6c767f"; c.lineWidth=1.2; c.setLineDash([2,2]); c.beginPath(); c.moveTo(ix,by+bedH); c.lineTo(ix+iw,by+bedH); c.stroke(); c.setLineDash([]);
+      label(c,"Bett "+(b+1),ix+iw/2,by+bedH/2,{s:8.5,col:H.cat?"rgba(231,228,221,.8)":C.faint}); }
+    // Gasstrom durch die Betten (gleiche Teilchen wie in der Vergrößerung)
+    if(on) Z.p.forEach(q=>{ const px=ix+3+q.x*(iw-6), py=iy+4+q.y*(ih-8); c.beginPath(); c.arc(px,py,q.t==="A"?2.4:2,0,Math.PI*2); c.fillStyle=q.t==="A"?C.A:q.t==="N"?C.N:q.t==="I"?"#b79cf2":C.Hc; c.fill(); });
+    c.restore();
+    // Kaltgaseinspeisung zwischen den Betten
+    for(let b=0;b<2;b++){ const yq=bedY(b)+bedH+(bedY(b+1)-bedY(b)-bedH)/2; c.strokeStyle="#3d6f9c"; c.lineWidth=3; c.beginPath(); c.moveTo(x-12,yq); c.lineTo(x+wl+1,yq); c.stroke(); arrow(c,x-12,yq,x+wl+6,yq,C.N,0,5); }
+    vessel(x,y,w,h,dm); c.strokeStyle=on?tempColor(H.T):C.faint; c.lineWidth=2; c.stroke();
+    label(c,"Reaktor",x+w+8,y+8,{a:"left",b:1,col:C.text,s:12});
+    label(c,H.T+" °C",x+w/2,y+wl+ih*0.085,{m:1,col:C.amber,b:1});
+    label(c,H.cat?"Fe-Kat.":"ohne Kat.",x+w/2,y+h-wl-ih*0.07,{s:10,col:H.cat?C.teal:C.danger,b:1});
+    H._hit.push({k:"rx",x:x-34,y:y-10,w:w+42+60,h:h+22}); }
   // Kühler
   rr(c,cool.x,cool.y,cool.w,cool.h,5); c.fillStyle="#14202a"; c.fill(); c.strokeStyle=C.N; c.lineWidth=1.5; c.stroke();
   c.strokeStyle="rgba(111,183,255,.7)"; c.lineWidth=1.3; c.beginPath();
@@ -1846,7 +1875,12 @@ function drawPlant(){
   // Beschriftung Kreislauf
   label(c,"Kreislaufgas: nicht umgesetztes N₂ und H₂ wird zurückgeführt",(mix[0]+sep.x)/2,yTop-sy(0.06)-10,{s:10,col:C.faint});
   label(c,"N₂ + H₂ + NH₃",(cool.x+rxOut[0])/2+10,sy(0.93)+12,{s:9.5,col:C.faint});
-  if(!on) label(c,"Anlage steht – „Start“ drücken",W/2,Hh-10,{s:11,col:C.faint});
+  if(!on) label(c,"Anlage steht – „Start“ drücken",X(0.2),Hh-10,{s:11,col:C.faint});
+  // Anlagenteile: antippbare Bereiche (Vergrößerung auf Molekülebene)
+  { const hs=[["n2",n2[0],n2[1]-20,X(0.07),40],["h2",h2[0],h2[1]-20,X(0.07),40],["mix",mix[0]-16,mix[1]-16,64,40],["comp",comp[0]-24,comp[1]-36,48,70],["hx",hx[0]-20,hx[1]-20,40,52],["cool",cool.x-4,cool.y-4,cool.w+8,cool.h+30],["sep",sep.x-4,sep.y-4,sep.w+70,sep.h+8],["tank",tank.x-4,tank.y-18,tank.w+8,tank.h+22]];
+    hs.forEach(q=>H._hit.push({k:q[0],x:q[1],y:q[2],w:q[3],h:q[4]}));
+    H._hit.forEach(q=>{ const rxq=q.k==="rx"?{x:rx.x-6,y:rx.y-4,w:rx.w+12,h:rx.h+8}:q; if(H._hov===q.k){ c.setLineDash([4,3]); c.strokeStyle=C.teal; c.lineWidth=1.5; rr(c,rxq.x,rxq.y,rxq.w,rxq.h,5); c.stroke(); c.setLineDash([]); } lupe(c,rxq.x+rxq.w-6,rxq.y+3,H._hov===q.k?C.teal:"rgba(79,209,197,.55)"); });
+    label(c,"Anlagenteil antippen = Vergrößerung auf Molekülebene",8,10,{a:"left",s:10,col:C.teal}); }
   // Legende
   const lg=[[C.N,"N₂"],[C.Hc,"H₂"],[C.A,"NH₃"],["#b79cf2","Inertgas"]];
   lg.forEach(([col,t],i)=>{ const lx=W-80, ly=14+i*14; c.beginPath(); c.arc(lx,ly,3.5,0,Math.PI*2); c.fillStyle=col; c.fill(); label(c,t,lx+9,ly,{a:"left",s:10}); });
@@ -1902,13 +1936,13 @@ const ease=f=>f<0?0:f>1?1:f*f*(3-2*f);
 function seg(ph,a,b){ return ease((ph-a)/(b-a)); }
 function atom(c,x,y,r,col,t,alpha=1){ c.globalAlpha=alpha; c.beginPath(); c.arc(x,y,r,0,Math.PI*2); c.fillStyle=col; c.fill(); c.strokeStyle="rgba(0,0,0,.35)"; c.lineWidth=1; c.stroke(); if(t){ c.font="600 "+(r>7?10:8)+"px "+FONT; c.fillStyle="#0e1113"; c.textAlign="center"; c.textBaseline="middle"; c.fillText(t,x,y+0.5); } c.globalAlpha=1; }
 function bond(c,x1,y1,x2,y2,n=1,alpha=1){ c.globalAlpha=alpha; c.strokeStyle="#c9ced4"; c.lineWidth=1.6; const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,ox=-dy/L*3,oy=dx/L*3; for(let k=0;k<n;k++){ const o=(k-(n-1)/2); c.beginPath(); c.moveTo(x1+ox*o,y1+oy*o); c.lineTo(x2+ox*o,y2+oy*o); c.stroke(); } c.globalAlpha=1; }
-function drawParticles(cvId){
-  const g=prep($(cvId||"hbPart")); if(!g) return; const {c,W}=g, Hh=g.H;
+function drawParticles(cvId,g0){
+  const g=g0||prep($(cvId||"hbPart")); if(!g) return; const {c,W}=g, Hh=g.H;
   const stepW=Math.min(190,W*0.36), L=W-stepW-6;  // Zeichenbereich links
-  const ys=Hh-50;             // Oberfläche
+  const ys=Hh-66;             // Oberfläche
   // Fe-Oberfläche
   const n=Math.max(8,Math.floor(L/24));
-  if(H.cat){ for(let i=0;i<n;i++){ const x=12+i*(L-24)/(n-1); atom(c,x,ys+12,11,C.Fe,"Fe"); } }
+  if(H.cat){ for(let i=0;i<n-1;i++){ const x=12+(i+0.5)*(L-24)/(n-1); atom(c,x,ys+31,11,"#6c7178",""); } for(let i=0;i<n;i++){ const x=12+i*(L-24)/(n-1); atom(c,x,ys+12,11,C.Fe,"Fe"); } label(c,"Fe(111)-Oberfläche (zwei Atomlagen)",L/2,Hh-13,{s:9.5,col:C.faint,bl:"bottom"}); }
   else { c.strokeStyle="#3a434b"; c.lineWidth=2; c.beginPath(); c.moveTo(8,ys+6); c.lineTo(W-8,ys+6); c.stroke(); label(c,"Reaktorwand – kein Katalysator",W/2,ys+20,{s:10,col:C.faint}); }
   const active=H.running&&!H.paused;
   const xAg=H.cat?H.xExit:0;
@@ -1921,7 +1955,7 @@ function drawParticles(cvId){
   } else {
     // Gas im Hintergrund (Dichte ∝ Druck, Tempo ∝ Temperatur, Anteile nach Zusammensetzung)
     H.part.gas.forEach(q=>{ const px=16+q.x*(L-32), py=40+q.y*(ys-110); drawMol(c,px,py,molType(q.u,xAg),q.rot,0.62,0.38); });
-    label(c,"Reaktionsgeschwindigkeit ×"+fmtNum(cycleSpeed(),2)+" (bezogen auf 450 °C, 200 bar)",8,Hh-6,{a:"left",s:9.5,col:C.faint,bl:"bottom"});
+    label(c,"Reaktionsgeschwindigkeit ×"+fmtNum(cycleSpeed(),2)+" (bezogen auf 450 °C, 200 bar)",8,Hh-1,{a:"left",s:9.5,col:C.faint,bl:"bottom"});
     const ph=H.part.ph;
     const cx=L*0.5, sY=ys-11;               // Adsorptionshöhe
     const nA=[cx-L*0.17,sY], nB=[cx+L*0.17,sY];
@@ -1975,28 +2009,337 @@ function drawParticles(cvId){
   }
 }
 
-/* --- Vergrößerung: Blick in den Reaktor --- */
-let zoomOpen=false;
-const GRAINS=(()=>{ const g=[]; const rows=4, cols=5; for(let r=0;r<rows;r++) for(let k=0;k<cols;k++){ g.push({x:(k+0.5+(r%2?0.5:0))/(cols+0.5), y:(r+0.62)/(rows+0.25), r:0.07+0.02*hash(r*7+k)}); } return g; })();
-function drawZoom(){
-  const g=prep($("hbZoom")); if(!g) return; const {c,W}=g, Hh=g.H;
+/* --- Vergrößerung: Anlagenteile auf Molekülebene --- */
+let zoomOpen=false, partKey="rx";
+const PT={d:0,t:0};                                   // Takt der Vergrößerungen (steht, wenn die Anlage steht)
+const rn=(a,b)=>a+Math.random()*(b-a);
+const ELC={N:C.N,H:C.Hc,O:"#ff7b6b",C:"#8b949e",Ar:"#b79cf2",Ni:"#7fa88a"}, ELR={N:7.5,H:4.8,O:7.2,C:7.2,Ar:8.5};
+const TPL={
+  N2:{a:[["N",-7,0],["N",7,0]],b:[[0,1,3]]}, H2:{a:[["H",-5,0],["H",5,0]],b:[[0,1,1]]}, O2:{a:[["O",-7,0],["O",7,0]],b:[[0,1,2]]}, Ar:{a:[["Ar",0,0]],b:[]},
+  CH4:{a:[["C",0,0],["H",11,-11],["H",-11,-11],["H",-11,11],["H",11,11]],b:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]]},
+  H2O:{a:[["O",0,-3],["H",-10,6],["H",10,6]],b:[[0,1,1],[0,2,1]]}, CO:{a:[["C",-7,0],["O",7,0]],b:[[0,1,3]]},
+  CO2:{a:[["O",-16,0],["C",0,0],["O",16,0]],b:[[0,1,2],[1,2,2]]},
+  NH3:{a:[["N",0,0],["H",0,-13],["H",-11.5,7],["H",11.5,7]],b:[[0,1,1],[0,2,1],[0,3,1]]}
+};
+function bnd(c,x1,y1,x2,y2,n,alpha,sp,lw,col){ c.globalAlpha=alpha; c.strokeStyle=col||"#c9ced4"; c.lineWidth=lw; const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,ox=-dy/L*sp,oy=dx/L*sp; for(let k=0;k<n;k++){ const o=k-(n-1)/2; c.beginPath(); c.moveTo(x1+ox*o,y1+oy*o); c.lineTo(x2+ox*o,y2+oy*o); c.stroke(); } c.globalAlpha=1; }
+function atomsOf(name,x,y,rot,sc){ const cs=Math.cos(rot), sn=Math.sin(rot); return TPL[name].a.map(([el,ax,ay])=>({el,x:x+(ax*cs-ay*sn)*sc,y:y+(ax*sn+ay*cs)*sc})); }
+function drawM(c,name,x,y,rot=0,sc=1,alpha=1){
+  const t=TPL[name], A=atomsOf(name,x,y,rot,sc);
+  t.b.forEach(([i,j,n])=>bnd(c,A[i].x,A[i].y,A[j].x,A[j].y,n,alpha,3*sc,1.6*Math.max(1,sc*0.6)));
+  A.forEach(a=>atom(c,a.x,a.y,ELR[a.el]*sc,ELC[a.el],sc>0.75&&a.el!=="H"?a.el:"",alpha));
+}
+const gcol=(Tc,a=1)=>{ const f=Math.min(1,Math.max(0,(Tc-20)/480)); return `rgba(${Math.round(111+144*f)},${Math.round(183-76*f)},${Math.round(255-181*f)},${a})`; };
+const tf=Tc=>Math.sqrt((Tc+273.15)/723.15);               // Geschwindigkeitsfaktor ∝ √T
+const PP={};
+function pset(key,n,mk){ const a=PP[key]||(PP[key]=[]); while(a.length<n) a.push(mk(a.length)); if(a.length>n) a.length=n; return a; }
+const mname=(u,xA)=>({A:"NH3",I:"Ar",N:"N2",H:"H2"})[molType(u,xA)];
+/* freie Gasteilchen im Kasten 0..1 (elastische Stöße an den Wänden) */
+function pbox(a,d,sp,jit=0){ a.forEach(q=>{ q.x+=q.vx*sp*d; q.y+=q.vy*sp*d; q.rot+=q.w*sp*d;
+  if(jit){ q.vy+=(Math.random()-.5)*jit*d; q.vx+=(Math.random()-.5)*jit*d*0.5; }
+  if(q.x<0){q.x=-q.x;q.vx=Math.abs(q.vx);} if(q.x>1){q.x=2-q.x;q.vx=-Math.abs(q.vx);} if(q.y<0){q.y=-q.y;q.vy=Math.abs(q.vy);} if(q.y>1){q.y=2-q.y;q.vy=-Math.abs(q.vy);} }); }
+const mkGas=(t,y0=0,y1=1)=>()=>{ const a=Math.random()*6.283, v=rn(.14,.26); return {t,x:Math.random(),y:rn(y0,y1),vx:Math.cos(a)*v,vy:Math.sin(a)*v,rot:Math.random()*6.3,w:rn(-2.5,2.5)}; };
+function lupe(c,x,y,col){ c.strokeStyle=col||C.teal; c.lineWidth=1.6; c.beginPath(); c.arc(x,y,3.6,0,Math.PI*2); c.stroke(); c.beginPath(); c.moveTo(x+2.6,y+2.6); c.lineTo(x+6,y+6); c.stroke(); }
+function arrow(c,x1,y1,x2,y2,col,w=1.6,hs=5){ c.strokeStyle=col; c.fillStyle=col; c.lineWidth=w; c.beginPath(); c.moveTo(x1,y1); c.lineTo(x2,y2); c.stroke(); const a=Math.atan2(y2-y1,x2-x1); c.beginPath(); c.moveTo(x2,y2); c.lineTo(x2-hs*Math.cos(a-0.45),y2-hs*Math.sin(a-0.45)); c.lineTo(x2-hs*Math.cos(a+0.45),y2-hs*Math.sin(a+0.45)); c.closePath(); c.fill(); }
+
+/* Reaktionsanimation: Moleküle nähern sich, Bindungen werden umgelagert, Produkte lösen sich.
+   spec.react: [{m,s:[fx,fy],q:[fx,fy],rot}], spec.prod: [{m,q,e,rot}] (Anteile der Zeichenfläche) */
+function rxPrep(sp){ if(sp._m) return; const ra=[],pa=[]; let o=0;
+  sp.react.forEach((r,i)=>{ r.o=o; TPL[r.m].a.forEach(a=>ra.push({el:a[0]})); o+=TPL[r.m].a.length; }); o=0;
+  sp.prod.forEach((r,i)=>{ r.o=o; TPL[r.m].a.forEach(a=>pa.push({el:a[0]})); o+=TPL[r.m].a.length; });
+  const used=new Set(); sp._m=ra.map(a=>{ const j=pa.findIndex((b,j)=>b.el===a.el&&!used.has(j)); used.add(j); return j; });
+  sp._inv=[]; sp._m.forEach((j,k)=>sp._inv[j]=k); sp._n=ra.length; }
+function rxDraw(c,bx,ph,sp,sc){
+  rxPrep(sp); const P=f=>[bx.x+f[0]*bx.w,bx.y+f[1]*bx.h];
+  const mv=seg(ph,0,.4), morph=seg(ph,.42,.62), out=seg(ph,.66,1);
+  const RA=[], RM=[], PM=[], PN=[];
+  sp.react.forEach(r=>{ const s=P(r.s), q=P(r.q), cx=lerp(s[0],q[0],mv), cy=lerp(s[1],q[1],mv);
+    atomsOf(r.m,cx,cy,(r.rot||0)+(1-mv)*(r.spin||1.5),sc).forEach(a=>RA.push(a)); atomsOf(r.m,q[0],q[1],r.rot||0,sc).forEach(a=>RM.push(a)); });
+  sp.prod.forEach(r=>{ const q=P(r.q), e=P(r.e), cx=lerp(q[0],e[0],out), cy=lerp(q[1],e[1],out);
+    atomsOf(r.m,q[0],q[1],r.rot||0,sc).forEach(a=>PM.push(a)); atomsOf(r.m,cx,cy,(r.rot||0)+out*(r.spin||2),sc).forEach(a=>PN.push(a)); });
+  const jt=(ph>.4&&ph<.64)?Math.sin(ph*140)*1.6*sc:0;
+  const at=sp._m.map((j,k)=>{ if(ph<.42) return RA[k]; if(ph<.62) return {el:RA[k].el,x:lerp(RM[k].x,PM[j].x,morph)+jt*(k%2?1:-1),y:lerp(RM[k].y,PM[j].y,morph)+jt*(k%3?1:-1)}; return PN[j]; });
+  const al=ease(Math.min(1,ph/.06))*(1-ease(Math.max(0,(ph-.93)/.07)));
+  if(ph>.4&&ph<.66){ const q=sp.react.map(r=>P(r.q)), mx=q.reduce((s,v)=>s+v[0],0)/q.length, my=q.reduce((s,v)=>s+v[1],0)/q.length, g=Math.sin(Math.PI*(ph-.4)/.26);
+    const gr=c.createRadialGradient(mx,my,2,mx,my,52*sc); gr.addColorStop(0,`rgba(255,180,84,${0.45*g})`); gr.addColorStop(1,"rgba(255,180,84,0)"); c.fillStyle=gr; c.beginPath(); c.arc(mx,my,52*sc,0,Math.PI*2); c.fill(); }
+  const ba=ph<.42?1:Math.max(0,1-seg(ph,.42,.52)), bp=seg(ph,.52,.62);
+  const bw=1.6*Math.max(1,sc*0.6);
+  if(ba>0) sp.react.forEach(r=>TPL[r.m].b.forEach(([i,j,n])=>bnd(c,at[r.o+i].x,at[r.o+i].y,at[r.o+j].x,at[r.o+j].y,n,ba*al,3*sc,bw)));
+  if(bp>0) sp.prod.forEach(r=>TPL[r.m].b.forEach(([i,j,n])=>{ const a=at[sp._inv[r.o+i]], b=at[sp._inv[r.o+j]]; bnd(c,a.x,a.y,b.x,b.y,n,bp*al,3*sc,bw); }));
+  at.forEach(a=>atom(c,a.x,a.y,ELR[a.el]*sc,ELC[a.el],sc>0.75&&a.el!=="H"?a.el:"",al));
+  return ph<.4?0:ph<.62?1:2;
+}
+const RXPH=["Annäherung und Adsorption","Umlagerung der Bindungen (Übergangszustand)","Produkte lösen sich"];
+/* Flüssiges NH₃: Moleküle mit Wasserstoffbrücken (gestrichelt) */
+function nh3Liquid(c,key,x,y,w,h,n,sc,jit,t,alpha=1){
+  const a=pset(key,n,i=>({jx:rn(-.3,.3),jy:rn(-.3,.3),ph:Math.random()*6.3,rot:Math.random()*6.3}));
+  const cols=Math.max(2,Math.round(Math.sqrt(n*w/h))), rows=Math.ceil(n/cols);
+  const pos=a.map((q,i)=>{ const cx=i%cols, cy=Math.floor(i/cols);
+    return {x:x+((cx+0.5+(cy%2?0.5:0)+q.jx)/(cols+0.5))*w+Math.sin(t*1.7+q.ph)*jit, y:y+((cy+0.5+q.jy)/rows)*h+Math.cos(t*1.3+q.ph*1.3)*jit, rot:q.rot+Math.sin(t*0.8+q.ph)*0.5}; });
+  c.strokeStyle="rgba(79,209,197,.55)"; c.lineWidth=1.1; c.setLineDash([3,3]);
+  const A=pos.map(p=>atomsOf("NH3",p.x,p.y,p.rot,sc));
+  for(let i=0;i<pos.length;i++) for(let j=0;j<pos.length;j++){ if(i===j) continue; const N=A[i][0]; for(let k=1;k<4;k++){ const H2=A[j][k], d=Math.hypot(N.x-H2.x,N.y-H2.y); if(d<30*sc){ c.globalAlpha=alpha; c.beginPath(); c.moveTo(N.x,N.y); c.lineTo(H2.x,H2.y); c.stroke(); c.globalAlpha=1; } } }
+  c.setLineDash([]); pos.forEach(p=>drawM(c,"NH3",p.x,p.y,p.rot,sc,alpha));
+}
+function boxLabel(c,t,x,y,col,s=10.5,a="center"){ const Wc=c.canvas.clientWidth-10; c.font=s+"px "+FONT; const w=c.measureText(t).width; label(c,t,x,y,{s:w>Wc?Math.max(7.5,s*Wc/w):s,col:col||C.dim,a}); }
+function kpFrac(c,cx,y,col){ const nu="p(NH₃)²", dn="p(N₂) · p(H₂)³", s=11; c.font=s+"px "+FONT; const wf=Math.max(c.measureText(nu).width,c.measureText(dn).width)+10, wk=c.measureText("K").width, wp=c.measureText("p").width*.8, we=c.measureText(" = ").width, tail="   Einheit: bar⁻²", wt=c.measureText(tail).width; let x=cx-(wk+wp+we+wf+wt)/2;
+  label(c,"K",x,y,{s,col,a:"left"}); x+=wk; label(c,"p",x,y+3,{s:8.5,col,a:"left"}); x+=wp; label(c," = ",x,y,{s,col,a:"left"}); x+=we;
+  label(c,nu,x+wf/2,y-8,{s,col}); label(c,dn,x+wf/2,y+9,{s,col}); c.strokeStyle=col; c.lineWidth=1.2; c.beginPath(); c.moveTo(x,y); c.lineTo(x+wf,y); c.stroke(); label(c,tail,x+wf,y,{s,col,a:"left"}); }
+const partNote=()=>H.running?(H.paused?" <i>Die Anlage ist pausiert.</i>":""):" <i>Die Anlage steht – die Teilchen bewegen sich nach „Start“.</i>";
+const PART={};
+const T40=40;
+/* 1 · Stickstoff: Luftzerlegung */
+PART.n2={nav:"N₂-Quelle",t:"Stickstoffgewinnung – Luftzerlegung",s1:"Rektifikationskolonne (Linde-Verfahren): Die Moleküle der verflüssigten Luft trennen sich nach ihrer Siedetemperatur",s2:"Das N₂-Molekül: Dreifachbindung und Bindungsenergien",
+  step(d){ const a=pset("n2",32,i=>({t:i<25?"N2":i<31?"O2":"Ar",u:Math.random(),x:Math.random(),rot:Math.random()*6.3,sp:rn(.07,.11),b:Math.random()}));
+    a.forEach(q=>{ q.u+=q.sp*d; q.rot+=1.4*d; if(q.u>1){ q.u-=1; q.x=Math.random(); q.b=Math.random(); } }); },
+  c1(g){ const {c,W,H:Hh}=g, L=W*0.24, R=W*0.66, T=44, B=Hh-34, h=B-T;
+    const gr=c.createLinearGradient(0,T,0,B); gr.addColorStop(0,"rgba(111,183,255,.20)"); gr.addColorStop(1,"rgba(111,183,255,.06)"); c.fillStyle=gr; c.fillRect(L,T,R-L,h);
+    c.strokeStyle=C.dim; c.lineWidth=2; c.strokeRect(L,T,R-L,h);
+    for(let k=1;k<=5;k++){ const y=T+h*k/6; c.strokeStyle="#4b565f"; c.lineWidth=1.4; c.beginPath(); c.moveTo(L,y); c.lineTo(L+(R-L)*0.78,y); c.stroke(); c.beginPath(); c.moveTo(R,y+h/12); c.lineTo(R-(R-L)*0.78,y+h/12); c.stroke(); }
+    const mid=T+h*0.5, band={N2:[.07,.30],Ar:[.52,.62],O2:[.72,.92]};
+    PP.n2&&PP.n2.forEach(q=>{ const b=band[q.t], yb=T+h*(b[0]+q.b*(b[1]-b[0])), e=ease(Math.min(1,q.u*1.15));
+      const x=L+(R-L)*(0.12+0.76*q.x)+Math.sin(q.u*9+q.b*6)*7, y=lerp(mid,yb,e), a=Math.min(1,q.u*8)*(1-ease(Math.max(0,(q.u-.9)*10)));
+      drawM(c,q.t,x,y,q.rot,0.95,a); });
+    arrow(c,L-46,mid,L-3,mid,C.dim); boxLabel(c,"Luft",L-26,mid-14,C.text,11); boxLabel(c,"78 % N₂",L-26,mid+16,C.N,10); boxLabel(c,"21 % O₂",L-26,mid+29,"#ff7b6b",10); boxLabel(c,"0,9 % Ar",L-26,mid+42,"#b79cf2",10);
+    arrow(c,R-24,T-4,R-24,T-26,C.N); boxLabel(c,"N₂ (gasförmig) – Sdp. −196 °C",(L+R)/2,T-20,C.N,10.5);
+    boxLabel(c,"kälter",R+8,T+12,C.N,10,"left"); boxLabel(c,"wärmer",R+8,B-12,C.amber,10,"left");
+    boxLabel(c,"Ar: Sdp. −186 °C",R+8,T+h*0.57,"#b79cf2",10,"left"); boxLabel(c,"O₂: Sdp. −183 °C",R+8,T+h*0.82,"#ff7b6b",10,"left");
+    boxLabel(c,"O₂ (flüssig) sammelt sich unten",(L+R)/2,B+18,"#ff7b6b",10.5);
+    c.save(); c.translate(14,T+h/2); c.rotate(-Math.PI/2); boxLabel(c,"Verflüssigte Luft, ≈ −190 °C",0,0,C.faint,10); c.restore(); },
+  c2(g){ const {c,W,H:Hh}=g, cx=W/2, cy=Hh*0.27, vib=Math.sin(PT.t*7)*(PT.d?1:0)*3+0, dx=62+vib, r=36;
+    bnd(c,cx-dx,cy,cx+dx,cy,3,1,11,3.4); atom(c,cx-dx,cy,r,C.N,"N"); atom(c,cx+dx,cy,r,C.N,"N");
+    boxLabel(c,"N≡N",cx,cy-r-16,C.text,16); boxLabel(c,"d(N≡N) = 110 pm",cx,cy+r+16,C.dim,11);
+    boxLabel(c,"1 σ-Bindung + 2 π-Bindungen = 3 gemeinsame Elektronenpaare",cx,cy+r+34,C.faint,10);
+    // Lewis-Formel
+    const lx=cx, ly=Hh*0.50; c.font="600 24px "+FONT; c.fillStyle=C.text; c.textAlign="center"; c.textBaseline="middle"; c.fillText("|N≡N|",lx,ly);
+    boxLabel(c,"Lewis-Formel: je ein freies Elektronenpaar an jedem N-Atom",lx,ly+26,C.faint,10);
+    // Bindungsenergien
+    const bx=44, bw=W-bx-34, by=Hh*0.64, bars=[["N≡N",945,C.N],["H–H",436,C.Hc],["N–H",391,C.A]];
+    boxLabel(c,"Bindungsenergien in kJ/mol",bx,by-12,C.dim,11,"left");
+    bars.forEach((b,i)=>{ const y=by+i*30, w=bw*b[1]/945; c.fillStyle=b[2]; c.globalAlpha=.85; c.fillRect(bx+44,y,w*0.88,18); c.globalAlpha=1; boxLabel(c,b[0],bx,y+9,C.text,11,"left"); boxLabel(c,String(b[1]),bx+44+w*0.88+6,y+9,C.dim,11,"left"); });
+    boxLabel(c,"Die stärkste Bindung muss gespalten werden – deshalb ist N₂ so reaktionsträge.",W/2,Hh-14,C.amber,10.5); },
+  info(){ return `<p><b>Stickstoff</b> macht 78 % der Luft aus. Technisch wird die Luft verdichtet, stark abgekühlt und verflüssigt (Linde-Verfahren) und dann in einer Rektifikationskolonne getrennt: Weil die Siedetemperaturen verschieden sind (N₂ −196 °C, Ar −186 °C, O₂ −183 °C), reichert sich das leichter siedende N₂ im gasförmigen Anteil oben an, O₂ bleibt flüssig und sammelt sich unten. In vielen Anlagen wird stattdessen Luft in den Sekundärreformer geleitet; dort verbraucht der Sauerstoff Methan, übrig bleibt N₂.</p><p>Im N₂-Molekül halten drei gemeinsame Elektronenpaare die Atome zusammen (945 kJ/mol). Diese Bindung ist die Hürde der Synthese: Sie wird erst am Eisen-Katalysator gespalten.</p>`; }
+};
+/* 2 · Wasserstoff: Dampfreformierung und Wassergas-Shift */
+const SPEC_REF={react:[{m:"CH4",s:[.08,.20],q:[.40,.46],rot:.4},{m:"H2O",s:[.08,.66],q:[.62,.50],rot:0}],
+  prod:[{m:"CO",q:[.42,.50],e:[.90,.20],rot:.3},{m:"H2",q:[.52,.36],e:[.92,.46],rot:.6},{m:"H2",q:[.60,.58],e:[.84,.72],rot:1.2},{m:"H2",q:[.42,.62],e:[.60,.18],rot:.1}]};
+const SPEC_SHIFT={react:[{m:"CO",s:[.08,.24],q:[.42,.50],rot:.2},{m:"H2O",s:[.08,.72],q:[.60,.50],rot:0}],
+  prod:[{m:"CO2",q:[.44,.52],e:[.90,.24],rot:0},{m:"H2",q:[.60,.46],e:[.90,.72],rot:.8}]};
+function surfRow(c,x0,x1,y,el,r,lab){ const n=Math.floor((x1-x0)/(2*r)); for(let i=0;i<n;i++) atom(c,x0+r+i*(x1-x0-2*r)/(n-1),y,r,ELC[el]||C.Fe,i%4===1?el:""); if(lab) boxLabel(c,lab,(x0+x1)/2,y+r+13,C.faint,10); }
+PART.h2={nav:"H₂-Quelle",t:"Wasserstoffgewinnung – Dampfreformierung von Erdgas",s1:"Dampfreformierung am Nickel-Katalysator: CH₄ + H₂O → CO + 3 H₂",s2:"Anschließend Wassergas-Shift-Reaktion: CO + H₂O → CO₂ + H₂",
+  step(d){},
+  c1(g){ const {c,W,H:Hh}=g, ph=(PT.t*0.11)%1; boxLabel(c,"CH₄ + H₂O  →  CO + 3 H₂      ΔH = +206 kJ/mol (endotherm)",W/2,16,C.amber,11);
+    const ys=Hh-58; surfRow(c,10,W-10,ys,"Ni",12,"Nickel-Katalysator, ≈ 800 °C, 25–30 bar");
+    const bw=W/2-10; const s=rxDraw(c,{x:6,y:44,w:bw,h:Hh-130},ph,SPEC_REF,1.9); rxDraw(c,{x:W/2+4,y:44,w:bw,h:Hh-130},(ph+.5)%1,SPEC_REF,1.9);
+    boxLabel(c,RXPH[s],W/2,Hh-8,C.teal,10.5); },
+  c2(g){ const {c,W,H:Hh}=g, ph=(PT.t*0.11+.3)%1; boxLabel(c,"CO + H₂O  →  CO₂ + H₂      ΔH = −41 kJ/mol (exotherm)",W/2,16,C.amber,11);
+    const ys=Hh-58; surfRow(c,10,W-10,ys,"Ni",12,"Fe/Cr-Oxid (≈ 400 °C), danach Cu/Zn-Oxid (≈ 200 °C)");
+    const s=rxDraw(c,{x:6,y:44,w:W/2-10,h:Hh-130},ph,SPEC_SHIFT,2.0); rxDraw(c,{x:W/2+4,y:44,w:W/2-10,h:Hh-130},(ph+.5)%1,SPEC_SHIFT,2.0);
+    boxLabel(c,RXPH[s],W/2,Hh-8,C.teal,10.5); },
+  info(){ return `<p><b>Wasserstoff</b> stammt überwiegend aus Erdgas. Im Primärreformer reagiert Methan mit Wasserdampf an einem Nickel-Katalysator bei etwa 800 °C zu Kohlenstoffmonooxid und Wasserstoff (CH₄ + H₂O ⇌ CO + 3 H₂, stark endotherm). Dabei werden alle vier C–H-Bindungen und zwei O–H-Bindungen gelöst und H–H- sowie C≡O-Bindungen neu gebildet.</p><p>In der Wassergas-Shift-Reaktion (CO + H₂O ⇌ CO₂ + H₂) liefert das CO weiteren Wasserstoff. CO₂ wird ausgewaschen, Reste von CO und CO₂ werden zu CH₄ umgesetzt (Methanisierung), weil sie den Eisen-Katalysator der Ammoniaksynthese vergiften würden.</p>`; }
+};
+/* 3 · Mischer */
+PART.mix={nav:"Mischer",t:"Mischer – Zusammensetzung des Frischgases",s1:"Die Gasströme durchmischen sich durch die ungeordnete Bewegung der Moleküle (Diffusion)",s2:"Partialdrücke nach Dalton: p(i) = x(i) · p",
+  step(d){ const xI=H.inert/100, rest=1-xI, xN=rest/(1+H.r);
+    const mk=()=>{ const u=Math.random(), t=u<xN?"N2":(u<xN+xI?"Ar":"H2"); return {t,x:Math.random()*0.1,y:t==="N2"?rn(.1,.4):t==="Ar"?rn(.4,.6):rn(.6,.9),vx:rn(.26,.40),vy:rn(-.1,.1),rot:Math.random()*6.3,w:rn(-2.5,2.5)}; };
+    const a=pset("mix",34,mk);
+    const sp=fT()*d; a.forEach(q=>{ q.x+=q.vx*sp; q.y+=q.vy*sp; q.rot+=q.w*sp; q.vy+=(Math.random()-.5)*2.2*d; q.vy=Math.max(-.3,Math.min(.3,q.vy)); if(q.y<0){q.y=-q.y;q.vy=Math.abs(q.vy);} if(q.y>1){q.y=2-q.y;q.vy=-Math.abs(q.vy);} if(q.x>1){ Object.assign(q,mk()); } }); },
+  c1(g){ const {c,W,H:Hh}=g, L=W*0.20, R=W-16, T=40, B=Hh-60, h=B-T;
+    c.fillStyle="#12171b"; c.fillRect(L,T,R-L,h); c.strokeStyle=C.dim; c.lineWidth=2; c.strokeRect(L,T,R-L,h);
+    (PP.mix||[]).forEach(q=>drawM(c,q.t,L+10+q.x*(R-L-20),T+10+q.y*(h-20),q.rot,0.95));
+    arrow(c,6,T+h*0.25,L-2,T+h*0.25,C.N,2.5,7); boxLabel(c,"N₂",L-34,T+h*0.25-12,C.N,12); arrow(c,6,T+h*0.75,L-2,T+h*0.75,C.Hc,2.5,7); boxLabel(c,"H₂",L-34,T+h*0.75-12,C.Hc,12);
+    arrow(c,R-30,T+h/2,R+10,T+h/2,C.dim,2,6);
+    boxLabel(c,"Frischgas: Stoffmengenverhältnis n(H₂) : n(N₂) = "+fmtNum(H.r,1)+" : 1"+(H.inert?" · Inertgas "+H.inert+" %":""),W/2,18,C.text,11);
+    boxLabel(c,"Zu Beginn getrennt – nach kurzer Zeit gleichmäßig verteilt: Die Moleküle sind überall im Gasraum gleich wahrscheinlich.",W/2,Hh-34,C.faint,10);
+    boxLabel(c,"Das Kreislaufgas (nicht umgesetztes N₂ und H₂) wird vor dem Verdichter ebenfalls eingemischt.",W/2,Hh-16,C.faint,10); },
+  c2(g){ const {c,W,H:Hh}=g, xI=H.inert/100, rest=1-xI, xN=rest/(1+H.r), xH=rest-xN, pN=xN*H.p, pH=xH*H.p, pI=xI*H.p;
+    boxLabel(c,"Gesamtdruck p = "+H.p+" bar (Summe der Partialdrücke)",W/2,22,C.text,12);
+    const bx=30, bw=W-60, by=44, bh=34; let x=bx; [[pN,C.N,"N₂"],[pH,C.Hc,"H₂"],[pI,"#b79cf2","Inert"]].forEach(([p,col,n])=>{ const w=bw*p/H.p; if(w<=0) return; c.fillStyle=col; c.globalAlpha=.85; c.fillRect(x,by,w,bh); c.globalAlpha=1; if(w>40) boxLabel(c,n,x+w/2,by+bh/2,"#0e1113",12); x+=w; });
+    c.strokeStyle=C.dim; c.lineWidth=1.5; c.strokeRect(bx,by,bw,bh);
+    const rows=[["N₂",xN,pN,C.N],["H₂",xH,pH,C.Hc]].concat(xI>0?[["Inertgas",xI,pI,"#b79cf2"]]:[]);
+    rows.forEach((r,i)=>{ const y=by+bh+34+i*30; boxLabel(c,`x(${r[0]}) = ${fmtNum(r[1],3)}`,bx,y,r[3],12,"left"); boxLabel(c,`p(${r[0]}) = ${fmtNum(r[1],3)} · ${H.p} bar = ${fmtNum(r[2],1)} bar`,bx+130,y,C.text,12,"left"); });
+    const ym=by+bh+34+rows.length*30+16; boxLabel(c,"Teilchenbild des Stoffmengenverhältnisses",W/2,ym,C.dim,11);
+    const nH=Math.round(H.r), yy=ym+34, sx=W/2-((1+nH)*40)/2; drawM(c,"N2",sx+14,yy,0,1.5); for(let k=0;k<nH;k++) drawM(c,"H2",sx+54+k*40,yy,0,1.5);
+    boxLabel(c,"1 N₂ : "+fmtNum(H.r,1)+" H₂ (Ammoniak benötigt 1 : 3)",W/2,yy+32,C.faint,10.5);
+    boxLabel(c,"Merke: Die Partialdrücke bestimmen später das Massenwirkungsgesetz:",W/2,Hh-46,C.amber,10.5); kpFrac(c,W/2,Hh-19,C.amber); },
+  info(){ const xI=H.inert/100, rest=1-xI, xN=rest/(1+H.r);
+    return `<p>Im Mischer werden <b>N₂</b> und <b>H₂</b> (hier ${fmtNum(H.r,1)} : 1${H.inert?`, dazu ${H.inert} % Inertgas`:""}) vereinigt. Nach dem Teilchenmodell durchmischen sich Gase von selbst, weil sich die Moleküle ungeordnet bewegen und sich im gesamten Raum verteilen.</p><p>Der Gesamtdruck setzt sich aus den Partialdrücken zusammen: bei ${H.p} bar ist p(N₂) = ${fmtNum(xN*H.p,1)} bar und p(H₂) = ${fmtNum((rest-xN)*H.p,1)} bar. Mit diesen Größen wird später K<sub>p</sub> der Ammoniaksynthese berechnet.</p>`; }
+};
+/* 4 · Verdichter: mehrstufige Kompression mit Zwischenkühlung */
+const KAP=1.4;
+function compInfo(){ const n=Math.max(1,Math.ceil(Math.log(H.p)/Math.log(4))), r=Math.pow(H.p,1/n); return {n,r}; }
+function compState(){ const {n,r}=compInfo(), ph=(PT.t*0.30)%n, st=Math.floor(ph), f=ph-st;
+  const pp=f<.6?lerp(1,r,f/.6):r, v=f<.6?Math.pow(pp,-1/KAP):(f<.85?lerp(Math.pow(r,-1/KAP),1/r,ease((f-.6)/.25)):1/r);
+  const Tr=f<.6?Math.pow(pp,(KAP-1)/KAP):(f<.85?lerp(Math.pow(r,(KAP-1)/KAP),1,ease((f-.6)/.25)):1);
+  return {n,r,st,f,pp,v,Tr,p:Math.pow(r,st)*pp,al:f>.9?(1-f)*10:(f<.1?f*10:1)}; }
+PART.comp={nav:"Verdichter",t:"Verdichter – mehrstufige Kompression",s1:"Kolben verkleinern das Volumen: Teilchendichte, Wandstöße und Temperatur steigen",s2:"p-V-Diagramm (logarithmisch): Verdichtung in Stufen mit Zwischenkühlung",
+  step(d){ const a=pset("comp",18,mkGas("N2")); a.forEach((q,i)=>{ q.t=i<5?"N2":(i<17?"H2":"Ar"); }); const s=compState(); pbox(a,d,tf(40+313.15*(s.Tr-1))*1.6,0); },
+  c1(g){ const {c,W,H:Hh}=g, s=compState(), L=W*0.10, Vm=W*0.60, T=Hh*0.26, B=Hh*0.62, px=L+Vm*s.v;
+    c.fillStyle=gcol(40+(273.15+40)*(s.Tr-1),0.12); c.fillRect(L,T,px-L,B-T); c.strokeStyle=C.dim; c.lineWidth=3; c.beginPath(); c.moveTo(L+Vm+30,T); c.lineTo(L,T); c.lineTo(L,B); c.lineTo(L+Vm+30,B); c.stroke();
+    c.fillStyle="#59636c"; c.fillRect(px,T+2,12,B-T-4); c.fillStyle="#3b434a"; c.fillRect(px+12,(T+B)/2-6,W-(px+12)-20,12);
+    arrow(c,W-24,(T+B)/2-26,px+24,(T+B)/2-26,C.teal,2.2,7);
+    (PP.comp||[]).forEach(q=>drawM(c,q.t,L+10+q.x*(px-L-26),T+10+q.y*(B-T-20),q.rot,0.9,s.al));
+    boxLabel(c,`Stufe ${s.st+1} von ${s.n}`,W/2,18,C.text,12); boxLabel(c,`Verdichtungsverhältnis je Stufe ≈ ${fmtNum(s.r,1)} : 1`,W/2,36,C.faint,10.5);
+    boxLabel(c,`p ≈ ${fmtNum(s.p,0)} bar`,L+4,T-12,C.amber,12,"left"); boxLabel(c,`ϑ ≈ ${fmtNum(40+313.15*(s.Tr-1),0)} °C`,L+(px-L)/2+20,B+16,s.f<.6?C.danger:C.N,11);
+    boxLabel(c,s.f<.6?"Kompression: Kolben verkleinert das Volumen – die Teilchen werden schneller und stoßen häufiger an die Wand":(s.f<.85?"Zwischenkühlung: Das Gas gibt Wärme ab, das Volumen schrumpft weiter":"Weiter zur nächsten Stufe"),W/2,Hh-86,C.teal,10.5);
+    boxLabel(c,"Gleiche Teilchenzahl, kleineres Volumen → höhere Teilchendichte → höherer Druck (p·V = n·R·T)",W/2,Hh-62,C.faint,10);
+    // Stoßzähler an der Wand
+    const dens=1/s.v*Math.sqrt(s.Tr); boxLabel(c,`Wandstöße je Fläche und Zeit relativ zum Stufenbeginn: ×${fmtNum(dens,1)}`,W/2,Hh-38,C.amber,10.5);
+    boxLabel(c,`Insgesamt ${compInfo().n} Stufen von 1 auf ${H.p} bar`,W/2,Hh-16,C.dim,10.5); },
+  c2(g){ const {c,W,H:Hh}=g, s=compState(), n=s.n, r=s.r, pe=Math.log(H.p), L=52, R=W-16, T=26, B=Hh-58;
+    const X=v=>L+(Math.log(v)+pe+0.3)/(pe+0.6)*(R-L), Y=p=>B-(Math.log(p)+0.2)/(pe+0.4)*(B-T);
+    c.strokeStyle=C.grid; c.lineWidth=1; c.strokeRect(L,T,R-L,B-T);
+    [1,10,100,1000].filter(p=>p<=H.p*1.1).forEach(p=>{ c.beginPath(); c.moveTo(L,Y(p)); c.lineTo(R,Y(p)); c.stroke(); boxLabel(c,String(p),L-8,Y(p),C.faint,10,"right"); });
+    label(c,"Volumen V (relativ, log.)",(L+R)/2,B+24,{s:11}); c.save(); c.translate(12,(T+B)/2); c.rotate(-Math.PI/2); label(c,"Druck p in bar (log.)",0,0,{s:11}); c.restore();
+    c.strokeStyle=C.faint; c.setLineDash([4,4]); c.beginPath(); c.moveTo(X(1),Y(1)); c.lineTo(X(1/H.p),Y(H.p)); c.stroke(); c.setLineDash([]); boxLabel(c,"Isotherme (ideal, T konstant)",X(1/H.p)+10,Y(H.p)+14,C.faint,9.5,"left");
+    const pts=[]; for(let i=0;i<n;i++){ const p0=Math.pow(r,i), V0=1/p0, V1=V0*Math.pow(r,-1/KAP), V2=V0/r; c.strokeStyle=C.amber; c.lineWidth=2; c.beginPath(); for(let k=0;k<=24;k++){ const pp=lerp(1,r,k/24), v=V0*Math.pow(pp,-1/KAP); k?c.lineTo(X(v),Y(p0*pp)):c.moveTo(X(v),Y(p0*pp)); } c.stroke();
+      c.strokeStyle=C.teal; c.lineWidth=2; c.beginPath(); c.moveTo(X(V1),Y(p0*r)); c.lineTo(X(V2),Y(p0*r)); c.stroke(); c.fillStyle=C.text; c.beginPath(); c.arc(X(V0),Y(p0),3,0,7); c.fill(); }
+    c.beginPath(); c.arc(X(1/H.p),Y(H.p),3,0,7); c.fill();
+    const p0=Math.pow(r,s.st), V0=1/p0; let cv,cp; if(s.f<.6){ cp=p0*s.pp; cv=V0*s.v; } else { cp=p0*r; cv=V0*s.v; }
+    c.beginPath(); c.arc(X(cv),Y(cp),6,0,7); c.fillStyle=C.danger; c.fill(); c.strokeStyle="#fff"; c.lineWidth=1.5; c.stroke();
+    c.fillStyle="rgba(14,17,19,.85)"; c.fillRect(L+8,T+6,206,40); c.strokeStyle=C.amber; c.lineWidth=2; c.beginPath(); c.moveTo(L+14,T+17); c.lineTo(L+34,T+17); c.stroke(); label(c,"Kompression (adiabatisch, erwärmt)",L+40,T+17,{a:"left",s:9.5});
+    c.strokeStyle=C.teal; c.beginPath(); c.moveTo(L+14,T+35); c.lineTo(L+34,T+35); c.stroke(); label(c,"Zwischenkühlung (p konstant)",L+40,T+35,{a:"left",s:9.5});
+    boxLabel(c,"Nach jeder Stufe wird das Gas auf ≈ 40 °C gekühlt: Das spart Verdichtungsarbeit.",W/2,Hh-8,C.faint,10); },
+  info(){ const {n,r}=compInfo(); return `<p>Der Verdichter bringt das Gas von etwa 1 bar auf <b>${H.p} bar</b> – in ${n} Stufen mit einem Verdichtungsverhältnis von je etwa ${fmtNum(r,1)} : 1. Im Teilchenmodell schiebt der Kolben die Wand heran: Das gleiche Gas wird auf ein kleineres Volumen gedrängt, die Teilchendichte steigt und damit die Zahl der Stöße pro Fläche und Zeit – der Druck steigt (p · V = n · R · T). Zugleich geben die Teilchen beim Stoß an den bewegten Kolben Energie ab: Sie werden schneller, das Gas erwärmt sich.</p><p>Zwischen den Stufen wird das Gas gekühlt (Zwischenkühlung), das Volumen verkleinert sich weiter und die Arbeit für die nächste Stufe sinkt. Bei höherem Druck dreht der Verdichter schneller (Drehzahl im Anlagenbild).</p>`+partNote(); }
+};
+/* 5 · Vorwärmer (Gegenstrom-Wärmetauscher) */
+function hxT(){ const Th=H.T, Tc=Math.max(60,H.T-40); return {hIn:Th,hOut:150,cIn:30,cOut:Tc}; }
+PART.hx={nav:"Vorwärmer",t:"Vorwärmer – Wärmeübertragung im Gegenstrom",s1:"Heißes Produktgas und kaltes Frischgas strömen in entgegengesetzter Richtung an einer Metallwand vorbei",s2:"An der Wand: Stöße übertragen Bewegungsenergie – das Metallgitter schwingt",
+  step(d){ const T=hxT(); const mk=hot=>(i)=>({x:Math.random(),y:Math.random(),rot:Math.random()*6.3,w:rn(-2,2),t:i%3?"H2":"N2",hot,u:Math.random()});
+    const a=pset("hxh",16,mk(true)), b=pset("hxc",16,mk(false));
+    a.forEach(q=>{ const Tl=lerp(T.hOut,T.hIn,q.x), v=0.16*tf(Tl); q.x-=v*d; q.rot+=q.w*tf(Tl)*d; if(q.x<0) q.x=1; });
+    b.forEach(q=>{ const Tl=lerp(T.cIn,T.cOut,q.x), v=0.16*tf(Tl); q.x+=v*d; q.rot+=q.w*tf(Tl)*d; if(q.x>1) q.x=0; });
+    const z1=pset("hxz1",7,mkGas("H2",0,.4)), z2=pset("hxz2",7,mkGas("N2",0.6,1)); z1.forEach((q,i)=>q.t=i%2?"H2":"N2"); z2.forEach((q,i)=>q.t=i%2?"H2":"N2");
+    const Th=(T.hIn+T.hOut)/2, Tc=(T.cIn+T.cOut)/2; pbox(z1,d,tf(Th)*1.3); pbox(z2,d,tf(Tc)*1.3);
+    z1.forEach(q=>{ if(q.y>0.97){q.y=0.97;q.vy=-Math.abs(q.vy);} }); z2.forEach(q=>{ if(q.y<0.03){q.y=0.03;q.vy=Math.abs(q.vy);} }); },
+  c1(g){ const {c,W,H:Hh}=g, T=hxT(), L=14, R=W-14, yh=Hh*0.27, yc=Hh*0.70, wy=Hh*0.485, h1=Hh*0.25;
+    const gr=c.createLinearGradient(L,0,R,0); gr.addColorStop(0,gcol(T.hOut,.16)); gr.addColorStop(1,gcol(T.hIn,.16)); c.fillStyle=gr; c.fillRect(L,yh-h1/2,R-L,h1);
+    const gr2=c.createLinearGradient(L,0,R,0); gr2.addColorStop(0,gcol(T.cIn,.16)); gr2.addColorStop(1,gcol(T.cOut,.16)); c.fillStyle=gr2; c.fillRect(L,yc-h1/2,R-L,h1);
+    c.strokeStyle=C.dim; c.lineWidth=1.5; c.strokeRect(L,yh-h1/2,R-L,h1); c.strokeRect(L,yc-h1/2,R-L,h1);
+    const n=Math.floor((R-L)/22); for(let i=0;i<n;i++){ const x=L+11+i*(R-L-22)/(n-1), Tl=lerp(T.hOut+T.cIn,T.hIn+T.cOut,i/(n-1))/2, am=1+Tl/250; atom(c,x+Math.sin(PT.t*9+i)*am*(PT.d?1:0),wy-9,9,C.Fe,""); atom(c,x+Math.cos(PT.t*9+i*1.7)*am*(PT.d?1:0),wy+9,9,C.Fe,""); }
+    (PP.hxh||[]).forEach(q=>{ const Tl=lerp(T.hOut,T.hIn,q.x); drawM(c,q.t,L+10+q.x*(R-L-20),yh-h1/2+10+q.y*(h1-20),q.rot,0.85); const x=L+10+q.x*(R-L-20),y=yh-h1/2+10+q.y*(h1-20); c.strokeStyle=gcol(Tl,.9); c.lineWidth=1.6; c.beginPath(); c.arc(x,y,11,0,7); c.stroke(); });
+    (PP.hxc||[]).forEach(q=>{ const Tl=lerp(T.cIn,T.cOut,q.x), x=L+10+q.x*(R-L-20), y=yc-h1/2+10+q.y*(h1-20); drawM(c,q.t,x,y,q.rot,0.85); c.strokeStyle=gcol(Tl,.9); c.lineWidth=1.6; c.beginPath(); c.arc(x,y,11,0,7); c.stroke(); });
+    arrow(c,R-80,yh-h1/2-14,L+80,yh-h1/2-14,C.danger,2.2,7); arrow(c,L+80,yc+h1/2+14,R-80,yc+h1/2+14,C.N,2.2,7);
+    boxLabel(c,`Produktgas (heiß): ${T.hIn} °C → ${T.hOut} °C`,W/2,yh-h1/2-30,C.danger,11); boxLabel(c,`Frischgas (kalt): ${T.cIn} °C → ${T.cOut} °C`,W/2,yc+h1/2+32,C.N,11);
+    for(let k=0;k<5;k++){ const x=L+(R-L)*(0.12+0.19*k), ph=((PT.t*0.5)+k*0.2)%1; c.globalAlpha=.25+.65*Math.sin(Math.PI*ph); arrow(c,x,yh+h1/2+3,x,yc-h1/2-3,C.amber,1.6,6); c.globalAlpha=1; }
+    boxLabel(c,"Wärmestrom",L+6,wy+2,C.amber,10,"left");
+    boxLabel(c,"Fe-Gitter der Trennwand",W-8,wy+2,C.faint,10,"right");
+    boxLabel(c,"Farbe und Tempo der Teilchen zeigen die Temperatur an: heiß = rot und schnell, kalt = blau und langsam",W/2,Hh-6,C.faint,10); },
+  c2(g){ const {c,W,H:Hh}=g, T=hxT(), Th=(T.hIn+T.hOut)/2, Tc=(T.cIn+T.cOut)/2, wy=Hh/2, L=20, R=W-20, n=Math.floor((R-L)/26);
+    c.fillStyle=gcol(Th,.10); c.fillRect(0,0,W,wy-18); c.fillStyle=gcol(Tc,.10); c.fillRect(0,wy+18,W,Hh-wy-18);
+    for(let i=0;i<n;i++){ const x=L+13+i*(R-L-26)/(n-1), ah=2+Th/80, ac=2+Tc/80, t=PT.t*(PT.d?1:0); atom(c,x+Math.sin(t*9+i)*ah,wy-10,12,C.Fe,i%3===1?"Fe":""); atom(c,x+13+Math.cos(t*8+i*1.3)*ac,wy+10,12,C.Fe,""); }
+    const draw=(a,Tl,y0,h0)=>(a||[]).forEach(q=>{ const x=20+q.x*(W-40), y=y0+q.y*h0; drawM(c,q.t,x,y,q.rot,1.1); });
+    draw(PP.hxz1,Th,16,wy-18-26); draw(PP.hxz2,Tc,wy+18+10,Hh-wy-18-26);
+    for(let k=0;k<4;k++){ const x=W*(0.18+0.22*k), f=((PT.t*0.6)+k*0.25)%1; c.globalAlpha=.9*Math.sin(Math.PI*f); arrow(c,x,wy-30+f*60,x,wy-18+f*60+8,C.amber,2,6); c.globalAlpha=1; }
+    boxLabel(c,`heiße Seite ≈ ${Math.round(Th)} °C: schnelle Teilchen, kräftige Stöße`,W/2,Hh*0.5-48,C.danger,10.5); boxLabel(c,`kalte Seite ≈ ${Math.round(Tc)} °C: langsame Teilchen`,W/2,Hh*0.5+48,C.N,10.5);
+    boxLabel(c,"Energieübertragung: heiße Teilchen → Wand → kalte Teilchen",W/2,Hh-12,C.amber,10.5); },
+  info(){ const T=hxT(); return `<p>Der <b>Vorwärmer</b> nutzt die Reaktionswärme: Die Synthese ist exotherm (ΔH = −92 kJ/mol), das heiße Produktgas (${T.hIn} °C) gibt seine Wärme an das kalte Frischgas ab. Beide Gase strömen im <b>Gegenstrom</b> durch getrennte Räume, getrennt durch eine Metallwand. So wird das Frischgas von ${T.cIn} °C auf etwa ${T.cOut} °C vorgewärmt, ohne zusätzlich zu heizen.</p><p>Auf Teilchenebene stoßen die schnellen Moleküle des Produktgases an die Wand und regen deren Gitteratome zu stärkeren Schwingungen an; diese Schwingungsenergie geben die Atome beim Stoß an die langsameren Moleküle des Frischgases weiter. Die Temperatur ist ein Maß für die mittlere Bewegungsenergie der Teilchen.</p>`+partNote(); }
+};
+/* 6 · Reaktor: Katalysatorschüttung und Eisenoberfläche */
+PART.rx={nav:"Reaktor",t:"Blick in den Reaktor – Teilchenmodell",s1:"Katalysatorschüttung: Das Gas strömt durch die Zwischenräume zwischen den Eisenkörnern",s2:"Weitere Vergrößerung: Reaktion an der Eisenoberfläche",
+  step(d){}, c1(g){ drawZoom(g); }, c2(g){ drawParticles("hbZoomSurf",g); }, info(){ return zoomInfo(true); } };
+/* 7 · Kühler: Kondensation von NH₃ */
+PART.cool={nav:"Kühler",t:"Kühler – NH₃ kondensiert",s1:"Beim Abkühlen verlieren die NH₃-Moleküle Bewegungsenergie und verbinden sich zu Flüssigkeitströpfchen",s2:"Flüssiges NH₃: Wasserstoffbrücken zwischen den Molekülen",
+  step(d){ const xa=H.cat?H.xExit:0, a=pset("cool",40,mkGas("N2"));
+    a.forEach(q=>{ if(q.liq===undefined){ q.liq=false; q.u=Math.random(); }
+      if(!q.liq) q.t=mname(q.u,xa);
+      if(q.liq){ q.y+=0.22*d; if(q.y>0.88){ q.y=0.88; q.x+=0.05*d; } if(q.x>1){ q.liq=false; q.x=0; q.y=Math.random()*0.8; q.u=Math.random(); } return; }
+      const Tl=lerp(200,12,q.x); q.x+=0.14*tf(Tl)*fT()*d; q.y+=(Math.random()-.5)*0.9*d; q.rot+=q.w*d*tf(Tl);
+      if(q.y<0.02) q.y=0.02; if(q.y>0.86) q.y=0.86;
+      if(q.t==="NH3"&&q.x>0.5&&d>0&&Math.random()<1.6*d) q.liq=true;
+      if(q.x>1){ q.x=0; q.u=Math.random(); q.y=Math.random()*0.8; } }); },
+  c1(g){ const {c,W,H:Hh}=g, L=14, R=W-14, T=76, B=Hh-76, h=B-T, w=R-L;
+    const gr=c.createLinearGradient(L,0,R,0); gr.addColorStop(0,gcol(200,.16)); gr.addColorStop(1,gcol(12,.16)); c.fillStyle=gr; c.fillRect(L,T,w,h);
+    c.strokeStyle=C.dim; c.lineWidth=2; c.strokeRect(L,T,w,h);
+    [T-18,B+4].forEach(y=>{ c.fillStyle="rgba(111,183,255,.25)"; c.fillRect(L,y,w,14); c.strokeStyle=C.N; c.lineWidth=1.3; c.strokeRect(L,y,w,14); c.beginPath(); for(let s=0;s<=60;s++){ const xx=L+s*w/60, yy=y+7+Math.sin(s*0.7+(PT.t*5))*2.5; s?c.lineTo(xx,yy):c.moveTo(xx,yy);} c.stroke(); });
+    boxLabel(c,"Kühlwasser",W/2,T-30,C.N,10); boxLabel(c,"Kühlwasser",W/2,B+32,C.N,10);
+    const lq=(PP.cool||[]).filter(q=>q.liq&&q.y>=0.87).length; c.fillStyle="rgba(127,214,138,.32)"; c.fillRect(L,B-14-Math.min(10,lq*1.5),w,14+Math.min(10,lq*1.5)); c.strokeStyle=C.good; c.lineWidth=1; c.beginPath(); c.moveTo(L,B-14-Math.min(10,lq*1.5)); c.lineTo(R,B-14-Math.min(10,lq*1.5)); c.stroke();
+    (PP.cool||[]).forEach(q=>{ const x=L+10+q.x*(w-20), y=T+8+q.y*(h-16); if(q.liq){ c.beginPath(); c.arc(x,y,13,0,7); c.fillStyle="rgba(127,214,138,.28)"; c.fill(); } drawM(c,q.t,x,y,q.rot,0.85); });
+    arrow(c,L+6,T+h/2,L+46,T+h/2,C.dim,2,6); boxLabel(c,"Gas aus dem Reaktor",L+54,T+h/2+14,C.faint,9.5,"left");
+    boxLabel(c,"≈ 200 °C",L+34,T+12,C.danger,10.5); boxLabel(c,"≈ 10 °C",R-30,T+12,C.N,10.5);
+    boxLabel(c,"N₂ und H₂ bleiben gasförmig – NH₃ kondensiert bei diesen Drücken schon bei etwa 0 bis 25 °C",W/2,Hh-24,C.faint,10); boxLabel(c,`NH₃-Anteil am Reaktorausgang: ${pct(H.cat?H.xExit:0)}`,W/2,Hh-8,C.good,10.5);
+    boxLabel(c,"Kühler: NH₃ geht in den flüssigen Zustand über",W/2,18,C.text,12); boxLabel(c,"Flüssigkeitsfilm → weiter zum Abscheider",R-100,B-26,C.good,9.5); },
+  c2(g){ const {c,W,H:Hh}=g, t=PT.t; nh3Liquid(c,"coolL",W*0.12,50,W*0.76,Hh-150,15,1.9,PT.d?5:0,t);
+    boxLabel(c,"gestrichelt: Wasserstoffbrücken N···H–N",W/2,Hh-50,C.teal,11); boxLabel(c,"NH₃ ist polar (N: δ−, H: δ+): Die Moleküle ziehen einander an.",W/2,Hh-32,C.faint,10); boxLabel(c,"Das bindet die Teilchen aneinander – es entsteht die Flüssigkeit.",W/2,Hh-14,C.faint,10);
+    boxLabel(c,"Ausschnitt eines Tröpfchens",W/2,20,C.text,12); },
+  info(){ return `<p>Im <b>Kühler</b> sinkt die Temperatur. Die NH₃-Moleküle werden langsamer; zwischen ihnen bilden sich <b>Wasserstoffbrücken</b> (N···H–N), weil NH₃-Moleküle Dipole sind. Die anziehenden Kräfte halten die Moleküle zusammen, das Gas kondensiert zu Flüssigkeitströpfchen. N₂ und H₂ sind unpolar, ziehen sich kaum an und bleiben gasförmig.</p><p>Am Reaktorausgang liegen ${pct(H.cat?H.xExit:0)} NH₃ im Gasgemisch vor. Wegen des hohen Drucks kondensiert NH₃ schon bei Temperaturen nahe der Raumtemperatur; so entzieht man das Produkt dem Gleichgewicht, das Gleichgewicht liegt im nächsten Durchgang wieder auf der Seite der Produkte.</p>`+partNote(); }
+};
+/* 8 · Abscheider: Phasentrennung */
+PART.sep={nav:"Abscheider",t:"Abscheider – Trennung von flüssigem NH₃ und Gas",s1:"Die Tröpfchen sammeln sich unten, die Gasmoleküle verlassen den Behälter oben",s2:"Phasengrenze: Verdampfen und Kondensieren im dynamischen Gleichgewicht",
+  step(d){ const xI=H.inert/100, xN=(1-xI)/(1+H.r);
+    const a=pset("sepg",24,i=>{ const u=Math.random(), t=i<2?"NH3":(u<xI?"Ar":(u<xI+(1-xI)*xN?"N2":"H2")); return mkGas(t)(); });
+    pbox(a,d,fT()); pset("sepd",5,i=>({u:i/5})).forEach(q=>{ q.u+=0.17*d; if(q.u>1) q.u-=1; });
+    const z=pset("sepz",9,i=>mkGas(i%2?"H2":"N2",0,0.55)()); pbox(z,d,fT()*1.2);
+    pset("sepv",3,i=>({u:i/3})).forEach(q=>q.u=(q.u+0.16*d)%1); },
+  c1(g){ const {c,W,H:Hh}=g, L=W*0.25, R=W*0.78, T=46, B=Hh-44, w=R-L, h=B-T, xo=H.running?H.xExit:0, lv=Math.min(0.55,0.10+xo*1.5), ys=B-lv*h;
+    rr(c,L,T,w,h,14); c.fillStyle="#12171b"; c.fill(); c.save(); rr(c,L,T,w,h,14); c.clip();
+    c.fillStyle="rgba(127,214,138,.20)"; c.fillRect(L,ys,w,B-ys); c.strokeStyle=C.good; c.lineWidth=1.5; c.beginPath(); for(let s=0;s<=40;s++){ const xx=L+s*w/40, yy=ys+Math.sin(s*0.8+PT.t*3)*1.6; s?c.lineTo(xx,yy):c.moveTo(xx,yy); } c.stroke();
+    nh3Liquid(c,"sepL",L+10,ys+10,w-20,B-ys-20,Math.round(8+lv*26),0.8,1.5,PT.t);
+    (PP.sepg||[]).forEach(q=>drawM(c,q.t,L+12+q.x*(w-24),T+14+q.y*(ys-T-26),q.rot,0.85));
+    (PP.sepd||[]).forEach(q=>{ const x=L+6+q.u*w*0.55, y=lerp(T+h*0.12,ys,q.u*q.u); c.beginPath(); c.arc(x,y,5,0,7); c.fillStyle="rgba(127,214,138,.9)"; c.fill(); });
+    c.restore(); rr(c,L,T,w,h,14); c.strokeStyle=C.dim; c.lineWidth=2; c.stroke();
+    arrow(c,6,T+h*0.12,L-2,T+h*0.12,C.dim,2.2,7); boxLabel(c,"Gemisch aus dem Kühler",6,T+h*0.12-16,C.faint,9.5,"left"); boxLabel(c,"(Gas + NH₃-Tröpfchen)",6,T+h*0.12+16,C.faint,9.5,"left");
+    arrow(c,R-30,T+4,R-30,T-24,C.N,2.2,7); boxLabel(c,"N₂ + H₂ → Kreislauf",R-30,T-34,C.N,10);
+    arrow(c,R-30,B-8,R+44,B-8,C.good,2.2,7); boxLabel(c,"flüssiges NH₃ → Tank",R+8,B-24,C.good,10,"left");
+    boxLabel(c,"Gasraum",L+w/2,T+16,C.faint,10); boxLabel(c,"NH₃ (flüssig)",R+8,ys+14,C.good,10.5,"left"); boxLabel(c,"Tröpfchen fallen",R+8,T+h*0.12+4,C.good,9.5,"left");
+    boxLabel(c,`Füllstand wächst mit dem NH₃-Anteil (${pct(H.cat?H.xExit:0)})`,W/2,Hh-18,C.faint,10); },
+  c2(g){ const {c,W,H:Hh}=g, ys=Hh*0.52, t=PT.t;
+    c.fillStyle="rgba(127,214,138,.16)"; c.fillRect(0,ys,W,Hh-ys); c.strokeStyle=C.good; c.lineWidth=1.6; c.beginPath(); for(let s=0;s<=60;s++){ const xx=s*W/60, yy=ys+Math.sin(s*0.5+t*2)*2; s?c.lineTo(xx,yy):c.moveTo(xx,yy);} c.stroke();
+    nh3Liquid(c,"sepL2",W*0.08,ys+20,W*0.84,Hh-ys-70,16,1.55,PT.d?4:0,t);
+    (PP.sepz||[]).forEach(q=>drawM(c,q.t,20+q.x*(W-40),24+q.y*(ys-70),q.rot,1.1));
+    (PP.sepv||[]).forEach((q,i)=>{ const x=W*(0.25+0.25*i), f=q.u, y=ys-8-Math.sin(Math.PI*f)*95; drawM(c,"NH3",x,y,f*6,1.2,1); arrow(c,x+24,y,x+24,y+(f<.5?-22:22),C.amber,1.4,5); });
+    boxLabel(c,"Gas: N₂, H₂ (gelöst in der Flüssigkeit nur ein sehr kleiner Anteil)",W/2,16,C.dim,10.5);
+    boxLabel(c,"NH₃(l)  ⇌  NH₃(g): Moleküle verdampfen und kondensieren gleich schnell",W/2,Hh-26,C.teal,10.5); boxLabel(c,"Flüssigkeit: Moleküle dicht gepackt, durch Wasserstoffbrücken verbunden",W/2,Hh-10,C.faint,10); },
+  info(){ return `<p>Im <b>Abscheider</b> trennt sich das Gemisch nach dem Aggregatzustand: Die kondensierten NH₃-Moleküle bilden Tröpfchen, die durch die Schwerkraft nach unten fallen und sich als Flüssigkeit sammeln. Die Gasteilchen von N₂ und H₂ bewegen sich weiter, verlassen den Behälter oben und werden als <b>Kreislaufgas</b> zum Mischer zurückgeführt.</p><p>An der Phasengrenze verlassen einzelne NH₃-Moleküle die Flüssigkeit und andere kehren zurück. Beide Vorgänge laufen gleich schnell ab (dynamisches Gleichgewicht), der Füllstand bleibt konstant. Weil das Produkt ständig entfernt wird, kann im nächsten Durchgang wieder NH₃ gebildet werden.</p>`+partNote(); }
+};
+/* 9 · Tank: flüssiges NH₃ */
+PART.tank={nav:"NH₃-Tank",t:"Tank – flüssiges Ammoniak",s1:"Kugeltank: Flüssigkeit unten, gesättigter NH₃-Dampf darüber",s2:"Das NH₃-Molekül: trigonale Pyramide, Dipol und Wasserstoffbrücke",
+  step(d){ const a=pset("tankv",7,mkGas("NH3")); pbox(a,d,0.9); },
+  c1(g){ const {c,W,H:Hh}=g, cx=W/2, cy=Hh*0.46, R=Math.min(W*0.32,Hh*0.30), lv=Math.min(0.85,0.18+H.tank*0.6), ys=cy+R-2*R*lv;
+    c.strokeStyle="#59636c"; c.lineWidth=5; [-0.6,0,0.6].forEach(k=>{ c.beginPath(); c.moveTo(cx+k*R*0.9,cy+R*0.8); c.lineTo(cx+k*R*1.05,cy+R+22); c.stroke(); });
+    c.beginPath(); c.arc(cx,cy,R,0,Math.PI*2); c.fillStyle="#12171b"; c.fill(); c.save(); c.beginPath(); c.arc(cx,cy,R-2,0,Math.PI*2); c.clip();
+    c.fillStyle="rgba(127,214,138,.20)"; c.fillRect(cx-R,ys,2*R,cy+R-ys); c.strokeStyle=C.good; c.lineWidth=1.6; c.beginPath(); c.moveTo(cx-R,ys); c.lineTo(cx+R,ys); c.stroke();
+    nh3Liquid(c,"tankL",cx-R,ys+6,2*R,cy+R-ys-12,Math.round(10+lv*30),0.75,1.3,PT.t);
+    (PP.tankv||[]).forEach(q=>drawM(c,"NH3",cx-R+14+q.x*(2*R-28),Math.max(cy-R+16,Math.min(ys-16,cy-R+16+q.y*(ys-cy+R-32))),q.rot,0.85));
+    c.restore(); c.beginPath(); c.arc(cx,cy,R,0,Math.PI*2); c.strokeStyle=C.good; c.lineWidth=3; c.stroke();
+    boxLabel(c,"NH₃(g) – gesättigter Dampf",cx,cy-R-14,C.faint,10.5); boxLabel(c,"NH₃(l)",cx+R+10,ys+14,C.good,12,"left");
+    boxLabel(c,"Lagerung bei 20 °C: Dampfdruck ≈ 8,6 bar (Kugeltank)",W/2,Hh-24,C.dim,10.5); boxLabel(c,"oder drucklos bei −33 °C (Siedetemperatur bei 1,013 bar)",W/2,Hh-8,C.faint,10); },
+  c2(g){ const {c,W,H:Hh}=g, vb=Math.sin(PT.t*6)*(PT.d?1:0)*1.5; const m=(x,y,flip)=>{ const f=flip?-1:1;
+      const hs=[[x-48*f,y+58+vb],[x+48*f,y+58-vb],[x,y+88]];
+      c.strokeStyle="rgba(255,255,255,.18)"; c.lineWidth=1; c.beginPath(); c.moveTo(hs[0][0],hs[0][1]); c.lineTo(hs[1][0],hs[1][1]); c.lineTo(hs[2][0],hs[2][1]); c.closePath(); c.stroke();
+      hs.forEach((q,i)=>{ bnd(c,x,y,q[0],q[1],1,1,3,3.2); }); c.fillStyle="rgba(79,209,197,.28)"; c.strokeStyle=C.teal; c.lineWidth=1.4; c.beginPath(); c.ellipse(x,y-34,13,24,0,0,7); c.fill(); c.stroke();
+      atom(c,x,y,22,C.N,"N"); hs.forEach((q,i)=>atom(c,q[0],q[1],i===2?15:13,C.Hc,"H")); return hs; };
+    const h1=m(W*0.27,Hh*0.20,false), h2=m(W*0.72,Hh*0.26,true);
+    boxLabel(c,"freies Elektronenpaar",W*0.27,Hh*0.20-72,C.teal,10); boxLabel(c,"δ−",W*0.27+34,Hh*0.20-2,C.N,12); boxLabel(c,"δ+",W*0.27-76,Hh*0.20+50,C.dim,12);
+    // Wasserstoffbrücke: freies Elektronenpaar von links ↔ H von rechts
+    const hx=h2[0]; c.setLineDash([5,4]); c.strokeStyle=C.teal; c.lineWidth=2; c.beginPath(); c.moveTo(W*0.27+16,Hh*0.20-34); c.lineTo(hx[0]-10,hx[1]-6); c.stroke(); c.setLineDash([]);
+    boxLabel(c,"H-Brücke N···H–N",W*0.47,Hh*0.37,C.teal,10.5);
+    const by=Hh*0.62; boxLabel(c,"Bau des NH₃-Moleküls",W/2,by,C.text,12);
+    [["Bindungslänge N–H","101 pm"],["Bindungswinkel H–N–H","107°"],["Gestalt","trigonale Pyramide"],["Dipolmoment","1,47 D (polar)"],["Siedetemperatur","−33 °C (wegen H-Brücken)"]].forEach((r,i)=>{ boxLabel(c,r[0],W*0.14,by+26+i*22,C.dim,11,"left"); boxLabel(c,r[1],W*0.62,by+26+i*22,C.text,11,"left"); }); },
+  info(){ return `<p>Flüssiges <b>NH₃</b> wird in Kugeltanks gelagert (bei etwa 20 °C unter einem Druck von ≈ 8,6 bar) oder drucklos bei −33 °C in gekühlten Tanks. In der Flüssigkeit sind die Moleküle dicht gepackt und durch Wasserstoffbrücken verbunden; über der Flüssigkeit befindet sich gesättigter Dampf, dessen Druck vom Temperatur abhängt.</p><p>Das NH₃-Molekül ist eine trigonale Pyramide mit einem freien Elektronenpaar am Stickstoff-Atom. Die polaren N–H-Bindungen (N: δ−, H: δ+) machen das Molekül zum Dipol; deshalb ist NH₃ trotz geringer Molekülmasse erst bei −33 °C gasförmig und gut wasserlöslich.</p>`.replace("vom Temperatur","von der Temperatur"); }
+};
+/* 6 (Fortsetzung) · Reaktor: Schüttung */
+const GRAINS=(()=>{ const g=[]; const rows=4, cols=5; for(let r=0;r<rows;r++) for(let k=0;k<cols;k++){ g.push({x:(k+0.5+(r%2?0.5:0))/(cols+0.5), y:(r+0.62)/(rows+0.25), r:0.07+0.02*hash(r*7+k), s:r*7+k}); } return g; })();
+function grain(c,x,y,r,s){ const n=9; c.beginPath(); for(let i=0;i<n;i++){ const a=i/n*Math.PI*2, rr2=r*(0.82+0.3*hash(s*5+i)); const px=x+Math.cos(a)*rr2, py=y+Math.sin(a)*rr2; i?c.lineTo(px,py):c.moveTo(px,py); } c.closePath(); }
+function drawZoom(g0){
+  const g=g0||prep($("hbZoom")); if(!g) return; const {c,W,H:Hh}=g;
   const L=44, R=W-14, T=40, B=Hh-34, w=R-L, h=B-T;
   c.fillStyle=H.cat?tempColor(H.T,0.07):"#12171b"; c.fillRect(L,T,w,h);
   c.strokeStyle=tempColor(H.T,0.8); c.lineWidth=2; c.strokeRect(L,T,w,h);
-  // Katalysatorkörner
-  if(H.cat) GRAINS.forEach((k,i)=>{ const x=L+k.x*w, y=T+k.y*h, r=k.r*Math.min(w,h)*1.5;
-    const gr=c.createRadialGradient(x-r*0.3,y-r*0.3,r*0.2,x,y,r); gr.addColorStop(0,"#9a8f84"); gr.addColorStop(1,"#4d4740");
-    c.beginPath(); c.arc(x,y,r,0,Math.PI*2); c.fillStyle=gr; c.fill();
-    c.fillStyle="rgba(20,20,20,.45)"; for(let m=0;m<7;m++){ c.beginPath(); c.arc(x+(hash(i*13+m)-0.5)*r*1.2,y+(hash(i*29+m*3)-0.5)*r*1.2,r*0.09,0,Math.PI*2); c.fill(); } });
-  // Moleküle
+  // Katalysatorkörner (unregelmäßig, mit Poren)
+  const gp=[]; GRAINS.forEach(k=>{ const x=L+k.x*w, y=T+k.y*h, r=k.r*Math.min(w,h)*1.5; gp.push([x,y,r]);
+    if(!H.cat) return;
+    const gr=c.createRadialGradient(x-r*0.3,y-r*0.3,r*0.2,x,y,r*1.1); gr.addColorStop(0,"#a49a8f"); gr.addColorStop(1,"#4a443d");
+    grain(c,x,y,r,k.s); c.fillStyle=gr; c.fill(); c.strokeStyle="rgba(0,0,0,.4)"; c.lineWidth=1; c.stroke();
+    c.fillStyle="rgba(20,20,20,.5)"; for(let m=0;m<8;m++){ c.beginPath(); c.arc(x+(hash(k.s*13+m)-0.5)*r*1.2,y+(hash(k.s*29+m*3)-0.5)*r*1.2,r*0.07,0,Math.PI*2); c.fill(); } });
+  // Moleküle strömen durch die Zwischenräume
   c.save(); c.beginPath(); c.rect(L,T,w,h); c.clip();
   Z.p.forEach(q=>{ let x=L+q.x*w, y=T+q.y*h;
-    if(H.cat) GRAINS.forEach(k=>{ const gx=L+k.x*w, gy=T+k.y*h, r=k.r*Math.min(w,h)*1.5+8, dx=x-gx, dy=y-gy, dd=Math.hypot(dx,dy); if(dd<r&&dd>0){ x=gx+dx/dd*r; y=gy+dy/dd*r; } });
+    if(H.cat) gp.forEach(k=>{ const r=k[2]*1.12+8, dx=x-k[0], dy=y-k[1], dd=Math.hypot(dx,dy); if(dd<r&&dd>0){ x=k[0]+dx/dd*r; y=k[1]+dy/dd*r; } });
     drawMol(c,x,y,q.t||"H",q.rot,0.8); });
   Z.flash.forEach(f=>{ const x=L+f.x*w, y=T+f.y*h; c.strokeStyle=`rgba(127,214,138,${1-f.a})`; c.lineWidth=2; c.beginPath(); c.arc(x,y,6+f.a*18,0,Math.PI*2); c.stroke(); });
   c.restore();
   if(!H.cat){ c.fillStyle="rgba(14,17,19,.85)"; rr(c,L+w/2-130,T+h/2-14,260,28,5); c.fill(); label(c,"leere Schicht – kein Katalysator",L+w/2,T+h/2,{s:12,col:C.danger}); }
-  // Beschriftung
+  else boxLabel(c,"Katalysatorkorn (Fe mit K₂O, Al₂O₃, CaO)",L+w-6,T+h-10,C.faint,9.5,"right");
   label(c,"Gaseintritt: N₂ + H₂"+(H.inert?" + Inertgas":"")+" ↓",L+w/2,T-12,{s:11,col:C.dim});
   label(c,"↓ zum Kühler: N₂ + H₂ + NH₃ ("+pct(H.cat?H.xExit:0)+" NH₃)",L+w/2,B+14,{s:11,col:C.dim});
   c.save(); c.translate(16,T+h/2); c.rotate(-Math.PI/2); label(c,"Strömungsrichtung →",0,0,{s:10,col:C.faint}); c.restore();
@@ -2005,14 +2348,25 @@ function drawZoom(){
 }
 function zoomInfo(){
   const c=calc();
-  $("hbZoomInfo").innerHTML=`<b>${H.p} bar</b>: ${Z.p.length} Moleküle im Ausschnitt – je höher der Druck, desto dichter das Gas. <b>${H.T} °C</b>: Die Teilchen bewegen sich ${fT()>1.05?"schneller":fT()<0.95?"langsamer":"etwa so schnell"} als bei 450 °C. `+
-    (H.cat?`An den Katalysatorkörnern entsteht NH₃ (grüne Ringe); Reaktionsgeschwindigkeit ×${fmtNum(cycleSpeed(),2)} gegenüber 450 °C und 200 bar. Nach unten nimmt der NH₃-Anteil bis auf ${pct(H.xExit)} zu (Gleichgewicht: ${pct(c.e.x)}).`:`Ohne Katalysator strömt das Gas unverändert durch den Reaktor – es bildet sich kein NH₃.`)+(H.running?"":" <i>Die Anlage steht – starte sie mit „Start“.</i>");
+  return `<p><b>${H.p} bar</b>: ${Z.p.length} Moleküle im Ausschnitt – je höher der Druck, desto dichter das Gas. <b>${H.T} °C</b>: Die Teilchen bewegen sich ${fT()>1.05?"schneller":fT()<0.95?"langsamer":"etwa so schnell"} als bei 450 °C. `+
+    (H.cat?`An den Katalysatorkörnern entsteht NH₃ (grüne Ringe); Reaktionsgeschwindigkeit ×${fmtNum(cycleSpeed(),2)} gegenüber 450 °C und 200 bar. Nach unten nimmt der NH₃-Anteil bis auf ${pct(H.xExit)} zu (Gleichgewicht: ${pct(c.e.x)}).`:`Ohne Katalysator strömt das Gas unverändert durch den Reaktor – es bildet sich kein NH₃.`)+`</p><p>Der Reaktor ist ein Druckbehälter mit mehreren Katalysatorschüttungen. Die Reaktion ist exotherm: Das Gas erwärmt sich beim Durchströmen eines Betts, zwischen den Betten wird kaltes Frischgas eingespeist (Kaltgaseinspeisung), damit die Temperatur nicht steigt und das Gleichgewicht nicht auf die Eduktseite wandert. Rechts: Am Eisen-Katalysator wird zuerst N₂ gespalten (langsamster Schritt), dann werden die Atome nacheinander hydriert.</p>`+partNote();
 }
-function openZoom(){ zoomOpen=true; $("hbZoomBd").classList.add("open"); if(!Z.p.length) zoomStep(0); }
+/* --- Steuerung der Vergrößerung --- */
+const PARTORDER=["n2","h2","mix","comp","hx","rx","cool","sep","tank"];
+function buildPartNav(box,cls){ box.innerHTML=""; PARTORDER.forEach(k=>{ const b=document.createElement("button"); b.type="button"; b.className="btn"+(cls?" "+cls:""); b.dataset.k=k; b.innerHTML=PART[k].nav; b.addEventListener("click",()=>openPart(k)); box.appendChild(b); }); }
+function openPart(k){ partKey=k; zoomOpen=true; const P=PART[k]; $("hbZoomBd").classList.add("open");
+  $("hbZoomT").textContent=P.t; $("hbZ1T").textContent=P.s1; $("hbZ2T").textContent=P.s2;
+  document.querySelectorAll("#hbPartNav button").forEach(b=>b.classList.toggle("active",b.dataset.k===k));
+  if(!Z.p.length) zoomStep(0); P.step(0); partTick=99; }
 function closeZoom(){ zoomOpen=false; $("hbZoomBd").classList.remove("open"); }
-$("hbPlant").addEventListener("click",e=>{ const r=H._rx; if(r&&e.offsetX>=r.x&&e.offsetX<=r.x+r.w+90&&e.offsetY>=r.y&&e.offsetY<=r.y+r.h) openZoom(); });
-$("hbPlant").addEventListener("pointermove",e=>{ const r=H._rx; $("hbPlant").style.cursor=(r&&e.offsetX>=r.x&&e.offsetX<=r.x+r.w+90&&e.offsetY>=r.y&&e.offsetY<=r.y+r.h)?"zoom-in":"default"; });
-$("hbZoomBtn").addEventListener("click",openZoom);
+let partTick=0, partHtml="";
+function drawPart(){ const P=PART[partKey]; P.step(PT.d); const g1=prep($("hbZoom")), g2=prep($("hbZoomSurf")); if(g1) P.c1(g1); if(g2) P.c2(g2);
+  if(partTick++>=12){ partTick=0; const h=P.info(); if(h!==partHtml){ partHtml=h; $("hbZoomInfo").innerHTML=h; } } }
+buildPartNav($("hbPartNav")); buildPartNav($("hbPartBtns"),"sm");
+const hitAt=e=>{ const hs=H._hit||[]; for(let i=hs.length-1;i>=0;i--){ const q=hs[i]; if(e.offsetX>=q.x&&e.offsetX<=q.x+q.w&&e.offsetY>=q.y&&e.offsetY<=q.y+q.h) return q.k; } return null; };
+$("hbPlant").addEventListener("click",e=>{ const k=hitAt(e); if(k) openPart(k); });
+$("hbPlant").addEventListener("pointermove",e=>{ const k=hitAt(e); H._hov=k; $("hbPlant").style.cursor=k?"zoom-in":"default"; });
+$("hbPlant").addEventListener("pointerleave",()=>{ H._hov=null; });
 $("hbZoomClose").addEventListener("click",closeZoom);
 $("hbZoomBd").addEventListener("click",e=>{ if(e.target===$("hbZoomBd")) closeZoom(); });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&zoomOpen) closeZoom(); });
@@ -2098,8 +2452,9 @@ let last=performance.now(), tick=0;
 function frame(now){
   const dt=Math.min(0.05,(now-last)/1000); last=now;
   if(window.__mode==="hb"){
+    PT.d=0;
     if(H.running&&!H.paused){
-      const d=dt*H.speed; H.t+=d; H.flowPh+=d*fT();   /* Fließweg in s; Tempo ∝ Temperatur */ H.compPh=(H.compPh||0)+d*4*(H.p/200);
+      const d=dt*H.speed; PT.d=d; PT.t+=d; H.t+=d; H.flowPh+=d*fT();   /* Fließweg in s; Tempo ∝ Temperatur */ H.compPh=(H.compPh||0)+d*4*(H.p/200);
       gasStep(d); zoomStep(d);
       if(H.cat) H.part.ph=(H.part.ph+d*0.16*cycleSpeed())%1;
       const target=calc().target;
@@ -2108,7 +2463,7 @@ function frame(now){
     }
     if(!(H.running&&!H.paused)){ gasStep(0); zoomStep(0); }
     updateUI(); drawPlant(); drawEq();
-    if(zoomOpen){ drawZoom(); drawParticles("hbZoomSurf"); zoomInfo(); }
+    if(zoomOpen) drawPart();
     if((tick++%30)===0) renderExplain();
     if(!$("tab-hben").hidden&&$("tab-hben").classList.contains("active")) drawEnergy();
   }
@@ -2195,7 +2550,9 @@ const POOL={
   C:{L:["co","pcl5","cocl2","fescn","so2no2"],M:["hi","n2o4","no2","no","so3","hi2"],S:["co","pcl5","hi","n2o4"]}
 };
 const LV={L:"Leicht",M:"Mittel",S:"Schwer"};
-const ART={K:"Gleichgewichtskonstante berechnen",C:"Konzentration berechnen",L:"Löslichkeitsgleichgewicht",P:"Druckgleichgewicht"};
+const ART={K:"Gleichgewichtskonstante berechnen",C:"Konzentration berechnen",L:"Löslichkeitsprodukt berechnen",S:"Löslichkeit berechnen",P:"Druckgleichgewicht",T:"Textaufgabe"};
+const SUBN={K:"Gleichgewichtskonstante",C:"Konzentration",L:"Löslichkeit",P:"Druckgleichgewicht",LC:"Le Chatelier"};
+const kindOf=T=>T.art==="T"?"Textaufgabe – "+SUBN[T.sub]:ART[T.art];
 function eqHTML(r){
   if(r.solid) return r.solid+'<span class="ph">(s)</span> ⇌ '+r.eq.map(s=>(s.nu>1?s.nu+" ":"")+s.f+'<span class="ph">(aq)</span>').join(" + ");
   const st=s=>(Math.abs(s.nu)>1?Math.abs(s.nu)+" ":"")+s.f+"<span class=\"ph\">("+s.ph+")</span>";
@@ -2233,10 +2590,12 @@ function mwgOptions(r){
 /* ---------- Aufgabe erzeugen ---------- */
 const st={art:"K",arts:new Set(["K"]),lv:"L",task:null,no:0,solved:0,first:0,streak:0,shown:0,items:[]};
 function genConcs(r){ return r.eq.map(()=>r.small?sig(rnd(0.001,0.02),2):sig(rnd(0.05,2.0),2)); }
-function makeTask(){
-  st.art=pick([...st.arts]);
-  SY=st.art==="P"?"p":"c"; KS=st.art==="P"?"p":(st.art==="L"?"L":"c");
-  if(st.art==="L"||st.art==="P") return finishTask(st.art==="L"?makeKL():makeKP());
+function makeTask(force){
+  st.art=force||pick([...st.arts]);
+  if(st.art==="T") return makeText();
+  SY=st.art==="P"?"p":"c"; KS=st.art==="P"?"p":(st.art==="L"||st.art==="S"?"L":"c");
+  if(st.art==="L"||st.art==="S") return finishTask(makeKL(st.art==="L"?"K":"L"));
+  if(st.art==="P") return finishTask(makeKP());
   const id=pick(POOL[st.art][st.lv]), r=RX[id];
   const T={id,r,art:st.art,lv:st.lv,steps:[],given:[],asked:"",sol:[]};
   const {mwgStep,unitStep,withUnit}=stepKit(r,T);
@@ -2276,7 +2635,7 @@ function makeTask(){
       T.text=`Ein Gemisch mit ${E.map(i=>"c<sub>0</sub>("+r.eq[i].f+") = "+fg(c0[i])+" mol/L").join(" und ")} reagiert, bis sich das Gleichgewicht eingestellt hat. Dann gilt c(${r.eq[gi].f}) = ${fg(ceq[gi])} mol/L.`;
       T.given=E.map(i=>"c<sub>0</sub>("+r.eq[i].f+") = "+fg(c0[i])+" mol/L").concat(["c("+r.eq[gi].f+") im Gleichgewicht = "+fg(ceq[gi])+" mol/L"]);
     }
-    T.asked="Gleichgewichtskonzentrationen aller Stoffe und Gleichgewichtskonstante mit Einheit";
+    T.asked="Gleichgewichtskonzentrationen aller Stoffe und die Gleichgewichtskonstante mit Einheit";
     const fields=r.eq.map((s,i)=>({lab:cc(s)+" =",unit:"mol/L",exp:()=>ceq[i],
       alt:[[c0[i]+Math.sign(s.nu)*x,"Beachte den stöchiometrischen Faktor: Die Konzentration ändert sich um "+Math.abs(s.nu)+" · x."],
            ...(useN?[[ceq[i]*V,"Das ist die Stoffmenge – teile durch das Volumen V."]]:[]),
@@ -2371,6 +2730,86 @@ function finishTask(T){
 }
 
 
+
+/* ---------- Textaufgaben (alle Bereiche) ---------- */
+const CTX={
+  co:"In einer Anlage zur Wasserstoffgewinnung reagiert Kohlenstoffmonooxid mit Wasserdampf (Wassergas-Shift-Reaktion).",
+  pcl5:"Phosphorpentachlorid zerfällt beim Erhitzen in einem geschlossenen Gefäß teilweise in Phosphortrichlorid und Chlor.",
+  cocl2:"Phosgen, ein Ausgangsstoff für die Herstellung von Kunststoffen, entsteht in einem geschlossenen Reaktor aus Kohlenstoffmonooxid und Chlor.",
+  fescn:"Im Schülerversuch werden Eisen(III)-Ionen mit Thiocyanat-Ionen versetzt; es bildet sich ein blutroter Komplex.",
+  so2no2:"In Abgasen reagiert Schwefeldioxid mit Stickstoffdioxid zu Schwefeltrioxid und Stickstoffmonooxid.",
+  hi:"Wasserstoff und Ioddampf reagieren in einem geschlossenen Glaskolben zu Iodwasserstoff.",
+  n2o4:"In einer zugeschmolzenen Ampulle steht farbloses Distickstofftetraoxid mit braunem Stickstoffdioxid im Gleichgewicht.",
+  no2:"Bei der Herstellung von Salpetersäure wird Stickstoffmonooxid mit Sauerstoff zu Stickstoffdioxid oxidiert.",
+  no:"In Blitzen und in heißen Verbrennungsmotoren reagieren Stickstoff und Sauerstoff der Luft zu Stickstoffmonooxid.",
+  so3:"Beim Kontaktverfahren zur Herstellung von Schwefelsäure wird Schwefeldioxid mit Sauerstoff zu Schwefeltrioxid oxidiert.",
+  nh3:"Bei der Ammoniaksynthese nach Haber und Bosch reagieren Stickstoff und Wasserstoff in einem Hochdruckreaktor zu Ammoniak.",
+  hi2:"Iodwasserstoff zerfällt beim Erhitzen in einem geschlossenen Kolben teilweise in Wasserstoff und Iod.",
+  deacon:"Beim Deacon-Verfahren wird Chlorwasserstoff mit Sauerstoff zu Chlor und Wasser oxidiert.",
+  "AgCl":"Beim Chlorid-Nachweis fällt Silberchlorid als weißer, schwer löslicher Niederschlag aus.",
+  "AgBr":"Silberbromid ist ein schwer lösliches Salz, das früher in fotografischen Filmen verwendet wurde.",
+  "BaSO4":"Bariumsulfat wird als Röntgenkontrastmittel geschluckt – das ist nur möglich, weil es in Wasser äußerst schwer löslich ist.",
+  "CaCO3":"Calciumcarbonat bildet Kalkstein, Marmor und den Kesselstein in Wasserkochern.",
+  "CaSO4":"Calciumsulfat ist als Gips bekannt und löst sich nur wenig in Wasser.",
+  "SrSO4":"Strontiumsulfat kommt in der Natur als Mineral Coelestin vor.",
+  "CaF2":"Calciumfluorid kommt als Mineral Flussspat vor; ähnliche Fluoridverbindungen härten den Zahnschmelz.",
+  "PbI2":"Beim Zusammengeben von Blei(II)-nitrat- und Kaliumiodid-Lösung fällt goldgelbes Blei(II)-iodid aus.",
+  "Mg(OH)2":"Magnesiumhydroxid ist als „Magnesiamilch“ ein Mittel gegen Sodbrennen und löst sich nur sehr wenig in Wasser.",
+  "PbCl2":"Blei(II)-chlorid ist ein weißes, in kaltem Wasser schwer lösliches Salz.",
+  "Ag2CrO4":"Bei der Chlorid-Titration nach Mohr zeigt rotbraunes Silberchromat den Endpunkt an.",
+  "Ag2SO4":"Silbersulfat ist ein in Wasser mäßig lösliches Salz.",
+  "Ag2CO3":"Silbercarbonat fällt als hellgelber Niederschlag aus, wenn Silbernitrat- und Natriumcarbonat-Lösung gemischt werden."};
+const artikel=a=>/^(Partialdruck |Löslichkeitsprodukt)/.test(a)?(/^Löslichkeitsprodukt/.test(a)?"das":"den"):"die";
+function joinList(a){ return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" und "+a[a.length-1]; }
+function narr(T){
+  const key=T.id.replace(/^(KL|Kp) /,"");
+  let body=T.text.trim();
+  if(/:$/.test(body)){ const rest=T.given.filter(g=>!body.includes(g.split(" = ")[0]+" = ")); body=body.replace(/:$/,": ")+joinList(rest)+"."; }
+  const q=/\?|Berechne/.test(body)?"":" Berechne "+artikel(T.asked)+" "+T.asked+".";
+  return (CTX[key]?CTX[key]+" ":"")+body+q;
+}
+const LCR=[{id:"nh3",dH:-92},{id:"so3",dH:-198},{id:"n2o4",dH:57},{id:"hi",dH:-9.4},{id:"co",dH:-41},{id:"no",dH:181},{id:"pcl5",dH:88},{id:"cocl2",dH:-108},{id:"fescn",dH:-7,aq:true}];
+function makeLC(){
+  const x=pick(LCR), r=RX[x.id], dn=dnu(r), exo=x.dH<0, lv=st.lv;
+  const dists=["T+","T-","add","rem","cat"].concat(x.aq?[]:["p+","p-"]);
+  const ds=pick(lv==="L"?dists.filter(v=>v!=="cat"&&!/^p/.test(v)||v==="cat"):dists);
+  const sp=pick(r.eq), nL=-r.eq.filter(s=>s.nu<0).reduce((a,s)=>a+s.nu,0), nR=r.eq.filter(s=>s.nu>0).reduce((a,s)=>a+s.nu,0);
+  let dir, kc, act, why, kwhy;
+  const dHs=(x.dH>0?"+":"−")+String(Math.abs(x.dH)).replace(".",",");
+  kwhy="Die Gleichgewichtskonstante hängt nur von der Temperatur ab.";
+  if(ds==="T+"||ds==="T-"){ const up=ds==="T+"; dir=(up===!exo)?1:-1; kc=(up===!exo)?"größer":"kleiner";
+    act=up?"Nun wird die Temperatur erhöht.":"Nun wird die Temperatur gesenkt.";
+    why=`Die Hinreaktion ist ${exo?"exotherm":"endotherm"}. ${up?"Temperaturerhöhung begünstigt die endotherme":"Temperatursenkung begünstigt die exotherme"} Richtung, also die ${dir>0?"Hinreaktion":"Rückreaktion"}.`;
+    kwhy=`Die Temperatur ändert die Gleichgewichtskonstante: Bei ${exo?"exothermer":"endothermer"} Hinreaktion wird sie beim ${up?"Erwärmen":"Abkühlen"} ${kc}.`; }
+  else if(ds==="p+"||ds==="p-"){ const up=ds==="p+"; dir=dn===0?0:((up===(dn<0))?1:-1); kc="gleich";
+    act=up?"Nun wird das Volumen des Reaktionsgefäßes verkleinert, sodass der Druck steigt.":"Nun wird das Volumen des Reaktionsgefäßes vergrößert, sodass der Druck sinkt.";
+    why=dn===0?`Links und rechts stehen gleich viele Gasteilchen (${nL} → ${nR}); eine Druckänderung verschiebt das Gleichgewicht nicht.`:`${up?"Druckerhöhung begünstigt die Seite mit weniger":"Drucksenkung begünstigt die Seite mit mehr"} Gasteilchen (links ${nL}, rechts ${nR}).`; }
+  else if(ds==="add"||ds==="rem"){ const add=ds==="add", reac=sp.nu<0; dir=(add===reac)?1:-1; kc="gleich";
+    act=add?`Nun wird zusätzlich ${sp.f} zugegeben.`:`Nun wird ${sp.f} laufend aus dem Gemisch entfernt.`;
+    why=`${add?"Zugabe":"Entzug"} ${reac?"eines Edukts":"eines Produkts"}: Das System ${add?"verbraucht einen Teil des zugegebenen":"bildet einen Teil des entzogenen"} Stoffes ${add?"":"nach"} – Verschiebung nach ${dir>0?"rechts":"links"}.`; }
+  else { dir=0; kc="gleich"; act="Nun wird ein geeigneter Katalysator zugesetzt.";
+    why="Ein Katalysator beschleunigt Hin- und Rückreaktion gleichermaßen; das Gleichgewicht stellt sich nur schneller ein."; }
+  const T={id:"LC "+x.id,r,art:"T",lv,steps:[],given:[],asked:"Verschiebung des Gleichgewichts und Änderung der Gleichgewichtskonstante"};
+  T.text=(CTX[x.id]?CTX[x.id]+" ":"")+`Für die Hinreaktion gilt Δ<sub>R</sub>H = ${dHs} kJ/mol. Das System befindet sich im Gleichgewicht. ${act} Gib an, in welche Richtung sich das Gleichgewicht verschiebt und wie sich die Gleichgewichtskonstante ändert.`;
+  const o1=[{v:1,h:"nach rechts (zu den Produkten)"},{v:-1,h:"nach links (zu den Edukten)"},{v:0,h:"keine Verschiebung"}].map(o=>Object.assign(o,{msg:"Nicht richtig. Überlege nach dem Prinzip von Le Chatelier, wie das System dem Zwang ausweicht."}));
+  const o2=[{v:"größer",h:"wird größer"},{v:"kleiner",h:"wird kleiner"},{v:"gleich",h:"bleibt gleich"}].map(o=>Object.assign(o,{msg:ds[0]==="T"?"Nicht richtig. Überlege, ob die Hin- oder die Rückreaktion begünstigt wird.":"Nicht richtig. "+"Die Gleichgewichtskonstante hängt nur von der Temperatur ab."}));
+  T.steps=[{kind:"choice",title:"Verschiebung des Gleichgewichts",desc:"Wende das Prinzip von Le Chatelier an: Das System weicht dem äußeren Zwang aus.",opts:o1,correct:o1.findIndex(o=>o.v===dir),
+      tip:()=>({"T":"Wärmezufuhr begünstigt die endotherme, Wärmeentzug die exotherme Teilreaktion.","p":"Druckerhöhung begünstigt die Seite mit weniger Gasteilchen.","a":"Ein zugegebener Stoff wird teilweise verbraucht.","r":"Ein entzogener Stoff wird teilweise nachgebildet.","c":"Ein Katalysator wirkt auf Hin- und Rückreaktion gleich."})[ds[0]==="T"?"T":ds[0]==="p"?"p":ds[0]],
+      solHTML:()=>o1.find(o=>o.v===dir).h+" – "+why},
+    {kind:"choice",title:"Änderung der Gleichgewichtskonstante",desc:"Überlege, ob sich der Wert der Gleichgewichtskonstante ändert.",opts:o2,correct:o2.findIndex(o=>o.v===kc),
+      tip:()=>"Nur eine Temperaturänderung verändert den Wert der Gleichgewichtskonstante.",solHTML:()=>"Die Gleichgewichtskonstante "+o2.find(o=>o.v===kc).h+". "+kwhy}];
+  T.result=`Verschiebung: ${o1.find(o=>o.v===dir).h}; Gleichgewichtskonstante: ${o2.find(o=>o.v===kc).h}.`;
+  return T;
+}
+function makeText(){
+  const sub=pick(["K","C","L","P","LC"]);
+  let T;
+  if(sub==="LC"){ SY="c"; KS="c"; T=finishTask(makeLC()); }
+  else { T=makeTask(sub==="L"?pick(["L","S"]):sub); T.text=narr(T); }
+  st.art="T"; T.art="T"; T.sub=sub; T.textMode=true;
+  return T;
+}
+
 /* ---------- Schrittbausteine ---------- */
 function stepKit(r,T){
   const pres=SY==="p", sol=!!r.solid;
@@ -2419,13 +2858,13 @@ const SALTS=[
   {f:"Ag<sub>2</sub>SO<sub>4</sub>",ions:[ION("Ag<sup>+</sup>",2),ION("SO<sub>4</sub><sup>2−</sup>",1)],K:1.2e-5,M:311.80,fr:"Na<sub>2</sub>SO<sub>4</sub>"},
   {f:"Ag<sub>2</sub>CO<sub>3</sub>",ions:[ION("Ag<sup>+</sup>",2),ION("CO<sub>3</sub><sup>2−</sup>",1)],K:8.5e-12,M:275.75,fr:"Na<sub>2</sub>CO<sub>3</sub>"}];
 const fM=m=>String(m).replace(".",",");
-function makeKL(){
+function makeKL(dirForce){
   const lv=st.lv, pool=SALTS.filter(x=>lv==="L"?x.ions.every(i=>i.nu===1):(lv==="M"?x.ions.some(i=>i.nu>1):true));
-  const sa=pick(pool), r={solid:sa.f,eq:sa.ions}, T={id:"KL "+sa.f.replace(/<[^>]+>/g,""),r,art:"L",lv,steps:[],given:[],asked:""};
+  const sa=pick(pool), r={solid:sa.f,eq:sa.ions}, T={id:"KL "+sa.f.replace(/<[^>]+>/g,""),r,art:(dirForce==="L"?"S":"L"),lv,steps:[],given:[],asked:""};
   const {mwgStep,withUnit}=stepKit(r,T);
   const fac=sa.ions.reduce((p,i)=>p*Math.pow(i.nu,i.nu),1), nsum=sa.ions.reduce((p,i)=>p+i.nu,0);
   const Lexact=Math.pow(sa.K/fac,1/nsum);
-  const dir=pick(["K","L"]), d=dnu(r);
+  const dir=dirForce||pick(["K","L"]), d=dnu(r);
   const ionStep=Lget=>({kind:"vals",title:"Ionenkonzentrationen in der gesättigten Lösung",desc:"Bestimme aus der Löslichkeit L die Konzentrationen der Ionen (c = Faktor · L).",
      fields:sa.ions.map(io=>({lab:"c("+io.f+") =",unit:"mol/L",exp:()=>io.nu*Lget(),
        alt:io.nu>1?[[Lget(),"Pro Formeleinheit "+sa.f+" entstehen "+io.nu+" "+io.f+"-Ionen: c = "+io.nu+" · L."]]:[]})),
@@ -2462,7 +2901,7 @@ function makeKL(){
       // gleichioniger Zusatz: das Anion stammt zusätzlich aus einem gut löslichen Salz
       const a=sa.ions[0].nu, b=sa.ions[1].nu, Lw=Math.pow(K/fac,1/nsum);
       const ok=sa.ions.length===2&&[0.010,0.020,0.050,0.10,0.20].some(c=>b*Math.pow(K/Math.pow(c,b),1/a)/a<=0.05*c);
-      if(!ok) return makeKL();
+      if(!ok) return makeKL(dirForce);
       let c0,Lc; do{ c0=pick([0.010,0.020,0.050,0.10,0.20]); Lc=Math.pow(K/Math.pow(c0,b),1/a)/a; } while(b*Lc>0.05*c0);
       T.text=`Für ${sa.f} gilt bei 25 °C K<sub>L</sub> = ${fg(K)} ${unitTxt(d)}. Wie groß ist die Löslichkeit von ${sa.f} in einer Lösung mit c(${sa.fr}) = ${fg(c0)} mol/L?`;
       T.given=["K<sub>L</sub>("+sa.f+") = "+fg(K)+" "+unitTxt(d),"c("+sa.ions[1].f+") ≈ "+fg(c0)+" mol/L (aus "+sa.fr+")"];
@@ -2510,7 +2949,7 @@ function makeKP(){
     const P=sig(rnd(1,20),2), p=x.map(v=>v*P), Kv=Kfrom(r,p), fx=v=>v.toFixed(2).replace(".",",");
     T.text=`Im Gleichgewicht beträgt der Gesamtdruck p = ${fg(P)} bar. Die Stoffmengenanteile sind:`;
     T.given=["p = "+fg(P)+" bar"].concat(r.eq.map((q,i)=>"x("+q.f+") = "+fx(x[i])));
-    T.asked="Partialdrücke und Gleichgewichtskonstante K<sub>p</sub> mit Einheit";
+    T.asked="Partialdrücke und die Gleichgewichtskonstante K<sub>p</sub> mit Einheit";
     const pst={kind:"vals",title:"Partialdrücke berechnen",desc:"Partialdruck = Stoffmengenanteil · Gesamtdruck: p(X) = x(X) · p.",
       fields:r.eq.map((q,i)=>({lab:cc(q)+" =",unit:"bar",exp:()=>p[i],alt:[[x[i],"Multipliziere den Stoffmengenanteil mit dem Gesamtdruck."],[P/x[i],"p(X) = x(X) · p, nicht p / x(X)."]]})),
       tip:()=>r.eq.map((q,i)=>cc(q)+" = "+fx(x[i])+" · "+fr(P)+" bar").join("; "),solHTML:()=>r.eq.map((q,i)=>cc(q)+" = "+fz(p[i])+" bar").join("; ")};
@@ -2545,13 +2984,30 @@ function makeKP(){
     const V=pick([1.0,2.0,5.0,10]), Tk=pick([500,600,700,800]), n=r.eq.map(()=>sig(rnd(0.05,1.5),2)), p=n.map(v=>v*RG*Tk/V), Kv=Kfrom(r,p);
     T.text=`In einem Gefäß mit V = ${fz(V,2)} L liegen bei ϑ = ${Tk-273} °C im Gleichgewicht vor: ${r.eq.map((q,i)=>"n("+q.f+") = "+fg(n[i])+" mol").join(", ")} (R = 0,08314 L·bar/(mol·K)).`;
     T.given=["V = "+fz(V,2)+" L","ϑ = "+(Tk-273)+" °C","R = 0,08314 L·bar/(mol·K)"].concat(r.eq.map((q,i)=>"n("+q.f+") = "+fg(n[i])+" mol"));
-    T.asked="Partialdrücke und Gleichgewichtskonstante K<sub>p</sub> mit Einheit";
+    T.asked="Partialdrücke und die Gleichgewichtskonstante K<sub>p</sub> mit Einheit";
     const pst={kind:"vals",title:"Partialdrücke berechnen",desc:"Ideales Gas: p(X) = n(X) · R · T / V mit T in Kelvin (T = ϑ + 273 K).",
       fields:r.eq.map((q,i)=>({lab:cc(q)+" =",unit:"bar",exp:()=>p[i],alt:[[n[i]*RG*(Tk-273)/V,"Setze die Temperatur in Kelvin ein."],[n[i]*8.314*Tk/V,"Verwende R = 0,08314 L·bar/(mol·K)."],[n[i]/V,"Das ist die Konzentration – multipliziere noch mit R · T."]]})),
       tip:()=>r.eq.map((q,i)=>cc(q)+" = "+fr(n[i])+" · 0,08314 · "+Tk+" / "+fr(V)).join("; "),solHTML:()=>r.eq.map((q,i)=>cc(q)+" = "+fz(p[i])+" bar").join("; ")};
     T.steps=[mwgStep(),pst,kStepFrom(()=>pst.fields.map(f=>f.val),Kv,p)]; T.result="K<sub>p</sub> = "+fz(Kv)+" "+ut;
   }
   return T;
+}
+
+/* ---------- Formeln: Eingabe normal, Anzeige mit tief-/hochgestellten Ziffern ---------- */
+const SUBC="₀₁₂₃₄₅₆₇₈₉", SUPC={"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","+":"⁺","-":"⁻"};
+const escH=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function plainF(t){ return String(t||"").replace(/[₀-₉]/g,ch=>String(ch.charCodeAt(0)-0x2080)).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]/g,ch=>SUPM[ch]).replace(/[−–]/g,"-"); }
+function splitF(p){ const m=p.match(/^(.*?)(?:\^(\d*)([+-])|(\d?)([+-]))$/); if(!m||!m[1]) return {b:p,c:""}; return m[3]?{b:m[1],c:(m[2]||"")+m[3]}:{b:m[1],c:(m[4]||"")+m[5]}; }
+/* Formel mit Unicode-Indizes (für Eingabefelder): Cl2 → Cl₂, SO42- → SO₄²⁻, Fe3+ → Fe³⁺ */
+function uniF(t){ const {b,c}=splitF(plainF(t)); return b.replace(/([A-Za-z)\]])(\d+)/g,(m,a,d)=>a+[...d].map(x=>SUBC[+x]).join(""))+[...c].map(x=>SUPC[x]).join(""); }
+/* Formel als HTML (für Rückmeldungen) */
+function htmlF(t){ const {b,c}=splitF(plainF(t)); return escH(b).replace(/([A-Za-z)\]])(\d+)/g,"$1<sub>$2</sub>")+(c?"<sup>"+c.replace("-","−")+"</sup>":""); }
+function liveF(inp){
+  const v=inp.value, pos=inp.selectionStart==null?v.length:inp.selectionStart, u=uniF(v);
+  if(u===v) return;
+  const atEnd=pos===v.length, removed=(v.slice(0,pos).match(/\^/g)||[]).length;
+  inp.value=u; const np=atEnd?u.length:Math.max(0,pos-removed);
+  try{ inp.setSelectionRange(np,np); }catch(e){}
 }
 
 /* ---------- Formeln im Gerüst vergleichen ---------- */
@@ -2617,10 +3073,10 @@ function reqCheck(s,el){
       if(!v.sp){ ok=false; mark(false,false); msgs.push(nm+": Ein Feld ist noch leer."); return; }
       const kk=keyIn(v), j=want.findIndex((x,jj)=>!used.has(jj)&&key(x)===kk);
       if(j<0){ ok=false; mark(false,false);
-        msgs.push(other.some(x=>key(x)===kk)?`${v.sp} gehört in den ${nm==="Zähler"?"Nenner":"Zähler"}.`:(kk==="K"||r0Has(want.concat(other),kk)?`${v.sp} steht doppelt.`:`„${v.sp}“ gehört nicht in die Gleichung.`)); return; }
+        msgs.push(other.some(x=>key(x)===kk)?`${htmlF(v.sp)} gehört in den ${nm==="Zähler"?"Nenner":"Zähler"}.`:(kk==="K"||r0Has(want.concat(other),kk)?`${htmlF(v.sp)} steht doppelt.`:`„${htmlF(v.sp)}“ gehört nicht in die Gleichung.`)); return; }
       used.add(j);
       const ex=v.ex===""?1:parseInt(v.ex,10), need=want[j].k?1:Math.abs(want[j].sp.nu);
-      if(ex===need) mark(true,true); else { ok=false; mark(true,false); msgs.push(`${v.sp}: Exponent ${need}${want[j].k?" (K<sub>c</sub> ohne Exponent)":""}.`); }
+      if(ex===need) mark(true,true); else { ok=false; mark(true,false); msgs.push(`${htmlF(v.sp)}: Exponent ${need}${want[j].k?" (K<sub>c</sub> ohne Exponent)":""}.`); }
     });
   });
   s.reqOk=ok;
@@ -2630,12 +3086,13 @@ const r0Has=(list,kk)=>list.some(x=>(x.k?"K":spCanon(x.sp))===kk);
 
 /* ---------- Darstellung ---------- */
 function taskHTML(T){
+  if(T.textMode) return `<div class="ex-txt"><span class="ex-l">Textaufgabe</span><p class="ex-text">${T.text}</p></div><span class="ex-l">Reaktionsgleichung</span><div class="ex-eq">${eqHTML(T.r)}</div>`;
   return `<div class="ex-eq">${eqHTML(T.r)}</div><p class="ex-text">${T.text}</p>
     <div class="ex-gg"><div><span class="ex-l">Gegeben</span><ul>${T.given.map(g=>"<li>"+g+"</li>").join("")}</ul></div><div><span class="ex-l">Gesucht</span><p>${T.asked}</p></div></div>`;
 }
 function render(){
   const T=st.task;
-  $("exTitle").innerHTML=`Aufgabe ${st.no} · ${ART[T.art]} · ${LV[T.lv]}`;
+  $("exTitle").innerHTML=`Aufgabe ${st.no} · ${kindOf(T)} · ${LV[T.lv]}`;
   $("exTask").innerHTML=taskHTML(T);
   const box=$("exSteps"); box.innerHTML="";
   T.steps.forEach((s,k)=>{
@@ -2661,6 +3118,7 @@ function render(){
     box.appendChild(d);
     if(!s.done&&unlocked){
       d.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>act(k,b.dataset.a)));
+      d.querySelectorAll(".ex-sp").forEach(inp=>inp.addEventListener("input",()=>liveF(inp)));
       d.querySelectorAll(".ex-field input,.ex-slot input,.ex-ue,.ex-rq input").forEach(inp=>inp.addEventListener("keydown",e=>{ if(e.key==="Enter") act(k,"check"); }));
     }
   });
@@ -2686,7 +3144,7 @@ function act(k,a){
     if(s.unit){ s.uv={m:String(s.unit.d),l:String(s.unit.d)}; s.unitOk=true; }
     if(s.kind==="mwg"){ const P=T.r.eq.filter(q=>q.nu>0), E=T.r.eq.filter(q=>q.nu<0);
       const plain=q=>q.f.replace(/<[^>]+>/g,"").replace(/−/g,"-");
-      s.vals={n:P.map(q=>({sp:plain(q),ex:Math.abs(q.nu)>1?String(Math.abs(q.nu)):""})),d:E.map(q=>({sp:plain(q),ex:Math.abs(q.nu)>1?String(Math.abs(q.nu)):""}))};
+      s.vals={n:P.map(q=>({sp:uniF(plain(q)),ex:Math.abs(q.nu)>1?String(Math.abs(q.nu)):""})),d:E.map(q=>({sp:uniF(plain(q)),ex:Math.abs(q.nu)>1?String(Math.abs(q.nu)):""}))};
       P.forEach((q,i)=>s.okSlots["n"+i]=true); E.forEach((q,i)=>s.okSlots["d"+i]=true); }
     if(s.fields) s.fields.forEach(f=>{ if(!f.ok){ const v=f.expAlt?f.expAlt():f.exp(); f.val=+v.toPrecision(3); f.ok=true; f.auto=true; } });
     finishStep(); return;
@@ -2728,16 +3186,16 @@ function act(k,a){
         const j=want.findIndex((w,jj)=>!used.has(jj)&&spCanon(w)===cn);
         if(j<0){
           allOk=false; mark(false,false);
-          if(other.some(o=>spCanon(o)===cn)) msgs.push(`${v.sp} steht auf der falschen Seite – ${side==="n"?"Edukte gehören in den Nenner":"Produkte gehören in den Zähler"}.`);
-          else if(want.concat(other).some(o=>spCanon(o).toLowerCase()===cn.toLowerCase())) msgs.push(`${v.sp}: Achte auf Groß- und Kleinschreibung.`);
-          else if(want.some((w,jj)=>used.has(jj)&&spCanon(w)===cn)) msgs.push(`${v.sp} steht doppelt im ${nm}.`);
-          else if(T.r.solid&&cn===canon(T.r.solid)) msgs.push(`${v.sp} ist der Feststoff – er steht nicht im Löslichkeitsprodukt.`);
-          else msgs.push(`„${v.sp}“ kommt in der Reaktionsgleichung nicht vor (Schreibweise wie in der Gleichung, z. B. H2O, Fe3+, SO4 2-).`);
+          if(other.some(o=>spCanon(o)===cn)) msgs.push(`${htmlF(v.sp)} steht auf der falschen Seite – ${side==="n"?"Edukte gehören in den Nenner":"Produkte gehören in den Zähler"}.`);
+          else if(want.concat(other).some(o=>spCanon(o).toLowerCase()===cn.toLowerCase())) msgs.push(`${htmlF(v.sp)}: Achte auf Groß- und Kleinschreibung.`);
+          else if(want.some((w,jj)=>used.has(jj)&&spCanon(w)===cn)) msgs.push(`${htmlF(v.sp)} steht doppelt im ${nm}.`);
+          else if(T.r.solid&&cn===canon(T.r.solid)) msgs.push(`${htmlF(v.sp)} ist der Feststoff – er steht nicht im Löslichkeitsprodukt.`);
+          else msgs.push(`„${htmlF(v.sp)}“ kommt in der Reaktionsgleichung nicht vor (Schreibweise wie in der Gleichung, z. B. H2O, Fe3+, SO4 2-).`);
           return;
         }
         const ex=v.ex.trim()===""?1:parseInt(v.ex,10), need=Math.abs(want[j].nu);
         if(ex===need){ used.add(j); s.okSlots[side+i]=true; mark(true,true); sl.querySelectorAll("input").forEach(x=>x.disabled=true); }
-        else { allOk=false; mark(false,true); msgs.push(`${v.sp}: Der Exponent entspricht dem stöchiometrischen Faktor in der Gleichung (${need}).`); }
+        else { allOk=false; mark(false,true); msgs.push(`${htmlF(v.sp)}: Der Exponent entspricht dem stöchiometrischen Faktor in der Gleichung (${need}).`); }
       });
     });
     if(allOk){ s.done=true; finishStep(); } else fb(k,"✗ "+msgs.join("<br>"),false);
@@ -2749,8 +3207,8 @@ function act(k,a){
     s.tries++;
     if(+sel.value===s.correct){ s.done=true; finishStep(); }
     else {
-      const v=s.opts[+sel.value].v;
-      const msg={swap:"Zähler und Nenner sind vertauscht – die Produkte gehören in den Zähler.",noexp:"Die stöchiometrischen Faktoren fehlen als Exponenten.",factor:"Die Faktoren werden zu Exponenten, nicht zu Vorfaktoren.",sum:"Die Konzentrationen werden multipliziert, nicht addiert.",solid:"Der Feststoff steht nicht im Löslichkeitsprodukt – seine Konzentration ist konstant.",mix:"Alle Produkte stehen im Zähler, alle Edukte im Nenner."}[v]||"Das ist nicht richtig.";
+      const o=s.opts[+sel.value], v=o.v;
+      const msg={swap:"Zähler und Nenner sind vertauscht – die Produkte gehören in den Zähler.",noexp:"Die stöchiometrischen Faktoren fehlen als Exponenten.",factor:"Die Faktoren werden zu Exponenten, nicht zu Vorfaktoren.",sum:"Die Konzentrationen werden multipliziert, nicht addiert.",solid:"Der Feststoff steht nicht im Löslichkeitsprodukt – seine Konzentration ist konstant.",mix:"Alle Produkte stehen im Zähler, alle Edukte im Nenner."}[v]||o.msg||"Das ist nicht richtig.";
       fb(k,"✗ "+msg,false);
     }
     return;
@@ -2798,7 +3256,7 @@ function finishStep(){
 function solHTML(T){ return T.steps.map((s,k)=>`<p><b>${k+1}. ${s.title}:</b> ${s.solHTML()}${s.shown?" <i>(Lösung angesehen)</i>":""}</p>`).join(""); }
 function record(T){
   st.items=st.items.filter(i=>i.no!==st.no);
-  st.items.push({no:st.no,kind:ART[T.art]+" · "+LV[T.lv],task:taskHTML(T),sol:solHTML(T),st:T.verdict,tries:T.maxTries});
+  st.items.push({no:st.no,kind:kindOf(T)+" · "+LV[T.lv],task:taskHTML(T),sol:solHTML(T),st:T.verdict,tries:T.maxTries});
   histRows();
 }
 function histRows(){
@@ -2813,7 +3271,7 @@ function counters(){
 }
 function newTask(){
   const T=st.task;
-  if(T&&!T.steps.every(s=>s.done)&&T.steps.some(s=>s.touched)){ T.verdict="open"; st.items=st.items.filter(i=>i.no!==st.no); st.items.push({no:st.no,kind:ART[T.art]+" · "+LV[T.lv],task:taskHTML(T),sol:solHTML(T),st:"open",tries:1}); histRows(); }
+  if(T&&!T.steps.every(s=>s.done)&&T.steps.some(s=>s.touched)){ T.verdict="open"; st.items=st.items.filter(i=>i.no!==st.no); st.items.push({no:st.no,kind:kindOf(T)+" · "+LV[T.lv],task:taskHTML(T),sol:solHTML(T),st:"open",tries:1}); histRows(); }
   st.no++; st.task=makeTask(); render();
 }
 $("exNew").addEventListener("click",newTask);
@@ -3133,7 +3591,7 @@ function snap(label){
     +BK.sec('Protokoll der Änderungen',BK.tbl($('logBody').closest('table'),{emptyText:'Keine Änderungen vorgenommen.'}),true);
   return {label:(label||'Lauf '+n)+': '+G.rx.name+' · '+$('lT').textContent+($('lP').textContent!=='–'?' · '+$('lP').textContent:''),color:BK.COL[(n-1)%BK.COL.length],html};
 }
-BK.setup({url:'https://chemie.mail-baumgart.de/Q1/1-Chemisches_Gleichgewicht.html',sim:true,footName:'Simulation „Chemisches Gleichgewicht“',version:'1.4',printTitle:'Chemisches Gleichgewicht – Auswertung',
+BK.setup({url:'https://chemie.mail-baumgart.de/Q1/1-Chemisches_Gleichgewicht.html',sim:true,footName:'Simulation „Chemisches Gleichgewicht“',version:'1.7',printTitle:'Chemisches Gleichgewicht – Auswertung',
   hint:'Die Auswertung enthält je gewähltem Lauf die Reaktionsgleichung, die Bedingungen, die Ergebnisse (Konzentrationen mit K<sub>c</sub> und Q<sub>c</sub> bzw. NH₃-Anteile bei der Haber-Bosch-Synthese), das Diagramm und das Protokoll der Änderungen. Ein Lauf endet mit „Zurücksetzen“ oder dem Wechsel der Reaktion; der laufende Versuch des geöffneten Bereichs steht als „aktueller Lauf“ zur Wahl.',
   noRuns:'Noch kein Lauf vorhanden. Starte die Reaktion bzw. die Anlage.',
   buttons:[{ref:'#btnExport',pos:'afterend'},{ref:'#hbCsv',pos:'afterend'}],btnClass:'btn ghost',

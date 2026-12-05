@@ -2002,7 +2002,7 @@ function renderCalc(){
           + (meas ? `gemessen: pH = ${fmt(p.pH, 2)}&nbsp;&nbsp;⇒&nbsp;&nbsp;<b>${pk} ≈ ${fmt(p.pH, 2)}</b>${an.type === 'base' ? `<br>pKb(NH₃) = 14 − ${fmt(p.pH, 2)} ≈ <b>${fmt(14 - p.pH, 2)}</b>` : ''}`
                   : `<span style="color:var(--text-faint)">noch kein Messwert in der Nähe</span>`) + `</div>`;
       }
-      h += `<p class="note">Am Halbäquivalenzpunkt ist die Hälfte der ${an.type === 'acid' ? 'Säure' : 'Base'} umgesetzt, es gilt c(HA) = c(A⁻). Nach der Henderson-Hasselbalch-Gleichung pH = pKs + lg(c(A⁻)/c(HA)) folgt dort pH = pKs.${S.an === 'H3PO4' ? ' Beim ersten Halbäquivalenzpunkt der Phosphorsäure weicht der pH-Wert merklich vom pKs ab, weil H₃PO₄ schon recht stark protolysiert ist.' : ''}</p>`;
+      h += `<p class="note">Am Halbäquivalenzpunkt ist die Hälfte der ${an.type === 'acid' ? 'Säure' : 'Base'} umgesetzt, es gilt c(HA) = c(A⁻). Nach der Henderson-Hasselbalch-Gleichung pH = pKs + lg(c(A⁻) / c(HA)) folgt dort pH = pKs.${S.an === 'H3PO4' ? ' Beim ersten Halbäquivalenzpunkt der Phosphorsäure weicht der pH-Wert merklich vom pKs ab, weil H₃PO₄ schon recht stark protolysiert ist.' : ''}</p>`;
     }
   }
   out.innerHTML = h;
@@ -2052,7 +2052,7 @@ function renderEq(){
       h += blk('Protolyse in der Probe (unvollständig)', `${ha} + H₂O ⇌ H₃O⁺ + ${a} &nbsp;&nbsp;(pKs = ${pk})`);
       h += blk('Neutralisation', `<b>${ha} + OH⁻ → ${a} + H₂O</b>`);
       h += blk('Am Äquivalenzpunkt: Das Anion reagiert als Base', `${a} + H₂O ⇌ ${ha} + OH⁻`);
-      h += `<ul class="obs"><li>Vor dem Äquivalenzpunkt liegen ${ha} und ${a} nebeneinander vor – ein <strong style="color:var(--text)">Puffersystem</strong>. Deshalb steigt der pH-Wert dort nur flach an (Henderson-Hasselbalch: pH = pKs + lg c(${a})/c(${ha})).</li>
+      h += `<ul class="obs"><li>Vor dem Äquivalenzpunkt liegen ${ha} und ${a} nebeneinander vor – ein <strong style="color:var(--text)">Puffersystem</strong>. Deshalb steigt der pH-Wert dort nur flach an (Henderson-Hasselbalch: pH = pKs + lg(c(${a}) / c(${ha}))).</li>
         <li>Am Äquivalenzpunkt liegt eine Lösung der schwachen Base ${a} vor → <strong style="color:var(--text)">pH = ${pe(0)}</strong>, also im basischen Bereich. Geeignet ist ein Indikator, der im Basischen umschlägt, z. B. Phenolphthalein.</li>
         <li>Leitfähigkeit: Anfangs gibt es kaum Ionen (schwache Säure). Durch die Bildung von Na⁺ und ${a} steigt κ schon vor dem Äquivalenzpunkt langsam an, danach durch OH⁻ deutlich steiler.</li></ul>`;
       break; }

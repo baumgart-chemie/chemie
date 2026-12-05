@@ -1175,7 +1175,7 @@ function hhSVG(){
   const X=v=>80+(v+1)*230,Y=p=>170-(p-3.5)*55;
   let ticks='';[-1,-0.5,0,0.5,1].forEach(v=>{ticks+=`<line x1="${X(v)}" y1="170" x2="${X(v)}" y2="175" stroke="#9aa2a9"/><text x="${X(v)}" y="190" fill="#9aa2a9" font-size="12" text-anchor="middle">${String(v).replace('.',',').replace('-','−')}</text>`});
   [4,4.76,5.5].forEach(p=>{ticks+=`<text x="72" y="${Y(p)+4}" fill="#9aa2a9" font-size="12" text-anchor="end">${String(p).replace('.',',')}</text>`});
-  return `<svg viewBox="0 0 640 215" role="img" aria-label="Henderson-Hasselbalch-Gleichung" font-family="system-ui,sans-serif">
+  return `<svg viewBox="0 0 640 232" role="img" aria-label="Henderson-Hasselbalch-Gleichung" font-family="system-ui,sans-serif">
   <rect x="80" y="20" width="460" height="150" fill="#0e1113" stroke="#31383e"/>
   <line x1="${X(0)}" y1="20" x2="${X(0)}" y2="170" stroke="#31383e" stroke-dasharray="4 4"/>
   <line x1="80" y1="${Y(4.76)}" x2="540" y2="${Y(4.76)}" stroke="#31383e" stroke-dasharray="4 4"/>
@@ -1183,7 +1183,7 @@ function hhSVG(){
   <circle cx="${X(0)}" cy="${Y(4.76)}" r="5" fill="#4fd1c5"/>
   <text x="${X(0)+12}" y="${Y(4.76)+24}" fill="#4fd1c5" font-size="13">c(Base) = c(Säure): pH = pK<tspan baseline-shift="sub" font-size="10">S</tspan></text>
   ${ticks}
-  <text x="310" y="210" fill="#e7e4dd" font-size="13" text-anchor="middle">lg ( c(Base) / c(Säure) )</text>
+  <g fill="#e7e4dd" font-size="13" text-anchor="middle"><text x="277" y="214" text-anchor="end">lg (</text><text x="312" y="207">c(Base)</text><line x1="282" y1="211" x2="342" y2="211" stroke="#e7e4dd"/><text x="312" y="225">c(Säure)</text><text x="347" y="214" text-anchor="start">)</text></g>
   <text x="20" y="95" fill="#e7e4dd" font-size="13" transform="rotate(-90 20 95)" text-anchor="middle">pH</text>
   <text x="545" y="${Y(5.76)+4}" fill="#ffb454" font-size="12">Ethansäure</text>
   </svg>`;
@@ -1273,7 +1273,7 @@ const GB=[
   ${exB('Beispiel 1: K<sub>B</sub> der Base aus pK<sub>S</sub> der Säure','Ethansäure / Ethanoat-Ion, pK<sub>S</sub>(Ethansäure) = 4,76','K<sub>B</sub> des Ethanoat-Ions',[
     exS('1. pK<sub>B</sub> der korrespondierenden Base aus pK<sub>S</sub> berechnen','pK<sub>B</sub> = 14 − pK<sub>S</sub>','pK<sub>B</sub> = 14 − 4,76 = <b>9,24</b>'),
     exS('2. K<sub>B</sub> aus pK<sub>B</sub> berechnen','K<sub>B</sub> = 10<sup>−pK<sub>B</sub></sup>','K<sub>B</sub> = 10<sup>−9,24</sup> = <b>5,8·10<sup>−10</sup></b> mol/L')],
-    'K<sub>B</sub>(Ethanoat-Ion) = 5,8·10<sup>−10</sup> mol/L.','Probe über K<sub>S</sub>: K<sub>S</sub> = 10<sup>−4,76</sup> = 1,7·10<sup>−5</sup> mol/L; K<sub>w</sub> / K<sub>S</sub> = 1,0·10<sup>−14</sup> / 1,7·10<sup>−5</sup> = 5,9·10<sup>−10</sup> mol/L. Der kleine Unterschied entsteht durch das Runden von K<sub>S</sub>.')}
+    'K<sub>B</sub>(Ethanoat-Ion) = 5,8·10<sup>−10</sup> mol/L.','Probe über K<sub>S</sub>: K<sub>S</sub> = 10<sup>−4,76</sup> = 1,7·10<sup>−5</sup> mol/L; <span class="bkfrac"><span class="bkn">K<sub>w</sub></span><span class="bkd">K<sub>S</sub></span></span> = <span class="bkfrac"><span class="bkn">1,0·10<sup>−14</sup></span><span class="bkd">1,7·10<sup>−5</sup></span></span> = 5,9·10<sup>−10</sup> mol/L. Der kleine Unterschied entsteht durch das Runden von K<sub>S</sub>.')}
   ${exB('Beispiel 2: pK<sub>B</sub> und K<sub>B</sub> aus K<sub>S</sub>','Cyanwasserstoff / Cyanid-Ion, K<sub>S</sub>(HCN) = 6,2·10<sup>−10</sup> mol/L','pK<sub>S</sub> und K<sub>B</sub> des Cyanid-Ions',[
     exS('1. pK<sub>S</sub> aus K<sub>S</sub> berechnen','pK<sub>S</sub> = −lg{K<sub>S</sub>}','pK<sub>S</sub> = −lg(6,2·10<sup>−10</sup>) = <b>9,21</b>'),
     exS('2. pK<sub>B</sub> aus pK<sub>S</sub> berechnen','pK<sub>B</sub> = 14 − pK<sub>S</sub>','pK<sub>B</sub> = 14 − 9,21 = <b>4,79</b>'),
@@ -1308,11 +1308,11 @@ const GB=[
     exS('3. c₀ der zweiwertigen Base aus c(OH⁻) berechnen','c₀ = c(OH⁻) / 2','c₀(Ca(OH)₂) = 0,025 / 2 = <b>1,3·10<sup>−2</sup></b> mol/L')],
     'c₀(Ca(OH)₂) = 1,3·10<sup>−2</sup> mol/L.','Es wird durch 2 geteilt, weil jede Formeleinheit zwei OH⁻-Ionen liefert.')}`},
  {t:'Beispiele: unvollständige Protolyse',h:()=>`
-  <p>Für schwache Säuren (pH ≈ ½ · (pK<sub>S</sub> − lg{c₀(HA)})) bzw. schwache Basen (pOH ≈ ½ · (pK<sub>B</sub> − lg{c₀(B)})) gilt die Näherung c(HA) ≈ c₀(HA). Sie ist erlaubt, solange weniger als 5 % protolysieren; das prüfst du am Ende mit c(H₃O⁺) / c₀.</p>
+  <p>Für schwache Säuren (pH ≈ ½ · (pK<sub>S</sub> − lg{c₀(HA)})) bzw. schwache Basen (pOH ≈ ½ · (pK<sub>B</sub> − lg{c₀(B)})) gilt die Näherung c(HA) ≈ c₀(HA). Sie ist erlaubt, solange weniger als 5 % protolysieren; das prüfst du am Ende mit <span class="bkfrac"><span class="bkn">c(H₃O⁺)</span><span class="bkd">c₀</span></span>.</p>
   ${exB('Beispiel 1: pH einer schwachen Säure aus K<sub>S</sub>','Ethansäure, K<sub>S</sub> = 1,8·10<sup>−5</sup> mol/L, c₀(HA) = 0,10 mol/L','pH-Wert',[
     exS('1. pK<sub>S</sub> aus K<sub>S</sub> berechnen','pK<sub>S</sub> = −lg{K<sub>S</sub>}','pK<sub>S</sub> = −lg(1,8·10<sup>−5</sup>) = <b>4,74</b>'),
     exS('2. pH-Wert bei unvollständiger Protolyse berechnen','pH ≈ ½ · (pK<sub>S</sub> − lg{c₀(HA)})','pH ≈ ½ · (4,74 − lg 0,10) = ½ · (4,74 + 1) = <b>2,87</b>')],
-    'pH = 2,87.','Kontrolle der Näherung: c(H₃O⁺) = 10<sup>−2,87</sup> = 1,3·10<sup>−3</sup> mol/L; 1,3·10<sup>−3</sup> / 0,10 = 1,3 % &lt; 5 % – die Näherung ist erlaubt.')}
+    'pH = 2,87.','Kontrolle der Näherung: c(H₃O⁺) = 10<sup>−2,87</sup> = 1,3·10<sup>−3</sup> mol/L; <span class="bkfrac"><span class="bkn">1,3·10<sup>−3</sup></span><span class="bkd">0,10</span></span> = 1,3 % &lt; 5 % – die Näherung ist erlaubt.')}
   ${exB('Beispiel 2: pH einer schwachen Base aus pK<sub>S</sub> der korrespondierenden Säure','Ammoniak, pK<sub>S</sub>(NH₄⁺) = 9,25, c₀(B) = 0,10 mol/L','pH-Wert',[
     exS('1. pK<sub>B</sub> der Base aus pK<sub>S</sub> berechnen','pK<sub>B</sub> = 14 − pK<sub>S</sub>','pK<sub>B</sub> = 14 − 9,25 = <b>4,75</b>'),
     exS('2. pOH-Wert der schwachen Base berechnen','pOH ≈ ½ · (pK<sub>B</sub> − lg{c₀(B)})','pOH ≈ ½ · (4,75 − lg 0,10) = ½ · (4,75 + 1) = <b>2,88</b>'),

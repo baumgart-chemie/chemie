@@ -3726,10 +3726,10 @@ function searchShow(r,s,ra){
 }
 // ======== Reaktionsmechanismen Schritt für Schritt ========
 function mF(s){ // Halbstruktur-/Summenformel mit Tiefstellung; ^+ ^- ^(δ+) als Hochstellung, * als Radikalpunkt
-  var co='';s=String(s).replace(/^(\d+|n)\s+/,function(m,c){co=c+' ';return ''});
-  s=s.split(/(\^\([^)]*\)|\^[+-])/).map(function(x,i){return i%2?x:alkExpand(x)}).join('');
-  return co+s.replace(/\]n/g,']\u0001').replace(/(\d+)/g,'<sub>$1</sub>').replace(/\^\(([^)]*)\)/g,function(_,c){return '<sup>'+c.replace('-','−')+'</sup>'}).replace(/\^([+-])/g,function(_,c){return '<sup>'+(c==='-'?'−':'+')+'</sup>'}).replace(/\*/g,'<b class="rdot">·</b>').replace(/\u0001/g,'<sub>n</sub>')}
-function mEq(l,r,arr,over){if(!r.length)return '<div class="meq">'+l.map(mF).join(' + ')+'</div>';return '<div class="meq">'+l.map(mF).join(' + ')+' <span class="marr">'+(over?'<span class="mover">'+over+'</span>':'')+(arr||'⟶')+'</span> '+r.map(mF).join(' + ')+'</div>'}
+  var co='',up=[];s=String(s).replace(/^(\d+|n)\s+/,function(m,c){co=c+' ';return ''});
+  s=s.split(/(\^\([^)]*\)|\^\d*[+−-])/).map(function(x,i){if(i%2){up.push(x.slice(1).replace(/^\(|\)$/g,'').replace(/-/g,'−'));return '\u0002'+String.fromCharCode(0xE000+up.length-1)}return alkExpand(x)}).join('');
+  return co+s.replace(/\]n/g,']\u0001').replace(/(\d+)/g,'<sub>$1</sub>').replace(/\u0002([-])/g,function(_,c){return '<sup>'+up[c.charCodeAt(0)-0xE000]+'</sup>'}).replace(/\*/g,'<b class="rdot">·</b>').replace(/\u0001/g,'<sub>n</sub>')}
+function mEq(l,r,arr,over){if(!r.length)return '<div class="meq">'+l.map(mF).join(' + ')+'</div>';return '<div class="meq">'+l.map(mF).join(' + ')+' <span class="marr">'+(over?'<span class="mover">'+(/\^/.test(over)?mF(over):over)+'</span>':'')+(arr||'⟶')+'</span> '+r.map(mF).join(' + ')+'</div>'}
 function mStep(t,eqs,d){return{t:t,eqs:eqs,d:d}}
 function mFind(list,re){var x=(list||[]).filter(function(y){return re.test(y.t)})[0];return x?x.t.split('^')[0]:null}
 function mMinus(f,g){try{return hill(elComb([[1,f],[-1,g]]))}catch(e){return null}}
@@ -4982,7 +4982,7 @@ function synPick(p,r){var L=synOpts2(p),x='<div class="sypick"><div class="note"
   return x+'</div>'}
 function synEngStep(r,no,s,kind){var h='<div class="systep"><h4>Schritt '+no+': '+esc(r.type)+' <span class="syab2">'+(kind==='poly'?(/Polymerisation/.test(r.type)?'Polym.':'Polykond.'):'Kond.')+'</span></h4>';
   if(kind==='poly'){h+='<p class="syst"><b>Produkt:</b> '+esc(r.name)+'</p><div class="eqbig">'+r.eq+'</div>'+(r.grid||'');}
-  else{h+='<p class="syst"><b>Stoffe:</b> '+r.L.map(function(x){return esc(x.t)}).join(' + ')+' ⟶ Dipeptid + Wasser</p>';try{h+=lewisEquation(r.L,r.R,r.arrow||'⟶',false).html}catch(e){}h+='<div class="eqsmall">'+feq(r.L,r.R,r.arrow||'⟶')+'</div>'}
+  else{h+='<p class="syst"><b>Stoffe:</b> '+r.L.map(function(x){return fsp(x.t)}).join(' + ')+' ⟶ Dipeptid + Wasser</p>';try{h+=lewisEquation(r.L,r.R,r.arrow||'⟶',false).html}catch(e){}h+='<div class="eqsmall">'+feq(r.L,r.R,r.arrow||'⟶')+'</div>'}
   if(r.notes&&r.notes.length)h+='<ul class="notes">'+r.notes.map(function(n){return '<li>'+n+'</li>'}).join('')+'</ul>';
   if(s.mech){var m='';try{m=mechHtml(r,true)}catch(e){}h+=m||'<p class="note">Für diesen Schritt ist kein Mechanismus hinterlegt.</p>'}
   return h+'</div>'}

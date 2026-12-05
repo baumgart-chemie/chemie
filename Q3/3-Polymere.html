@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Polymerisation &amp; Kunststoffe (Übung)</title>
+<title>Polymerisation &amp; Kunststoffe (Simulation und Übung)</title>
 <style>
 :root{
   --bg:#14171a; --panel:#1b1f23; --panel-alt:#20252a; --raise:#262c32;
@@ -37,6 +37,7 @@ header{
 }
 header h1{font-size:20px; letter-spacing:.2px;}
 header .tag{color:var(--text-dim); font-size:13.5px;}
+header h1 .h1-sub{font-size:15px; font-weight:500; color:var(--text-dim); white-space:nowrap;}
 header .status{
   margin-left:auto; font-size:12.5px; padding:4px 10px; border:1px solid var(--line);
   border-radius:20px; color:var(--text-dim); display:flex; align-items:center; gap:7px;
@@ -181,6 +182,95 @@ svg.mol line.lp.ni{stroke:var(--nitro);}
 svg.mol line.lp.hal{stroke:var(--hal);}
 svg.mol circle.rd{fill:var(--amber); stroke:none;}
 svg.mol path.wv{stroke:var(--text-dim); stroke-width:1.4;}
+svg.mol path.ea{stroke:var(--amber); stroke-width:1.6; fill:none;}
+svg.mol polygon.eh{fill:var(--amber); stroke:none;}
+svg.mol circle.chc{fill:none; stroke:var(--text); stroke-width:1.1;}
+svg.mol text.cht{font-size:12px; fill:var(--text); font-weight:600;}
+svg.mol text.op{font-size:20px; fill:var(--text-faint);}
+
+/* Startauswahl mit Kacheln (wie Reaktionsmechanismen) */
+.tiles-intro{font-size:14px; color:var(--text-dim); line-height:1.6; margin:2px 0 16px; max-width:80ch;}
+.tiles-intro b{color:var(--text); font-weight:600;}
+.tiles-h{font-size:12.5px; color:var(--text-dim); font-weight:600; padding-bottom:8px; border-bottom:1px solid var(--line-soft); margin:22px 0 14px; letter-spacing:.2px;}
+.tiles-h:first-child{margin-top:0;}
+.tiles{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px;}
+.tile{display:flex; flex-direction:column; gap:8px; text-align:left; padding:14px 16px 14px; cursor:pointer; position:relative;
+  background:var(--panel); border:1px solid var(--line); border-radius:5px; color:var(--text); font-family:inherit; touch-action:manipulation; min-height:150px;}
+.tile:hover{border-color:var(--teal); background:var(--panel-alt);}
+.tile:focus-visible{outline:2px solid var(--teal); outline-offset:2px;}
+.tile .t-n{position:absolute; top:12px; right:14px; font-size:11.5px; color:var(--amber);}
+.tile .t-h{font-size:16px; font-weight:600; padding-right:22px;}
+.tile .t-fig{display:flex; justify-content:center; align-items:center; background:var(--screen); border:1px solid var(--line-soft); border-radius:4px; padding:6px; min-height:120px; overflow:hidden;}
+.tile .t-fig svg{max-width:100%; height:auto; max-height:130px;}
+.tile .t-fig .eqs{flex-wrap:nowrap; padding:0; gap:4px 8px;}
+.tile .t-d{font-size:13px; color:var(--text-dim); line-height:1.55;}
+.tile .t-c{display:flex; flex-wrap:wrap; gap:5px;}
+.tile .t-c i{font-style:normal; font-size:11px; padding:1px 8px; border-radius:10px; border:1px solid var(--line); color:var(--text-dim);}
+.tile .t-go{margin-top:auto; font-size:12.5px; color:var(--teal);}
+.mech-head{display:flex; flex-direction:column; gap:8px; margin:0 0 22px;}
+.mech-head .mh-name{font-size:15px; font-weight:600; color:var(--text);}
+.homebtn{display:block;width:100%;text-align:left;background:var(--panel-alt);border:1px solid var(--teal);border-radius:8px;color:var(--teal);font:inherit;font-size:16px;font-weight:600;padding:12px 14px;margin:0 0 6px;cursor:pointer}
+.homebtn:hover{background:var(--teal);color:var(--bg)}
+@media (max-width:920px){ body.tiles-view .sidebar{order:2; border-bottom:none; border-top:1px solid var(--line);} body.tiles-view .main{order:1;} }
+.view-toggle{display:flex; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin-bottom:6px;}
+.view-toggle button{flex:1; background:var(--panel-alt); color:var(--text-dim); border:none; padding:8px 11px; font-size:13px; cursor:pointer; font-family:inherit; touch-action:manipulation; min-height:38px;}
+.view-toggle button + button{border-left:1px solid var(--line);}
+.view-toggle button.active{background:var(--teal-dim); color:var(--text);}
+.view-toggle button:disabled{opacity:.4; cursor:not-allowed;}
+
+/* Auswahl der Edukte und Produkte */
+.egrp{margin-bottom:12px;}
+.egrp-h{font-size:11.5px; color:var(--text-faint); margin-bottom:6px;}
+.echips{display:flex; flex-wrap:wrap; gap:6px;}
+.echips.col{flex-direction:column;}
+.echip{background:var(--panel); border:1px solid var(--line); color:var(--text); border-radius:var(--radius); padding:7px 11px; min-height:36px; font-size:13px; font-family:inherit; cursor:pointer; text-align:left; touch-action:manipulation;}
+.echip:hover{border-color:var(--text-faint);}
+.echip.on{border-color:var(--teal); background:var(--teal-dim);}
+.echip:focus-visible, .rtype:focus-visible, .alt:focus-visible, .mschip:focus-visible{outline:2px solid var(--teal); outline-offset:2px;}
+.rtype{display:flex; flex-direction:column; gap:3px; width:100%; text-align:left; padding:10px 12px; margin-bottom:8px; cursor:pointer; touch-action:manipulation;
+  background:var(--panel); border:1px solid var(--line); border-radius:4px; color:var(--text); font-family:inherit;}
+.rtype b{font-size:13.5px; font-weight:600;}
+.rtype span{font-size:12px; color:var(--text-faint); line-height:1.45;}
+.rtype.on{border-color:var(--teal); background:var(--panel-alt);}
+
+/* Ergebnis und Mechanismus */
+.mr-name{font-size:16px; font-weight:600; color:var(--text);}
+.mr-h{font-size:12.5px; color:var(--text-dim); font-weight:600; margin:16px 0 8px; padding-top:12px; border-top:1px solid var(--line-soft);}
+.mr-h:first-child{margin-top:0; padding-top:0; border-top:none;}
+.mr-facts{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:8px 18px; margin:4px 0 6px;}
+.mr-facts div{display:flex; flex-direction:column; gap:2px;}
+.mr-facts span{font-size:10.5px; color:var(--text-faint);}
+.mr-facts b{font-size:13px; color:var(--text); font-weight:500; line-height:1.45;}
+.mr-sel{margin-bottom:8px;}
+.alts{display:grid; gap:10px; grid-template-columns:1fr;}
+.alt{display:flex; flex-direction:column; gap:6px; text-align:left; padding:10px 12px; cursor:pointer; background:var(--panel); border:1px solid var(--line); border-radius:4px; color:var(--text); font-family:inherit; touch-action:manipulation; min-width:0;}
+.alt.on{border-color:var(--teal); background:#16302d;}
+.alt-h{font-size:13px; font-weight:600;}
+.alt-f{overflow-x:auto;}
+.alt-f .eqs{flex-wrap:nowrap; padding:2px 0;}
+.alt-d{font-size:12px; color:var(--text-dim);}
+.mschips{display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 10px;}
+.mschip{display:inline-flex; align-items:center; gap:6px; background:var(--panel); border:1px solid var(--line); color:var(--text-dim); border-radius:20px; padding:5px 11px; min-height:34px; font-size:12.5px; font-family:inherit; cursor:pointer; touch-action:manipulation;}
+.mschip .mono{color:var(--amber); font-size:11px;}
+.mschip.past{color:var(--text);}
+.mschip.on{border-color:var(--amber); color:var(--text); background:var(--panel-alt);}
+.mframe{background:var(--bg); border:1px solid var(--line-soft); border-radius:4px; padding:14px 10px; display:flex; justify-content:center; align-items:center; min-height:200px; overflow-x:auto;}
+.mframe svg.mol{max-width:100%; height:auto;}
+.mcap{font-size:13.5px; color:var(--text-dim); line-height:1.6; margin:10px 0 4px; max-width:84ch;}
+.mcap p{margin:4px 0 0;}
+.mcap b{color:var(--text); font-weight:600;}
+.mcap .ms-title{font-size:11.5px; color:var(--text-faint);}
+.mcap .mc-note{display:block; margin-top:6px; font-size:12.5px; color:var(--text-faint);}
+.mnav{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0 4px;}
+.mvar{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:8px 0 2px;}
+.mvar .view-toggle{min-width:280px; margin:0;}
+.pm-print{--bond:#333; --text:#111; --text-dim:#444; --text-faint:#666; --oxy:#c62828; --nitro:#1e4fbf; --hal:#2e7d32; --amber:#b26a00; --teal:#00796b; color:#111;}
+.pm-print svg.mol{max-width:100%; height:auto;}
+.pm-print .eqs{flex-wrap:wrap;}
+.pm-print .eqop.arr{color:#00796b;}
+.pm-step{break-inside:avoid; margin:8px 0 10px;}
+.pm-fig{display:flex; justify-content:center;}
+
 svg.mol .su{fill:#e8d36b;}
 svg.mol line.lp.su{stroke:#e8d36b;}
 svg.mol line.hb{stroke:var(--amber); stroke-width:1.6; stroke-dasharray:3 3.5;}
@@ -465,8 +555,8 @@ header>.tag{flex:1 1 160px;min-width:0}
 
 <header>
   <a href="../index.html" class="back-btn" title="Zur Übersicht aller Simulationen"><span class="ar" aria-hidden="true">←</span>Zur Übersicht</a>
-  <h1>Polymerisation &amp; Kunststoffe (Übung)</h1>
-  <span class="tag">Bildungsreaktionen, Mechanismus und Eigenschaften von Polymeren</span>
+  <h1>Polymerisation &amp; Kunststoffe <span class="h1-sub">(Simulation und Übung)</span></h1>
+  <span class="tag">Bildung, Mechanismen und Eigenschaften</span>
   <a href="#" class="guide-link" id="btnGuide">Anleitung</a>
   <span class="status running" id="statusBadge"><span class="dot"></span><span id="statusText">Aufgabe offen</span></span>
 </header>
@@ -498,7 +588,12 @@ header>.tag{flex:1 1 160px;min-width:0}
       <p><strong>Elastomere</strong> sind weitmaschig vernetzt. Sie sind gummielastisch, quellen in Lösungsmitteln und zersetzen sich beim starken Erhitzen.</p>
       <p><strong>Duroplaste</strong> sind engmaschig vernetzt. Sie sind hart, auch beim Erwärmen formstabil und zersetzen sich, ohne zu schmelzen.</p>
 
-      <h3>Bedienung</h3>
+      <h3>Aufbau der Seite</h3>
+      <p>Auf der Startseite stehen drei <strong>Kacheln</strong>; „◂ Zur Auswahl“ in der linken Spalte führt zurück. Jede Rubrik hat eine eigene Adresse (…/3-Polymere.html#ep, #rt, #ueb).</p>
+      <p><strong>Mechanismen nach Edukten/Produkten:</strong> Unter „Ausgehen von“ wählst du <strong>Edukten</strong> oder <strong>Produkt</strong>. Bei den Edukten tippst du ein oder zwei Monomere an; die Seite ermittelt, ob und wie sie reagieren, und zeigt Reaktionsgleichung, Mechanismus und Polymer. Passen die Edukte nicht zusammen, erklärt ein Hinweis den Grund. Beim Produkt erscheinen die möglichen Edukte (z. B. Dicarbonsäure oder Säurechlorid) und der Mechanismus zur gewählten Möglichkeit.</p>
+      <p><strong>Mechanismen nach Reaktionstyp:</strong> Zuerst den Reaktionstyp wählen (radikalische Polymerisation, Polykondensation, Polyaddition), dann ein Produkt oder eine Kombination von Edukten.</p>
+      <p><strong>Mechanismus:</strong> „Schritt vor ▸“ und „◂ Schritt zurück“ blättern durch die Schritte, „▶ Ablauf abspielen“ zeigt sie nacheinander; die Schrittleiste springt direkt zu einem Schritt. Bei der radikalischen Polymerisation lässt sich der Kettenabbruch durch Rekombination oder Disproportionierung wählen. Gebogene orange Pfeile zeigen, wohin sich Elektronen verschieben (volle Spitze: Elektronenpaar, halbe Spitze: ein Elektron). Die Mechanismen der Polykondensation und Polyaddition sind bewusst knapp dargestellt (ohne Katalysator). „Ausgabe als PDF“ druckt die durchgespielten Mechanismen.</p>
+      <h3>Bedienung der Übung</h3>
       <p>Links wählst du die <strong>Aufgabentypen</strong> aus, mehrere gleichzeitig sind möglich. „Neue Aufgabe“ wählt zufällig eine Aufgabe aus den markierten Typen. Über „Aufgabe gezielt wählen“ lässt sich jede Aufgabe direkt aufrufen, zum Beispiel für die Besprechung im Unterricht.</p>
       <p>Jede Aufgabe besteht aus mehreren Teilaufgaben. Tippe jeweils eine Antwort an und drücke „Prüfen“. Richtige Antworten werden grün markiert, falsche rot, oft mit einem Hinweis auf den Denkfehler. Die Auswahl lässt sich danach ändern und erneut prüfen.</p>
       <p>„Tipp“ gibt schrittweise Hinweise. „Lösung zeigen“ markiert alle richtigen Antworten, die Aufgabe zählt dann nicht als gelöst. Nach dem Lösen steht im Tab <strong>Erklärung</strong> eine Begründung. Der Tab <strong>Übersicht</strong> enthält die Kunststoffe der Übung, der <strong>Verlauf</strong> alle Aufgaben dieser Sitzung.</p>
@@ -513,6 +608,16 @@ header>.tag{flex:1 1 160px;min-width:0}
       <button class="modal-close" id="closeChangelog" aria-label="Schließen">×</button>
     </div>
     <div class="modal-body">
+      <div class="vh-ver"><span class="v">V1.5</span><span class="d">04.12.2026</span></div>
+      <ul>
+        <li><strong>Startauswahl mit Kacheln:</strong> Die Seite heißt jetzt „Polymerisation &amp; Kunststoffe (Simulation und Übung)“. Auf der Startseite stehen die beiden Simulationen und die bisherige Übung als Kacheln; „◂ Zur Auswahl“ führt zurück, jede Rubrik hat eine eigene Adresse (#ep, #rt, #ueb).</li>
+        <li><strong>Neue Simulation „Mechanismen nach Edukten/Produkten“:</strong> Edukte wählen – die Seite ermittelt Reaktionstyp, Reaktionsgleichung, Mechanismus und Polymer und erklärt, warum unpassende Edukte nicht reagieren. Oder ein Polymer wählen – die Seite zeigt mögliche Edukte (z. B. Dicarbonsäure oder Säurechlorid) und den Mechanismus.</li>
+        <li><strong>Neue Simulation „Mechanismen nach Reaktionstyp“:</strong> zuerst radikalische Polymerisation, Polykondensation oder Polyaddition wählen, dann ein Produkt oder eine Kombination von Edukten.</li>
+        <li><strong>Mechanismen</strong> schrittweise mit Elektronenpfeilen in Valenzstrichformeln: radikalische Polymerisation (Kettenabbruch durch Rekombination oder Disproportionierung), Polykondensation zu Polyestern und Polyamiden (mit Carbonsäure oder Säurechlorid) und Polyaddition zu Polyurethan und Polyharnstoff – knapp dargestellt. Neu sind die Edukte Terephthalsäure-, Hexandisäure- und Decandisäuredichlorid sowie Decandisäure und die Polymere PBT, Polyethylenadipat, PA 6T und Polyharnstoff.</li>
+        <li><strong>Ausgabe als PDF</strong> für die Simulationen: Jeder durchgespielte Mechanismus ist ein Lauf mit Reaktionsgleichung, allen Schritten und Polymer.</li>
+        <li>Grundlagen um das Thema „Pfeile in Reaktionsmechanismen“ erweitert.</li>
+        <li><strong>Mehr Monomere und Polymere:</strong> Polymerisation zusätzlich mit 1,1-Dichlorethen (PVDC), 1,1-Difluorethen (PVDF), Vinylacetat (PVAc), Methylacrylat (PMA), Acrylsäure (PAA) und Acrylamid (PAM) – auch in der Übung „Monomer ↔ Polymer“. Polykondensation zusätzlich mit Butandisäure, Dodecandisäure, Propan-1,3-diol, Hexan-1,6-diol, Butan-1,4-diamin, Benzol-1,4-diamin, Glycolsäure, 3-Hydroxybutansäure, 11-Aminoundecansäure und 12-Aminododecansäure, u. a. zu PTT, PBS, PA 4.6, PA 6.12, Aramid, PA 11, PA 12, PGA und PHB; Polyaddition auch mit weiteren Diolen und Diaminen.</li>
+      </ul>
       <div class="vh-ver"><span class="v">V1.4</span><span class="d">07.11.2026</span></div>
       <ul>
         <li><strong>Auswertung als PDF:</strong> neuer Knopf „Zusammenfassung als PDF“ unter den Zählern. Der einheitliche Dialog „Auswertung als PDF“ zeigt die Statistik mit Erfolgsquote und optionale Felder für Name und Kurs; das PDF enthält zu jeder Aufgabe aus dem Verlauf die richtige Lösung mit dem Vermerk, ob sie richtig gelöst wurde, die Statistik und das Datum (druckfreundliches A4-Layout).</li><li><strong>QR-Code:</strong> Schaltfläche rechts in der Kopfzeile; Antippen vergrößert den QR-Code, mit dem sich diese Seite direkt auf dem Mobilgerät öffnen lässt.</li>
@@ -549,7 +654,7 @@ header>.tag{flex:1 1 160px;min-width:0}
 
     <section class="block">
       <button type="button" class="gl-toggle" id="glToggle" aria-expanded="false" aria-controls="glPanel">
-        <span>Grundlagen</span><span class="gl-n">5 Themen</span><span class="gl-ch" aria-hidden="true"></span>
+        <span>Grundlagen</span><span class="gl-n">6 Themen</span><span class="gl-ch" aria-hidden="true"></span>
       </button>
       <div class="gl-panel" id="glPanel" hidden>
         <div class="gl-list" id="glList"></div>
@@ -558,6 +663,41 @@ header>.tag{flex:1 1 160px;min-width:0}
     </section>
 
 
+    <div class="mech-head" id="selHead" hidden>
+      <button type="button" class="homebtn" id="btnHome">◂ Zur Auswahl</button>
+      <div class="mh-name" id="selName"></div>
+    </div>
+
+    <div id="sideEP" hidden>
+      <section class="block">
+        <h2>Ausgehen von</h2>
+        <div class="view-toggle" id="epMode"><button data-m="ed" class="active">Edukten</button><button data-m="pr">Produkt</button></div>
+      </section>
+      <section class="block" id="epEd">
+        <h2>Edukte wählen</h2>
+        <div id="epEdList"></div>
+        <p class="note">Ein oder zwei Monomere antippen. Bei einem dritten Monomer wird das zuerst gewählte abgewählt. Reaktionstyp, Mechanismus und Polymer erscheinen, sobald die Edukte zusammenpassen.</p>
+        <button class="btn ghost" id="epClear" style="margin-top:8px">Auswahl löschen</button>
+      </section>
+      <section class="block" id="epPr" hidden>
+        <h2>Produkt wählen</h2>
+        <div id="epPrList"></div>
+      </section>
+    </div>
+
+    <div id="sideRT" hidden>
+      <section class="block">
+        <h2>1. Reaktionstyp wählen</h2>
+        <div id="rtTypes"></div>
+      </section>
+      <section class="block" id="rtNext" hidden>
+        <h2>2. Produkt oder Edukte wählen</h2>
+        <div class="view-toggle" id="rtMode"><button data-m="pr" class="active">Produkte</button><button data-m="ed">Edukte</button></div>
+        <div id="rtList" style="margin-top:8px"></div>
+      </section>
+    </div>
+
+    <div id="sideUeb" hidden>
     <section class="block">
       <h2>Aufgabentypen</h2>
       <div class="type-list" id="typeList"></div>
@@ -574,7 +714,9 @@ header>.tag{flex:1 1 160px;min-width:0}
       </div>
     </section>
 
-    <section class="block">
+    </div>
+
+    <section class="block" id="sideLegend" hidden>
       <h2>Farben in den Strukturformeln</h2>
       <div class="legend">
         <div><span class="sw" style="color:var(--oxy)">O</span>Sauerstoff</div>
@@ -582,6 +724,8 @@ header>.tag{flex:1 1 160px;min-width:0}
         <div><span class="sw" style="color:var(--hal)">Cl, F</span>Halogene</div>
         <div><span class="sw" style="color:var(--amber)">•</span>ungepaartes Elektron (Radikal)</div>
         <div><span class="sw">|</span>freies Elektronenpaar</div>
+        <div><span class="sw" style="color:var(--amber)">⟶</span>Elektronenpfeil (volle Spitze: Elektronenpaar, halbe Spitze: ein Elektron)</div>
+        <div><span class="sw">⊕ ⊖</span>Ladung</div>
       </div>
       <p class="note">Alle Formeln sind Valenzstrichformeln mit freien Elektronenpaaren. Bei langen CH₂-Ketten ist eine CH₂-Einheit ausgeschrieben und eingeklammert, der Index gibt die Anzahl an. Der Benzolring ist als Sechseck mit drei Doppelbindungen dargestellt, die Wellenlinie zeigt, dass die Kette weitergeht.</p>
     </section>
@@ -591,6 +735,40 @@ header>.tag{flex:1 1 160px;min-width:0}
   <!-- MAIN -->
   <div class="main">
 
+    <div id="viewStart">
+      <p class="tiles-intro">Wähle eine Rubrik. In den beiden <b>Simulationen</b> werden zu gewählten Edukten oder Produkten der Reaktionstyp, der <b>Reaktionsmechanismus</b> und das <b>Polymer</b> ermittelt. Die <b>Übung</b> enthält Aufgaben zu allen Themen der Seite.</p>
+      <div id="tiles"></div>
+    </div>
+
+    <div id="viewMech" hidden>
+      <div class="screen-card">
+        <div id="mechAlt"></div>
+        <div id="mechEmpty" class="empty-hint"></div>
+        <div id="mechRes" hidden>
+          <h3 class="mr-h">Ergebnis</h3>
+          <div class="task-meta"><span class="chip" id="mrChip"></span><span class="mr-name" id="mrName"></span></div>
+          <div id="mrEq"></div>
+          <div class="mr-facts" id="mrFacts"></div>
+          <h3 class="mr-h">Reaktionsmechanismus</h3>
+          <div class="mvar" id="msVar"></div>
+          <div class="mschips" id="msChips"></div>
+          <div class="mframe" id="msFrame"></div>
+          <div class="mcap" id="msCap"></div>
+          <div class="mnav">
+            <button class="btn ghost" id="msPrev">◂ Schritt zurück</button>
+            <button class="btn primary" id="msNext">Schritt vor ▸</button>
+            <button class="btn ghost" id="msPlay">▶ Ablauf abspielen</button>
+            <button class="btn ghost" id="msReset">↺ Von vorn</button>
+          </div>
+          <h3 class="mr-h">Polymer</h3>
+          <div id="mrPoly"></div>
+        </div>
+      </div>
+      <div id="mechPdfAnchor" style="margin-top:12px"></div>
+      <p class="note">Ein bis zum letzten Schritt durchgespielter Mechanismus wird als Lauf für die Ausgabe als PDF gespeichert (nur im Arbeitsspeicher).</p>
+    </div>
+
+    <div id="viewUeb" hidden>
     <div class="screen-card">
       <div class="screen-top">
         <button class="btn primary" id="btnNew">Neue Aufgabe</button>
@@ -646,13 +824,14 @@ header>.tag{flex:1 1 160px;min-width:0}
         </table>
       </div>
     </div>
+    </div>
 
   </div>
 </div>
 
 <footer>
   <p class="footer-note">Valenzstrichformeln mit freien Elektronenpaaren; lange CH₂-Ketten als eingeklammerte CH₂-Einheit mit Index, Benzolring in Kekulé-Schreibweise. Teilchenmodelle schematisch.</p>
-  <p class="footer-credit">Bastian Baumgart · Polymerisation &amp; Kunststoffe V1.4 · <a href="#" id="btnChangelog">Versionshinweise</a> · <a href="../impressum.html#impressum">Impressum</a> · <a href="../impressum.html#datenschutz">Datenschutz</a></p>
+  <p class="footer-credit">Bastian Baumgart · Polymerisation &amp; Kunststoffe V1.5 · <a href="#" id="btnChangelog">Versionshinweise</a> · <a href="../impressum.html#impressum">Impressum</a> · <a href="../impressum.html#datenschutz">Datenschutz</a></p>
 </footer>
 
 <script>
@@ -691,8 +870,8 @@ const U = 32, STEP = 1.35;
 const VE = {H:1, C:4, N:5, O:6, F:7, Cl:7, S:6};
 const ELCLS = {O:"ox", N:"ni", F:"hal", Cl:"hal", S:"su"};
 
-function Mol(){ this.A=[]; this.B=[]; this.inner=[]; this.par=[]; this.brk=[]; this.note=[]; }
-Mol.prototype.add = function(el,x,y,o){ o=o||{}; this.A.push({el, x, y, rad:o.rad?1:0, hide:!!o.hide}); return this.A.length-1; };
+function Mol(){ this.A=[]; this.B=[]; this.inner=[]; this.par=[]; this.brk=[]; this.note=[]; this.arr=[]; this.txt=[]; }
+Mol.prototype.add = function(el,x,y,o){ o=o||{}; this.A.push({el, x, y, rad:o.rad?1:0, ch:o.ch||0, hide:!!o.hide}); return this.A.length-1; };
 Mol.prototype.bond = function(i,j,o){ this.B.push({i, j, o:o||1}); };
 
 function ring(m,cx,cy,r,rot){
@@ -719,6 +898,27 @@ function sub(m,i,kind,d){
     m.bond(c, m.add("O",x-0.87,y+1.5*d), 2);
     const o2=m.add("O",x+0.87,y+1.5*d); m.bond(c,o2);
     sub(m,o2,"CH3",d);
+    return;
+  }
+  if(kind==="COOH"){
+    const c=m.add("C",x,y+d); m.bond(i,c);
+    m.bond(c, m.add("O",x-0.87,y+1.5*d), 2);
+    const o2=m.add("O",x+0.87,y+1.5*d); m.bond(c,o2); m.bond(o2, m.add("H",x+0.87,y+2.5*d));
+    return;
+  }
+  if(kind==="CONH2"){
+    const c=m.add("C",x,y+d); m.bond(i,c);
+    m.bond(c, m.add("O",x-0.87,y+1.5*d), 2);
+    const n=m.add("N",x+0.87,y+1.5*d); m.bond(c,n);
+    m.bond(n, m.add("H",x+0.87,y+2.5*d)); m.bond(n, m.add("H",x+1.74,y+d));
+    return;
+  }
+  if(kind==="OCOCH3"){
+    const o=m.add("O",x,y+d); m.bond(i,o);
+    const c=m.add("C",x,y+2*d); m.bond(o,c);
+    m.bond(c, m.add("O",x-0.87,y+2.5*d), 2);
+    const c2=m.add("C",x+0.87,y+2.5*d); m.bond(c,c2);
+    [[0,1],[1,0],[0.5,-0.87]].forEach(([dx,dy])=>m.bond(c2, m.add("H", x+0.87+dx, y+2.5*d+dy*d)));
   }
 }
 
@@ -745,7 +945,7 @@ function piece(m,t,x0){
   if(t==="*"||t==="~"){ const i=m.add(t,x0,0,{hide:true}); return {L:i,R:i}; }
   if(t==="Ph"){ const r=0.9, v=ring(m,x0+r,0,r,180); return {L:v[0], R:v[3]}; }
   if(t.grp){ const c=m.add("C",x0,0); sub(m,c,"H",-1); sub(m,c,"H",1); m.par.push({x:x0, k:t.grp}); return {L:c,R:c}; }
-  const i=m.add(t.l,x0,0,{rad:t.rad});
+  const i=m.add(t.l,x0,0,{rad:t.rad, ch:t.ch});
   if(t.up) sub(m,i,t.up,-1);
   if(t.down) sub(m,i,t.down,1);
   return {L:i,R:i};
@@ -753,7 +953,7 @@ function piece(m,t,x0){
 
 function chainMol(tokens){
   const m=new Mol(), tk=expand(tokens);
-  const EXT = {COOCH3:[1.1,1.6], Ph:[0.8,0.8], CH3:[0.3,0.3]};
+  const EXT = {COOCH3:[1.1,1.6], COOH:[1.1,1.0], CONH2:[1.1,1.9], OCOCH3:[1.1,1.4], Ph:[0.8,0.8], CH3:[0.3,0.3]};
   const reach = (t,side) => (t && typeof t==="object") ? Math.max(0, ...[t.up,t.down].map(k=>EXT[k]?EXT[k][side]:0)) : 0;
   let prev=null, prevTok=null, ord=1, pend=[];
   for(const t of tk){
@@ -840,10 +1040,12 @@ function render(m,opt){
     const ve=VE[a.el]; if(ve==null) return;
     const real=nb[i].filter(b=>b.o!=="hb");
     const bsum=real.reduce((s,b)=>s+b.o,0);
-    const np=Math.max(0, Math.floor((ve-bsum-a.rad)/2)), n=np+a.rad;
-    if(!n) return;
+    const ch=a.ch||0;
+    const np=Math.max(0, Math.floor((ve-bsum-a.rad-ch)/2)), n=np+a.rad;
+    a._lp=[]; a._rd=null;
+    if(!n && !ch) return;
     const fixed=real.map(b=>{ const o=other(b,i); return (Math.round(Math.atan2(o.y-a.y,o.x-a.x)*180/Math.PI)+360)%360; });
-    let ang=chooseAngles(fixed,n), radA=null;
+    let ang=n?chooseAngles(fixed,n):[], radA=null;
     if(a.rad){
       let bi=0, bd=-1;
       ang.forEach((t,k)=>{ const d=Math.min(360, ...fixed.map(f=>adist(f,t))); if(d>bd+0.1){ bd=d; bi=k; } });
@@ -852,13 +1054,21 @@ function render(m,opt){
     const rx=hw(a)+5, ry=11.5, cls="lp"+(ELCLS[a.el]?" "+ELCLS[a.el]:"");
     ang.forEach(t=>{
       const c=Math.cos(t*Math.PI/180), s=Math.sin(t*Math.PI/180), px=x+rx*c, py=y+ry*s, h=4.6;
-      L(px-s*h, py+c*h, px+s*h, py-c*h, cls); ext(px,py,3,3);
+      L(px-s*h, py+c*h, px+s*h, py-c*h, cls); ext(px,py,3,3); a._lp.push({t, x:px, y:py});
     });
+    if(ch){
+      const used=fixed.concat(ang, radA!=null?[radA]:[]); let best=315, bv=-1;
+      for(let t=0;t<360;t+=15){ const d=used.length?Math.min(...used.map(u=>adist(u,t))):180; const v=d*10-adist(t,315)*0.05; if(v>bv){ bv=v; best=t; } }
+      const c=Math.cos(best*Math.PI/180), s2=Math.sin(best*Math.PI/180), px=x+(rx+9)*c, py=y+(ry+6)*s2;
+      out.push(`<circle class="chc" cx="${f1(px)}" cy="${f1(py)}" r="6.4"/><text class="cht" x="${f1(px)}" y="${f1(py+0.5)}" text-anchor="middle" dominant-baseline="central">${ch>0?"+":"−"}</text>`); ext(px,py,7,7);
+    }
     if(radA!=null){
       const c=Math.cos(radA*Math.PI/180), s=Math.sin(radA*Math.PI/180), px=x+(rx+1)*c, py=y+(ry+1)*s;
-      out.push(`<circle class="rd" cx="${f1(px)}" cy="${f1(py)}" r="2.7"/>`); ext(px,py,3,3);
+      out.push(`<circle class="rd" cx="${f1(px)}" cy="${f1(py)}" r="2.7"/>`); ext(px,py,3,3); a._rd={t:radA, x:px, y:py};
     }
   });
+  m.txt.forEach(n=>{ const x=n.x*U, y=n.y*U; out.push(`<text class="op" x="${f1(x)}" y="${f1(y)}" text-anchor="middle" dominant-baseline="central">${esc(n.t)}</text>`); ext(x,y,8,10); });
+  m.arr.forEach(ar=>{ const r=arrowSVG(m,ar); out.push(r.h); r.pts.forEach(q=>ext(q.x,q.y,5,5)); });
   m.note.forEach(n=>{ const x=n.x*U, y=n.y*U; out.push(`<text class="dl" x="${f1(x)}" y="${f1(y)}" text-anchor="middle" dominant-baseline="central">${esc(n.t)}</text>`); ext(x,y,8,7); });
   m.par.forEach(p=>{
     const x=p.x*U, h=1.34*U, w=0.6*U;
@@ -877,10 +1087,43 @@ function render(m,opt){
     });
   }
   if(opt.sym){ const e=Math.max(-bb.y0, bb.y1); bb.y0=-e; bb.y1=e; }
-  const P0=6, W=f1(bb.x1-bb.x0+2*P0), H=f1(bb.y1-bb.y0+2*P0);
-  return `<svg class="mol" viewBox="${f1(bb.x0-P0)} ${f1(bb.y0-P0)} ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Strukturformel">${out.join("")}</svg>`;
+  const P0=6, W=f1(bb.x1-bb.x0+2*P0), H=f1(bb.y1-bb.y0+2*P0), Z=opt.scale||1;
+  return `<svg class="mol" viewBox="${f1(bb.x0-P0)} ${f1(bb.y0-P0)} ${W} ${H}" width="${f1(W*Z)}" height="${f1(H*Z)}" role="img" aria-label="Strukturformel">${out.join("")}</svg>`;
 }
 function chainSVG(tokens, opt){ return render(chainMol(tokens), opt); }
+
+/* Elektronenpfeile: voller Pfeil = Elektronenpaar, Fischerhaken (half) = ein Elektron.
+   f: {lp:i} freies Elektronenpaar · {b:[i,j]} Bindung · {rad:i} ungepaartes Elektron
+   t: {a:i} Atom · {b:[i,j]} Bindung · {pt:[x,y]} Stelle der neuen Bindung */
+function arrowSVG(m,ar){
+  const pos=i=>({x:m.A[i].x*U, y:m.A[i].y*U});
+  const mid=(i,j)=>{ const a=pos(i), b=pos(j); return {x:(a.x+b.x)/2, y:(a.y+b.y)/2}; };
+  const T = ar.t.a!=null ? pos(ar.t.a) : ar.t.b ? mid(ar.t.b[0],ar.t.b[1]) : {x:ar.t.pt[0]*U, y:ar.t.pt[1]*U};
+  let S;
+  if(ar.f.lp!=null){
+    const a=m.A[ar.f.lp], o=pos(ar.f.lp), dir=(Math.atan2(T.y-o.y,T.x-o.x)*180/Math.PI+360)%360;
+    let q=null, bd=999; (a._lp||[]).forEach(l=>{ const d=adist(l.t,dir); if(d<bd){ bd=d; q=l; } });
+    S = q ? {x:q.x+Math.cos(q.t*Math.PI/180)*4, y:q.y+Math.sin(q.t*Math.PI/180)*4} : {x:o.x, y:o.y-14};
+  } else if(ar.f.rad!=null){
+    const a=m.A[ar.f.rad], q=a._rd||pos(ar.f.rad), t=a._rd?a._rd.t:0;
+    S={x:q.x+Math.cos(t*Math.PI/180)*4, y:q.y+Math.sin(t*Math.PI/180)*4};
+  } else S=mid(ar.f.b[0],ar.f.b[1]);
+  const bend=ar.bend||1;
+  let E={x:T.x, y:T.y};
+  const dx=E.x-S.x, dy=E.y-S.y, len=Math.hypot(dx,dy)||1, nx=-dy/len, ny=dx/len;
+  if(ar.f.b){ S.x+=nx*bend*5; S.y+=ny*bend*5; }
+  if(ar.t.b){ E.x+=nx*bend*5; E.y+=ny*bend*5; }
+  const k=bend*Math.max(16,len*0.4);
+  const C={x:(S.x+E.x)/2+nx*k, y:(S.y+E.y)/2+ny*k};
+  if(ar.t.a!=null){ const tx=E.x-C.x, ty=E.y-C.y, tl=Math.hypot(tx,ty)||1, r=(m.A[ar.t.a].el==="Cl"?14:12); E={x:E.x-tx/tl*r, y:E.y-ty/tl*r}; }
+  const tx=E.x-C.x, ty=E.y-C.y, tl=Math.hypot(tx,ty)||1, ux=tx/tl, uy=ty/tl;
+  const hl=9, hw2=4.2, bx=E.x-ux*hl, by=E.y-uy*hl, Ee={x:E.x-ux*4, y:E.y-uy*4};
+  const sd=bend>0?1:-1;
+  const head = ar.half ? `${f1(E.x)},${f1(E.y)} ${f1(bx+sd*uy*hw2*1.2)},${f1(by-sd*ux*hw2*1.2)} ${f1(bx)},${f1(by)}`
+                       : `${f1(E.x)},${f1(E.y)} ${f1(bx-uy*hw2)},${f1(by+ux*hw2)} ${f1(bx+uy*hw2)},${f1(by-ux*hw2)}`;
+  return {h:`<path class="ea" d="M${f1(S.x)} ${f1(S.y)} Q${f1(C.x)} ${f1(C.y)} ${f1(Ee.x)} ${f1(Ee.y)}"/><polygon class="eh" points="${head}"/>`,
+          pts:[S, E, {x:(S.x+2*C.x+E.x)/4, y:(S.y+2*C.y+E.y)/4}]};
+}
 
 /* Mehrere Molekülausschnitte zu einer Abbildung zusammensetzen (für Wechselwirkungen) */
 function mergeMols(parts){
@@ -989,7 +1232,13 @@ const ADD = [
   {k:"PS",   poly:"Polystyrol",       mono:"Styrol (Phenylethen)",           s:["H","H","H","Ph"],         use:"Joghurtbecher, Dämmstoff (Styropor)"},
   {k:"PTFE", poly:"Polytetrafluorethen", mono:"Tetrafluorethen",             s:["F","F","F","F"],          use:"Antihaftbeschichtung, Dichtungen"},
   {k:"PMMA", poly:"Polymethylmethacrylat", mono:"Methacrylsäuremethylester (MMA)", s:["H","H","CH3","COOCH3"], use:"Acrylglas, Linsen, Leuchten"},
-  {k:"PAN",  poly:"Polyacrylnitril",  mono:"Acrylnitril (Propennitril)",     s:["H","H","H","C≡N"],        use:"Textilfasern, Ausgangsstoff für Kohlenstofffasern"}
+  {k:"PAN",  poly:"Polyacrylnitril",  mono:"Acrylnitril (Propennitril)",     s:["H","H","H","C≡N"],        use:"Textilfasern, Ausgangsstoff für Kohlenstofffasern"},
+  {k:"PVDC", poly:"Polyvinylidenchlorid", mono:"1,1-Dichlorethen (Vinylidenchlorid)", s:["H","H","Cl","Cl"],   use:"Sperrschichtfolien für Lebensmittel"},
+  {k:"PVDF", poly:"Polyvinylidenfluorid", mono:"1,1-Difluorethen (Vinylidenfluorid)", s:["H","H","F","F"],     use:"Membranen, Kabelisolierungen, Bindemittel in Lithium-Ionen-Akkus"},
+  {k:"PVAc", poly:"Polyvinylacetat",  mono:"Vinylacetat (Ethenylethanoat)",  s:["H","H","H","OCOCH3"],      use:"Holzleim (Weißleim), Kaugummimasse, Bindemittel in Farben"},
+  {k:"PMA",  poly:"Polymethylacrylat", mono:"Acrylsäuremethylester (Methylacrylat)", s:["H","H","H","COOCH3"], use:"Lacke, Klebstoffe, Textilbeschichtungen"},
+  {k:"PAA",  poly:"Polyacrylsäure",   mono:"Acrylsäure (Propensäure)",       s:["H","H","H","COOH"],        use:"Superabsorber in Windeln, Verdickungsmittel"},
+  {k:"PAM",  poly:"Polyacrylamid",    mono:"Acrylamid (Propenamid)",         s:["H","H","H","CONH2"],       use:"Flockungsmittel in Kläranlagen, Gele für die Elektrophorese"}
 ];
 const monoT = s => [S(s[0],s[1]),"=",S(s[2],s[3])];
 const unitT = (s,dbl) => ["*","[",S(s[0],s[1])].concat(dbl?["="]:[], [S(s[2],s[3]),"]","*"]);
@@ -1124,7 +1373,7 @@ const EXAMPLES = [
    Aufgabe: {typ, chip, title, ctx, groups:[{q, kind, opts:[{k,html,why}], ans}], hints, ex}
    ============================================================ */
 const TYP = {
-  A:{n:"Monomer ↔ Polymer",                 d:"Wiederholungseinheit zum Monomer finden und umgekehrt (PE, PP, PVC, PS, PTFE, PMMA, PAN)."},
+  A:{n:"Monomer ↔ Polymer",                 d:"Wiederholungseinheit zum Monomer finden und umgekehrt (PE, PP, PVC, PS, PTFE, PMMA, PAN, PVDC, PVDF, PVAc, PMA, PAA, PAM)."},
   B:{n:"Radikalische Polymerisation",        d:"Kettenstart, Kettenwachstum und Kettenabbruch erkennen, ordnen und ergänzen."},
   C:{n:"Polymerisation, Polykondensation & Polyaddition", d:"Reaktionstyp, Verknüpfung, Nebenprodukt und Wiederholungseinheit bestimmen (PET, PA 6.6, PA 6.10, PLA, PA 6, PUR, PVC, PMMA)."},
   D:{n:"Struktur & Eigenschaften",           d:"Thermoplaste, Elastomere und Duroplaste an Teilchenmodell, Eigenschaften und Beispielen erkennen."}
@@ -1535,10 +1784,460 @@ $("closeGuide").addEventListener("click", ()=>gbd.classList.remove("open"));
 gbd.addEventListener("click", e=>{ if(e.target===gbd) gbd.classList.remove("open"); });
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") gbd.classList.remove("open"); });
 
+
+/* ====================================================================
+   SIMULATION: Mechanismen nach Edukten/Produkten und nach Reaktionstyp
+   ==================================================================== */
+const H2O_T = ["H","O","H"], HCl_T = ["H","Cl"];
+/* Monomere mit zwei funktionellen Gruppen (role: acid, acyl, diol, amine, iso, hacid, aacid) */
+const dA = c => ["HO","C=O"].concat(c,["C=O","OH"]), dD = c => ["HO"].concat(c,["OH"]), dN = c => ["H2N"].concat(c,["NH2"]),
+      hA = c => ["HO"].concat(c,["C=O","OH"]), aA = c => ["H2N"].concat(c,["C=O","OH"]);
+const FM = {
+  tere:  {n:M.tere.n, role:"acid", core:["Ph"], t:M.tere.t},
+  terecl:{n:"Terephthalsäuredichlorid (Benzol-1,4-dicarbonsäuredichlorid)", role:"acyl", core:["Ph"], t:["Cl","C=O","Ph","C=O","Cl"]},
+  adip:  {n:M.adip.n, role:"acid", core:["(CH2)4"], t:M.adip.t, nC:6},
+  adipcl:{n:"Hexandisäuredichlorid (Adipinsäuredichlorid)", role:"acyl", core:["(CH2)4"], t:["Cl","C=O","(CH2)4","C=O","Cl"], nC:6},
+  sebac: {n:"Decandisäure (Sebacinsäure)", role:"acid", core:["(CH2)8"], t:["HO","C=O","(CH2)8","C=O","OH"], nC:10},
+  sebcl: {n:M.sebcl.n, role:"acyl", core:["(CH2)8"], t:M.sebcl.t, nC:10},
+  glyk:  {n:M.glyk.n, role:"diol", core:["CH2","CH2"], t:M.glyk.t},
+  butd:  {n:M.butd.n, role:"diol", core:["(CH2)4"], t:M.butd.t},
+  hmda:  {n:M.hmda.n, role:"amine", core:["(CH2)6"], t:M.hmda.t, nC:6},
+  hdi:   {n:M.hdi.n, role:"iso", core:["(CH2)6"], t:M.hdi.t},
+  milch: {n:M.milch.n, role:"hacid", core:[{l:"CH",down:"CH3"}], t:M.milch.t},
+  amino: {n:M.amino.n, role:"aacid", core:["(CH2)5"], t:M.amino.t},
+  bern:  {n:"Butandisäure (Bernsteinsäure)", role:"acid", core:["CH2","CH2"], t:dA(["CH2","CH2"]), nC:4},
+  dodec: {n:"Dodecandisäure", role:"acid", core:["(CH2)10"], t:dA(["(CH2)10"]), nC:12},
+  propd: {n:"Propan-1,3-diol", role:"diol", core:["CH2","CH2","CH2"], t:dD(["CH2","CH2","CH2"])},
+  hexd:  {n:"Hexan-1,6-diol", role:"diol", core:["(CH2)6"], t:dD(["(CH2)6"])},
+  butda: {n:"Butan-1,4-diamin (Putrescin)", role:"amine", core:["(CH2)4"], t:dN(["(CH2)4"]), nC:4},
+  phen:  {n:"Benzol-1,4-diamin (p-Phenylendiamin)", role:"amine", core:["Ph"], t:dN(["Ph"])},
+  glyc:  {n:"Hydroxyethansäure (Glycolsäure)", role:"hacid", core:["CH2"], t:hA(["CH2"])},
+  hbut:  {n:"3-Hydroxybutansäure", role:"hacid", core:[{l:"CH",down:"CH3"},"CH2"], t:hA([{l:"CH",down:"CH3"},"CH2"])},
+  aundec:{n:"11-Aminoundecansäure", role:"aacid", core:["(CH2)10"], t:aA(["(CH2)10"])},
+  adodec:{n:"12-Aminododecansäure", role:"aacid", core:["(CH2)11"], t:aA(["(CH2)11"])}
+};
+const EGROUPS = [
+  {h:"Monomere mit C=C-Doppelbindung", keys:ADD.map(m=>"m:"+m.k)},
+  {h:"Dicarbonsäuren", keys:["tere","bern","adip","sebac","dodec"]},
+  {h:"Dicarbonsäuredichloride", keys:["terecl","adipcl","sebcl"]},
+  {h:"Diole", keys:["glyk","propd","butd","hexd"]},
+  {h:"Diamine", keys:["butda","hmda","phen"]},
+  {h:"Diisocyanat", keys:["hdi"]},
+  {h:"Monomere mit zwei verschiedenen Gruppen", keys:["milch","glyc","hbut","amino","aundec","adodec"]}
+];
+const ROLE_TXT = {acid:"Dicarbonsäure", acyl:"Dicarbonsäuredichlorid", diol:"Diol", amine:"Diamin", iso:"Diisocyanat", hacid:"Hydroxycarbonsäure", aacid:"Aminocarbonsäure"};
+const eName = k => k.startsWith("m:") ? addByK(k.slice(2)).mono : FM[k].n;
+const eShort = k => eName(k).replace(/\s*\(.*\)$/,"");
+const eTok = k => k.startsWith("m:") ? monoT(addByK(k.slice(2)).s) : FM[k].t;
+const NAMES = {
+  "glyk+tere":["Polyethylenterephthalat","PET"], "glyk+terecl":["Polyethylenterephthalat","PET"],
+  "butd+tere":["Polybutylenterephthalat","PBT"], "butd+terecl":["Polybutylenterephthalat","PBT"],
+  "adip+glyk":["Polyethylenadipat","PEA"], "adipcl+glyk":["Polyethylenadipat","PEA"],
+  "adip+butd":["Polybutylenadipat","PBA"], "adipcl+butd":["Polybutylenadipat","PBA"],
+  "adip+hmda":["Polyamid 6.6 (Nylon)","PA 6.6"], "adipcl+hmda":["Polyamid 6.6 (Nylon)","PA 6.6"],
+  "hmda+sebac":["Polyamid 6.10","PA 6.10"], "hmda+sebcl":["Polyamid 6.10","PA 6.10"],
+  "hmda+tere":["Polyamid 6T","PA 6T"], "hmda+terecl":["Polyamid 6T","PA 6T"],
+  "amino":["Polyamid 6 (Perlon)","PA 6"], "milch":["Polymilchsäure (Polylactid)","PLA"],
+  "butd+hdi":["Polyurethan","PUR"], "glyk+hdi":["Polyurethan","PUR"], "hdi+hmda":["Polyharnstoff","PUA"],
+  "hdi+hexd":["Polyurethan","PUR"], "hdi+propd":["Polyurethan","PUR"], "butda+hdi":["Polyharnstoff","PUA"], "hdi+phen":["Polyharnstoff","PUA"],
+  "propd+tere":["Polytrimethylenterephthalat","PTT"], "propd+terecl":["Polytrimethylenterephthalat","PTT"],
+  "bern+butd":["Polybutylensuccinat","PBS"], "bern+glyk":["Polyethylensuccinat","PES"],
+  "adip+butda":["Polyamid 4.6","PA 4.6"], "adipcl+butda":["Polyamid 4.6","PA 4.6"],
+  "dodec+hmda":["Polyamid 6.12","PA 6.12"],
+  "phen+tere":["Aramid (Poly-p-phenylenterephthalamid)","PPTA"], "phen+terecl":["Aramid (Poly-p-phenylenterephthalamid)","PPTA"],
+  "glyc":["Polyglycolsäure (Polyglycolid)","PGA"], "hbut":["Polyhydroxybuttersäure","PHB"],
+  "aundec":["Polyamid 11","PA 11"], "adodec":["Polyamid 12","PA 12"]
+};
+const USES = {PBT:"technische Bauteile, Steckverbinder, Gehäuse", PUA:"Beschichtungen, Sprühelastomere", PEA:"weicher Polyester, Ausgangsstoff für Polyurethane",
+  PTT:"Teppich- und Textilfasern", PBS:"biologisch abbaubare Verpackungen und Mulchfolien", PES:"biologisch abbaubare Folien",
+  "PA 4.6":"hitzebeständige Bauteile im Motorraum", "PA 6.12":"Zahnbürstenborsten, Kabelummantelungen",
+  PPTA:"hochfeste Fasern für Schutzwesten, Seile und Verbundwerkstoffe", PGA:"resorbierbares chirurgisches Nahtmaterial",
+  PHB:"biologisch abbaubarer Kunststoff, von Bakterien gebildet", "PA 11":"Kraftstoffleitungen, Sportschuhsohlen (aus Rizinusöl)", "PA 12":"Rohre, Leitungen, 3D-Druck (Lasersintern)"};
+const NOTES = {
+  amino:"Technisch wird PA 6 durch Ringöffnung von Caprolactam hergestellt; das Ergebnis ist dasselbe Polymer.",
+  milch:"Technisch wird PLA meist durch Ringöffnung von Lactid (zwei verknüpfte Milchsäure-Moleküle) hergestellt; das Ergebnis ist dasselbe Polymer.",
+  glyc:"Technisch wird PGA meist durch Ringöffnung von Glycolid hergestellt; das Ergebnis ist dasselbe Polymer.",
+  hbut:"In der Natur bilden Bakterien PHB mithilfe von Enzymen als Speicherstoff; die Polykondensation zeigt, wie die Kette aufgebaut ist.",
+  adodec:"Technisch wird PA 12 meist durch Ringöffnung von Laurinlactam hergestellt; das Ergebnis ist dasselbe Polymer.",
+  aundec:"Die 11-Aminoundecansäure wird aus Rizinusöl gewonnen – PA 11 ist ein biobasierter Kunststoff."};
+COND.forEach(c=>{ if(!c.addM) USES[c.k]=c.use; });
+ADD.forEach(m=>{ USES[m.k]=m.use; });
+const MTYPE = {rad:"Radikalische Polymerisation", kond:"Polykondensation", add:"Polyaddition"};
+const MTYPE_D = {rad:"Monomere mit C=C-Doppelbindung; Kettenreaktion über Radikale, kein Nebenprodukt.",
+  kond:"Monomere mit zwei funktionellen Gruppen; Abspaltung von Wasser oder Chlorwasserstoff.",
+  add:"Diisocyanat mit Diol oder Diamin; Umlagerung eines H-Atoms, kein Nebenprodukt."};
+const PRODS = ADD.map(m=>({k:m.k, type:"rad", combos:[["m:"+m.k]]})).concat([
+  {k:"PET", type:"kond", combos:[["tere","glyk"],["terecl","glyk"]]},
+  {k:"PBT", type:"kond", combos:[["tere","butd"],["terecl","butd"]]},
+  {k:"PA 6.6", type:"kond", combos:[["adip","hmda"],["adipcl","hmda"]]},
+  {k:"PA 6.10", type:"kond", combos:[["sebac","hmda"],["sebcl","hmda"]]},
+  {k:"PTT", type:"kond", combos:[["tere","propd"],["terecl","propd"]]},
+  {k:"PBS", type:"kond", combos:[["bern","butd"]]},
+  {k:"PA 4.6", type:"kond", combos:[["adip","butda"],["adipcl","butda"]]},
+  {k:"PA 6.12", type:"kond", combos:[["dodec","hmda"]]},
+  {k:"PPTA", type:"kond", combos:[["terecl","phen"],["tere","phen"]]},
+  {k:"PA 6", type:"kond", combos:[["amino"]]},
+  {k:"PA 11", type:"kond", combos:[["aundec"]]},
+  {k:"PA 12", type:"kond", combos:[["adodec"]]},
+  {k:"PLA", type:"kond", combos:[["milch"]]},
+  {k:"PGA", type:"kond", combos:[["glyc"]]},
+  {k:"PHB", type:"kond", combos:[["hbut"]]},
+  {k:"PUR", type:"add", combos:[["hdi","butd"],["hdi","glyk"],["hdi","hexd"]]},
+  {k:"PUA", type:"add", combos:[["hdi","hmda"],["hdi","butda"]]}
+]);
+
+/* Edukte → Reaktionstyp, Polymer und Mechanismus */
+function determine(keys){
+  keys = keys.slice();
+  if(!keys.length) return {ok:false, msg:"Wähle links ein oder zwei Monomere aus."};
+  const rad = keys.filter(k=>k.startsWith("m:"));
+  if(rad.length){
+    if(keys.length>1) return {ok:false, msg: rad.length===2
+      ? "Zwei verschiedene Monomere mit C=C-Doppelbindung bilden gemeinsam ein <b>Copolymer</b>. Das ist hier nicht enthalten – wähle nur eines der beiden."
+      : "Ein Monomer mit C=C-Doppelbindung reagiert durch Polymerisation <b>mit sich selbst</b>. Mit einem Monomer, das zwei funktionelle Gruppen trägt, lässt es sich so nicht verknüpfen."};
+    const m = addByK(rad[0].slice(2));
+    return {ok:true, R:{key:rad[0], type:"rad", ed:keys, mono:m, name:m.poly, kurz:m.k, unit:unitT(m.s), seg:segT(m.s), by:"none", link:"cc", use:m.use}};
+  }
+  if(keys.length===1){
+    const a=FM[keys[0]];
+    if(a.role==="hacid"||a.role==="aacid"){
+      const nm=NAMES[keys[0]], am=a.role==="aacid";
+      return {ok:true, R:{key:keys[0], type:"kond", ed:keys, name:nm[0], kurz:nm[1], unit:[am?"NH":"O"].concat(a.core,["C=O"]), by:"h2o", link:am?"amid":"ester", nu:am?"N":"O", el:"COOH", single:true, use:USES[nm[1]],
+        note:NOTES[keys[0]]}};
+    }
+    return {ok:false, msg:`${eName(keys[0])} ist ein <b>${ROLE_TXT[a.role]}</b>. Für eine Polykondensation oder Polyaddition fehlt ein zweites Monomer mit passenden funktionellen Gruppen: ${
+      a.role==="acid"||a.role==="acyl" ? "ein Diol oder ein Diamin" : a.role==="iso" ? "ein Diol oder ein Diamin" : "eine Dicarbonsäure, ein Säurechlorid oder ein Diisocyanat"}.`};
+  }
+  const A=FM[keys[0]], B=FM[keys[1]];
+  if([A,B].some(x=>x.role==="hacid"||x.role==="aacid"))
+    return {ok:false, msg:`${eShort(keys.find(k=>FM[k].role==="hacid"||FM[k].role==="aacid"))} trägt <b>beide</b> funktionellen Gruppen selbst und reagiert mit sich selbst. Wähle es allein.`};
+  const by = r => [A,B].find(x=>x.role===r);
+  const has = r => !!by(r);
+  const pair = keys.slice().sort().join("+");
+  const ord = (e,n) => keys.slice().sort((x,y)=> (FM[x]===e?-1:1) - (FM[y]===e?-1:1));
+  let R=null;
+  const elM = by("acid")||by("acyl"), dio=by("diol"), ami=by("amine"), iso=by("iso");
+  if(elM && (dio||ami) && !iso){
+    const nuM = dio||ami, am=!!ami, acyl=elM.role==="acyl";
+    const paNo = am && nuM.nC ? nuM.nC+"."+(elM.nC||(elM.core[0]==="Ph"?"T":"")) : null;
+    const acN = eShort(keys.find(k=>FM[k]===elM)).replace("dichlorid",""), nuN = eShort(keys.find(k=>FM[k]===nuM));
+    const nm = NAMES[pair] || (am ? (paNo && !/\.$/.test(paNo) ? [`Polyamid ${paNo.replace(".T","T")}`,`PA ${paNo.replace(".T","T")}`] : [`Polyamid aus ${acN} und ${nuN}`,"–"]) : [`Polyester aus ${acN} und ${nuN}`,"–"]);
+    R = {type:"kond", name:nm[0], kurz:nm[1], unit:[am?"NH":"O"].concat(nuM.core,[am?"NH":"O","C=O"],elM.core,["C=O"]), by:acyl?"hcl":"h2o", link:am?"amid":"ester", nu:am?"N":"O", el:acyl?"COCl":"COOH", ed:ord(elM)};
+  } else if(iso && (dio||ami)){
+    const am=!!ami, nm=NAMES[pair];
+    R = {type:"add", name:nm[0], kurz:nm[1], unit:[am?"NH":"O"].concat((dio||ami).core,[am?"NH":"O","C=O","NH"],iso.core,["NH","C=O"]), by:"none", link:am?"harnstoff":"urethan", nu:am?"N":"O", el:"NCO", ed:ord(iso)};
+  } else {
+    let msg;
+    if(A.role===B.role) msg=`Beide Monomere sind ${ROLE_TXT[A.role]}e (${A.role==="diol"||A.role==="amine"?"Nucleophile":"Elektrophile"} mit gleichen funktionellen Gruppen). Sie reagieren nicht miteinander zu einem Polymer.`;
+    else if((has("diol")&&has("amine"))) msg="Diol und Diamin tragen beide nucleophile Gruppen (–OH bzw. –NH<sub>2</sub>). Es fehlt ein Partner mit Carboxy-, Säurechlorid- oder Isocyanatgruppen.";
+    else if(has("iso")&&(has("acid")||has("acyl"))) msg="Diisocyanate reagieren mit Carbonsäuren unter Abspaltung von Kohlenstoffdioxid. Diese Reaktion ist hier nicht enthalten – kombiniere das Diisocyanat mit einem Diol oder Diamin.";
+    else msg="Diese beiden Monomere haben keine funktionellen Gruppen, die miteinander zu einem Polymer reagieren.";
+    return {ok:false, msg};
+  }
+  R.key=pair; R.use=USES[R.kurz];
+  return {ok:true, R};
+}
+const prodName = p => { const d=determine(p.combos[0]); return d.R.name+(d.R.kurz&&d.R.kurz!=="–"?` (${d.R.kurz})`:""); };
+
+/* ---------- Mechanismus-Bilder (Frames) ---------- */
+const cIdx = m => m.A.map((a,i)=>[a,i]).filter(([a])=>a.el==="C"&&Math.abs(a.y)<1e-6&&!a.hide).sort((p,q)=>p[0].x-q[0].x).map(p=>p[1]);
+const off = (m,base) => i => i+base;
+function radFrames(R, stop){
+  if(stop==="disp" && R.mono.s[0]!=="H") stop="rec";
+  const s=R.mono.s, CA={l:"C",up:s[0],down:s[1]}, CB=r=>({l:"C",up:s[2],down:s[3],rad:r?1:0});
+  const fr=[]; let m, a, b, o;
+  /* 1 Zerfall des Initiators */
+  m=chainMol(["R","O","O","R"]); o=m.A.map((x,i)=>[x,i]).filter(p=>p[0].el==="O").map(p=>p[1]);
+  m.arr.push({f:{b:[o[0],o[1]]},t:{pt:[m.A[o[0]].x-0.3,-0.55]},half:1,bend:1},{f:{b:[o[0],o[1]]},t:{pt:[m.A[o[1]].x+0.3,-0.55]},half:1,bend:-1});
+  fr.push({n:"Zerfall des Initiators", ph:"Kettenstart", m, cap:"Der Initiator, ein Peroxid R–O–O–R, zerfällt beim Erwärmen. Die schwache O–O-Bindung wird <b>homolytisch</b> gespalten: Jedes O-Atom erhält ein Elektron des Bindungselektronenpaars (halbe Pfeilspitze = ein Elektron). Es entstehen zwei Radikale."});
+  /* 2 Startreaktion */
+  const addStep = (left, nm, ph, cap) => {
+    a=chainMol(left); b=chainMol(monoT(s));
+    const ax=Math.max(...a.A.map(x=>x.x)); const dx=ax+3.1;
+    const mm=mergeMols([{mol:a},{mol:b,dx}]);
+    const radI=a.A.findIndex(x=>x.rad), cb=cIdx(b).map(off(mm,a.A.length));
+    const pt=[(mm.A[radI].x+mm.A[cb[0]].x)/2, 0];
+    mm.arr.push({f:{rad:radI},t:{pt},half:1,bend:-1},{f:{b:[cb[0],cb[1]]},t:{pt},half:1,bend:1},{f:{b:[cb[0],cb[1]]},t:{pt:[mm.A[cb[1]].x+0.5,0.05]},half:1,bend:-1});
+    fr.push({n:nm, ph, m:mm, cap});
+  };
+  addStep(["R",{l:"O",rad:1}], "Startreaktion", "Kettenstart",
+    `Das Radikal R–O• greift die C=C-Doppelbindung von <b>${esc(R.mono.mono)}</b> an. Ein Elektron der Doppelbindung bildet mit dem ungepaarten Elektron eine neue Bindung, das zweite Elektron bleibt am anderen C-Atom zurück: Es entsteht ein neues, größeres Radikal.`);
+  addStep(["~",CA,CB(1)], "Kettenwachstum", "Kettenwachstum",
+    "Das Kettenradikal addiert nach demselben Prinzip ein weiteres Monomer. Am Kettenende entsteht wieder ein Radikal – dieser Schritt wiederholt sich tausendfach. Die Wellenlinie steht für den Rest der wachsenden Kette.");
+  /* Kettenabbruch */
+  a=chainMol(["~",CA,CB(1)]); b=chainMol([CB(1),CA,"~"]);
+  const ax=Math.max(...a.A.map(x=>x.x)), dx=ax+3.1;
+  m=mergeMols([{mol:a},{mol:b,dx}]);
+  const r1=a.A.findIndex(x=>x.rad), r2=a.A.length+b.A.findIndex(x=>x.rad);
+  if(stop==="disp"){
+    const cb=cIdx(b).map(off(m,a.A.length)), c2=cb[1];          /* CH2-C-Atom des zweiten Radikals */
+    const hI=m.A.findIndex((x,i)=>x.el==="H"&&Math.abs(x.x-m.A[c2].x)<1e-6&&x.y<0);
+    m.arr.push({f:{rad:r1},t:{pt:[(m.A[r1].x+m.A[hI].x)/2,-0.75]},half:1,bend:-1},
+               {f:{b:[c2,hI]},t:{pt:[(m.A[r1].x+m.A[hI].x)/2,-0.75]},half:1,bend:-1},
+               {f:{b:[c2,hI]},t:{b:[r2,c2]},half:1,bend:1},
+               {f:{rad:r2},t:{b:[r2,c2]},half:1,bend:1});
+    fr.push({n:"Kettenabbruch: Disproportionierung", ph:"Kettenabbruch", m, cap:"Ein Kettenradikal entzieht dem anderen ein H-Atom vom benachbarten C-Atom (<b>Disproportionierung</b>). Es entstehen ein gesättigtes Kettenende und ein Kettenende mit C=C-Doppelbindung. Beide Radikale verschwinden – die Ketten wachsen nicht weiter."});
+  } else {
+    const pt=[(m.A[r1].x+m.A[r2].x)/2,0];
+    m.arr.push({f:{rad:r1},t:{pt},half:1,bend:-1},{f:{rad:r2},t:{pt},half:1,bend:1});
+    fr.push({n:"Kettenabbruch: Rekombination", ph:"Kettenabbruch", m, cap:"Zwei Kettenradikale treffen aufeinander. Ihre ungepaarten Elektronen bilden ein gemeinsames Bindungselektronenpaar (<b>Rekombination</b>). Die Radikale verschwinden – die Kette wächst nicht weiter."});
+  }
+  fr.push({n:"Polymer", ph:"Ergebnis", m:chainMol(R.seg), cap:`Ausschnitt aus <b>${esc(R.name)} (${R.kurz})</b>: Die Monomere sind über C–C-Einfachbindungen verknüpft. Es entsteht <b>kein Nebenprodukt</b>.`});
+  return fr;
+}
+
+/* Polykondensation (Addition-Eliminierung) und Polyaddition – kompakte Mechanismen */
+function nucPart(m, x, y, nu, ch, pos){
+  pos=pos||{}; const W=pos.w||[x-1.35,y], Hh=pos.h||[x+1.25,y], Hd=pos.hd||[x,y+1];
+  const w=m.add("~",W[0],W[1],{hide:true}), n=m.add(nu,x,y,{ch}), h=m.add("H",Hh[0],Hh[1]);
+  m.bond(w,n); m.bond(n,h);
+  let h2=null; if(nu==="N"){ h2=m.add("H",Hd[0],Hd[1]); m.bond(n,h2); }
+  return {w,n,h,h2};
+}
+const NU_TXT = {O:"Hydroxygruppe", N:"Aminogruppe"};
+/* Kopf mit Carbonyl-C bei x=2: Wellenlinie, C, O oben, Abgangsgruppe rechts */
+function acylHead(m, cl, ocCh, lCh){
+  const w=m.add("~",0.65,0,{hide:true}), c=m.add("C",2,0), oc=m.add("O",2,-1.15,{ch:ocCh}); m.bond(w,c); m.bond(c,oc,ocCh?1:2);
+  let L, H=[];
+  if(cl){ L=m.add("Cl",3.4,0); m.bond(c,L); }
+  else { L=m.add("O",3.4,0,{ch:lCh}); m.bond(c,L); H.push(m.add("H",4.6,0)); m.bond(L,H[0]); if(lCh){ H.push(m.add("H",4.05,1.0)); m.bond(L,H[1]); } }
+  return {c, oc, L, H};
+}
+function kondFrames(R){
+  const fr=[], nu=R.nu, cl=R.el==="COCl", grp=R.link==="amid"?"Amidgruppe":"Estergruppe";
+  const [elK,nuK]=R.single?[R.ed[0],R.ed[0]]:R.ed;
+  const elTxt = cl?"Säurechloridgruppe –COCl":"Carboxygruppe –COOH";
+  const nuMol = R.single ? `eines anderen ${esc(eShort(nuK))}-Moleküls` : `eines ${esc(eShort(nuK))}-Moleküls`;
+  const NUP={w:[0.65,1.65], h:[3.15,2.35], hd:[2,2.75]};
+  let m, A, n;
+  /* 1 nucleophiler Angriff */
+  m=new Mol(); A=acylHead(m,cl,0,0); n=nucPart(m,2,2.7,nu,0,{w:[0.65,2.7], h:[3.25,2.7], hd:[2,3.7]});
+  m.arr.push({f:{lp:n.n},t:{a:A.c},bend:1},{f:{b:[A.c,A.oc]},t:{a:A.oc},bend:-1});
+  fr.push({n:"Nucleophiler Angriff", m, cap:`Das ${nu}-Atom der ${NU_TXT[nu]} ${nuMol} greift mit einem freien Elektronenpaar das positiv polarisierte C-Atom der ${elTxt}${R.single?"":` (${esc(eShort(elK))})`} an. Ein Elektronenpaar der C=O-Doppelbindung verschiebt sich zum O-Atom.${cl?"":" <span class=\"mc-note\">Vereinfacht: In der Praxis beschleunigen H⁺-Ionen die Reaktion, indem sie die Carbonylgruppe aktivieren – ausführlich bei der Veresterung auf der Seite „Reaktionsmechanismen“.</span>"}`});
+  /* 2 Zwischenstufe */
+  m=new Mol(); A=acylHead(m,cl,-1,0); n=nucPart(m,2,1.65,nu,1,NUP); m.bond(A.c,n.n);
+  if(cl){
+    m.arr.push({f:{lp:A.oc},t:{b:[A.c,A.oc]},bend:1},{f:{b:[A.c,A.L]},t:{a:A.L},bend:-1});
+    fr.push({n:"Abspaltung des Chlorid-Ions", m, cap:"Es ist eine <b>Zwischenstufe</b> mit vier Bindungspartnern am C-Atom entstanden. Ein freies Elektronenpaar des negativ geladenen O-Atoms bildet die C=O-Doppelbindung zurück; dabei tritt ein Chlorid-Ion Cl⁻ aus."});
+  } else {
+    m.arr.push({f:{lp:A.L},t:{a:n.h},bend:1},{f:{b:[n.n,n.h]},t:{a:n.n},bend:-1});
+    fr.push({n:"Protonenwanderung", m, cap:`Es ist eine <b>Zwischenstufe</b> mit vier Bindungspartnern am C-Atom entstanden. Ein Proton wandert vom positiv geladenen ${nu}-Atom zur OH-Gruppe. Dadurch wird aus der OH-Gruppe eine gute Abgangsgruppe (Wasser).`});
+  }
+  /* 3 */
+  m=new Mol();
+  if(cl){
+    const w=m.add("~",0.65,0,{hide:true}), c=m.add("C",2,0), oc=m.add("O",2,-1.15); m.bond(w,c); m.bond(c,oc,2);
+    n=nucPart(m,2,1.65,nu,1,NUP); m.bond(c,n.n);
+    const clm=m.add("Cl",4.6,1.0,{ch:-1});
+    m.arr.push({f:{lp:clm},t:{a:n.h},bend:1},{f:{b:[n.n,n.h]},t:{a:n.n},bend:-1});
+    fr.push({n:"Deprotonierung", m, cap:`Das Chlorid-Ion nimmt das Proton vom positiv geladenen ${nu}-Atom auf. Es entsteht Chlorwasserstoff (HCl).`});
+  } else {
+    A=acylHead(m,false,-1,1);
+    n=nucPart(m,2,1.65,nu,0,NUP); m.bond(A.c,n.n);
+    /* das H-Atom, das gewandert ist, sitzt jetzt am O-Atom der Abgangsgruppe: H am Nucleophil entfernen */
+    const hi=n.h; m.A[hi].hide=true; m.B=m.B.filter(b=>b.i!==hi&&b.j!==hi);
+    m.arr.push({f:{lp:A.oc},t:{b:[A.c,A.oc]},bend:1},{f:{b:[A.c,A.L]},t:{a:A.L},bend:-1});
+    fr.push({n:"Abspaltung von Wasser", m, cap:`Ein freies Elektronenpaar des negativ geladenen O-Atoms bildet die C=O-Doppelbindung zurück. Die Bindung zur protonierten OH-Gruppe wird gespalten: Ein <b>Wassermolekül</b> tritt aus.`});
+  }
+  /* 4 Produkt */
+  const p=chainMol(["~","C=O", nu==="N"?"NH":"O","~"]), bp=chainMol(cl?HCl_T:H2O_T);
+  const px=Math.max(...p.A.map(x=>x.x))+1.1;
+  m=mergeMols([{mol:p},{mol:bp,dx:px+0.9}]); m.txt.push({x:px,y:0,t:"+"});
+  fr.push({n:"Produkt", m, cap:`Die beiden Monomere sind über eine <b>${grp}</b> verknüpft; abgespalten wurde ${cl?"Chlorwasserstoff (HCl)":"Wasser"}.`});
+  fr.push({n:"Polymer", m:chainMol(wrapU(R.unit)), cap: R.single
+    ? `Jedes Molekül trägt beide funktionellen Gruppen. Die Reaktion läuft an beiden Enden immer wieder ab: Es entsteht <b>${esc(R.name)}</b>${R.kurz!=="–"?` (${R.kurz})`:""} mit ${grp}n in der Kette.`
+    : `Weil jedes Monomer zwei funktionelle Gruppen trägt, läuft die Reaktion an beiden Enden immer wieder ab. Die Monomere wechseln sich in der Kette ab: Es entsteht <b>${esc(R.name)}</b>${R.kurz!=="–"?` (${R.kurz})`:""}.`});
+  return fr;
+}
+function addFrames(R){
+  const fr=[], nu=R.nu, grp=R.link==="harnstoff"?"Harnstoffgruppe –NH–CO–NH–":"Urethangruppe –NH–CO–O–", nuK=R.ed[1];
+  const head=(m,ch)=>{ const w=m.add("~",0.65,0,{hide:true}), nI=m.add("N",2,0,{ch}), c=m.add("C",3.35,0), o=m.add("O",4.6,0); m.bond(w,nI); m.bond(nI,c,ch?1:2); m.bond(c,o,2); return {nI,c}; };
+  let m, H, n;
+  m=new Mol(); H=head(m,0); n=nucPart(m,3.35,2.7,nu,0,{w:[2,2.7], h:[4.6,2.7], hd:[3.35,3.7]});
+  m.arr.push({f:{lp:n.n},t:{a:H.c},bend:1},{f:{b:[H.nI,H.c]},t:{a:H.nI},bend:1});
+  fr.push({n:"Nucleophiler Angriff", m, cap:`Das ${nu}-Atom der ${NU_TXT[nu]} eines ${esc(eShort(nuK))}-Moleküls greift mit einem freien Elektronenpaar das stark positiv polarisierte C-Atom einer Isocyanatgruppe –N=C=O an. Ein Elektronenpaar der C=N-Doppelbindung verschiebt sich zum N-Atom.`});
+  m=new Mol(); H=head(m,-1); n=nucPart(m,3.35,1.65,nu,1,{w:[2.15,2.35], h:[4.55,2.35], hd:[3.35,2.75]}); m.bond(H.c,n.n);
+  m.arr.push({f:{lp:H.nI},t:{a:n.h},bend:-1},{f:{b:[n.n,n.h]},t:{a:n.n},bend:-1});
+  fr.push({n:"Protonenübertragung", m, cap:`Das negativ geladene N-Atom nimmt das Proton vom positiv geladenen ${nu}-Atom auf. Das H-Atom wechselt also nur seinen Platz – es wird <b>nichts abgespalten</b>.`});
+  m=chainMol(["~","NH","C=O", nu==="N"?"NH":"O","~"]);
+  fr.push({n:"Produkt", m, cap:`Die beiden Monomere sind über eine <b>${grp}</b> verknüpft. Alle Atome der Edukte finden sich im Produkt wieder.`});
+  fr.push({n:"Polymer", m:chainMol(wrapU(R.unit)), cap:`Diisocyanat und ${nu==="N"?"Diamin":"Diol"} tragen je zwei funktionelle Gruppen. Die Reaktion läuft an beiden Enden immer wieder ab: Es entsteht <b>${esc(R.name)}</b>${R.kurz!=="–"?` (${R.kurz})`:""}.`});
+  return fr;
+}
+function framesOf(R, stop){ return R.type==="rad" ? radFrames(R, stop) : R.type==="kond" ? kondFrames(R) : addFrames(R); }
+
+/* Reaktionsgleichung */
+function eqOf(R){
+  if(R.type==="rad") return ["n", monoT(R.mono.s), "→", R.unit];
+  const p=[];
+  R.ed.forEach((k,i)=>{ if(i) p.push("+"); p.push("n", eTok(k)); });
+  p.push("→", wrapU(R.unit));
+  if(R.by!=="none") p.push("+", R.single?"n":"2n", R.by==="hcl"?HCl_T:H2O_T);
+  return p;
+}
+const BYTXT={none:"kein Nebenprodukt", h2o:"Wasser", hcl:"Chlorwasserstoff (HCl)"};
+const LINKTXT={cc:"C–C-Einfachbindungen", ester:"Estergruppe –CO–O–", amid:"Amidgruppe –CO–NH–", urethan:"Urethangruppe –NH–CO–O–", harnstoff:"Harnstoffgruppe –NH–CO–NH–"};
+
+/* ---------- Zustand und Darstellung ---------- */
+const MS = {view:"start", epMode:"ed", sel:[], prod:null, variant:0, rtType:null, rtMode:"pr", R:null, frames:[], step:0, stop:"rec", timer:null, done:{}};
+const tileFig = {
+  ep: ()=>eqHTML(["n", monoT(addByK("PVC").s), "→", unitT(addByK("PVC").s)]),
+  rt: ()=>chainSVG(["*","[","O","CH2","CH2","O","C=O","Ph","C=O","]","*"]),
+  ueb: ()=>netSVG("elasto", 4711)
+};
+function renderTiles(){
+  const T=[
+    {g:"Simulation", k:"ep", h:"Mechanismen nach Edukten/Produkten", d:"Edukte wählen – Reaktionstyp, Mechanismus und Polymer werden ermittelt. Oder umgekehrt ein Polymer wählen und mögliche Edukte und den Mechanismus anzeigen.", c:["Edukte → Polymer","Polymer → Edukte"], go:"Simulation öffnen →"},
+    {g:"Simulation", k:"rt", h:"Mechanismen nach Reaktionstyp", d:"Zuerst den Reaktionstyp wählen, dann mögliche Edukte oder Produkte – mit Reaktionsgleichung, Mechanismus und Polymer.", c:["radikalische Polymerisation","Polykondensation","Polyaddition"], go:"Simulation öffnen →"},
+    {g:"Übung", k:"ueb", h:"Übung", d:"Aufgaben zu Monomer und Polymer, radikalischer Polymerisation, Polymerisation, Polykondensation & Polyaddition sowie Struktur & Eigenschaften.", c:Object.values(TYP).map(t=>t.n), go:"Übung öffnen →"}
+  ];
+  let h="", g="";
+  T.forEach((t,i)=>{ if(t.g!==g){ g=t.g; h+=`<h2 class="tiles-h">${g}</h2>`; }
+    h+=`<button class="tile" data-v="${t.k}"><span class="t-n mono">${i+1}</span><span class="t-h">${t.h}</span><span class="t-fig">${tileFig[t.k]()}</span><span class="t-d">${t.d}</span><span class="t-c">${t.c.map(c=>`<i>${esc(c)}</i>`).join("")}</span><span class="t-go">${t.go}</span></button>`; });
+  $("tiles").innerHTML = h.replace(/<h2 class="tiles-h">Übung<\/h2>/, '</div><h2 class="tiles-h">Übung</h2><div class="tiles">').replace(/^<h2 class="tiles-h">Simulation<\/h2>/,'<h2 class="tiles-h">Simulation</h2><div class="tiles">')+"</div>";
+  $("tiles").querySelectorAll(".tile").forEach(b=>b.addEventListener("click",()=>go(b.dataset.v,true)));
+}
+const VIEWNAME={ep:"Mechanismen nach Edukten/Produkten", rt:"Mechanismen nach Reaktionstyp", ueb:"Übung"};
+function go(v, push){
+  MS.view=v; stopPlay();
+  const st=v==="start";
+  document.body.classList.toggle("tiles-view", st);
+  $("viewStart").hidden=!st; $("viewMech").hidden=!(v==="ep"||v==="rt"); $("viewUeb").hidden=v!=="ueb";
+  $("selHead").hidden=st; $("selName").textContent=VIEWNAME[v]||"";
+  $("sideEP").hidden=v!=="ep"; $("sideRT").hidden=v!=="rt"; $("sideUeb").hidden=v!=="ueb"; $("sideLegend").hidden=st;
+  if(push){ try{ history.pushState(null,"", st?location.pathname+location.search:"#"+v); }catch(e){ try{ MS.skipHash=true; location.hash = st ? "" : v; }catch(_){ MS.skipHash=false; } } }
+  if(v==="ep"||v==="rt"){ setStatus("running","Mechanismus"); MS.R=null; refreshMech(); }
+  else if(v==="ueb") setStatus(T&&T.done?(T.shown?"shown":"done"):"running", T&&T.done?(T.shown?"Lösung angezeigt":"gelöst"):"Aufgabe offen");
+  else setStatus("running","Auswahl");
+  window.scrollTo(0,0);
+}
+function routeFromHash(){ if(MS.skipHash){ MS.skipHash=false; return; } const h=(location.hash||"").slice(1); go(["ep","rt","ueb"].includes(h)?h:"start", false); }
+
+function chipBtn(k, label, on, extra){ return `<button type="button" class="echip${on?" on":""}" data-k="${esc(k)}"${extra||""}>${label}</button>`; }
+function renderSideEP(){
+  document.querySelectorAll("#epMode button").forEach(b=>b.classList.toggle("active", b.dataset.m===MS.epMode));
+  $("epEd").hidden=MS.epMode!=="ed"; $("epPr").hidden=MS.epMode!=="pr";
+  $("epEdList").innerHTML = EGROUPS.map(g=>`<div class="egrp"><div class="egrp-h">${g.h}</div><div class="echips">${g.keys.map(k=>chipBtn(k, esc(eShort(k)), MS.sel.includes(k))).join("")}</div></div>`).join("");
+  $("epPrList").innerHTML = prodList(PRODS, MS.prod);
+}
+function prodList(list, cur){
+  return ["rad","kond","add"].map(t=>{ const L=list.filter(p=>p.type===t); if(!L.length) return "";
+    return `<div class="egrp"><div class="egrp-h">${MTYPE[t]}</div><div class="echips">${L.map(p=>chipBtn("p:"+p.k, esc(prodName(p)), cur===p.k)).join("")}</div></div>`; }).join("");
+}
+function renderSideRT(){
+  $("rtTypes").innerHTML = ["rad","kond","add"].map(t=>`<button type="button" class="rtype${MS.rtType===t?" on":""}" data-t="${t}"><b>${MTYPE[t]}</b><span>${MTYPE_D[t]}</span></button>`).join("");
+  $("rtNext").hidden=!MS.rtType;
+  if(!MS.rtType) return;
+  document.querySelectorAll("#rtMode button").forEach(b=>b.classList.toggle("active", b.dataset.m===MS.rtMode));
+  const L=PRODS.filter(p=>p.type===MS.rtType);
+  if(MS.rtMode==="pr") $("rtList").innerHTML = `<div class="echips col">${L.map(p=>chipBtn("p:"+p.k, esc(prodName(p)), MS.prod===p.k)).join("")}</div>`;
+  else { const combos=[]; L.forEach(p=>p.combos.forEach(c=>combos.push(c)));
+    $("rtList").innerHTML = `<div class="echips col">${combos.map(c=>chipBtn("c:"+c.join(","), c.map(k=>esc(eShort(k))).join(" + "), MS.sel.join(",")===c.join(","))).join("")}</div>`; }
+}
+
+function setResult(R){
+  stopPlay(); MS.R=R; MS.stop="rec"; MS.step=0; MS.frames=R?framesOf(R,MS.stop):[];
+  renderMech();
+}
+function refreshMech(){
+  if(MS.view==="ep") renderSideEP(); else renderSideRT();
+  const empty=$("mechEmpty"), alt=$("mechAlt");
+  alt.innerHTML=""; empty.hidden=true;
+  let R=null;
+  const fromProd = (MS.view==="ep" && MS.epMode==="pr") || (MS.view==="rt" && MS.rtMode==="pr");
+  if(fromProd){
+    const p=PRODS.find(x=>x.k===MS.prod);
+    if(!p){ empty.hidden=false; empty.innerHTML=MS.view==="rt"&&!MS.rtType?"Wähle links zuerst einen Reaktionstyp.":"Wähle links ein Polymer. Es werden mögliche Edukte und der Mechanismus angezeigt."; }
+    else {
+      if(MS.variant>=p.combos.length) MS.variant=0;
+      alt.innerHTML = `<h3 class="mr-h">Mögliche Edukte für ${esc(prodName(p))}</h3><div class="alts">${p.combos.map((c,i)=>{ const d=determine(c).R;
+        return `<button type="button" class="alt${i===MS.variant?" on":""}" data-i="${i}"><span class="alt-h">${p.combos.length>1?`Möglichkeit ${i+1}: `:""}${c.map(k=>esc(eShort(k))).join(" + ")}</span><span class="alt-f">${eqHTML(c.length===1&&c[0].startsWith("m:")?[eTok(c[0])]:d.ed.reduce((a,k,j)=>a.concat(j?["+",eTok(k)]:[eTok(k)]),[]))}</span><span class="alt-d">${MTYPE[d.type]}${d.by!=="none"?" · Nebenprodukt "+BYTXT[d.by]:""}</span></button>`; }).join("")}</div>${p.k==="PPTA"?`<p class="note">Technisch wird Aramid aus dem Säurechlorid hergestellt, weil die Carbonsäure mit dem aromatischen Diamin nur sehr langsam reagiert.</p>`:""}${p.combos.length>1&&p.combos.some(c=>c.some(k=>FM[k]&&FM[k].role==="acyl"))?`<p class="note">Säurechloride sind reaktionsfähiger als die Carbonsäuren: Die Reaktion läuft schon bei Raumtemperatur ab, abgespalten wird Chlorwasserstoff statt Wasser.</p>`:""}`;
+      alt.querySelectorAll(".alt").forEach(b=>b.addEventListener("click",()=>{ MS.variant=+b.dataset.i; refreshMech(); }));
+      R=determine(p.combos[MS.variant]).R;
+    }
+  } else {
+    if(MS.view==="rt" && !MS.rtType){ empty.hidden=false; empty.innerHTML="Wähle links zuerst einen Reaktionstyp."; }
+    else {
+      const d=determine(MS.sel);
+      if(!d.ok){ empty.hidden=false;
+        empty.innerHTML = (MS.sel.length?`<div class="mr-sel">${eqHTML(MS.sel.reduce((a,k,j)=>a.concat(j?["+",eTok(k)]:[eTok(k)]),[]))}</div>`:"")+`<div class="fb ${MS.sel.length?"hint":"info"}">${d.msg}</div>`; }
+      else R=d.R;
+    }
+  }
+  if(!R){ MS.R=null; $("mechRes").hidden=true; return; }
+  if(!MS.R || MS.R.key!==R.key) setResult(R); else renderMech();
+}
+function renderMech(){
+  const R=MS.R; $("mechRes").hidden=!R; if(!R) return;
+  $("mrChip").textContent=MTYPE[R.type]; $("mrChip").className="chip t"+({rad:"B",kond:"C",add:"D"}[R.type]);
+  $("mrName").innerHTML=`${esc(R.name)}${R.kurz&&R.kurz!=="–"?` <span class="mono">(${R.kurz})</span>`:""}`;
+  $("mrEq").innerHTML=eqHTML(eqOf(R));
+  const facts=[["Reaktionstyp",MTYPE[R.type]],["Edukte",R.ed.map(k=>esc(eName(k))).join(" + ")+(R.type==="rad"?" (Initiator: ein Peroxid)":"")],["Verknüpfung",LINKTXT[R.link]],["Nebenprodukt",BYTXT[R.by]]];
+  if(R.use) facts.push(["Verwendung",esc(R.use)]);
+  $("mrFacts").innerHTML=facts.map(f=>`<div><span>${f[0]}</span><b>${f[1]}</b></div>`).join("")+(R.note?`<p class="note" style="grid-column:1/-1">${R.note}</p>`:"");
+  const canDisp = R.type==="rad" && R.mono.s[0]==="H";
+  $("msVar").innerHTML = R.type==="rad" ? `<span class="sub-label">Kettenabbruch durch</span><div class="view-toggle" id="msStop"><button data-s="rec" class="${MS.stop==="rec"?"active":""}">Rekombination</button><button data-s="disp" class="${MS.stop==="disp"?"active":""}"${canDisp?"":" disabled title=\"Bei PTFE gibt es keine H-Atome am Kettenende\""}>Disproportionierung</button></div>` : "";
+  const sv=$("msStop"); if(sv) sv.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ if(b.disabled) return; MS.stop=b.dataset.s; const k=MS.step; MS.frames=framesOf(R,MS.stop); MS.step=Math.min(k,MS.frames.length-1); renderMech(); }));
+  $("mrPoly").innerHTML = `<div class="mol-row">${molBox(chainSVG(R.type==="rad"?R.unit:wrapU(R.unit)),"Wiederholungseinheit")}</div>`;
+  renderStep();
+}
+function renderStep(){
+  const fr=MS.frames, i=MS.step, F=fr[i];
+  $("msChips").innerHTML = fr.map((f,k)=>`<button type="button" class="mschip${k===i?" on":""}${k<i?" past":""}" data-k="${k}"><span class="mono">${k+1}</span>${esc(f.n)}</button>`).join("");
+  $("msChips").querySelectorAll(".mschip").forEach(b=>b.addEventListener("click",()=>{ stopPlay(); MS.step=+b.dataset.k; renderStep(); }));
+  $("msFrame").innerHTML = render(F.m,{scale:1.3});
+  $("msCap").innerHTML = `<div class="ms-title"><span class="mono">Schritt ${i+1} von ${fr.length}</span>${F.ph?` · ${F.ph}`:""}</div><p><b>${esc(F.n)}:</b> ${F.cap}</p>`;
+  $("msPrev").disabled=i===0; $("msNext").disabled=i===fr.length-1;
+  $("msPlay").textContent = MS.timer ? "❚❚ Anhalten" : "▶ Ablauf abspielen";
+  if(i===fr.length-1) addMechRun();
+}
+function stopPlay(){ if(MS.timer){ clearInterval(MS.timer); MS.timer=null; } const b=$("msPlay"); if(b) b.textContent="▶ Ablauf abspielen"; }
+function play(){
+  if(MS.timer){ stopPlay(); return; }
+  if(MS.step>=MS.frames.length-1) MS.step=0;
+  MS.timer=setInterval(()=>{ if(MS.step>=MS.frames.length-1){ stopPlay(); return; } MS.step++; renderStep(); }, 3200);
+  renderStep();
+}
+/* Lauf für die PDF-Ausgabe: vollständig durchgespielter Mechanismus */
+function addMechRun(){
+  const R=MS.R, key=R.key+"|"+(R.type==="rad"?MS.stop:"");
+  if(!window.BK) return;
+  BK.runs = BK.runs.filter(r=>r.key!==key);
+  const fr=MS.frames.slice(), stop=MS.stop;
+  const label=`${esc(R.name)}${R.kurz&&R.kurz!=="–"?" ("+R.kurz+")":""} – ${MTYPE[R.type]}${R.type==="rad"?(stop==="disp"?", Abbruch durch Disproportionierung":", Abbruch durch Rekombination"):""}`;
+  BK.addRun({key, label, color:"var(--teal,#4fd1c5)", html:()=>`<div class="pm-print"><p class="bk-small"><b>Edukte:</b> ${R.ed.map(k=>esc(eName(k))).join(" + ")} · <b>Verknüpfung:</b> ${LINKTXT[R.link]} · <b>Nebenprodukt:</b> ${BYTXT[R.by]}</p>
+    <div class="bk-sec pm-fig">${eqHTML(eqOf(R))}</div>
+    ${fr.map((f,k)=>`<div class="bk-sec pm-step"><div class="pm-fig">${render(f.m)}</div><p class="bk-small"><b>${k+1}. ${esc(f.n)}:</b> ${f.cap.replace(/<span class="mc-note">([\s\S]*?)<\/span>/,"<i>$1</i>")}</p></div>`).join("")}</div>`});
+}
+
+/* Bedienung */
+function initMech(){
+  renderTiles();
+  $("btnHome").addEventListener("click",()=>go("start",true));
+  $("epMode").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; MS.epMode=b.dataset.m; refreshMech(); });
+  $("epEdList").addEventListener("click",e=>{ const b=e.target.closest(".echip"); if(!b) return; const k=b.dataset.k;
+    if(MS.sel.includes(k)) MS.sel=MS.sel.filter(x=>x!==k); else { MS.sel.push(k); if(MS.sel.length>2) MS.sel.shift(); }
+    refreshMech(); });
+  $("epClear").addEventListener("click",()=>{ MS.sel=[]; refreshMech(); });
+  $("epPrList").addEventListener("click",e=>{ const b=e.target.closest(".echip"); if(!b) return; MS.prod=b.dataset.k.slice(2); MS.variant=0; refreshMech(); });
+  $("rtTypes").addEventListener("click",e=>{ const b=e.target.closest(".rtype"); if(!b) return; if(MS.rtType!==b.dataset.t){ MS.rtType=b.dataset.t; MS.prod=null; MS.sel=[]; } refreshMech(); });
+  $("rtMode").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; MS.rtMode=b.dataset.m; refreshMech(); });
+  $("rtList").addEventListener("click",e=>{ const b=e.target.closest(".echip"); if(!b) return; const k=b.dataset.k;
+    if(k.startsWith("p:")){ MS.prod=k.slice(2); MS.variant=0; } else MS.sel=k.slice(2).split(",");
+    refreshMech(); });
+  $("msPrev").addEventListener("click",()=>{ stopPlay(); if(MS.step>0){ MS.step--; renderStep(); } });
+  $("msNext").addEventListener("click",()=>{ stopPlay(); if(MS.step<MS.frames.length-1){ MS.step++; renderStep(); } });
+  $("msPlay").addEventListener("click",play);
+  $("msReset").addEventListener("click",()=>{ stopPlay(); MS.step=0; renderStep(); });
+  addEventListener("popstate", routeFromHash); addEventListener("hashchange", routeFromHash);
+  routeFromHash();
+}
+
 renderTypes(); renderSelect(); renderOverview(); renderStats();
 $("guideEq").innerHTML = eqHTML(["n", monoT(addByK("PVC").s), "→", unitT(addByK("PVC").s)]);
-window.PF = {chainSVG, eqHTML, monoT, unitT, wrapU, addByK, COND, M, STEPS, RMON, figVdW, figDipol, figHB, figSS};
+window.PF = {render, framesOf, determine, chainSVG, eqHTML, monoT, unitT, wrapU, addByK, COND, M, STEPS, RMON, figVdW, figDipol, figHB, figSS};
 loadTask(makeA1(addByK("PVC")));
+initMech();
 })();
 </script>
 
@@ -1656,7 +2355,18 @@ loadTask(makeA1(addByK("PVC")));
     <div class="gl-box gl-warn"><strong>Stärke im Vergleich (Größenordnung):</strong> Van-der-Waals-Kräfte &lt; Dipol-Dipol-Kräfte &lt; Wasserstoffbrücken ≪ Atombindungen.<br><small>Zwischenmolekulare Wechselwirkungen liegen bei wenigen bis etwa 40 kJ/mol, Atombindungen bei mehreren hundert kJ/mol. Deshalb lassen sich die Kräfte zwischen den Ketten eines Thermoplasten durch Erwärmen überwinden, die Atombindungen der Vernetzung dagegen nicht – sie brechen erst bei der Zersetzung.</small></div>
     <ul><li><strong>Thermoplaste</strong> werden beim Erwärmen weich und formbar, weil die Ketten aneinander vorbeigleiten können; beim Abkühlen werden sie wieder fest. Sie sind schweißbar und recycelbar (PE, PP, PS, PVC, PET). Je stärker die Wechselwirkungen zwischen den Ketten, desto höher die Erweichungstemperatur und Festigkeit: Polyamide sind durch Wasserstoffbrücken besonders fest und eignen sich für reißfeste Fasern.</li>
     <li><strong>Elastomere</strong> sind gummielastisch: Die wenigen Vernetzungen holen die Ketten nach dem Dehnen in die Ausgangslage zurück. Sie schmelzen nicht, quellen aber in Lösungsmitteln, weil Lösungsmittelmoleküle zwischen die Ketten eindringen können.</li>
-    <li><strong>Duroplaste</strong> sind hart und spröde; das dichte Netz aus Atombindungen verhindert Erweichen. Beim starken Erhitzen zersetzen sie sich.</li></ul>`}
+    <li><strong>Duroplaste</strong> sind hart und spröde; das dichte Netz aus Atombindungen verhindert Erweichen. Beim starken Erhitzen zersetzen sie sich.</li></ul>`},
+
+  {t:"Pfeile in Reaktionsmechanismen", h:()=>{ const fr=F.framesOf(F.determine(["m:PE"]).R,"rec"), fk=F.framesOf(F.determine(["tere","glyk"]).R); return `
+    <p>Ein <strong>Reaktionsmechanismus</strong> beschreibt Schritt für Schritt, welche Bindungen gespalten und welche neu gebildet werden. Gebogene Pfeile zeigen, wohin sich Elektronen verschieben – immer <strong>vom Elektron bzw. Elektronenpaar weg</strong> zu der Stelle, an der es danach sitzt.</p>
+    <ul><li><strong>Volle Pfeilspitze:</strong> Ein <strong>Elektronenpaar</strong> verschiebt sich. Der Pfeil beginnt an einem freien Elektronenpaar oder an einer Bindung (heterolytische Vorgänge, z. B. bei Polykondensation und Polyaddition).</li>
+    <li><strong>Halbe Pfeilspitze</strong> („Fischerhaken“): Ein <strong>einzelnes Elektron</strong> verschiebt sich (homolytische Vorgänge, Radikale – radikalische Polymerisation).</li></ul>
+    <div class="gl-row">
+      <figure class="gl-fig">${F.render(fr[0].m)}<figcaption><strong>Homolyse:</strong> Die O–O-Bindung des Initiators wird gespalten, jedes O-Atom erhält ein Elektron (zwei Fischerhaken).</figcaption></figure>
+      <figure class="gl-fig">${F.render(fk[0].m)}<figcaption><strong>Nucleophiler Angriff:</strong> Ein freies Elektronenpaar des O-Atoms bildet eine Bindung zum C-Atom; ein Elektronenpaar der C=O-Bindung verschiebt sich zum O-Atom.</figcaption></figure>
+    </div>
+    <p><strong>Nucleophile</strong> („kernliebend“) haben ein freies Elektronenpaar, z. B. die O-Atome von Hydroxygruppen oder die N-Atome von Aminogruppen. <strong>Elektrophile</strong> sind positiv polarisierte Stellen mit Elektronenmangel, z. B. das C-Atom einer Carboxy-, Säurechlorid- oder Isocyanatgruppe. ⊕ und ⊖ kennzeichnen Ladungen, die in Zwischenstufen auftreten.</p>
+    <p>Ausführlicher – mit Katalysator, Energiediagramm und weiteren Mechanismen – auf der Seite <strong>Reaktionsmechanismen</strong> (Q3).</p>`; }}
   ];
   const g = id => document.getElementById(id);
   const bd = g("glBackdrop"), box = bd.querySelector(".modal-box");
@@ -1979,9 +2689,12 @@ BK.trainer=o=>{
 
 </script>
 <script id="bk-page">
-BK.trainer({url:'https://chemie.mail-baumgart.de/Q3/3-Polymere.html',footName:'Polymerisation &amp; Kunststoffe',version:'1.4',printTitle:'Polymerisation &amp; Kunststoffe – Zusammenfassung',
+BK.trainer({url:'https://chemie.mail-baumgart.de/Q3/3-Polymere.html',what:'Simulation und Übung',footName:'Polymerisation &amp; Kunststoffe',version:'1.5',printTitle:'Polymerisation &amp; Kunststoffe – Zusammenfassung',
   hint:'Die Auswertung enthält jede bearbeitete Aufgabe mit der richtigen Lösung und dem Vermerk, ob sie richtig gelöst wurde, sowie die Statistik mit der Erfolgsquote.',
   items:()=>globalThis.__H.map(h=>({no:h.no,st:h.st,tries:h.tries,kind:h.kind,task:`<b>${BK.esc(h.title)}</b>`,sol:`<div class="explain">${h.ex||'–'}</div>`}))});
+BK.button({ref:'#mechPdfAnchor',pos:'afterbegin',label:'Ausgabe als PDF'},{sim:true,kick:'Simulation',printTitle:'Polymerisation &amp; Kunststoffe – Reaktionsmechanismen',
+  hint:'Jeder bis zum letzten Schritt durchgespielte Mechanismus ist ein Lauf. Das PDF enthält je Lauf die Reaktionsgleichung, alle Schritte des Mechanismus mit Erklärung und das Polymer; jeder Lauf beginnt auf einer neuen Seite.',
+  noRuns:'Noch kein Mechanismus bis zum letzten Schritt durchgespielt.'});
 
 </script>
 <script id="bk-frac">

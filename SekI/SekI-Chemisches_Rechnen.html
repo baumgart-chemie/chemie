@@ -554,8 +554,8 @@ header>.tag{flex:1 1 160px;min-width:0}
             <tr><td class="k">m = ρ · V</td><td>Masse einer Flüssigkeit aus Dichte und Volumen</td></tr>
             <tr><td class="k">V = m / ρ</td><td>Volumen einer Flüssigkeit aus Masse und Dichte</td></tr>
             <tr class="grp"><td colspan="2">Reaktionen &amp; Lösungen</td></tr>
-            <tr><td class="k">n(B) = n(A) · ν(B)/ν(A)</td><td>Stoffmengenverhältnis aus den Koeffizienten der Reaktionsgleichung</td></tr>
-            <tr><td class="k">n / ν</td><td>Der Stoff mit dem kleineren Wert n/ν ist begrenzend</td></tr>
+            <tr><td class="k">n(B) = n(A) · <span class="bkfrac"><span class="bkn">ν(B)</span><span class="bkd">ν(A)</span></span></td><td>Stoffmengenverhältnis aus den Koeffizienten der Reaktionsgleichung</td></tr>
+            <tr><td class="k"><span class="bkfrac"><span class="bkn">n</span><span class="bkd">ν</span></span></td><td>Der Stoff mit dem kleineren Wert <span class="bkfrac"><span class="bkn">n</span><span class="bkd">ν</span></span> ist begrenzend</td></tr>
             <tr><td class="k">c₁ · V₁ = c₂ · V₂</td><td>Verdünnen: Die Stoffmenge bleibt gleich</td></tr>
             <tr><td class="k">n<sub>ges</sub> / V<sub>ges</sub></td><td>Mischen: Stoffmengen und Volumina addieren, dann teilen</td></tr>
             <tr><td class="k">η = m<sub>tats.</sub> / m<sub>theor.</sub></td><td>Ausbeute, · 100 % für Prozent</td></tr>
@@ -1285,7 +1285,7 @@ header>.tag{flex:1 1 160px;min-width:0}
     } while(k<50);
     const lim = {key:"lim", kind:"choice", sym:"begrenzender Stoff", unit:"", label:"Begrenzender Stoff (wird vollständig verbraucht)", tol:{},
       options:[{h:`${A.h} (${A.name})`}, {h:`${B.h} (${B.name})`}],
-      hint:`Teile jede Stoffmenge durch ihren Koeffizienten. Der Stoff mit dem kleineren Wert n/ν wird vollständig verbraucht, der andere liegt im Überschuss vor.`,
+      hint:`Teile jede Stoffmenge durch ihren Koeffizienten. Der Stoff mit dem kleineren Wert <span class="bkfrac"><span class="bkn">n</span><span class="bkd">ν</span></span> wird vollständig verbraucht, der andere liegt im Überschuss vor.`,
       formula:`Vergleiche n(${A.h}) / ${a} mit n(${B.h}) / ${b}`,
       calc:V=> V.nA/a <= V.nB/b ? 0 : 1,
       ans:(V,P2)=>`n(${A.h}) / ${a} = ${fN(V.nA/a)} mol &nbsp;·&nbsp; n(${B.h}) / ${b} = ${fN(V.nB/b)} mol`,

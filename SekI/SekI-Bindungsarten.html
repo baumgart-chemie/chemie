@@ -519,6 +519,10 @@ header>.tag{flex:1 1 160px;min-width:0}
       <button class="modal-close" id="closeChangelog" aria-label="Schließen">×</button>
     </div>
     <div class="modal-body">
+      <div class="vh-ver"><span class="v">V1.5</span><span class="d">04.12.2026</span></div>
+      <ul>
+        <li><strong>Schritt 3:</strong> In der Auswahl der Ladung steht jetzt dabei, dass ein Kation positiv und ein Anion negativ geladen ist („Kation (positive Ladung)“, „Anion (negative Ladung)“).</li>
+      </ul>
       <div class="vh-ver"><span class="v">V1.4</span><span class="d">09.11.2026</span></div>
       <ul>
         <li><strong>Schritt 3 „Ladungen bestimmen“:</strong> Für jedes der beiden Atome wird die Ladung gewählt – keine Ladung, Teilladung δ+ oder δ−, Kation oder Anion. Das positive Atom wird also jetzt ebenfalls angegeben.</li>
@@ -705,7 +709,7 @@ header>.tag{flex:1 1 160px;min-width:0}
 
 <footer>
   <p class="footer-note">Elektronegativitätswerte nach Pauling, auf eine Nachkommastelle gerundet (Schulbuchwerte). Einteilung nach ΔEN: unter 0,5 unpolare Atombindung, 0,5 bis 1,7 polare Atombindung, über 1,7 Ionenbindung; genau auf einer Grenze zählen beide Bindungsarten. EN-Werte werden mit ±0,1 Toleranz akzeptiert. Vereinfachtes Schulmodell: Die Grenzen sind Faustregeln, die Übergänge sind fließend.</p>
-  <p class="footer-credit">Bastian Baumgart · Bindungsart-Trainer V1.4 · <a href="#" id="btnChangelog">Versionshinweise</a> · <a href="../impressum.html#impressum">Impressum</a> · <a href="../impressum.html#datenschutz">Datenschutz</a></p>
+  <p class="footer-credit">Bastian Baumgart · Bindungsart-Trainer V1.5 · <a href="#" id="btnChangelog">Versionshinweise</a> · <a href="../impressum.html#impressum">Impressum</a> · <a href="../impressum.html#datenschutz">Datenschutz</a></p>
 </footer>
 
 <script>
@@ -866,7 +870,7 @@ header>.tag{flex:1 1 160px;min-width:0}
     r[side] = k==="i" ? "an" : "dm"; r[o] = k==="i" ? "cat" : "dp";
     return r;
   };
-  const CH_LBL = {"": "– wählen –", none: "keine Ladung", dp: "Teilladung δ+", dm: "Teilladung δ−", cat: "Kation", an: "Anion"};
+  const CH_LBL = {"": "– wählen –", none: "keine Ladung", dp: "Teilladung δ+", dm: "Teilladung δ−", cat: "Kation (positive Ladung)", an: "Anion (negative Ladung)"};
   const chNeg = v => v==="dm" || v==="an";
   const bondTxt = c => `${c.a}–${c.b}`;
 
@@ -1841,7 +1845,7 @@ BK.trainer=o=>{
 
 </script>
 <script id="bk-page">
-BK.trainer({url:'https://chemie.mail-baumgart.de/SekI/SekI-Bindungsarten.html',footName:'Bindungsart-Trainer',version:'1.4',printTitle:'Bindungsart-Trainer – Zusammenfassung',
+BK.trainer({url:'https://chemie.mail-baumgart.de/SekI/SekI-Bindungsarten.html',footName:'Bindungsart-Trainer',version:'1.5',printTitle:'Bindungsart-Trainer – Zusammenfassung',
   hint:'Die Auswertung enthält jede bearbeitete Aufgabe mit der richtigen Lösung und dem Vermerk, ob sie richtig gelöst wurde, sowie die Statistik mit der Erfolgsquote.',
   items:()=>globalThis.__H.map(h=>({no:h.num,st:h.status,task:`Bestimme die Bindungsart: ${h.label}, Bindung ${h.bond}.`,sol:`EN(${h.a}) = ${h.ena} · EN(${h.b}) = ${h.enb} → ΔEN = ${h.d} → <b>${h.k}</b><br>Ladungen: <b>${h.chg}</b>`}))});
 

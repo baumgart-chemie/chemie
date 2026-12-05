@@ -1224,7 +1224,7 @@ const RX = [
   species:[{html:"H<sub>2</sub>",txt:"H₂",col:"#c9ced4"},{html:"I<sub>2</sub>",txt:"I₂",col:"#b98cf0"},{html:"HI",txt:"HI",col:"#4fd1c5"}],
   info:"Gleiche Stoffmengen Wasserstoff und Iod im beheizten, geschlossenen Gefäß. Die violette Farbe des Iods verblasst. Bei 25 °C ist Iod fest – die Reaktion läuft erst bei hohen Temperaturen messbar ab.",
   vDef:'v = <span class="frac"><span>1</span><span>2</span></span> · <span class="frac"><span>Δc(HI)</span><span>Δt</span></span> = −<span class="frac"><span>Δc(I<sub>2</sub>)</span><span>Δt</span></span> = −<span class="frac"><span>Δc(H<sub>2</sub>)</span><span>Δt</span></span>',
-  vDef2:"Geschwindigkeitsgesetz der Hinreaktion: v = k · c(H<sub>2</sub>) · c(I<sub>2</sub>). Da c = p/(R·T), steigt v bei Verdopplung des Drucks auf das Vierfache."}
+  vDef2:"Geschwindigkeitsgesetz der Hinreaktion: v = k · c(H<sub>2</sub>) · c(I<sub>2</sub>). Da c = p / (R · T), steigt v bei Verdopplung des Drucks auf das Vierfache."}
 ];
 const RXI = Object.fromEntries(RX.map(r=>[r.id,r]));
 
@@ -1389,7 +1389,7 @@ function loadReaction(id){
   $("vDef").innerHTML=rx.vDef;
   $("vDef2").innerHTML=rx.vDef2;
   $("condHint").innerHTML = rx.type==="gas"
-    ? "Bei Gasen bestimmt der Druck die Konzentration: c = p/(R·T). Standardbedingungen (25 °C) sind hier nicht sinnvoll, weil Iod fest ist und die Reaktion praktisch nicht abläuft – voreingestellt sind <b>450 °C und 1013 hPa</b>."
+    ? "Bei Gasen bestimmt der Druck die Konzentration: c = p / (R · T). Standardbedingungen (25 °C) sind hier nicht sinnvoll, weil Iod fest ist und die Reaktion praktisch nicht abläuft – voreingestellt sind <b>450 °C und 1013 hPa</b>."
     : "Standardbedingungen: <b>25 °C, 1013 hPa</b>"+(rx.c?`, ${rx.c.html} = ${fmt(rx.c.def,rx.c.dec)} mol/L`:"")+(rx.sizes?`, ${esc(rx.sizes[rx.sizeDef].n)}`:"")+(rx.cats?`, ${esc(rx.cats[rx.catDef].n)}`:"")+".";
   if(!S.vary) applyStd(false);
   syncControls();
@@ -1543,7 +1543,7 @@ function renderExplain(){
   }
   if(rx.type==="gas"){
     const a=initOf(rx,c).a, a0=initOf(rx,d0).a;
-    P.push(`<p><b>Druck ${c.p} hPa:</b> Bei Gasen gilt c = p/(R·T). Die Anfangskonzentrationen betragen je <span class="fac">${fmtSig(a*1000,3)} mmol/L</span>${c.p!==d0.p||c.T!==d0.T?` (Voreinstellung: ${fmtSig(a0*1000,3)} mmol/L)`:""}. Da v = k · c(H<sub>2</sub>) · c(I<sub>2</sub>), wirkt sich eine Änderung der Konzentration quadratisch aus: doppelter Druck → vierfache Anfangsgeschwindigkeit, denn die Teilchen stoßen viermal so häufig zusammen.</p>`);
+    P.push(`<p><b>Druck ${c.p} hPa:</b> Bei Gasen gilt c = p / (R · T). Die Anfangskonzentrationen betragen je <span class="fac">${fmtSig(a*1000,3)} mmol/L</span>${c.p!==d0.p||c.T!==d0.T?` (Voreinstellung: ${fmtSig(a0*1000,3)} mmol/L)`:""}. Da v = k · c(H<sub>2</sub>) · c(I<sub>2</sub>), wirkt sich eine Änderung der Konzentration quadratisch aus: doppelter Druck → vierfache Anfangsgeschwindigkeit, denn die Teilchen stoßen viermal so häufig zusammen.</p>`);
     const K=KHI(c.T);
     P.push(`<p><b>Gleichgewicht:</b> Die Rückreaktion 2 HI → H<sub>2</sub> + I<sub>2</sub> läuft ebenfalls ab; die Reaktion endet daher nicht vollständig, sondern im Gleichgewicht (K<sub>c</sub> = ${fmtSig(K,3)} bei ${c.T} °C).</p>`);
   } else {
@@ -2015,6 +2015,12 @@ ch.addEventListener("pointerdown", e=>{
 });
 
 /* ---------- Temperaturabhängigkeit ---------- */
+/* Canvas-Text zentriert, _{…} wird tiefgestellt */
+function fillSubText(c,t,x,y){ const base=c.font, small=base.replace(/([\d.]+)px/,(m,n)=>(n*.75)+"px"), parts=t.split(/_\{([^}]*)\}/), al=c.textAlign;
+  const w=parts.map((p,i)=>{ c.font=i%2?small:base; return c.measureText(p).width; });
+  let px=x-w.reduce((a,b)=>a+b,0)/2; c.textAlign="left";
+  parts.forEach((p,i)=>{ c.font=i%2?small:base; c.fillText(p,px,y+(i%2?3:0)); px+=w[i]; });
+  c.font=base; c.textAlign=al; }
 function drawK(){
   const c=kp.getContext("2d"), W=kp.clientWidth, H=kp.clientHeight; if(!W) return;
   c.setTransform(dpr,0,0,dpr,0,0); c.fillStyle=C.bg; c.fillRect(0,0,W,H);
@@ -2025,12 +2031,12 @@ function drawK(){
   const pts=[]; for(let i=0;i<=120;i++){ const Tc=rx.T.min+(rx.T.max-rx.T.min)*i/120; pts.push([Tc, kOf(rx,cfg,Tc)/kref]); }
   let xs, ys, xl, yl, log=false;
   if(arr){
-    xs=pts.map(p=>1000/(p[0]+273.15)); ys=pts.map(p=>Math.log(p[1])); xl="1/T (10⁻³ K⁻¹)"; yl="ln (k/k_ref)";
+    xs=pts.map(p=>1000/(p[0]+273.15)); ys=pts.map(p=>Math.log(p[1])); xl="1/T (10⁻³ K⁻¹)"; yl="ln (k / k_{ref})";
   } else {
     const mx=Math.max(...pts.map(p=>p[1])), mn=Math.min(...pts.map(p=>p[1]));
     log = mx/Math.max(mn,1e-300) > 60;
     xs=pts.map(p=>p[0]); ys=pts.map(p=>log?Math.log10(Math.max(p[1],1e-300)):p[1]);
-    xl="Temperatur ϑ (°C)"; yl=log?"k / k(ϑ_ref) (log.)":"k / k(ϑ_ref)";
+    xl="Temperatur ϑ (°C)"; yl=log?"k / k(ϑ_{ref}) (log.)":"k / k(ϑ_{ref})";
   }
   let x0=Math.min(...xs), x1=Math.max(...xs), y0=Math.min(...ys), y1=Math.max(...ys);
   if(!arr && !log){ y0=0; y1=niceCeil(y1*1.05); }
@@ -2042,7 +2048,7 @@ function drawK(){
   c.textAlign="center"; c.textBaseline="top";
   const sx=niceStep((x1-x0)/6); for(let v=Math.ceil(x0/sx)*sx; v<=x1+1e-9; v+=sx){ const x=X(v); c.beginPath(); c.moveTo(x,T); c.lineTo(x,T+ph); c.stroke(); c.fillText(axl(v),x,T+ph+6); }
   c.fillStyle=C.dim; c.font="11px "+SANS; c.fillText(xl,L+pw/2,T+ph+22);
-  c.save(); c.translate(12,T+ph/2); c.rotate(-Math.PI/2); c.textBaseline="middle"; c.fillText(yl,0,0); c.restore();
+  c.save(); c.translate(12,T+ph/2); c.rotate(-Math.PI/2); c.textBaseline="middle"; fillSubText(c,yl,0,0); c.restore();
   c.strokeStyle=C.teal; c.lineWidth=2; c.beginPath(); xs.forEach((v,i)=>{ const x=X(v), y=Y(ys[i]); i?c.lineTo(x,y):c.moveTo(x,y); }); c.stroke();
   const kc=kOf(rx,cfg,cfg.T)/kref, cxv=arr?1000/(cfg.T+273.15):cfg.T, cyv=arr?Math.log(kc):log?Math.log10(Math.max(kc,1e-300)):kc;
   c.fillStyle=C.amber; c.beginPath(); c.arc(X(cxv),Y(cyv),5,0,Math.PI*2); c.fill();
@@ -2088,7 +2094,7 @@ function renderAus(){
   const name = q.multi ? "c(HI)" : q.html, u=q.unit;
   const lim=S.t, warn = (tl.mode==="sec"?tl.t2:tl.tt)>lim+1e-9 ? '<br><span style="color:var(--danger)">Der gewählte Zeitpunkt liegt nach dem aktuellen Messzeitpunkt – es wird der letzte Messwert verwendet.</span>' : "";
   const molNote = (dv)=>{
-    if(rx.type==="metal"||rx.type==="h2o2"){ if(q.key==="V"){ const dn=dv*1e-6*S.cfg.p*100/(R*T_ROOM)*1000; return `<br>Das entspricht Δn(${rx.gas.html})/Δt = ${fmtSig(dn,3)} mmol/s.`; } }
+    if(rx.type==="metal"||rx.type==="h2o2"){ if(q.key==="V"){ const dn=dv*1e-6*S.cfg.p*100/(R*T_ROOM)*1000; return `<br>Das entspricht <span class="bkfrac"><span class="bkn">Δn(${rx.gas.html})</span><span class="bkd">Δt</span></span> = ${fmtSig(dn,3)} mmol/s.`; } }
     return "";
   };
   if(tl.mode==="sec"){
@@ -2100,7 +2106,7 @@ function renderAus(){
       t<sub>1</sub> = ${fmtTime(t1)}: ${name} = ${fmtSig(y1,4)} ${u}<br>
       t<sub>2</sub> = ${fmtTime(t2)}: ${name} = ${fmtSig(y2,4)} ${u}<br>
       Δ${name} = ${fmtSig(y2-y1,3)} ${u} &nbsp; Δt = ${fmtSig(t2-t1,3)} s<br>
-      <span class="big mono">v̄ = ${sign}Δ${name}/Δt = ${fmtSig(Math.abs(v),3)} ${u}/s</span>${molNote(Math.abs(v))}${warn}
+      <span class="big mono">v̄ = ${sign}<span class="bkfrac"><span class="bkn">Δ${name}</span><span class="bkd">Δt</span></span> = ${fmtSig(Math.abs(v),3)} ${u}/s</span>${molNote(Math.abs(v))}${warn}
       <br><span style="color:var(--text-faint)">${v<0?"Die Größe nimmt ab (Edukt) – daher das Minuszeichen, v ist positiv.":"Sie gibt an, wie schnell die Reaktion im Mittel zwischen t₁ und t₂ abläuft."}</span>`;
   } else {
     const t=Math.min(tl.tt,lim), s=stateAt(d,t), y=f(s,d.I), m=rateQ(f,d,s), m0=rateQ(f,d,d.s[0]);
@@ -2365,7 +2371,7 @@ const BASICS=[
     <p>Da die Reaktion im Verlauf langsamer wird, hängt der Wert von v vom betrachteten Zeitraum ab. Man unterscheidet:</p>
     <div class="fig-row">${fig(svgSecTan(),"Volumen-Zeit-Diagramm mit Sekante (orange) und Tangente (türkis)")}</div>
     <ul>
-      <li><strong>Durchschnittsgeschwindigkeit v̄</strong> im Zeitintervall [t<sub>1</sub>; t<sub>2</sub>]: Steigung der <strong>Sekante</strong> durch die beiden Kurvenpunkte, v̄ = ΔV/Δt = (V<sub>2</sub> − V<sub>1</sub>)/(t<sub>2</sub> − t<sub>1</sub>).</li>
+      <li><strong>Durchschnittsgeschwindigkeit v̄</strong> im Zeitintervall [t<sub>1</sub>; t<sub>2</sub>]: Steigung der <strong>Sekante</strong> durch die beiden Kurvenpunkte, v̄ = <span class="bkfrac"><span class="bkn">ΔV</span><span class="bkd">Δt</span></span> = <span class="bkfrac"><span class="bkn">V<sub>2</sub> − V<sub>1</sub></span><span class="bkd">t<sub>2</sub> − t<sub>1</sub></span></span>.</li>
       <li><strong>Momentangeschwindigkeit v(t)</strong> zu einem Zeitpunkt t: Steigung der <strong>Tangente</strong> an die Kurve in diesem Punkt (Grenzwert für Δt → 0).</li>
       <li><strong>Anfangsgeschwindigkeit v<sub>0</sub></strong>: Steigung der Tangente bei t = 0. Hier sind die Bedingungen noch genau bekannt – deshalb vergleicht man Versuche am besten über v<sub>0</sub>.</li>
     </ul>
@@ -2390,7 +2396,7 @@ const BASICS=[
     <p>Je mehr Teilchen sich in einem bestimmten Volumen befinden, desto häufiger stoßen sie zusammen. Die Zahl der möglichen Stoßpaare ist proportional zum Produkt der Konzentrationen:</p>
     <div class="fig-row">${fig(svgCount(3,3,11),"3 A und 3 B: 3 · 3 = 9 mögliche Stoßpaare")}${fig(svgCount(6,3,23),"doppelte Konzentration von A: 6 · 3 = 18 Stoßpaare")}${fig(svgCount(6,6,37),"beide verdoppelt: 6 · 6 = 36 Stoßpaare")}</div>
     <div class="formula-box">Zahl der Zusammenstöße ~ c(A) · c(B) &nbsp;⇒&nbsp; höhere Konzentration → größere Reaktionsgeschwindigkeit</div>
-    <p>Bei <strong>Gasen</strong> lässt sich die Konzentration über den <strong>Druck</strong> ändern, denn nach der Zustandsgleichung idealer Gase gilt c = n/V = p/(R · T). Wird ein Gasgemisch auf das halbe Volumen zusammengedrückt, verdoppeln sich Druck und Konzentrationen. Für H<sub>2</sub> + I<sub>2</sub> → 2 HI wird die Reaktion dann viermal so schnell.</p>
+    <p>Bei <strong>Gasen</strong> lässt sich die Konzentration über den <strong>Druck</strong> ändern, denn nach der Zustandsgleichung idealer Gase gilt c = <span class="bkfrac"><span class="bkn">n</span><span class="bkd">V</span></span> = <span class="bkfrac"><span class="bkn">p</span><span class="bkd">R · T</span></span>. Wird ein Gasgemisch auf das halbe Volumen zusammengedrückt, verdoppeln sich Druck und Konzentrationen. Für H<sub>2</sub> + I<sub>2</sub> → 2 HI wird die Reaktion dann viermal so schnell.</p>
     <p>Bei <strong>Reaktionen in Lösung</strong> hat der Druck praktisch keinen Einfluss: Flüssigkeiten lassen sich kaum zusammendrücken, die Konzentrationen bleiben gleich. Entsteht ein Gas, ändert sich durch den Druck nur dessen Volumen – nicht die Geschwindigkeit der Reaktion.</p>`},
   {t:"Einfluss der Temperatur", html:()=>`
     <p>Die Teilchen einer Stoffportion haben nicht alle dieselbe Energie. Ihre Verteilung beschreibt die <strong>Maxwell-Boltzmann-Verteilung</strong>. Nur Teilchen mit einer Energie von mindestens E<sub>A</sub> (Fläche rechts der gestrichelten Linie) können wirksam zusammenstoßen.</p>
@@ -2401,7 +2407,7 @@ const BASICS=[
       <li>Vor allem steigt der <strong>Anteil der Teilchen mit ausreichender Energie</strong> stark an. Das ist die Hauptursache für die Beschleunigung.</li>
     </ul>
     <div class="formula-box"><strong>RGT-Regel</strong> (Reaktionsgeschwindigkeit-Temperatur-Regel): Eine Temperaturerhöhung um 10 K steigert die Reaktionsgeschwindigkeit etwa auf das 2- bis 4-Fache.</div>
-    <p><strong>Vertiefung:</strong> Quantitativ beschreibt die <strong>Arrhenius-Gleichung</strong> k = A · e<sup>−E<sub>A</sub>/(R·T)</sup> die Temperaturabhängigkeit der Geschwindigkeitskonstante k. Trägt man ln k gegen 1/T auf, erhält man eine Gerade mit der Steigung −E<sub>A</sub>/R (Tab „Temperaturabhängigkeit“).</p>`},
+    <p><strong>Vertiefung:</strong> Quantitativ beschreibt die <strong>Arrhenius-Gleichung</strong> k = A · e<sup>−E<sub>A</sub>/(R·T)</sup> die Temperaturabhängigkeit der Geschwindigkeitskonstante k. Trägt man ln k gegen 1/T auf, erhält man eine Gerade mit der Steigung −<span class="bkfrac"><span class="bkn">E<sub>A</sub></span><span class="bkd">R</span></span> (Tab „Temperaturabhängigkeit“).</p>`},
   {t:"Zerteilungsgrad", html:()=>`
     <p>Bei <strong>heterogenen Reaktionen</strong> – z. B. zwischen einem Feststoff und einer Lösung – können die Teilchen nur an der <strong>Oberfläche</strong> des Feststoffs zusammenstoßen. Je feiner der Feststoff zerteilt ist, desto größer ist seine Oberfläche bei gleicher Masse.</p>
     <div class="fig-row">${fig(svgCubes(),"Ein Würfel wird in acht kleinere zerlegt: Das Volumen bleibt gleich, die Oberfläche verdoppelt sich.")}</div>
