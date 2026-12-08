@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fachsprachentrainer Chemie (Übung)</title>
+<style>
+:root{--bg:#14171a;--panel:#1b1f23;--panel-alt:#20252a;--line:#31383e;--line-soft:#262c31;--text:#e7e4dd;--text-dim:#9aa2a9;--text-faint:#5f6870;--amber:#ffb454;--teal:#4fd1c5;--good:#7fd68a;--danger:#e4785b;--screen:#0e1113;--mono:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.45}
+a{color:var(--teal)}
+button{font:inherit}
+/* Kopfzeile */
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 28px;border-bottom:1px solid var(--line);background:var(--panel)}
+header .back-btn{align-self:baseline;color:var(--text-dim);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:5px 10px;font-size:14px;white-space:nowrap}
+header .back-btn:hover{color:var(--text);border-color:var(--text-dim)}
+header h1{margin:0;font-size:22px;font-weight:650;letter-spacing:.2px;white-space:nowrap}
+header>.tag{flex:1 1 160px;min-width:0;color:var(--text-dim);font-size:14px}
+header .hlink{color:var(--teal);text-decoration:none;cursor:pointer;background:none;border:0;padding:0;font-size:14px;border-bottom:1px solid transparent}
+header .hlink:hover{border-bottom:1px solid var(--teal)}
+.status{font-size:12.5px;color:var(--text-dim);border:1px solid var(--line);border-radius:12px;padding:3px 10px;white-space:nowrap}
+/* Raster */
+.layout{display:grid;grid-template-columns:330px 1fr;gap:22px;padding:20px 28px;align-items:start}
+.side{position:sticky;top:14px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 28px);overflow:auto;padding-bottom:6px}
+main{min-width:0;display:flex;flex-direction:column;gap:16px}
+@media (max-width:920px){.layout{grid-template-columns:1fr;padding:16px}.side{position:static;max-height:none}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.panel h2,.panel h3{margin:0 0 10px;font-size:15px;color:var(--amber);font-weight:600;letter-spacing:.2px}
+.hint{color:var(--text-dim);font-size:13.5px}
+/* Knöpfe */
+.btn{background:var(--panel-alt);border:1px solid var(--line);color:var(--text);border-radius:7px;padding:9px 14px;cursor:pointer;min-height:42px;font-size:15px;touch-action:manipulation}
+.btn:hover{border-color:var(--teal)}
+.btn.pri{background:var(--teal);color:var(--bg);border-color:var(--teal);font-weight:600}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.warn{border-color:var(--danger);color:var(--danger)}
+.btn.sm{min-height:36px;padding:6px 10px;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* Grundlagen */
+.gl-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;color:var(--amber);font-weight:600;cursor:pointer;font-size:15px}
+.gl-toggle .arr{transition:transform .2s;color:var(--text-dim)}
+.gl-toggle[aria-expanded=true] .arr{transform:rotate(90deg)}
+.gl-list{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.gl-list button{text-align:left;background:var(--panel-alt);border:1px solid var(--line);border-radius:7px;color:var(--text);padding:9px 12px;cursor:pointer;font-size:14px}
+.gl-list button:hover{border-color:var(--teal)}
+/* Kapitelwahl */
+.hj{font-size:12px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.6px;margin:12px 0 5px}
+.hj:first-of-type{margin-top:0}
+.chb{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--panel-alt);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px 12px;cursor:pointer;font-size:14.5px;margin-bottom:5px;min-height:44px;touch-action:manipulation}
+.chb:hover{border-color:var(--teal)}
+.chb.on{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal) inset;color:var(--teal);font-weight:600}
+.chb .cn{flex:1}
+.chb .cm{display:block;font-size:11.5px;color:var(--text-dim);font-weight:400;margin-top:1px}
+.chb .cm.done{color:var(--good)}
+.chb .cp{font-family:var(--mono);font-size:12.5px;color:var(--text-dim);white-space:nowrap}
+.chb .cp.done{color:var(--good)}
+label.chk{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer;font-size:14.5px}
+label.chk input{width:20px;height:20px;accent-color:var(--teal);flex:none;margin-top:1px}
+.stats{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:14px}
+.stats span:nth-child(2n){font-family:var(--mono);color:var(--amber);text-align:right}
+.hist{display:flex;flex-direction:column;gap:4px;font-size:13px;max-height:200px;overflow:auto;margin-top:10px}
+.hist div{border-left:3px solid var(--line);padding:2px 8px;color:var(--text-dim)}
+.hist div.g{border-color:var(--good)}.hist div.r{border-color:var(--danger)}.hist div.y{border-color:var(--amber)}
+/* Hauptbereich */
+.topbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.topbar .grow{flex:1}
+.chtitle{margin:0;font-size:19px;font-weight:650}
+.chsub{color:var(--text-dim);font-size:13.5px;margin-top:2px}
+.strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.strip button{min-width:46px;min-height:40px;border-radius:7px;border:1px solid var(--line);background:var(--panel-alt);color:var(--text-dim);cursor:pointer;font-size:13px;padding:2px 6px;touch-action:manipulation}
+.strip button small{display:block;font-size:10px;letter-spacing:.4px}
+.strip button.cur{border-color:var(--teal);color:var(--teal);box-shadow:0 0 0 1px var(--teal) inset}
+.strip button.s-ok{background:rgba(127,214,138,.16);color:var(--good)}
+.strip button.s-bad{background:rgba(228,120,91,.16);color:var(--danger)}
+.strip button.s-open{background:rgba(255,180,84,.14);color:var(--amber)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;text-align:left;color:var(--text);display:flex;flex-direction:column;gap:6px;min-height:120px;touch-action:manipulation}
+.tile:hover{border-color:var(--teal)}
+.tile .tk{font-size:12px;color:var(--teal);text-transform:uppercase;letter-spacing:.6px}
+.tile .tt{font-size:17px;font-weight:650}
+.tile .td{font-size:13.5px;color:var(--text-dim)}
+.bar{height:6px;border-radius:3px;background:var(--line-soft);overflow:hidden;margin-top:auto}
+.bar i{display:block;height:100%;background:var(--good)}
+.task{font-size:16px;line-height:1.55}
+.task .lbl{color:var(--amber);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px}
+.task .lbl .ea{color:var(--teal);border:1px solid var(--teal);border-radius:9px;padding:0 7px;margin-left:6px;font-size:11px}
+.given{margin-top:10px;background:var(--screen);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14.5px}
+.given b{color:var(--amber);font-weight:600}
+.given table{border-collapse:collapse}
+.given td,.given th{padding:3px 10px 3px 0;text-align:left;font-size:14px}
+.given th{color:var(--text-dim);font-weight:600}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--panel-alt);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:10px 12px;cursor:pointer;font-size:15px;min-height:46px;touch-action:manipulation}
+.opt .box{width:22px;height:22px;flex:none;border:2px solid var(--text-dim);border-radius:5px;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--bg)}
+.opt.single .box{border-radius:50%}
+.opt.on{border-color:var(--teal)}
+.opt.on .box{background:var(--teal);border-color:var(--teal)}
+.opt.on .box::after{content:'✓'}
+.opt.ok{border-color:var(--good);box-shadow:0 0 0 1px var(--good) inset}
+.opt.bad{border-color:var(--danger);box-shadow:0 0 0 1px var(--danger) inset}
+.opt.miss{border-style:dashed;border-color:var(--good)}
+.opt:disabled{cursor:default}
+.zrows{display:grid;grid-template-columns:minmax(160px,1fr) minmax(200px,1.2fr) 26px;gap:8px 12px;align-items:center;margin-top:12px}
+.zrows .zl{font-size:15px}
+.zrows.be{grid-template-columns:34px minmax(200px,520px) 26px}
+.zrows.let{grid-template-columns:minmax(160px,280px) 130px 26px}
+.zrows .zn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--amber);color:#14171a;font-weight:700;font-size:13px;margin-right:8px}
+select{width:100%;background:var(--screen);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font:inherit;font-size:15px;min-height:42px}
+select.ok,input.ok{border-color:var(--good);box-shadow:0 0 0 1px var(--good) inset}
+select.bad,input.bad{border-color:var(--danger);box-shadow:0 0 0 1px var(--danger) inset}
+.mk{font-weight:700;font-size:17px;text-align:center}
+.mk.ok{color:var(--good)}.mk.bad{color:var(--danger)}
+@media (max-width:600px){.zrows{grid-template-columns:1fr 26px}.zrows .zl{grid-column:1/3;margin-bottom:-4px}.zrows.be{grid-template-columns:34px 1fr 26px}.zrows.be .zl{grid-column:auto;margin:0}.zrows.let{grid-template-columns:1fr 110px 26px}.zrows.let .zl{grid-column:auto;margin:0}}
+.frows{display:grid;grid-template-columns:minmax(180px,auto) minmax(120px,190px) auto 26px;gap:8px 10px;align-items:center;margin-top:12px}
+.frows .fl{font-size:15px}
+.frows input{background:var(--screen);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-family:var(--mono);font-size:15px;min-height:42px;width:100%}
+.frows .fu{color:var(--text-dim);font-size:14px;white-space:nowrap}
+.frows .auto{color:var(--amber);font-size:13px}
+@media (max-width:600px){.frows{grid-template-columns:1fr auto 26px}.frows .fl{grid-column:1/4;margin-bottom:-4px}}
+.figure{background:var(--screen);border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:12px}
+.figure svg{display:block;width:100%;max-width:620px;height:auto;margin:0 auto}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.fb{margin-top:12px;padding:10px 12px;border-radius:8px;font-size:14.5px;border:1px solid var(--line);background:var(--panel-alt)}
+.fb.good{border-color:var(--good);color:var(--good)}
+.fb.bad{border-color:var(--danger);color:#f2a58f}
+.fb.info{border-color:var(--teal);color:var(--text)}
+.fb ul{margin:6px 0 0;padding-left:20px}
+.solbox{margin-top:12px;border-left:3px solid var(--teal);padding:8px 12px;background:var(--panel-alt);border-radius:0 8px 8px 0;font-size:14.5px}
+.solbox h4{margin:0 0 4px;color:var(--teal);font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+.solbox p{margin:4px 0}
+details.inh{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+details.inh summary{cursor:pointer;color:var(--amber);font-weight:600;font-size:15px}
+.inhl{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
+.inhl li{display:flex;gap:10px;align-items:center;font-size:14px;border-bottom:1px solid var(--line-soft);padding:4px 0}
+.inhl li .t{flex:1}
+.inhl li label.tk{display:flex;gap:10px;align-items:flex-start;flex:1;cursor:pointer;min-height:32px}
+.inhl li label.tk input{width:22px;height:22px;accent-color:var(--good);flex:none;margin:0}
+.inhl li.ms .t{color:var(--good)}
+.inhhead{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin:8px 0 0;font-size:13px;color:var(--text-dim)}
+.inhl li .c{font-family:var(--mono);font-size:12.5px;color:var(--text-dim);white-space:nowrap}
+.inhl li .c.done{color:var(--good)}
+.inhl li .ea{color:var(--teal);font-size:12px}
+.inhl li.off{opacity:.45}
+/* Zeichnungen */
+.dg .ln{stroke:var(--text-dim);stroke-width:2;fill:none}
+.dg .lnt{stroke:var(--text-dim);stroke-width:1.2;fill:none}
+.dg .dash{stroke:var(--text-dim);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+.dg .ax{stroke:var(--text);stroke-width:1.6;fill:none}
+.dg .cv{stroke:var(--teal);stroke-width:2.6;fill:none}
+.dg .cv2{stroke:var(--amber);stroke-width:2.2;fill:none;stroke-dasharray:7 5}
+.dg .liq{fill:rgba(79,209,197,.18);stroke:none}
+.dg .liqb{fill:rgba(90,140,255,.35);stroke:none}
+.dg .liqp{fill:rgba(240,120,200,.30);stroke:none}
+.dg .met{fill:#8b96a0;stroke:var(--text-dim);stroke-width:1}
+.dg .cu{fill:#c87a45;stroke:var(--text-dim);stroke-width:1}
+.dg .gra{fill:#3b4247;stroke:var(--text-dim);stroke-width:1}
+.dg .rust{fill:#a0522d}
+.dg .br{fill:rgba(160,82,45,.55)}
+.dg .fl{fill:#ffb454;stroke:#e4785b;stroke-width:1}
+.dg .red{stroke:#e4785b;stroke-width:3}
+.dg .bond{stroke:var(--text);stroke-width:1.8}
+.dg .lp{stroke:var(--text);stroke-width:2}
+.dg text{fill:var(--text);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:13px}
+.dg text.at{font-size:16px;text-anchor:middle;dominant-baseline:central}
+.dg text.sm{font-size:12px;fill:var(--text-dim)}
+.dg .arr{stroke:var(--text);stroke-width:1.6;fill:none}
+.dg .lead{stroke:var(--amber);stroke-width:1.4;fill:none}
+.dg .mc{fill:var(--amber);stroke:none}
+.dg text.mn{fill:#14171a;font-weight:700;font-size:13px;text-anchor:middle;dominant-baseline:central}
+.dg .chain{stroke:var(--teal);stroke-width:2.2;fill:none}
+.dg .xl{stroke:var(--amber);stroke-width:2.4}
+.dg .xd{fill:var(--amber)}
+.dg .pan{fill:none;stroke:var(--line);stroke-width:1.2}
+
+/* Kausalketten, Lückentexte, Karteikarten */
+.ordl{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ordc{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--panel-alt);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:10px 12px;cursor:pointer;font-size:15px;min-height:48px;touch-action:manipulation}
+.ordc .on{flex:none;width:26px;height:26px;border-radius:50%;background:var(--line);color:var(--text);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.ordc.sel{border-color:var(--amber);box-shadow:0 0 0 2px var(--amber) inset}
+.ordc.ok{border-color:var(--good);box-shadow:0 0 0 1px var(--good) inset}.ordc.ok .on{background:var(--good);color:#14171a}
+.ordc.bad{border-color:var(--danger);box-shadow:0 0 0 1px var(--danger) inset}
+.ordc.lk{opacity:.85}.ordc:disabled{cursor:default}
+.ordr{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:center;background:var(--panel-alt);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:15px}
+.ordr.ok{border-color:var(--good);box-shadow:0 0 0 1px var(--good) inset}.ordr.bad{border-color:var(--danger);box-shadow:0 0 0 1px var(--danger) inset}
+.ordn{width:28px;height:28px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.ordr.ok .ordn{background:var(--good);color:#14171a}
+.ordb{display:flex;gap:6px}
+.mv{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--screen);color:var(--teal);font-size:18px;cursor:pointer;touch-action:manipulation}
+.mv:hover{border-color:var(--teal)}.mv:disabled{opacity:.3;cursor:default}
+.zrows.lo{grid-template-columns:minmax(120px,190px) 1fr 26px}
+.zrows.lo select{font-size:14px}
+@media (max-width:600px){.zrows.lo{grid-template-columns:1fr 26px}.ordb{flex-direction:column}.mv{width:40px;height:40px}}
+.letl{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.letl li{display:flex;gap:10px;align-items:flex-start;background:var(--screen);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14.5px}
+.letl li b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#14171a;display:flex;align-items:center;justify-content:center;font-size:13px}
+.ltext{margin-top:12px;font-size:16px;line-height:2.4;background:var(--screen);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+select.ltsel{width:auto;display:inline-block;min-height:36px;padding:4px 8px;margin:0 2px;font-size:15px;vertical-align:baseline}
+.kk{margin-top:14px;display:flex;justify-content:center}
+.kkc{width:min(560px,100%);min-height:200px;background:var(--screen);border:1px solid var(--line);border-radius:14px;padding:18px 22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px}
+.kkc.fl{border-color:var(--teal)}
+.kkn{font-size:12px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.6px}
+.kkf{font-size:24px;font-weight:650;color:var(--amber)}
+.kkb{font-size:16px;line-height:1.5;border-top:1px solid var(--line-soft);padding-top:12px}
+.kkl{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.kkl li{border-left:3px solid var(--line);padding:3px 10px}.kkl li.g{border-color:var(--good)}.kkl li.r{border-color:var(--danger)}
+.auto{color:var(--amber);font-size:13px}
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:20px 22px;position:relative}
+.modal .box.wide{max-width:1000px}
+.modal h2{margin:0 0 12px;color:var(--amber);font-size:19px;padding-right:30px}
+.modal h3{color:var(--amber);font-size:15px;margin:16px 0 6px}
+.modal .x{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--text-dim);font-size:26px;cursor:pointer;line-height:1;min-width:40px;min-height:40px}
+.modal .nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:18px;border-top:1px solid var(--line-soft);padding-top:12px}
+.modal p{margin:6px 0 10px}
+.modal ul{margin:4px 0 10px;padding-left:22px}
+.modal li{margin:2px 0}
+.fm{background:var(--screen);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:15px}
+.fm div{margin:4px 0}
+/* Fuß */
+footer{padding:16px 28px 30px;color:var(--text-faint);font-size:11.5px;border-top:1px solid var(--line-soft);margin-top:10px}
+footer p{margin:0}
+footer a{color:var(--text-dim);text-decoration:none;border-bottom:1px solid var(--line)}
+footer a:hover{color:var(--text);border-bottom-color:var(--text-dim)}
+footer .footer-credit{margin-top:8px;color:var(--text-dim)}
+footer button.lk{background:none;border:0;border-bottom:1px solid var(--line);color:var(--text-dim);font-size:11.5px;padding:0;cursor:pointer}
+@media (max-width:600px){footer{padding:16px 16px 30px}header{padding:12px 16px}header h1{white-space:normal;font-size:19px}}
+</style>
+<style id="bk-style">
+/* ===== Baustein QR-Code + Auswertung als PDF (einheitlich nach Leitfaden) ===== */
+.bk-qr{display:flex;align-items:center;gap:7px;background:var(--panel,#1b1f23);border:1px solid var(--line,#31383e);border-radius:4px;padding:2px 8px 2px 2px;color:var(--text-dim,#9aa2a9);font:inherit;font-size:10px;line-height:1.2;text-align:left;cursor:pointer;min-height:0;touch-action:manipulation}
+.bk-qr:hover{border-color:var(--teal,#4fd1c5);color:var(--text,#e7e4dd)}
+.bk-qr b{display:block;color:var(--text,#e7e4dd);font-weight:600;font-size:10.5px}
+.bk-qr svg{width:30px;height:30px;display:block;border-radius:2px}
+.bk-hr{display:flex;align-items:center;gap:12px;margin-left:auto;align-self:center;flex-wrap:wrap;justify-content:flex-end}
+header .back-btn{align-self:baseline}
+header>.tag{flex:1 1 160px;min-width:0}
+.bk-hr .status,.bk-hr #statusBadge,.bk-hr #status{margin-left:0!important}
+.bk-ov{display:none;position:fixed;inset:0;z-index:1000;background:rgba(8,10,12,.82);align-items:center;justify-content:center;padding:20px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.bk-ov.open{display:flex}
+.bk-qrbox{background:var(--panel,#1b1f23);border:1px solid var(--line,#31383e);border-radius:6px;padding:22px 24px 20px;text-align:center;max-width:94vw}
+.bk-qrbox svg{width:min(62vh,80vw,520px);height:auto;display:block;margin:0 auto;border-radius:4px}
+.bk-qrbox .bk-url{font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace;font-size:clamp(14px,2.2vw,22px);color:var(--text,#e7e4dd);margin:16px 0 4px;word-break:break-all}
+.bk-qrbox .bk-qhint{font-size:13px;color:var(--text-dim,#9aa2a9);margin:0 0 14px}
+.bk-b{font:inherit;font-size:14px;color:var(--text,#e7e4dd);background:var(--panel-alt,#20252a);border:1px solid var(--line,#31383e);border-radius:8px;padding:8px 18px;min-height:44px;cursor:pointer;touch-action:manipulation}
+.bk-b:hover{border-color:var(--text-faint,#5f6870)}
+.bk-b.pri{background:var(--teal,#4fd1c5);border-color:var(--teal,#4fd1c5);color:#0e1113;font-weight:650}
+.bk-b:disabled{opacity:.4;cursor:default}
+.bk-dlg{background:var(--panel,#1b1f23);border:1px solid var(--line,#31383e);border-radius:6px;width:min(620px,100%);max-height:90vh;overflow:auto;padding:18px 22px 20px;color:var(--text,#e7e4dd);font-size:14px;line-height:1.5}
+.bk-dhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.bk-dhead h2{font-size:18px;margin:0;font-weight:650;color:var(--text,#e7e4dd)}
+.bk-x{background:none;border:0;color:var(--text-dim,#9aa2a9);font-size:24px;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
+.bk-x:hover{color:var(--text,#e7e4dd)}
+.bk-dh{color:var(--amber,#ffb454);font-weight:650;font-size:15px;margin:14px 0 8px}
+.bk-dh:first-of-type{margin-top:2px}
+.bk-runs label{display:flex;align-items:center;gap:12px;border:1px solid var(--line,#31383e);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:var(--panel-alt,#20252a);min-height:48px;cursor:pointer}
+.bk-runs input{width:22px;height:22px;accent-color:var(--teal,#4fd1c5);flex:none;margin:0}
+.bk-runs i{width:16px;height:4px;border-radius:2px;flex:none}
+.bk-none{color:var(--text-dim,#9aa2a9);font-size:13.5px;margin:0}
+.bk-stat{display:grid;grid-template-columns:1fr auto;gap:4px 12px;border:1px solid var(--line,#31383e);border-radius:8px;padding:10px 12px;background:var(--panel-alt,#20252a);font-size:14px}
+.bk-stat span:nth-child(even){font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace;color:var(--amber,#ffb454);text-align:right}
+.bk-row{display:flex;gap:10px}
+.bk-row input{flex:1;min-width:0;font:inherit;font-size:15px;color:var(--text,#e7e4dd);background:var(--screen,#0e1113);border:1px solid var(--line,#31383e);border-radius:8px;padding:10px 12px;min-height:44px}
+.bk-row input::placeholder{color:var(--text-faint,#5f6870)}
+.bk-hint{color:var(--text-dim,#9aa2a9);font-size:13.5px;margin:14px 0 0}
+.bk-hint b{color:var(--text,#e7e4dd)}
+.bk-btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.bk-pdfrow{display:flex;justify-content:flex-end;gap:10px;margin-top:10px;flex-wrap:wrap}
+.bk-print-host{display:none}
+@media (max-width:600px){.bk-qr span:last-child{display:none}.bk-qr{padding:4px}.bk-row{flex-direction:column}}
+@media print{
+  @page{size:A4;margin:14mm}
+  :root,html,body.bk-pr{background:#fff!important;color:#000!important;color-scheme:light!important}
+  body.bk-pr > *:not(.bk-print-host){display:none!important}
+  body.bk-pr .bk-print-host{display:block!important;position:static!important}
+}
+.bk-sheet{--text:#111;--text-dim:#333;--text-faint:#555;--amber:#9a5b00;--teal:#0f766e;--good:#2e7d32;--danger:#b23c17;--line:#999;--line-soft:#bbb;--bg:#fff;--panel:#fff;--panel-alt:#fff;--screen:#fff;color:#000;background:#fff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5pt;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact;text-align:left}
+.bk-sheet *{color:inherit;text-shadow:none!important;box-shadow:none!important}
+.bk-sheet h1.bk-h1{font-size:17pt;margin:0 0 6pt;font-weight:700;color:#000}
+.bk-sheet .bk-kick{font-size:9pt;text-transform:uppercase;letter-spacing:.06em;color:#555}
+.bk-sheet table.bk-meta{border-collapse:collapse;width:100%;margin:2pt 0 10pt}
+.bk-sheet table.bk-meta td{border:0!important;padding:3pt 10pt 3pt 0!important;font-size:11pt;background:none!important}
+.bk-sheet .bk-line{border-bottom:1px solid #000;min-width:120pt;display:inline-block}
+.bk-sheet .bk-run + .bk-run{break-before:page;page-break-before:always}
+.bk-sheet .bk-sec{margin:0 0 10pt;break-inside:avoid;page-break-inside:avoid}
+.bk-sheet .bk-sec.bk-long{break-inside:auto;page-break-inside:auto}
+.bk-sheet h2.bk-h2{font-size:12.5pt;margin:12pt 0 4pt;padding-bottom:2pt;border-bottom:1px solid #999;font-weight:700;color:#000;break-after:avoid;page-break-after:avoid}
+.bk-sheet h3.bk-h3{font-size:11pt;margin:8pt 0 3pt;font-weight:700;color:#000;break-after:avoid;page-break-after:avoid}
+.bk-sheet table.bk-t{border-collapse:collapse;width:100%;margin:3pt 0 6pt;break-inside:avoid;page-break-inside:avoid}
+/* Tabellen nie mitten durchtrennen: passt sie nicht mehr auf die Seite, beginnt sie auf der nächsten; nur eine Tabelle, die länger als eine Seite ist, bricht zwischen den Zeilen um */
+.bk-sheet table.bk-t tr{break-inside:avoid;page-break-inside:avoid}
+.bk-sheet table.bk-t th,.bk-sheet table.bk-t td{border:1px solid #888!important;padding:3pt 6pt!important;text-align:left;vertical-align:middle;font-size:9.5pt;white-space:normal!important;background:#fff!important;color:#000!important}
+.bk-sheet table.bk-t th{background:#eee!important;font-weight:700}
+.bk-sheet table.bk-t td *{color:#000!important}
+.bk-sheet table.bk-sum{border-collapse:collapse;margin:2pt 0 4pt}
+.bk-sheet table.bk-sum td{border:0!important;padding:2pt 14pt 2pt 0!important;font-size:10.5pt;background:none!important}
+.bk-sheet .bk-small{font-size:8.5pt;color:#333}
+.bk-sheet .bk-img{display:block;max-width:100%;max-height:120mm;margin:4pt auto;border:1px solid #bbb}
+.bk-sheet .bk-leg{display:flex;flex-wrap:wrap;gap:4pt 14pt;font-size:9pt;margin:2pt 0 4pt}
+.bk-sheet .bk-leg i{display:inline-block;width:16pt;height:3pt;margin-right:5pt;vertical-align:middle;border-radius:1pt}
+.bk-sheet .bk-cond{margin:2pt 0 4pt}
+.bk-sheet svg{color:#000;max-width:100%}
+.bk-sheet{--oxy:#c0392b;--nitro:#1f5fbf;--hal:#2e7d32;--bond:#222;--amber-dim:#9a5b00;--teal-dim:#0f766e;--good-dim:#2e7d32}
+.bk-sheet .bk-task{border:1px solid #aaa;border-left:4pt solid #888;border-radius:3px;padding:5pt 8pt 6pt;margin:0 0 7pt}
+.bk-sheet .bk-task-ok{border-left-color:#2e7d32}.bk-sheet .bk-task-bad{border-left-color:#b23c17}.bk-sheet .bk-task-open{border-left-color:#999}
+.bk-sheet .bk-tk{display:flex;justify-content:space-between;align-items:baseline;gap:8pt;flex-wrap:wrap;font-size:10.5pt;margin-bottom:3pt}
+.bk-sheet .bk-v{font-weight:700;font-size:9.5pt;white-space:nowrap}
+.bk-sheet .bk-v-ok{color:#2e7d32}.bk-sheet .bk-v-bad{color:#b23c17}.bk-sheet .bk-v-open{color:#666}
+.bk-sheet .bk-tq{font-size:10pt;margin:0 0 4pt}
+.bk-sheet .bk-sol{background:#f4f6f5;border-radius:2px;padding:4pt 6pt;font-size:10pt}
+.bk-sheet .bk-sl{display:block;font-size:8pt;text-transform:uppercase;letter-spacing:.05em;color:#555;margin-bottom:2pt}
+.bk-sheet .bk-sb svg,.bk-sheet .bk-tq svg{max-width:100%;height:auto;max-height:60mm}
+.bk-sheet .bk-sb .figure,.bk-sheet .bk-tq .figure{max-width:100%!important;margin:2pt 0;background:none;border:0;padding:0}
+.bk-sheet .bk-sb p{margin:2pt 0}.bk-sheet .bk-sb ul{margin:2pt 0 2pt 14pt;padding:0}
+.bk-sheet .bk-eq{display:flex;flex-wrap:wrap;align-items:center;gap:3pt 8pt}
+.bk-sheet .bk-eq .co{font-weight:700;margin-right:2pt}
+.bk-sheet .bk-eq .sp{display:inline-flex;align-items:center;gap:2pt}
+.bk-sheet .bk-eq svg{max-height:32mm;width:auto}
+.bk-sheet .bk-tnote{font-size:9pt;color:#333;margin-top:3pt}
+.bk-sheet .bk-foot{margin-top:14pt;border-top:1px solid #888;padding-top:4pt;font-size:8.5pt;color:#444;text-align:center}
+</style>
+<style id="bk-frac-style">
+/* Brüche wie im Chemie-Rechner */
+.bkfrac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .25em;line-height:1.25;text-align:center}
+.bkfrac>.bkn{border-bottom:1.2px solid currentColor;padding:0 .25em .08em;white-space:nowrap}
+.bkfrac>.bkd{padding:.08em .25em 0;white-space:nowrap}
+</style>
+</head>
+<body>
+<header>
+  <a class="back-btn" href="../index.html">← Zur Übersicht</a>
+  <h1>Fachsprachentrainer Chemie (Übung)</h1>
+  <span class="tag">Operatoren, Fachbegriffe, präzise Erklärungen</span>
+  <button class="hlink" id="btnAnl" type="button">Anleitung</button>
+  <span class="status" id="status">Baustein wählen</span>
+</header>
+
+<div class="layout">
+<aside class="side" id="side">
+  <div>
+    <button class="gl-toggle" id="glToggle" aria-expanded="false" type="button"><span id="glTitle">Grundlagen</span><span class="arr">▸</span></button>
+    <div class="gl-list" id="glList" hidden></div>
+  </div>
+
+  <div class="panel">
+    <h2>Baustein wählen</h2>
+    <div id="chList"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Bilanz</h2>
+    <div class="stats" id="stats"></div>
+    <div class="hist" id="hist"></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="btnPdf" type="button">Zusammenfassung als PDF</button><button class="btn" id="btnReset" type="button">Bilanz zurücksetzen</button></div>
+    <p class="hint" id="resetHint" style="margin:6px 0 0" hidden></p>
+  </div>
+
+  <div class="panel" id="saveBlock">
+    <h2>Zwischenstand</h2>
+    <div class="row"><button class="btn sm" id="saveBtn" type="button">Zwischenstand speichern</button><button class="btn sm" id="loadBtn" type="button">Zwischenstand laden</button></div>
+    <input type="file" id="loadFile" accept=".json,application/json" hidden>
+    <p class="hint" id="saveHint" style="margin:8px 0 0">Speichert abgehakte Themen, bearbeitete Aufgaben und Bilanz als Datei auf deinem Gerät.</p>
+  </div>
+</aside>
+
+<main id="main">
+  <!-- Startansicht -->
+  <section id="vHome">
+    <div class="panel">
+      <h2>Fachsprachentrainer</h2>
+      <p class="hint" style="margin:0">Wähle links oder hier einen Baustein. Der Trainer übt die Sprache der Chemie, wie sie in Abiturklausuren verlangt wird: Operatoren richtig umsetzen, Stoff- und Teilchenebene trennen, ungenaue Formulierungen verbessern, Erklärungen als Kausalketten aufbauen sowie Fachbegriffe und Formelsprache sicher verwenden. Themen, die du beherrschst, kannst du abhaken; mit „Zwischenstand speichern“ nimmst du deinen Stand mit.</p>
+    </div>
+    <div id="tiles" style="margin-top:16px"></div>
+  </section>
+
+  <!-- Kapitelansicht -->
+  <section id="vTask" hidden style="display:flex;flex-direction:column;gap:16px">
+    <div class="panel">
+      <div class="topbar">
+        <div class="grow"><h2 class="chtitle" id="chTitle"></h2><div class="chsub" id="chSub"></div></div>
+        <button class="btn pri" id="btnNew" type="button">Neue Aufgabe</button>
+      </div>
+      <div class="strip" id="strip"></div>
+    </div>
+    <div class="panel" id="taskPanel"></div>
+    <details class="inh" id="inhBox" open><summary>Themen des Bausteins</summary><div class="inhhead"><span id="inhSum"></span><span>Häkchen setzen, wenn du ein Thema beherrschst.</span></div><ul class="inhl" id="inhList"></ul></details>
+  </section>
+</main>
+</div>
+
+<footer>
+  <p class="footer-note">Übungen zu Lehrzwecken. Erläuterungen der Operatoren nach der Operatorenliste für die Naturwissenschaften (Biologie, Chemie, Physik) des Niedersächsischen Kultusministeriums, Stand 4. Oktober 2023.</p>
+  <p class="footer-credit">Bastian Baumgart · Fachsprachentrainer Chemie (Übung) V1.0 · <button class="lk" id="btnVers" type="button">Versionshinweise</button> · <a href="../impressum.html#impressum">Impressum</a> · <a href="../impressum.html#datenschutz">Datenschutz</a></p>
+</footer>
+
+<div class="modal" id="modal" hidden><div class="box" id="modalBox"><button class="x" id="modalX" type="button" aria-label="Schließen">×</button><div id="modalBody"></div></div></div>
+
+<script>
+"use strict";
+/* ===================== Hilfsfunktionen ===================== */
+const lg=x=>Math.log10(x);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const rnd=(a,b,d)=>{const f=Math.pow(10,d||0);return Math.round((a+Math.random()*(b-a))*f)/f;};
+const rndStep=(a,b,s)=>{const n=Math.round((b-a)/s);return Math.round((a+s*Math.floor(Math.random()*(n+1)))*1e6)/1e6;};
+const SUPD={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+/* Zahl mit Dezimalkomma, sig gültige Ziffern; sehr kleine/große Zahlen als a·10ⁿ */
+function F(x,sig){
+  sig=sig||3;if(x===0)return '0';if(!isFinite(x))return '–';
+  const ax=Math.abs(x);
+  if(ax>=1e-3&&ax<1e6){let s=Number(x.toPrecision(sig)).toString();
+    if(/e/.test(s))s=x.toFixed(0);
+    // fehlende Nullen am Ende ergänzen (z. B. 2,50)
+    const digits=s.replace(/^-|\./g,'').replace(/^0+/,'').length;
+    if(digits<sig&&ax<Math.pow(10,sig)){const dec=(s.split('.')[1]||'').length+(sig-digits);s=x.toFixed(Math.max(0,dec));}
+    return s.replace('-','−').replace('.',',');}
+  const e=Math.floor(Math.log10(ax));let m=x/Math.pow(10,e);
+  let ms=m.toFixed(sig-1);if(Math.abs(parseFloat(ms))>=10){m/=10;ms=m.toFixed(sig-1);return ms.replace('.',',').replace('-','−')+'·10'+String(e+1).split('').map(c=>SUPD[c]).join('');}
+  return ms.replace('.',',').replace('-','−')+'·10'+String(e).split('').map(c=>SUPD[c]).join('');
+}
+const FX=(x,d)=>x.toFixed(d).replace('-','−').replace('.',',');   // feste Nachkommastellen
+const TOL3={rel:.03}, TOLP={abs:.02}, TOLV={abs:.011};
+
+const G={},DRAW={};
+
+/* ===================== Fachsprachentrainer: Bausteine und Aufgaben =====================
+   t: mc (Auswahl), zu (Zuordnen), ord (Reihenfolge), lt (Lückentext), kk (Karteikarten); inh: Index der Themen des Bausteins */
+/* Operatoren für die Naturwissenschaften, Niedersächsisches Kultusministerium, Stand 4. Oktober 2023 */
+const OPS={
+ 'angeben, nennen':'Formeln, Regeln, Sachverhalte, Begriffe, Daten ohne Erläuterung aufzählen bzw. wiedergeben',
+ 'beschreiben':'Beobachtungen, Strukturen, Sachverhalte, Methoden, Verfahren oder Zusammenhänge strukturiert und unter Verwendung der Fachsprache formulieren',
+ 'darstellen':'Strukturen, Sachverhalte oder Zusammenhänge strukturiert und unter Verwendung der Fachsprache formulieren, auch mithilfe von Zeichnungen und Tabellen',
+ 'zusammenfassen':'das Wesentliche in konzentrierter Form herausstellen',
+ 'skizzieren':'Sachverhalte, Prozesse, Strukturen oder Ergebnisse übersichtlich grafisch darstellen',
+ 'zeichnen':'Objekte grafisch exakt darstellen',
+ 'erklären':'einen Sachverhalt nachvollziehbar und verständlich machen, indem man ihn auf Regeln und Gesetzmäßigkeiten zurückführt',
+ 'erläutern':'einen Sachverhalt veranschaulichend darstellen und durch zusätzliche Informationen verständlich machen',
+ 'begründen':'Gründe oder Argumente für eine Vorgehensweise oder einen Sachverhalt nachvollziehbar darstellen',
+ 'interpretieren, deuten':'naturwissenschaftliche Ergebnisse, Beschreibungen und Annahmen vor dem Hintergrund einer Fragestellung oder Hypothese in einen nachvollziehbaren Zusammenhang bringen',
+ 'ableiten':'auf der Grundlage von Erkenntnissen oder Daten sachgerechte Schlüsse ziehen',
+ 'herleiten':'mithilfe bekannter Gesetzmäßigkeiten einen Zusammenhang zwischen chemischen bzw. physikalischen Größen herstellen',
+ 'beurteilen':'das zu fällende Sachurteil ist mit Hilfe fachlicher Kriterien zu begründen',
+ 'bewerten':'einen Sachverhalt vor dem Hintergrund gesellschaftlicher Werte und Normen einschätzen und dadurch zu einem Werturteil gelangen',
+ 'diskutieren, erörtern':'Argumente zu einer Aussage oder These einander gegenüberstellen und abwägen',
+ 'prüfen, überprüfen':'Sachverhalte oder Aussagen an Fakten oder innerer Logik messen und eventuelle Widersprüche aufdecken',
+ 'bestätigen':'die Gültigkeit einer Aussage (z. B. einer Hypothese, einer Modellvorstellung, eines Naturgesetzes) zu einem Experiment, zu vorliegenden Daten oder zu Schlussfolgerungen feststellen',
+ 'vergleichen':'Gemeinsamkeiten und Unterschiede kriteriengeleitet herausarbeiten',
+ 'berechnen':'die Berechnung ist ausgehend von einem Ansatz darzustellen',
+ 'abschätzen':'durch begründete Überlegungen Größenwerte angeben',
+ 'ermitteln':'ein Ergebnis oder einen Zusammenhang rechnerisch, grafisch oder experimentell bestimmen',
+ 'dokumentieren (mit GTR/CAS)':'bei Verwendung eines elektronischen Rechners den Lösungsweg nachvollziehbar darstellen',
+ 'auswerten':'Beobachtungen, Daten, Einzelergebnisse oder Informationen in einen Zusammenhang stellen und daraus Schlussfolgerungen ziehen',
+ 'analysieren':'wichtige Bestandteile, Eigenschaften oder Zusammenhänge auf eine bestimmte Fragestellung hin herausarbeiten; in der Chemie zusätzlich: einen Sachverhalt experimentell prüfen',
+ 'aufbauen eines Experiments':'Objekte und Geräte zielgerichtet anordnen und kombinieren',
+ 'durchführen eines Experiments':'an einer Experimentieranordnung zielgerichtete Messungen und Änderungen vornehmen oder eine Experimentieranleitung umsetzen',
+ 'planen':'zu einem vorgegebenen Problem (auch experimentelle) Lösungswege entwickeln und dokumentieren',
+ 'protokollieren':'Beobachtungen oder die Durchführung von Experimenten zeichnerisch bzw. fachsprachlich richtig wiedergeben',
+ 'untersuchen':'Sachverhalte oder Phänomene mithilfe fachspezifischer Arbeitsweisen erschließen',
+ 'anwenden':'einen bekannten Sachverhalt oder eine bekannte Methode auf etwas Neues beziehen',
+ 'entwickeln':'Sachverhalte und Methoden zielgerichtet miteinander verknüpfen: eine Hypothese, eine Skizze, ein Experiment, ein Modell oder eine Theorie schrittweise weiterführen und ausbauen',
+ 'Hypothesen aufstellen':'eine Vermutung über einen unbekannten Sachverhalt formulieren, die fachlich fundiert begründet wird',
+ 'aufstellen, formulieren':'chemische Formeln, Gleichungen, Reaktionsgleichungen (Wort- oder Formelgleichungen), Reaktionsmechanismen entwickeln',
+ 'ordnen, zuordnen':'Begriffe oder Gegenstände auf der Grundlage bestimmter Merkmale systematisch einteilen'};
+const OPG=[['Wiedergeben und Darstellen',['angeben, nennen','beschreiben','darstellen','zusammenfassen','skizzieren','zeichnen']],
+ ['Erklären und Deuten',['erklären','erläutern','begründen','interpretieren, deuten','ableiten','herleiten']],
+ ['Urteilen und Prüfen',['beurteilen','bewerten','diskutieren, erörtern','prüfen, überprüfen','bestätigen','vergleichen']],
+ ['Rechnen und Auswerten',['berechnen','abschätzen','ermitteln','dokumentieren (mit GTR/CAS)','auswerten','analysieren']],
+ ['Experimentieren',['aufbauen eines Experiments','durchführen eines Experiments','planen','protokollieren','untersuchen']],
+ ['Anwenden und Entwickeln',['anwenden','entwickeln','Hypothesen aufstellen','aufstellen, formulieren','ordnen, zuordnen']]];
+const OPA=(q,opts,expl)=>({t:'mc',inh:[1],q,opts,ok:[0],expl});
+/* Fehlformulierungen: [Themenindex, falsche Aussage, richtige Fassung, Ablenker 1, Ablenker 2, Erklärung] */
+const FF=[
+ [0,'Bei einer exothermen Reaktion entsteht Energie.','Bei einer exothermen Reaktion wird Energie in Form von Wärme an die Umgebung abgegeben.','Bei einer exothermen Reaktion wird Energie aus der Umgebung aufgenommen.','Bei einer exothermen Reaktion wird Energie vernichtet.','Energie kann weder entstehen noch vernichtet werden; sie wird umgewandelt bzw. mit der Umgebung ausgetauscht.'],
+ [0,'Der Katalysator ist an der Reaktion nicht beteiligt.','Der Katalysator nimmt an der Reaktion teil, liegt nach der Reaktion aber unverändert vor.','Der Katalysator wird bei der Reaktion verbraucht.','Der Katalysator liefert die Aktivierungsenergie.','Der Katalysator bildet Zwischenstufen mit den Edukten und ermöglicht so einen Reaktionsweg mit kleinerer Aktivierungsenergie.'],
+ [0,'Durch Erhitzen wird die Aktivierungsenergie gesenkt.','Beim Erhitzen besitzt ein größerer Anteil der Teilchen mindestens die Aktivierungsenergie.','Durch Erhitzen wird die Aktivierungsenergie erhöht.','Durch Erhitzen wird die Reaktionsenthalpie gesenkt.','Die Aktivierungsenergie ist eine Eigenschaft des Reaktionswegs; nur ein Katalysator senkt sie.'],
+ [0,'Die Reaktionsgeschwindigkeit ist die Zeit, die eine Reaktion dauert.','Die Reaktionsgeschwindigkeit gibt die Konzentrationsänderung eines Stoffes je Zeiteinheit an.','Die Reaktionsgeschwindigkeit ist die Geschwindigkeit, mit der sich die Teilchen bewegen.','Die Reaktionsgeschwindigkeit ist die Masse an Produkt am Ende der Reaktion.','v = Δc / Δt; eine lange Reaktionsdauer bedeutet eine kleine Geschwindigkeit.'],
+ [0,'Beim Spalten einer Bindung wird Energie frei.','Zum Spalten einer Bindung muss Energie aufgewendet werden; beim Bilden einer Bindung wird Energie frei.','Beim Bilden einer Bindung muss Energie aufgewendet werden.','Beim Spalten und beim Bilden einer Bindung wird jeweils Energie frei.','Ob eine Reaktion insgesamt exotherm ist, hängt von der Bilanz aus gespaltenen und gebildeten Bindungen ab.'],
+ [1,'Im Gleichgewicht ist die Reaktion beendet.','Im Gleichgewicht laufen Hin- und Rückreaktion mit gleicher Geschwindigkeit weiter, die Konzentrationen bleiben konstant.','Im Gleichgewicht sind die Konzentrationen von Edukten und Produkten gleich.','Im Gleichgewicht läuft nur noch die Rückreaktion ab.','Das chemische Gleichgewicht ist dynamisch.'],
+ [1,'Durch eine Druckerhöhung wird das Gleichgewicht zerstört.','Bei einer Druckerhöhung verschiebt sich die Gleichgewichtslage zur Seite mit der kleineren Anzahl an Gasteilchen.','Bei einer Druckerhöhung verschiebt sich die Gleichgewichtslage zur Seite mit der größeren Anzahl an Gasteilchen.','Der Druck hat auf Gleichgewichte mit Gasen keinen Einfluss.','Das Gleichgewicht stellt sich unter den neuen Bedingungen wieder ein (Prinzip von Le Chatelier).'],
+ [1,'Ein Katalysator erhöht die Ausbeute.','Ein Katalysator beschleunigt die Einstellung des Gleichgewichts, verändert die Gleichgewichtslage aber nicht.','Ein Katalysator verschiebt das Gleichgewicht auf die Seite der Produkte.','Ein Katalysator verlangsamt die Rückreaktion.','Hin- und Rückreaktion werden gleichermaßen beschleunigt.'],
+ [1,'Gibt man Edukt zu, wird die Gleichgewichtskonstante größer.','Bei Zugabe von Edukt bleibt K konstant; es bildet sich Produkt, bis der Konzentrationsquotient wieder K entspricht.','Bei Zugabe von Edukt wird die Gleichgewichtskonstante kleiner.','Bei Zugabe von Edukt stellt sich kein neues Gleichgewicht ein.','K hängt nur von der Temperatur ab.'],
+ [1,'Im Massenwirkungsgesetz werden die Stoffmengen von Produkten und Edukten addiert.','Im Massenwirkungsgesetz wird das Produkt der Produktkonzentrationen (potenziert mit den Koeffizienten) durch das entsprechende Produkt der Eduktkonzentrationen dividiert.','Im Massenwirkungsgesetz werden die Konzentrationen der Edukte von denen der Produkte subtrahiert.','Im Massenwirkungsgesetz werden die Koeffizienten als Faktoren vor die Konzentrationen geschrieben.','Die Koeffizienten der Reaktionsgleichung werden zu Exponenten.'],
+ [2,'In der Salzbrücke fließen Elektronen.','In der Salzbrücke wandern Ionen; Elektronen fließen nur durch den äußeren Leiter.','In der Salzbrücke fließen Protonen von der Anode zur Kathode.','In der Salzbrücke findet keinerlei Ladungstransport statt.','Elektronen können sich in wässrigen Lösungen nicht frei bewegen.'],
+ [2,'Zink ist edler als Kupfer, weil es sich auflöst.','Zink ist unedler als Kupfer: Es hat das kleinere Standardpotenzial und gibt leichter Elektronen ab.','Zink ist edler als Kupfer, weil es das kleinere Standardpotenzial hat.','Zink und Kupfer sind gleich edel, weil beide zweiwertige Ionen bilden.','Unedle Metalle werden leicht oxidiert und gehen dabei als Ionen in Lösung.'],
+ [2,'Die Anode ist immer der Minuspol.','An der Anode findet die Oxidation statt; in der galvanischen Zelle ist sie der Minuspol, bei der Elektrolyse der Pluspol.','Die Anode ist immer der Pluspol.','An der Anode findet immer eine Reduktion statt.','Anode und Kathode werden über die Reaktion festgelegt, nicht über die Polung.'],
+ [2,'Die Batterie ist leer, weil der Strom verbraucht ist.','Die Batterie ist erschöpft, weil die Reaktionspartner weitgehend umgesetzt sind.','Die Batterie ist leer, weil alle Elektronen verbraucht sind.','Die Batterie ist leer, weil die Spannung verdunstet ist.','Elektronen werden nicht verbraucht; sie fließen im Stromkreis. Die Redoxreaktion kommt zum Erliegen.'],
+ [2,'Eisen rostet, weil es mit Wasser reagiert.','Eisen rostet, wenn Wasser und Sauerstoff gemeinsam einwirken: Eisen wird oxidiert, Sauerstoff wird reduziert.','Eisen rostet, weil Wasser das Eisen reduziert.','Eisen rostet, weil es Sauerstoff aus dem Wasser abspaltet.','Wasser dient bei der Sauerstoffkorrosion als Elektrolyt und Reaktionspartner der Lokalkathode.'],
+ [3,'Säuren enthalten H⁺-Ionen.','Säuren sind Teilchen, die Protonen abgeben können (Protonendonatoren).','Säuren sind Teilchen, die Hydroxid-Ionen abgeben.','Säuren sind alle Stoffe, die ätzend wirken.','Ein HCl-Molekül enthält kein Ion; es gibt beim Lösen in Wasser ein Proton an ein Wassermolekül ab.'],
+ [3,'Eine starke Säure ist eine konzentrierte Säure.','Eine starke Säure protolysiert in Wasser nahezu vollständig – unabhängig von ihrer Konzentration.','Eine starke Säure hat immer eine Konzentration über 1 mol/L.','Eine starke Säure hat einen großen pK<sub>S</sub>-Wert.','Säurestärke (pK<sub>S</sub>) und Konzentration sind voneinander unabhängige Größen.'],
+ [3,'Bei einer Neutralisation entsteht immer eine neutrale Lösung.','Bei einer Neutralisation reagieren Oxonium- und Hydroxid-Ionen zu Wasser; der pH-Wert am Äquivalenzpunkt hängt von den beteiligten Säuren und Basen ab.','Bei einer Neutralisation entsteht immer eine saure Lösung.','Bei einer Neutralisation verschwinden alle Ionen aus der Lösung.','Bei der Titration einer schwachen Säure mit Natronlauge liegt der Äquivalenzpunkt im Alkalischen.'],
+ [3,'Ein Puffer hält den pH-Wert immer konstant.','Ein Puffer hält den pH-Wert bei Zugabe begrenzter Mengen Säure oder Base annähernd konstant (Pufferkapazität).','Ein Puffer neutralisiert jede beliebige Menge an Säure.','Ein Puffer hält den pH-Wert immer bei 7.','Ist eine Pufferkomponente verbraucht, ändert sich der pH-Wert stark.'],
+ [3,'Der pH-Wert ist die Konzentration der H⁺-Ionen.','Der pH-Wert ist der negative dekadische Logarithmus des Zahlenwerts der Oxonium-Ionen-Konzentration.','Der pH-Wert ist der Kehrwert der Konzentration der Oxonium-Ionen.','Der pH-Wert ist die Stoffmenge der Säure in einem Liter.','pH = −lg{c(H₃O⁺)}'],
+ [4,'Bei der Veresterung entstehen Ester und Wasserstoff.','Bei der Veresterung reagieren eine Carbonsäure und ein Alkohol zu einem Ester und Wasser (Kondensation).','Bei der Veresterung reagieren ein Alkan und ein Alkohol zu einem Ester.','Bei der Veresterung wird Wasser addiert.','Die Hydroxygruppe der Säure und das H-Atom der Hydroxygruppe des Alkohols bilden das abgespaltene Wassermolekül.'],
+ [4,'Bei der elektrophilen Addition greift das Bromid-Ion die Doppelbindung an.','Zuerst greift ein positiv polarisiertes Brom-Atom (Elektrophil) die Doppelbindung an; das Bromid-Ion reagiert erst danach mit dem Bromonium-Ion.','Zuerst greift ein Bromradikal die Doppelbindung an.','Das Brommolekül wird vor dem Angriff homolytisch gespalten.','Elektrophile Teilchen werden von der elektronenreichen Doppelbindung angezogen.'],
+ [4,'Ethanol ist eine Base, weil es eine OH-Gruppe hat.','Ethanol reagiert in Wasser neutral; die Hydroxygruppe ist über eine Atombindung gebunden und ist kein Hydroxid-Ion.','Ethanol ist eine Base, weil es OH⁻-Ionen abspaltet.','Ethanol ist eine starke Säure, weil es ein O-Atom enthält.','Hydroxygruppe (kovalent gebunden) und Hydroxid-Ion (OH⁻) sind verschiedene Teilchen.'],
+ [4,'Isomere sind Stoffe mit gleichen Eigenschaften.','Isomere haben dieselbe Summenformel, aber eine unterschiedliche Struktur und daher unterschiedliche Eigenschaften.','Isomere sind Stoffe mit derselben Strukturformel.','Isomere unterscheiden sich in der Summenformel.','Beispiel: Ethanol und Methoxymethan (beide C₂H₆O) unterscheiden sich in der Siedetemperatur um über 100 K.'],
+ [4,'Bei der Polykondensation verbinden sich die Monomere über ihre Doppelbindungen.','Bei der Polykondensation reagieren funktionelle Gruppen der Monomere unter Abspaltung kleiner Moleküle wie Wasser.','Bei der Polykondensation wird Wasser an die Monomere addiert.','Bei der Polykondensation entstehen keine Nebenprodukte.','Über Doppelbindungen verknüpfen sich Monomere bei der Polymerisation.'],
+ [5,'Natriumchlorid besteht aus NaCl-Molekülen.','Natriumchlorid besteht aus Natrium- und Chlorid-Ionen, die ein Ionengitter bilden; NaCl ist die Verhältnisformel.','Natriumchlorid besteht aus Natrium- und Chloratomen, die durch Atombindungen verknüpft sind.','Natriumchlorid besteht aus Na₂Cl₂-Doppelmolekülen.','Ionenverbindungen bilden keine Moleküle.'],
+ [5,'Wasserstoffbrücken sind Bindungen innerhalb des Wassermoleküls.','Wasserstoffbrücken sind Wechselwirkungen zwischen einem positiv polarisierten H-Atom und einem freien Elektronenpaar eines stark elektronegativen Atoms eines Nachbarmoleküls.','Wasserstoffbrücken sind Bindungen zwischen zwei Wasserstoffatomen.','Wasserstoffbrücken sind die Atombindungen zwischen O und H im Wassermolekül.','Innerhalb des Wassermoleküls liegen polare Atombindungen vor.'],
+ [5,'Ein unpolares Molekül hat keine polaren Bindungen.','Ein Molekül kann trotz polarer Bindungen unpolar sein, wenn die Ladungsschwerpunkte wegen des symmetrischen Baus zusammenfallen (z. B. CO₂).','Ein Molekül mit polaren Bindungen ist immer ein Dipol.','Ob ein Molekül polar ist, hängt nur von seiner Masse ab.','Beim gewinkelten Wassermolekül fallen die Ladungsschwerpunkte nicht zusammen, beim linearen CO₂-Molekül schon.'],
+ [5,'Atome wollen acht Außenelektronen haben.','Durch Elektronenpaarbindungen oder Ionenbildung erreichen Atome häufig eine energetisch günstige Edelgaskonfiguration.','Atome wünschen sich eine volle Außenschale.','Atome geben immer so viele Elektronen ab, bis sie keine Außenelektronen mehr haben.','Atome haben keinen Willen; in der Fachsprache werden Energiebetrachtungen statt Wünsche formuliert.']];
+const ORD=[
+ [0,'Erkläre, warum Ethanol eine höhere Siedetemperatur hat als Propan.',['Ethanol-Moleküle besitzen eine Hydroxygruppe mit stark polarer O–H-Bindung.','Zwischen den Ethanol-Molekülen bilden sich deshalb Wasserstoffbrücken.','Diese sind stärker als die Van-der-Waals-Kräfte zwischen Propan-Molekülen.','Zum Überwinden der Wechselwirkungen beim Sieden ist daher mehr Energie nötig.','Folglich siedet Ethanol bei höherer Temperatur als Propan.']],
+ [0,'Erkläre, warum sich Hexan nicht mit Wasser mischt.',['Hexan-Moleküle sind unpolar.','Sie können mit Wassermolekülen keine Wasserstoffbrücken bilden.','Wassermoleküle sind untereinander durch Wasserstoffbrücken stärker verbunden als mit Hexan-Molekülen.','Hexan-Moleküle werden deshalb nicht zwischen die Wassermoleküle eingelagert.','Hexan und Wasser bilden daher zwei Phasen.']],
+ [0,'Erkläre, warum Olivenöl bei Raumtemperatur flüssig ist, Butter dagegen fest.',['Die Fettmoleküle im Olivenöl enthalten viele Ölsäurereste mit cis-Doppelbindung.','Die cis-Doppelbindung verursacht einen Knick in der Kohlenwasserstoffkette.','Die Moleküle können sich daher nicht so dicht aneinanderlagern.','Die Van-der-Waals-Kräfte zwischen den Molekülen sind schwächer.','Deshalb ist die Schmelztemperatur niedriger als bei Butter mit vielen gesättigten Fettsäureresten.']],
+ [0,'Erkläre, warum eine Natriumchlorid-Schmelze den Strom leitet, festes Natriumchlorid aber nicht.',['Im festen Natriumchlorid sind die Ionen im Gitter an feste Plätze gebunden.','Beim Schmelzen wird das Ionengitter aufgelöst.','Die Ionen werden dadurch frei beweglich.','Bewegliche Ladungsträger ermöglichen einen Ladungstransport.','Daher leitet die Schmelze den elektrischen Strom, der Feststoff nicht.']],
+ [1,'Erkläre, warum die Reaktionsgeschwindigkeit mit der Temperatur zunimmt.',['Bei höherer Temperatur bewegen sich die Teilchen schneller.','Sie stoßen daher häufiger zusammen.','Außerdem besitzt ein größerer Anteil der Teilchen mindestens die Aktivierungsenergie.','Dadurch steigt die Zahl der wirksamen Zusammenstöße je Zeiteinheit.','Folglich nimmt die Reaktionsgeschwindigkeit zu.']],
+ [1,'Erkläre die Wirkung eines Katalysators.',['Der Katalysator ermöglicht einen anderen Reaktionsweg.','Auf diesem Weg ist die Aktivierungsenergie kleiner.','Bei gleicher Temperatur erreichen mehr Teilchen die nötige Mindestenergie.','Die Reaktion läuft deshalb schneller ab.','Anfangs- und Endzustand und damit die Reaktionsenthalpie bleiben unverändert.']],
+ [1,'Erkläre, warum sich eine Lösung beim Lösen von Ammoniumnitrat abkühlt.',['Beim Lösen muss die Gitterenergie zum Trennen der Ionen aufgebracht werden.','Bei der Hydratation der Ionen wird Energie frei.','Die aufzubringende Gitterenergie ist größer als die freiwerdende Hydratationsenergie.','Die fehlende Energie wird der Umgebung als Wärme entzogen.','Die Temperatur der Lösung sinkt daher.']],
+ [2,'Erkläre, wie sich eine Druckerhöhung auf die Ammoniaksynthese auswirkt.',['Bei der Ammoniaksynthese entstehen aus vier Gasteilchen zwei Gasteilchen.','Eine Druckerhöhung ist ein äußerer Zwang auf das Gleichgewicht.','Das System weicht dem Zwang aus, indem die Teilchenzahl abnimmt.','Die Hinreaktion wird daher begünstigt.','Die Gleichgewichtslage verschiebt sich zugunsten von Ammoniak.']],
+ [2,'Erkläre, warum die Ammoniakausbeute bei hoher Temperatur sinkt.',['Die Hinreaktion der Ammoniaksynthese ist exotherm.','Bei einer Temperaturerhöhung wird die endotherme Rückreaktion begünstigt.','Die Gleichgewichtslage verschiebt sich zu den Edukten.','Die Ausbeute an Ammoniak sinkt.','Man arbeitet daher mit einem Katalysator bei einer Kompromisstemperatur.']],
+ [2,'Erkläre, warum die Aufnahme von CO₂ Kalkschalen im Meer gefährdet.',['Die Ozeane nehmen Kohlenstoffdioxid aus der Luft auf.','Gelöstes CO₂ reagiert mit Wasser zu Kohlensäure.','Kohlensäure gibt Protonen an Wassermoleküle ab; die Konzentration der Oxonium-Ionen steigt.','Oxonium-Ionen reagieren mit Carbonat-Ionen zu Hydrogencarbonat-Ionen.','Für den Aufbau von Kalkschalen stehen weniger Carbonat-Ionen zur Verfügung.']],
+ [3,'Erkläre die Vorgänge im Daniell-Element.',['Zink hat ein kleineres Standardpotenzial als Kupfer.','Zink-Atome geben Elektronen ab und gehen als Zink-Ionen in Lösung.','Die Elektronen fließen über den äußeren Leiter zur Kupferelektrode.','Dort nehmen Kupfer(II)-Ionen die Elektronen auf und werden zu Kupfer reduziert.','Durch das Diaphragma wandern Ionen und gleichen die Ladungen aus.']],
+ [3,'Erkläre die Wirkung eines Acetatpuffers bei Zugabe von Salzsäure.',['Der Puffer enthält Essigsäure und Acetat-Ionen in ähnlicher Konzentration.','Zugegebene Oxonium-Ionen reagieren mit Acetat-Ionen zu Essigsäure und Wasser.','Die Konzentration der Oxonium-Ionen steigt dadurch kaum an.','Das Verhältnis von c(Acetat) zu c(Essigsäure) ändert sich nur wenig.','Der pH-Wert bleibt daher annähernd konstant.']],
+ [3,'Erkläre den Korrosionsschutz durch eine Magnesium-Opferanode.',['Magnesium hat ein deutlich kleineres Standardpotenzial als Eisen.','Ist Magnesium leitend mit dem Stahl verbunden, entsteht ein galvanisches Element.','Magnesium wird oxidiert und gibt Elektronen an das Eisen ab.','Am Eisen wird Sauerstoff reduziert; das Eisen selbst wird nicht oxidiert.','Das Eisen bleibt so geschützt, während die Opferanode verbraucht wird.']]];
+const LT=[
+ [0,'Erkläre, warum das Wassermolekül ein Dipol ist.','{{Weil}} das Wassermolekül gewinkelt gebaut ist und die O–H-Bindungen {{polar}} sind, fallen die Ladungsschwerpunkte nicht zusammen. Das Wassermolekül ist {{folglich}} ein {{Dipol}}.',['obwohl','unpolar','Ion','trotzdem']],
+ [0,'Erkläre die gute Wasserlöslichkeit von Glucose.','Glucose ist gut wasserlöslich, {{weil}} ihre Moleküle viele {{Hydroxygruppen}} besitzen. Diese bilden mit Wassermolekülen {{Wasserstoffbrücken}}, {{sodass}} die Glucose-Moleküle von einer Hydrathülle umgeben werden.',['obwohl','Van-der-Waals-Kräfte','Carboxygruppen','damit nicht']],
+ [1,'Erkläre die Wirkung eines Katalysators.','Ein Katalysator senkt die {{Aktivierungsenergie}}, {{indem}} er einen anderen Reaktionsweg ermöglicht. Die {{Reaktionsenthalpie}} bleibt unverändert, {{da}} Anfangs- und Endzustand gleich sind.',['Temperatur','obwohl','Teilchengröße','damit']],
+ [2,'Beschreibe das chemische Gleichgewicht auf der Teilchenebene.','Ein chemisches Gleichgewicht ist {{dynamisch}}: Hin- und Rückreaktion laufen {{gleich schnell}} ab. {{Deshalb}} bleiben die Konzentrationen {{konstant}}, obwohl sich weiterhin Teilchen umsetzen.',['statisch','nicht mehr','trotzdem','gleich groß']],
+ [3,'Erkläre die Reaktion von Chlorwasserstoff mit Wasser.','Chlorwasserstoff reagiert mit Wasser als {{Säure}}: Ein HCl-Molekül gibt ein {{Proton}} an ein Wassermolekül ab, {{sodass}} ein Oxonium-Ion und ein {{Chlorid-Ion}} entstehen. Das Wassermolekül wirkt {{hier}} als Base.',['Base','Elektron','Hydroxid-Ion','obwohl']],
+ [3,'Beschreibe die Vorgänge bei einer Elektrolyse.','Bei einer Elektrolyse wird eine {{nicht freiwillig}} ablaufende Redoxreaktion durch elektrische Energie erzwungen. An der {{Kathode}} werden Teilchen reduziert, {{während}} an der {{Anode}} eine Oxidation stattfindet.',['freiwillig','Salzbrücke','weil','Elektrolyt']]];
+/* Fachbegriffe: [Gruppe, [[Begriff, Definition], …]] */
+const GLOSS=[
+ ['Energetik und Kinetik',[['Aktivierungsenergie','Mindestenergie, die Teilchen beim Zusammenstoß für eine Reaktion benötigen'],['Katalysator','Stoff, der die Aktivierungsenergie senkt und nach der Reaktion unverändert vorliegt'],['Reaktionsenthalpie','bei konstantem Druck mit der Umgebung ausgetauschte Wärme einer Reaktion'],['exotherm','Wärme wird an die Umgebung abgegeben (Δ<sub>R</sub>H < 0)'],['Entropie','Maß für die Zahl der Verteilungsmöglichkeiten von Teilchen und Energie in einem System'],['Übergangszustand','energiereichste Anordnung der Teilchen während einer Reaktion']]],
+ ['Chemisches Gleichgewicht',[['dynamisches Gleichgewicht','Hin- und Rückreaktion laufen mit gleicher Geschwindigkeit ab'],['Massenwirkungsgesetz','Der Quotient aus den (potenzierten) Konzentrationen der Produkte und Edukte ist im Gleichgewicht konstant.'],['Prinzip von Le Chatelier','Ein Gleichgewichtssystem weicht einem äußeren Zwang aus.'],['Löslichkeitsprodukt','Produkt der Ionenkonzentrationen in einer gesättigten Lösung eines schwer löslichen Salzes'],['Ausbeute','tatsächlich erhaltene Produktmenge bezogen auf die theoretisch mögliche'],['geschlossenes System','Energieaustausch, aber kein Stoffaustausch mit der Umgebung']]],
+ ['Redoxreaktionen und Elektrochemie',[['Oxidation','Abgabe von Elektronen, die Oxidationszahl steigt'],['Reduktionsmittel','Elektronendonator, wird selbst oxidiert'],['Anode','Elektrode, an der die Oxidation stattfindet'],['Diaphragma','poröse Trennwand, durch die Ionen wandern können'],['Standardpotenzial','Potenzial einer Halbzelle unter Standardbedingungen, gemessen gegen die Standard-Wasserstoffhalbzelle'],['Überspannung','Spannung, die über die theoretische Zersetzungsspannung hinaus nötig ist']]],
+ ['Säuren und Basen',[['Säure (nach Brönsted)','Teilchen, das Protonen abgibt (Protonendonator)'],['Ampholyt','Teilchen, das als Säure und als Base reagieren kann'],['Autoprotolyse','Protonenübertragung zwischen zwei gleichen Molekülen, z. B. zwischen zwei Wassermolekülen'],['Äquivalenzpunkt','Punkt einer Titration, an dem Säure und Base in äquivalenten Stoffmengen vorliegen'],['Puffer','Lösung einer schwachen Säure und ihrer korrespondierenden Base, die den pH-Wert stabilisiert'],['Indikator','Farbstoff, dessen Säure- und Baseform unterschiedlich gefärbt sind']]],
+ ['Organische Chemie',[['Elektrophil','elektronenarmes Teilchen, das elektronenreiche Stellen angreift'],['Nucleophil','Teilchen mit freiem Elektronenpaar, das positiv polarisierte Atome angreift'],['Radikal','Teilchen mit mindestens einem ungepaarten Elektron'],['Isomere','Verbindungen mit gleicher Summenformel, aber unterschiedlicher Struktur'],['Mesomerie','Beschreibung delokalisierter Elektronen durch mehrere Grenzformeln'],['funktionelle Gruppe','Atomgruppe, die die typischen Eigenschaften einer Stoffklasse bestimmt']]],
+ ['Makromoleküle',[['Monomer','kleines Molekül, aus dem ein Polymer aufgebaut wird'],['Polykondensation','Verknüpfung von Monomeren unter Abspaltung kleiner Moleküle'],['Thermoplast','unvernetzter Kunststoff, der beim Erwärmen weich und formbar wird'],['Peptidbindung','Amidbindung zwischen der Carboxygruppe einer und der Aminogruppe einer anderen Aminosäure'],['Denaturierung','Verlust der räumlichen Struktur eines Proteins'],['glykosidische Bindung','Verknüpfung zweier Zuckerbausteine über ein O-Atom']]],
+ ['Bindung und Wechselwirkungen',[['Elektronegativität','Fähigkeit eines Atoms, in einer Bindung die Bindungselektronen anzuziehen'],['Dipol','Molekül, dessen positiver und negativer Ladungsschwerpunkt nicht zusammenfallen'],['Wasserstoffbrücke','Wechselwirkung zwischen einem positiv polarisierten H-Atom und einem freien Elektronenpaar eines N-, O- oder F-Atoms'],['Van-der-Waals-Kräfte','schwache Anziehung zwischen Molekülen durch kurzzeitig verschobene Elektronenwolken'],['Ionengitter','regelmäßige räumliche Anordnung von Kationen und Anionen'],['Hydratation','Umhüllung von Ionen oder Molekülen mit Wassermolekülen']]]];
+const CH=[
+{id:'b1',name:'Operatoren',sub:'Was verlangt die Aufgabe?',inh:[['Bedeutung der Operatoren (Operatorenliste Niedersachsen)'],['Antworten passend zum Operator formulieren'],['Ähnliche Operatoren unterscheiden']],
+ tasks:[
+  ...OPG.map(([g,ops])=>({t:'zu',inh:[0],q:`Operatoren „${g}“: Welche Erläuterung gehört zum Operator?`,opts:ops.map(o=>OPS[o]),shuf:1,longOpts:1,rows:ops.map(o=>[o,OPS[o]]),expl:'Erläuterungen nach der Operatorenliste für die Naturwissenschaften (Niedersächsisches Kultusministerium, Stand 4. Oktober 2023).'})),
+  OPA('„Nennen Sie zwei Faktoren, die die Geschwindigkeit einer Reaktion erhöhen.“ Welche Antwort erfüllt genau den Operator?',['Temperaturerhöhung; Zugabe eines Katalysators.','Eine Temperaturerhöhung beschleunigt die Reaktion, weil mehr Teilchen die Aktivierungsenergie erreichen; ein Katalysator senkt die Aktivierungsenergie.','Die Reaktionsgeschwindigkeit ist die Konzentrationsänderung je Zeit.','Man sollte die Reaktion möglichst schnell ablaufen lassen.'],'„Nennen“ verlangt eine Aufzählung ohne Erläuterung. Die zweite Antwort ist nicht falsch, geht aber über den Operator hinaus und kostet in der Prüfung Zeit.'),
+  OPA('„Beschreiben Sie Ihre Beobachtungen beim Einleiten von Ethen in Bromwasser.“',['Die zunächst gelbbraune Lösung entfärbt sich.','Brom addiert an die C=C-Doppelbindung, es entsteht 1,2-Dibromethan.','Die Lösung entfärbt sich, weil das Brom verbraucht wird.','Ethen ist ein ungesättigter Kohlenwasserstoff.'],'Eine Beschreibung von Beobachtungen enthält nur das, was man sieht, riecht oder misst – keine Deutung.'),
+  OPA('„Erklären Sie, warum Ethanol eine höhere Siedetemperatur als Propan hat.“',['Zwischen Ethanol-Molekülen bilden sich wegen der polaren O–H-Bindung Wasserstoffbrücken, die stärker sind als die Van-der-Waals-Kräfte zwischen Propan-Molekülen. Zum Sieden muss daher mehr Energie zugeführt werden.','Ethanol siedet bei 78 °C, Propan bei −42 °C.','Ethanol ist ein Alkohol und Propan ein Alkan.','Ethanol ist schwerer als Propan.'],'„Erklären“ heißt: auf Regeln und Gesetzmäßigkeiten zurückführen (hier: Struktur → Wechselwirkungen → Energiebedarf).'),
+  OPA('„Beurteilen Sie, ob sich Methylorange als Indikator für die Titration von Essigsäure mit Natronlauge eignet.“',['Methylorange schlägt bei pH 3,1–4,4 um, der Äquivalenzpunkt liegt jedoch bei etwa pH 8,7. Der Farbumschlag erfolgt also deutlich zu früh – Methylorange ist ungeeignet.','Methylorange ist ungeeignet.','Methylorange sieht in saurer Lösung rot aus, in alkalischer gelb.','Ich würde lieber Phenolphthalein nehmen, weil es schöner aussieht.'],'Ein Sachurteil muss mit fachlichen Kriterien begründet werden; ein Urteil ohne Begründung reicht nicht.'),
+  OPA('„Bewerten Sie den Einsatz von Bioethanol als Kraftstoff.“',['Bioethanol kann den Ausstoß fossilen Kohlenstoffdioxids senken und dient damit dem Klimaschutz. Dem steht gegenüber, dass Anbauflächen für Nahrungsmittel verloren gehen können. Da die Ernährungssicherheit für mich Vorrang hat, halte ich Bioethanol nur aus Reststoffen für vertretbar.','Ethanol hat einen Heizwert von etwa 27 kJ/g, Octan von etwa 44 kJ/g.','Bioethanol wird durch alkoholische Gärung hergestellt.','Bioethanol ist gut.'],'„Bewerten“ verlangt ein Werturteil vor dem Hintergrund gesellschaftlicher Werte und Normen (hier: Klimaschutz, Ernährungssicherheit) – nachvollziehbar abgewogen.'),
+  OPA('„Vergleichen Sie Stärke und Cellulose hinsichtlich Aufbau und Wasserlöslichkeit.“',['Beide sind aus Glucose-Einheiten aufgebaut. Stärke enthält α-1,4-glykosidische Bindungen und bildet Schrauben, Cellulose β-1,4-glykosidische Bindungen und gestreckte Ketten. Stärke ist in heißem Wasser kolloidal löslich, Cellulose unlöslich.','Cellulose besteht aus β-1,4-verknüpfter Glucose und ist unlöslich.','Stärke und Cellulose sind Kohlenhydrate.','Stärke ist besser als Cellulose.'],'Ein Vergleich nennt Gemeinsamkeiten und Unterschiede zu jedem vorgegebenen Kriterium.'),
+  OPA('„Berechnen Sie die Stoffmenge in 5,0 g Natriumhydroxid.“',['n = m / M = 5,0 g / 40,00 g/mol = 0,13 mol','0,13 mol','40 g/mol','Natriumhydroxid ist eine starke Base.'],'„Berechnen“: Die Rechnung ist ausgehend von einem Ansatz darzustellen – das Ergebnis allein reicht nicht.'),
+  OPA('„Deuten Sie die Beobachtung, dass ein unbekannter Kohlenwasserstoff Bromwasser rasch entfärbt.“',['Die rasche Entfärbung zeigt, dass Brom addiert wird; der Kohlenwasserstoff enthält also eine C=C-Doppelbindung.','Das Bromwasser entfärbt sich.','Brom ist eine braune Flüssigkeit.','Der Kohlenwasserstoff ist brennbar.'],'Beim Deuten wird eine Beobachtung vor dem Hintergrund der Fragestellung in einen fachlichen Zusammenhang gebracht.'),
+  OPA('„Erläutern Sie die Funktion des Diaphragmas in einer galvanischen Zelle.“',['Das Diaphragma trennt die beiden Elektrolytlösungen, lässt aber Ionen hindurch. Beim Daniell-Element wandern z. B. Sulfat-Ionen zur Zink-Halbzelle und gleichen so den Ladungsüberschuss aus; ohne Diaphragma käme der Stromfluss zum Erliegen.','Das Diaphragma trennt die Lösungen.','Diaphragma, Elektrode, Elektrolyt.','Im Diaphragma fließen Elektronen.'],'„Erläutern“: veranschaulichend darstellen und durch zusätzliche Informationen (z. B. ein Beispiel) verständlich machen.'),
+  OPA('„Prüfen Sie die Aussage: Ein Katalysator erhöht die Ausbeute an Ammoniak.“',['Die Aussage ist falsch: Ein Katalysator beschleunigt Hin- und Rückreaktion gleichermaßen. Das Gleichgewicht stellt sich schneller ein, die Gleichgewichtslage und damit die Ausbeute ändern sich nicht.','Die Aussage ist falsch.','Beim Haber-Bosch-Verfahren wird ein Eisen-Katalysator verwendet.','Katalysatoren sind teuer.'],'Beim Prüfen wird die Aussage an Fakten gemessen und ein Widerspruch begründet aufgedeckt.'),
+  OPA('„Formulieren Sie die Reaktionsgleichung für die Verbrennung von Methan.“',['CH₄ + 2 O₂ ⟶ CO₂ + 2 H₂O','Methan verbrennt mit Sauerstoff zu Kohlenstoffdioxid und Wasser, weil es ein Kohlenwasserstoff ist.','CH₄ + O₂ ⟶ CO₂ + H₂O','Methan + Sauerstoff'],'„Aufstellen, formulieren“: eine vollständige, ausgeglichene Gleichung entwickeln.'),
+  OPA('„Schätzen Sie ab, wie viel Liter Kohlenstoffdioxid bei der Verbrennung von 1 mol Propan entstehen (Standardbedingungen).“',['Aus 1 mol Propan entstehen 3 mol CO₂; mit V<sub>m</sub> ≈ 24 L/mol sind das etwa 70 L.','Sehr viel.','72,000 L','3 mol'],'„Abschätzen“: durch begründete Überlegungen einen Größenwert angeben – mit sinnvoller Genauigkeit.'),
+  {t:'mc',inh:[1],q:'Welche Merkmale muss eine Antwort zum Operator „diskutieren“ haben?',opts:['Argumente für eine These werden genannt.','Gegenargumente werden ebenfalls genannt.','Die Argumente werden gegeneinander abgewogen.','Es wird nur die eigene Meinung dargelegt.','Es wird nur eine Seite der Argumentation dargestellt.'],ok:[0,1,2],expl:'Diskutieren/erörtern: Argumente zu einer Aussage oder These einander gegenüberstellen und abwägen.'},
+  {t:'mc',inh:[2],q:'Worin unterscheiden sich „beurteilen“ und „bewerten“?',opts:['Beurteilen führt zu einem Sachurteil mit fachlichen Kriterien, bewerten zu einem Werturteil vor dem Hintergrund gesellschaftlicher Werte und Normen.','Beurteilen und bewerten bedeuten dasselbe.','Beurteilen verlangt ein Werturteil, bewerten ein Sachurteil.','Beim Bewerten werden Noten vergeben.'],ok:[0]},
+  {t:'mc',inh:[2],q:'Worin unterscheiden sich „erklären“ und „erläutern“?',opts:['Erklären führt einen Sachverhalt auf Regeln und Gesetzmäßigkeiten zurück; erläutern stellt ihn veranschaulichend dar und ergänzt zusätzliche Informationen.','Erläutern ist eine kürzere Form des Erklärens.','Erklären verlangt ein Werturteil.','Erläutern bedeutet, nur Begriffe aufzuzählen.'],ok:[0]},
+  {t:'mc',inh:[2],q:'Worin unterscheiden sich „ableiten“ und „herleiten“?',opts:['Ableiten: aus Erkenntnissen oder Daten sachgerechte Schlüsse ziehen; herleiten: mithilfe bekannter Gesetzmäßigkeiten einen Zusammenhang zwischen Größen herstellen.','Beide Operatoren verlangen eine Zeichnung.','Herleiten bedeutet, Daten ohne Erläuterung wiederzugeben.','Ableiten wird nur in Mathematik verwendet.'],ok:[0]},
+  {t:'mc',inh:[2],q:'Worin unterscheiden sich „beschreiben“ und „darstellen“?',opts:['Beim Darstellen dürfen bzw. sollen auch Zeichnungen und Tabellen verwendet werden.','Beim Beschreiben muss man eine Begründung angeben.','Darstellen verlangt ein Werturteil.','Es gibt keinen Unterschied in der Bedeutung, nur in der Länge.'],ok:[0]},
+  {t:'mc',inh:[2],q:'Worin unterscheiden sich „skizzieren“ und „zeichnen“?',opts:['Eine Skizze stellt übersichtlich grafisch dar; eine Zeichnung stellt Objekte grafisch exakt dar.','Eine Skizze muss maßstabsgetreu sein, eine Zeichnung nicht.','Skizzieren bedeutet, einen Text zu schreiben.','Zeichnen ist nur in Biologie ein Operator.'],ok:[0]},
+  {t:'mc',inh:[2],q:'Worin unterscheiden sich „auswerten“ und „interpretieren“?',opts:['Auswerten stellt Daten und Beobachtungen in einen Zusammenhang und zieht Schlussfolgerungen; interpretieren bringt Ergebnisse vor dem Hintergrund einer Fragestellung oder Hypothese in einen Zusammenhang.','Interpretieren bedeutet, Messwerte abzulesen.','Auswerten verlangt ein Werturteil.','Beide Operatoren bedeuten „nennen“.'],ok:[0]},
+  {t:'zu',inh:[2],q:'Welcher Operator passt zur Aufgabe?',opts:['nennen','beschreiben','erklären','beurteilen','bewerten','vergleichen'],rows:[['Geben Sie zwei Produkte der Verseifung an – ohne Begründung.','nennen'],['Geben Sie den Ablauf des Versuchs strukturiert in Fachsprache wieder.','beschreiben'],['Führen Sie die Beobachtung auf die Wechselwirkungen zwischen den Teilchen zurück.','erklären'],['Fällen Sie mit fachlichen Kriterien ein Urteil über die Eignung des Verfahrens.','beurteilen'],['Nehmen Sie Stellung vor dem Hintergrund gesellschaftlicher Werte und Normen.','bewerten'],['Arbeiten Sie Gemeinsamkeiten und Unterschiede beider Verfahren heraus.','vergleichen']]}
+ ]},
+{id:'b2',name:'Stoffebene und Teilchenebene',sub:'Makroskopisch beschreiben – submikroskopisch erklären',inh:[['Aussagen der Stoff- oder der Teilchenebene zuordnen'],['Unzulässig vermischte Aussagen erkennen und verbessern']],
+ tasks:[
+  ...[[['Ethanol siedet bei 78 °C.','Stoffebene'],['Zwischen Ethanol-Molekülen bilden sich Wasserstoffbrücken.','Teilchenebene'],['Ethanol-Moleküle sieden bei 78 °C.','vermischt (fehlerhaft)'],['Natriumchlorid ist ein weißer, kristalliner Feststoff.','Stoffebene'],['Im Natriumchlorid-Gitter ist jedes Natrium-Ion von sechs Chlorid-Ionen umgeben.','Teilchenebene'],['Natrium-Ionen sind weiß.','vermischt (fehlerhaft)']],
+     [['Kupfer leitet den elektrischen Strom.','Stoffebene'],['Im Metallgitter sind die Valenzelektronen frei beweglich.','Teilchenebene'],['Ein Kupferatom glänzt rotbraun.','vermischt (fehlerhaft)'],['Beim Erwärmen schmilzt Eis zu Wasser.','Stoffebene'],['Beim Schmelzen werden Wasserstoffbrücken zwischen Wassermolekülen gelöst.','Teilchenebene'],['Die Wassermoleküle werden beim Schmelzen flüssig.','vermischt (fehlerhaft)']],
+     [['Salzsäure reagiert mit Magnesium unter Gasentwicklung.','Stoffebene'],['Oxonium-Ionen nehmen Elektronen von Magnesium-Atomen auf.','Teilchenebene'],['Ein Oxonium-Ion hat den pH-Wert 1.','vermischt (fehlerhaft)'],['Die Lösung hat den pH-Wert 2.','Stoffebene'],['Ein Chlorwasserstoff-Molekül gibt ein Proton an ein Wassermolekül ab.','Teilchenebene'],['Das Chlorid-Ion schmeckt salzig.','vermischt (fehlerhaft)']],
+     [['Butter schmilzt bei etwa 35 °C.','Stoffebene'],['Gesättigte Fettsäurereste können sich dicht aneinanderlagern.','Teilchenebene'],['Das Fettmolekül schmilzt bei 35 °C.','vermischt (fehlerhaft)'],['Polyethen wird beim Erwärmen weich.','Stoffebene'],['Beim Erwärmen gleiten die Polymerketten aneinander vorbei.','Teilchenebene'],['Die Polyethen-Moleküle sind durchsichtig.','vermischt (fehlerhaft)']],
+     [['Iod sublimiert beim Erwärmen.','Stoffebene'],['Zwischen den Iod-Molekülen wirken Van-der-Waals-Kräfte.','Teilchenebene'],['Beim Erwärmen dehnen sich die Iod-Moleküle aus.','vermischt (fehlerhaft)'],['Zucker löst sich gut in Wasser.','Stoffebene'],['Zwischen Glucose- und Wassermolekülen bilden sich Wasserstoffbrücken.','Teilchenebene'],['Die Glucose-Moleküle lösen sich auf und verschwinden.','vermischt (fehlerhaft)']]]
+   .map((rows,i)=>({t:'zu',inh:[0],q:`Gehört die Aussage zur Stoffebene oder zur Teilchenebene – oder werden die Ebenen fehlerhaft vermischt? (Satz ${i+1})`,opts:['Stoffebene','Teilchenebene','vermischt (fehlerhaft)'],rows,expl:'Stoffeigenschaften (Farbe, Siedetemperatur, Leitfähigkeit, Aggregatzustand) beschreiben den Stoff; einzelne Teilchen haben keine Farbe, keine Temperatur und keinen Aggregatzustand.'})),
+  ...[['Eis schmilzt.',['Beim Schmelzen werden Wasserstoffbrücken zwischen den Wassermolekülen teilweise gelöst; die Moleküle werden gegeneinander beweglich.','Beim Schmelzen schmelzen die Wassermoleküle.','Beim Schmelzen werden die Wassermoleküle größer.']],
+     ['Ein Gas dehnt sich beim Erwärmen aus.',['Beim Erwärmen bewegen sich die Teilchen schneller, ihre mittleren Abstände nehmen zu.','Beim Erwärmen werden die Teilchen größer.','Beim Erwärmen werden die Teilchen leichter und steigen auf.']],
+     ['Kochsalzlösung leitet den Strom.',['Die Lösung leitet, weil frei bewegliche, hydratisierte Ionen vorliegen.','Die Natriumchlorid-Moleküle leiten den Strom.','Die Lösung leitet, weil sich Elektronen durch das Wasser bewegen.']],
+     ['Brom ist braun.',['Brom ist eine braune Flüssigkeit.','Ein Brommolekül ist braun.','Brom-Atome sind braun gefärbt.']],
+     ['Essig reagiert sauer.',['Essig reagiert sauer, weil Essigsäure-Moleküle Protonen an Wassermoleküle abgeben und Oxonium-Ionen entstehen.','Essigsäure-Moleküle schmecken sauer.','Ein Essigsäure-Molekül hat einen pH-Wert von etwa 3.']],
+     ['Diamant ist sehr hart.',['Diamant ist sehr hart, weil jedes C-Atom über Atombindungen mit vier weiteren C-Atomen dreidimensional verknüpft ist.','Die Kohlenstoffatome im Diamant sind besonders hart.','Diamant ist hart, weil seine Atome sehr schwer sind.']],
+     ['Heptan mischt sich nicht mit Wasser.',['Die unpolaren Heptan-Moleküle können mit Wassermolekülen keine Wasserstoffbrücken bilden und werden nicht zwischen ihnen eingelagert.','Heptan-Moleküle sind wasserabweisend und ölig.','Heptan-Moleküle schwimmen oben, weil sie leichter sind als Wassermoleküle.']],
+     ['Wasser siedet bei 100 °C.',['Beim Sieden werden die Wechselwirkungen zwischen den Wassermolekülen überwunden; die Moleküle selbst bleiben erhalten.','Beim Sieden werden die Atombindungen in den Wassermolekülen gespalten.','Beim Sieden werden die Wassermoleküle gasförmig und heiß.']]]
+   .map(([s,o])=>({t:'mc',inh:[1],q:`„${s}“ – Welche Erklärung auf der Teilchenebene ist fachlich korrekt formuliert?`,opts:o,ok:[0],expl:'Teilchen haben keine Stoffeigenschaften wie Farbe, Härte, Geschmack oder Aggregatzustand; diese ergeben sich erst aus dem Zusammenwirken sehr vieler Teilchen.'}))
+ ]},
+{id:'b3',name:'Fehlformulierungen verbessern',sub:'Typische ungenaue Sätze präzise fassen',inh:[['Energetik und Kinetik'],['Chemisches Gleichgewicht'],['Elektrochemie'],['Säuren und Basen'],['Organische Chemie'],['Bindung und Struktur']],
+ tasks:FF.map(f=>({t:'mc',inh:[f[0]],q:`Die Aussage „${f[1]}“ ist fachlich ungenau oder falsch. Welche Formulierung ist korrekt?`,opts:[f[2],f[3],f[4]],ok:[0],expl:f[5]}))},
+{id:'b4',name:'Kausalketten bauen',sub:'Erklärungen schrittweise und begründet formulieren',inh:[['Struktur und Eigenschaften'],['Energetik und Kinetik'],['Chemisches Gleichgewicht'],['Elektrochemie, Säuren und Basen']],
+ tasks:[...ORD.map(o=>({t:'ord',inh:[o[0]],q:o[1]+' Bringe die Sätze mit den Pfeilen in die richtige Reihenfolge.',items:o[2]})),...LT.map(l=>({t:'lt',inh:[l[0]],q:l[1]+' Ergänze die Lücken.',text:l[2],extra:l[3]}))]},
+{id:'b5',name:'Fachbegriffe',sub:'Glossar zum Zuordnen und Karteikarten',inh:GLOSS.map(g=>[g[0]]),
+ tasks:[...GLOSS.map((g,i)=>({t:'zu',inh:[i],q:`${g[0]}: Ordne jeder Definition den Fachbegriff zu.`,opts:g[1].map(x=>x[0]),shuf:1,rows:g[1].map(x=>[x[1],x[0]])})),
+        ...GLOSS.map((g,i)=>({t:'kk',inh:[i],q:`Karteikarten: ${g[0]}`,cards:g[1]}))]},
+{id:'b6',name:'Formelsprache',sub:'Zeichen, Symbole, Größen und Einheiten',inh:[['Pfeile und Zeichen'],['Größen und Symbole'],['Einheiten'],['Formeln richtig lesen']],
+ tasks:[
+  {t:'zu',inh:[0],q:'Was bedeutet das Zeichen in einer Reaktionsgleichung bzw. Formel?',rows:[['⟶','Die Reaktion läuft (praktisch vollständig) in eine Richtung ab.'],['⇌','Gleichgewichtsreaktion: Hin- und Rückreaktion laufen ab.'],['⟷','mesomere Grenzformeln – keine Reaktion'],['δ+ / δ−','Teilladungen an Atomen einer polaren Bindung'],['⊕ / ⊖ am Atom','Formalladung eines Atoms']],extra:['Das Produkt fällt als Niederschlag aus.']},
+  {t:'zu',inh:[0],q:'Was bedeuten die Zeichen in Reaktionsmechanismen und Gleichungen?',rows:[['gebogener Pfeil mit voller Spitze','Verschiebung eines Elektronenpaars'],['gebogener Pfeil mit halber Spitze (Fischerhaken)','Verschiebung eines einzelnen Elektrons'],['Punkt am Atom, z. B. Cl·','ungepaartes Elektron (Radikal)'],['Strich am Atom (Valenzstrichformel)','freies Elektronenpaar']],extra:['Wasserstoffbrücke']},
+  {t:'zu',inh:[0],q:'Was geben die Angaben in Klammern hinter einer Formel an?',opts:['fest','flüssig','gasförmig','in Wasser gelöst (hydratisiert)'],rows:[['NaCl(s)','fest'],['H₂O(l)','flüssig'],['CO₂(g)','gasförmig'],['Na⁺(aq)','in Wasser gelöst (hydratisiert)']]},
+  {t:'zu',inh:[1],q:'Welche Größe ist gemeint?',rows:[['n','Stoffmenge'],['c','Stoffmengenkonzentration'],['m','Masse'],['M','molare Masse'],['V<sub>m</sub>','molares Volumen'],['β','Massenkonzentration']],extra:['Massenanteil']},
+  {t:'zu',inh:[1],q:'Welche Größe ist gemeint?',rows:[['Δ<sub>R</sub>H','Reaktionsenthalpie'],['Δ<sub>f</sub>H°','Standardbildungsenthalpie'],['Δ<sub>R</sub>G','freie Reaktionsenthalpie'],['Δ<sub>R</sub>S','Reaktionsentropie'],['K<sub>S</sub>','Säurekonstante'],['E°','Standard-Elektrodenpotenzial']],extra:['Löslichkeitsprodukt']},
+  {t:'zu',inh:[2],q:'Ordne jeder Größe die passende Einheit zu.',rows:[['Stoffmenge n','mol'],['Stoffmengenkonzentration c','mol/L'],['molare Masse M','g/mol'],['molare Reaktionsenthalpie Δ<sub>R</sub>H','kJ/mol'],['molare Reaktionsentropie Δ<sub>R</sub>S','J/(mol·K)'],['Spannung ΔE','V'],['Ladung Q','C']],extra:['g/L','mol/(L·s)']},
+  {t:'zu',inh:[2],q:'Ordne jeder Größe die passende Einheit zu.',rows:[['Ionenprodukt des Wassers K<sub>W</sub>','mol²/L²'],['Reaktionsgeschwindigkeit v','mol/(L·s)'],['Massenkonzentration β','g/L'],['Faraday-Konstante F','C/mol'],['pH-Wert','ohne Einheit']],extra:['mol/L²']},
+  {t:'mc',inh:[3],q:'Was bedeutet die Angabe „3 H₂O“?',opts:['drei Wassermoleküle, jedes aus zwei H-Atomen und einem O-Atom','ein Molekül aus drei H-Atomen und zwei O-Atomen','drei H-Atome und ein O-Atom','sechs Wassermoleküle'],ok:[0],expl:'Der Koeffizient (vorn) gibt die Anzahl der Teilchen an, der Index (unten rechts) die Anzahl der Atome im Teilchen.'},
+  {t:'mc',inh:[3],q:'Worin unterscheiden sich „2 Cl“ und „Cl₂“?',opts:['2 Cl sind zwei einzelne Chloratome, Cl₂ ist ein Molekül aus zwei Chloratomen.','Es gibt keinen Unterschied.','Cl₂ sind zwei Chlorid-Ionen.','2 Cl ist ein Molekül, Cl₂ sind zwei Atome.'],ok:[0]},
+  {t:'mc',inh:[3],q:'Welche Schreibweise für das Sulfat-Ion ist richtig?',opts:['SO₄²⁻','SO₄⁻²','SO²⁻₄','S₄O²⁻'],ok:[0],expl:'Die Ladung steht hochgestellt rechts oben, Zahl vor dem Vorzeichen; Indizes stehen tiefgestellt.'},
+  {t:'mc',inh:[3],q:'Was bedeutet die geschweifte Klammer in pH = −lg{c(H₃O⁺)}?',opts:['Es wird nur der Zahlenwert der Konzentration (ohne Einheit) verwendet.','Die Konzentration wird quadriert.','Es handelt sich um eine Gleichgewichtskonzentration.','Der Wert wird gerundet.'],ok:[0],expl:'Logarithmen lassen sich nur von Zahlen bilden; die Einheit mol/L wird weggelassen.'},
+  {t:'mc',inh:[3],q:'Was sagt Δ<sub>R</sub>H° = −92 kJ/mol aus?',opts:['Die Reaktion ist unter Standardbedingungen exotherm; je Formelumsatz werden 92 kJ an die Umgebung abgegeben.','Die Reaktion ist endotherm.','Die Reaktion läuft bei −92 °C ab.','Die Aktivierungsenergie beträgt 92 kJ/mol.'],ok:[0],expl:'Index R: Reaktion; Hochzeichen °: Standardbedingungen; negatives Vorzeichen: Energie wird abgegeben.'},
+  {t:'mc',inh:[3],q:'Wie unterscheiden sich die Angaben „Fe³⁺“ und „Fe (+III)“?',opts:['Fe³⁺ gibt die tatsächliche Ladung eines Ions an; +III ist eine Oxidationszahl, die auch für gebundene Atome angegeben wird.','Beide Angaben bedeuten immer dasselbe Teilchen.','+III bedeutet drei Eisenatome.','Fe³⁺ ist ein Eisenatom mit drei zusätzlichen Elektronen.'],ok:[0]},
+  {t:'mc',inh:[1,3],q:'Was bedeutet c(H₃O⁺) = 1·10⁻³ mol/L?',opts:['In einem Liter Lösung liegt ein tausendstel Mol Oxonium-Ionen vor; der pH-Wert ist 3.','In einem Liter Lösung liegen 1000 mol Oxonium-Ionen vor.','Die Lösung hat den pH-Wert −3.','Die Masse der Oxonium-Ionen beträgt 0,001 g.'],ok:[0]}
+ ]}
+];
+
+/* ===================== Grundlagen ===================== */
+const GL=[
+{t:'Operatoren richtig umsetzen',h:`<p>Operatoren sind die Verben in einer Aufgabenstellung. Sie legen fest, <b>was</b> und <b>wie ausführlich</b> geantwortet werden soll. Grundlage ist die Operatorenliste für die Naturwissenschaften des Niedersächsischen Kultusministeriums (Stand 4. Oktober 2023).</p>
+<ul><li><b>nennen, angeben:</b> nur aufzählen – keine Begründung.</li><li><b>beschreiben:</b> strukturiert in Fachsprache wiedergeben – Beobachtungen ohne Deutung.</li><li><b>erklären:</b> auf Regeln und Gesetzmäßigkeiten zurückführen („weil …“).</li><li><b>erläutern:</b> wie erklären, zusätzlich veranschaulichen (z. B. mit einem Beispiel).</li><li><b>beurteilen:</b> Sachurteil mit fachlichen Kriterien. <b>bewerten:</b> Werturteil vor dem Hintergrund gesellschaftlicher Werte und Normen.</li><li><b>vergleichen:</b> Gemeinsamkeiten und Unterschiede kriteriengeleitet.</li><li><b>berechnen:</b> immer mit Ansatz, Rechenweg und Einheit.</li></ul>
+<p>Tipp: Unterstreiche in jeder Aufgabe den Operator, bevor du antwortest.</p>`},
+{t:'Stoffebene und Teilchenebene',h:`<p><b>Stoffebene</b> (makroskopisch): was man beobachten oder messen kann – Farbe, Geruch, Aggregatzustand, Siedetemperatur, Leitfähigkeit, pH-Wert.</p><p><b>Teilchenebene</b> (submikroskopisch): Atome, Ionen, Moleküle, Elektronen und ihre Bindungen und Wechselwirkungen.</p>
+<p>Ein häufiger Fehler ist das Vermischen: Einzelne Teilchen haben <b>keine</b> Farbe, keine Temperatur, keinen Geschmack und keinen Aggregatzustand. Nicht „das Molekül schmilzt“, sondern „beim Schmelzen werden Wechselwirkungen zwischen den Molekülen überwunden“.</p>
+<p>Gute Erklärungen verbinden beide Ebenen: Beobachtung (Stoff) → Deutung (Teilchen).</p>`},
+{t:'Kausale Erklärungen formulieren',h:`<p>Eine Erklärung ist eine Kette von Ursachen und Wirkungen. Jedes Glied folgt nachvollziehbar aus dem vorherigen:</p>
+<div class="fm"><div>Struktur → Wechselwirkung/Vorgang → Energie bzw. Gleichgewicht → beobachtbare Eigenschaft</div></div>
+<p>Hilfreiche Verbindungswörter: <b>weil, da</b> (Grund) · <b>deshalb, daher, folglich, sodass</b> (Folge) · <b>indem</b> (Art und Weise) · <b>während</b> (Gegenüberstellung) · <b>obwohl</b> (Einschränkung).</p>
+<p>Prüffragen: Fehlt ein Zwischenschritt? Ist jede Aussage fachlich korrekt? Wird die Fragestellung am Ende ausdrücklich beantwortet?</p>`},
+{t:'Typische Fehlformulierungen',h:`<ul><li>Energie „entsteht“ oder „wird verbraucht“ → Energie wird <b>umgewandelt</b> oder mit der Umgebung <b>ausgetauscht</b>.</li><li>Im Gleichgewicht „ist die Reaktion beendet“ → Hin- und Rückreaktion laufen <b>gleich schnell</b> ab.</li><li>„Elektronen fließen durch die Salzbrücke“ → in Lösungen wandern <b>Ionen</b>.</li><li>„Säuren enthalten H⁺“ → Säuren sind <b>Protonendonatoren</b>.</li><li>„Stark“ und „konzentriert“ sind verschiedene Begriffe.</li><li>„NaCl-Moleküle“ gibt es nicht – Natriumchlorid ist ein <b>Ionengitter</b>.</li><li>Keine Vermenschlichung: Atome „wollen“ nichts – sie erreichen einen energetisch günstigeren Zustand.</li></ul>`},
+{t:'Fachbegriffe sicher verwenden',h:`<p>Fachbegriffe machen Aussagen eindeutig. Lerne zu jedem Begriff eine kurze, präzise Definition und ein Beispiel.</p>
+<ul><li>Oberbegriff zuerst: „Ein Katalysator ist ein <b>Stoff</b>, der …“, „Ein Nucleophil ist ein <b>Teilchen</b>, das …“.</li><li>Ähnliche Begriffe auseinanderhalten: Oxidation/Oxidationsmittel, Elektrophil/Nucleophil, Hydroxygruppe/Hydroxid-Ion, Aktivierungsenergie/Reaktionsenthalpie.</li><li>Begriffe im richtigen Zusammenhang verwenden: Anode = Ort der Oxidation (unabhängig vom Vorzeichen).</li></ul>
+<p>Die Karteikarten in Baustein 5 eignen sich zum regelmäßigen Wiederholen.</p>`},
+{t:'Formelsprache, Größen und Einheiten',h:`<ul><li><b>Koeffizient</b> (vor der Formel) = Anzahl der Teilchen; <b>Index</b> (tiefgestellt) = Anzahl der Atome im Teilchen; <b>Ladung</b> hochgestellt rechts (SO₄²⁻).</li><li>⟶ Reaktion in eine Richtung · ⇌ Gleichgewicht · ⟷ Mesomerie (keine Reaktion).</li><li>(s) fest · (l) flüssig · (g) gasförmig · (aq) in Wasser gelöst.</li><li>Größensymbole kursiv gedacht, Indizes sagen, wofür die Größe steht: Δ<sub>R</sub>H (Reaktion), Δ<sub>f</sub>H° (Bildung, Standardbedingungen).</li><li>Zahlenwert und Einheit gehören immer zusammen; in Logarithmen nur der Zahlenwert: pH = −lg{c(H₃O⁺)}.</li></ul>
+<div class="fm"><div>n = m / M &nbsp;&nbsp; c = n / V &nbsp;&nbsp; β = m / V</div></div>`}
+];
+
+/* ===================== Zustand ===================== */
+const TYPN={mc:'Auswahl',zu:'Zuordnen',ord:'Kausalkette',lt:'Lückentext',kk:'Karteikarten',re:'Rechnen',be:'Beschriften'};
+const TAB={mc:'A',zu:'Z',ord:'K',lt:'L',kk:'KK',re:'R',be:'B'};
+const CAT=t=>t.t;
+CH.forEach(c=>c.tasks.forEach((t,i)=>{t.id=c.id+'-'+(i+1);t.n=i+1;t.ch=c;t.ea=!!(t.ea||t.inh.some(k=>c.inh[k][1]));}));
+const S={cur:null,task:null,filt:{wi:true,re:true,be:true,ea:true},hist:[],recs:{},solved:{},no:0,streak:0,ms:{}};
+const mKey=(c,i)=>c.id+'-'+i;
+const themesOf=c=>c.inh.map((it,i)=>i).filter(i=>S.filt.ea||!c.inh[i][1]);
+const msCount=c=>themesOf(c).filter(i=>S.ms[mKey(c,i)]).length;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=s=>String(s).replace(/<\/?(sub|sup|b|i)>/g,'');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const visible=t=>true;
+const tasksOf=c=>c.tasks.filter(visible);
+const allTasks=()=>CH.flatMap(c=>tasksOf(c));
+const chById=id=>CH.find(c=>c.id===id);
+const DONE={first:1,ok:1,help:1,shown:1,self:1};
+const isDone=r=>!!DONE[r.st];
+
+/* Zahleneingabe: Dezimalkomma, Punkt, e-Schreibweise, ·10^, hochgestellte Ziffern */
+function parseNum(s){
+  if(s==null)return NaN;s=String(s).trim();if(!s)return NaN;
+  const SUP={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-','⁺':''};
+  s=s.replace(/\s/g,'').replace(/−/g,'-').replace(/[·×*x]10\^?([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)/g,(m,e)=>'e'+e.split('').map(c=>SUP[c]).join(''))
+     .replace(/[·×*x]10\^\(?([-+]?\d+)\)?/g,'e$1').replace(/^10\^\(?([-+]?\d+)\)?$/,'1e$1').replace(/,/g,'.').replace(/E/g,'e');
+  if(!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/.test(s))return NaN;
+  return parseFloat(s);
+}
+const fmtF=f=>f.int?String(f.v):f.tol===TOLP?FX(f.v,2):F(f.v,3);
+const within=(x,e,tol)=>{tol=tol||TOL3;const lim=Math.max(tol.abs||0,(tol.rel||0)*Math.abs(e));return Math.abs(x-e)<=lim+1e-12;};
+
+/* ===================== Seitenleiste ===================== */
+function renderChList(){
+  let h='',last='';
+  CH.forEach((c,ci)=>{
+    const v=tasksOf(c),d=v.filter(t=>S.solved[t.id]==='ok').length;
+    const th=themesOf(c).length,m=msCount(c);
+    h+=`<button type="button" class="chb${S.cur===c.id?' on':''}" data-ch="${c.id}"><span class="cn">${ci+1}. ${c.name}<small class="cm${m&&m===th?' done':''}">${m===th&&m?'✓ ':''}Themen abgehakt: ${m}/${th}</small></span><span class="cp${v.length&&d===v.length?' done':''}" title="gelöste Aufgaben">${d}/${v.length}</span></button>`;});
+  const all=allTasks(),ad=all.filter(t=>S.solved[t.id]==='ok').length;
+  h+=`<div class="hj">Alle Bausteine</div><button type="button" class="chb${S.cur==='mix'?' on':''}" data-ch="mix"><span class="cn">Gemischt (zufällige Aufgaben)</span><span class="cp">${ad}/${all.length}</span></button>`;
+  $('chList').innerHTML=h;
+}
+function renderTiles(){
+  let h='<div class="tiles">';
+  CH.forEach((c,ci)=>{const v=tasksOf(c),d=v.filter(t=>S.solved[t.id]==='ok').length;
+    h+=`<button type="button" class="tile" data-ch="${c.id}"><span class="tk">Baustein ${ci+1}</span><span class="tt">${c.name}</span><span class="td">${c.sub}<br>${v.length} Aufgaben · Themen abgehakt: ${msCount(c)} von ${themesOf(c).length}</span><span class="bar"><i style="width:${v.length?Math.round(d/v.length*100):0}%"></i></span></button>`;});
+  h+=`<button type="button" class="tile" data-ch="mix"><span class="tk">Alle Bausteine</span><span class="tt">Gemischt</span><span class="td">Zufällige Aufgaben aus allen Bausteinen.</span></button></div>`;
+  $('tiles').innerHTML=h;
+}
+function stats(){
+  const H=S.hist.filter(r=>r.t.t!=='kk'),KK=S.hist.filter(r=>r.t.t==='kk'&&r.st==='self'),kn=KK.reduce((a,r)=>a+(r.known||0),0),kt=KK.reduce((a,r)=>a+(r.ktot||0),0),so=H.filter(r=>r.st==='first'||r.st==='ok'||r.st==='help').length,fi=H.filter(r=>r.st==='first').length,he=H.filter(r=>r.st==='help').length,sh=H.filter(r=>r.st==='shown').length,done=so+sh;
+  const q=done?Math.round(fi/done*100):null;
+  return {ready:S.hist.length>0||Object.values(S.ms).some(Boolean),items:[['Aufgaben gelöst',so],['davon im 1. Versuch ohne Hilfen',fi],['davon mit Hilfen',he],['Lösung angesehen',sh],['Serie',S.streak],['<b>Erfolgsquote</b>',q===null?'–':q+' %'],['Karteikarten gewusst',kt?kn+' von '+kt:'–']],
+    note:`Themen abgehakt: ${CH.reduce((a,c)=>a+msCount(c),0)} von ${CH.reduce((a,c)=>a+themesOf(c).length,0)}. `+'Karteikarten (Selbstkontrolle) zählen nicht zur Erfolgsquote. Erfolgsquote = Anteil der abgeschlossenen Aufgaben (gelöst oder Lösung angesehen), die beim ersten Prüfen ohne Hilfen richtig waren. Aufgaben mit „Lösung zeigen“ zählen nicht als richtig.'};
+}
+const VTXT={self:['y','Karteikarten'],first:['g','✓ 1. Versuch'],ok:['g','✓ nach Fehlversuch'],help:['y','✓ mit Hilfen'],shown:['r','✗ Lösung angesehen']};
+function renderStats(){
+  $('stats').innerHTML=stats().items.map(([k,v])=>`<span>${k}</span><span>${v}</span>`).join('');
+  const fin=S.hist.filter(isDone).slice(-30).reverse();
+  $('hist').innerHTML=fin.length?fin.map(r=>`<div class="${VTXT[r.st][0]}">${esc(r.t.ch.name)} · Aufgabe ${r.t.n} (${TYPN[r.t.t]}) – ${r.st==='self'?r.known+' von '+r.ktot+' gewusst':VTXT[r.st][1]}</div>`).join(''):'<div>Noch keine Aufgabe abgeschlossen.</div>';
+}
+
+/* ===================== Kapitel öffnen ===================== */
+function setHash(h){try{history.pushState(null,'',h?'#'+h:location.pathname+location.search);}catch(_){if(h)location.hash=h;}}
+function goHome(push){S.cur=null;S.task=null;$('vHome').hidden=false;$('vTask').hidden=true;$('status').textContent='Baustein wählen';renderChList();renderTiles();if(push)setHash('');}
+function openChapter(id,push){
+  S.cur=id;$('vHome').hidden=true;$('vTask').hidden=false;
+  if(push)setHash(id);
+  renderChList();
+  if(id==='mix'){$('chTitle').textContent='Gemischte Aufgaben';$('chSub').textContent='Zufällige Aufgaben aus allen Bausteinen';$('status').textContent='Gemischt';newTask();return;}
+  const c=chById(id);$('chTitle').textContent=c.name;const ci=CH.indexOf(c)+1;$('chSub').textContent=`Baustein ${ci} · ${c.sub} · ${tasksOf(c).length} Aufgaben`;$('status').textContent='Baustein '+ci;
+  const v=tasksOf(c);const t=v.find(x=>S.solved[x.id]!=='ok')||v[0];
+  if(t)openTask(t);else{S.task=null;renderStrip();$('taskPanel').innerHTML='<p class="hint">Mit den gewählten Aufgabenarten gibt es in diesem Kapitel keine Aufgabe. Bitte links weitere Aufgabenarten wählen.</p>';renderInh(c);}
+  if(window.innerWidth<=920)$('main').scrollIntoView({block:'start'});else window.scrollTo({top:0});
+}
+function newTask(){
+  const pool=S.cur==='mix'?allTasks():tasksOf(chById(S.cur));if(!pool.length){$('taskPanel').innerHTML='<p class="hint">Keine Aufgabe für die gewählten Aufgabenarten.</p>';renderStrip();return;}
+  let cand=pool.filter(t=>S.solved[t.id]!=='ok'&&t!==S.task);if(!cand.length)cand=pool.filter(t=>t!==S.task);if(!cand.length)cand=pool;
+  const t=pick(cand);const r=S.recs[t.id];if(r&&isDone(r))S.recs[t.id]=null;openTask(t);
+}
+function renderStrip(){
+  const el=$('strip');if(S.cur==='mix'||!S.cur){el.innerHTML='';el.hidden=true;return;}el.hidden=false;
+    el.innerHTML=tasksOf(chById(S.cur)).map(t=>{const r=S.recs[t.id],sv=S.solved[t.id];let cl=sv==='ok'?'s-ok':sv==='shown'?'s-bad':(r&&r.no&&!isDone(r))?'s-open':'';
+    return `<button type="button" data-t="${t.id}" class="${cl}${S.task===t?' cur':''}" title="Aufgabe ${t.n}: ${TYPN[t.t]}">${t.n}<small>${TAB[t.t]}</small></button>`;}).join('');
+}
+function renderInh(c){
+  const v=tasksOf(c);
+  $('inhList').innerHTML=c.inh.map((it,i)=>{const ts=v.filter(t=>t.inh.includes(i)),d=ts.filter(t=>S.solved[t.id]==='ok').length,off=it[1]&&!S.filt.ea,k=mKey(c,i),ms=!!S.ms[k];
+    return `<li class="${off?'off':''}${ms?' ms':''}"><label class="tk"><input type="checkbox" data-m="${k}"${ms?' checked':''}${off?' disabled':''} aria-label="beherrsche ich"><span class="t">${it[0]}${it[1]?' <span class="ea">(nur eA)</span>':''}</span></label><span class="c${ts.length&&d===ts.length?' done':''}">${ts.length?(d===ts.length?'✓ ':'')+d+' von '+ts.length+' Aufgaben':'–'}</span></li>`;}).join('');
+  $('inhBox').querySelector('summary').textContent=`Themen des Bausteins – ${c.name}`;
+  const th=themesOf(c).length,m=msCount(c);$('inhSum').textContent=`${m} von ${th} Themen abgehakt`;
+}
+/* ===================== Aufgaben ===================== */
+function makeRec(t){
+  const r={t,tries:0,help:false,st:'new',no:0,ans:{},tipN:0,auto:{},fb:'',fbc:'',tipShown:false,locked:{}};
+  if(t.t==='mc')r.order=shuffle(t.opts.map((_,i)=>i));
+  if(t.t==='zu'){const o=t.opts?t.opts.slice():[...new Set(t.rows.map(x=>x[1]).concat(t.extra||[]))];r.olist=t.opts&&!t.shuf?o:shuffle(o);}
+  if(t.t==='be')r.olist=shuffle(t.labels.concat(t.extra||[]));
+  if(t.t==='re')r.d=G[t.gen]();
+  if(t.t==='ord'){let o;do{o=shuffle(t.items.map((_,i)=>i));}while(o.every((x,i)=>x===i));r.order=o;r.autoS={};}
+  if(t.t==='lt'){t.gaps=t.gaps||[...t.text.matchAll(/\{\{(.+?)\}\}/g)].map(m=>m[1]);r.olist=shuffle([...new Set(t.gaps.concat(t.extra||[]))]);}
+  if(t.t==='kk'){r.deck=shuffle(t.cards.map((_,i)=>i));r.pos=0;r.flip=false;r.res=[];}
+  return r;
+}
+function touch(r){if(!r.no){r.no=++S.no;S.hist.push(r);}if(r.st==='new')r.st='open';}
+function openTask(t){
+  S.task=t;let r=S.recs[t.id];if(!r){r=makeRec(t);S.recs[t.id]=r;}
+  renderTask();renderStrip();renderInh(t.ch);
+}
+const LET='ABCDEFGHIJ';
+function corr(r){ // richtige Antworten je Zeile/Feld
+  const t=r.t;if(t.letters)return t.rows.map(x=>LET[r.olist.indexOf(x[1])]);if(t.t==='zu')return t.rows.map(x=>x[1]);if(t.t==='be')return t.labels;if(t.t==='lt')return t.gaps;if(t.letters)return t.rows.map(x=>LET[r.olist.indexOf(x[1])]);return null;
+}
+function renderTask(){
+  const r=S.recs[S.task.id],t=r.t,P=$('taskPanel'),done=isDone(r);
+  let h=`<div class="task"><span class="lbl">${S.cur==='mix'?esc(t.ch.name)+' · ':''}Aufgabe ${t.n} · ${TYPN[t.t]}${t.ea?'<span class="ea">nur eA</span>':''}</span>`;
+  if(t.t==='re'){h+=`<div>${r.d.q}</div>${r.d.given?`<div class="given"><b>Gegeben:</b> ${r.d.given}</div>`:''}`;}
+  else h+=`<div>${t.q}</div>`;
+  h+='</div>';
+  if(t.t==='mc'){const single=t.ok.length===1;h+=`<p class="hint" style="margin:8px 0 0">${single?'Wähle die richtige Antwort.':'Wähle alle richtigen Aussagen aus (mehrere können richtig sein).'}</p><div class="opts">`;
+    r.order.forEach(i=>{const on=(r.ans.sel||[]).includes(i),st=r.mk&&r.mk[i]||'',ds=r.locked[i];
+      h+=`<button type="button" class="opt${single?' single':''}${on?' on':''}${st?' '+st:''}" data-o="${i}"${done||ds?' disabled':''}${ds?' style="opacity:.4;text-decoration:line-through"':''}><span class="box"></span><span>${t.opts[i]}</span></button>`;});h+='</div>';}
+  if(t.t==='zu'||t.t==='be'){
+    if(t.t==='be')h+=`<div class="figure">${DRAW[t.draw]()}</div>`;
+    if(t.letters)h+=`<ol class="letl">${r.olist.map((o,i)=>`<li><b>${LET[i]}</b><span>${o}</span></li>`).join('')}</ol>`;
+    const rows=t.t==='zu'?t.rows.map(x=>x[0]):t.labels.map((_,i)=>i+1);
+    h+=`<div class="zrows${t.t==='be'?' be':''}${t.letters?' let':''}${t.longOpts?' lo':''}">`;rows.forEach((lab,i)=>{const v=r.ans.sel?r.ans.sel[i]:'',mk=r.mk?r.mk[i]:'';
+      h+=`<div class="zl">${t.t==='be'?`<span class="zn">${lab}</span>`:lab}</div><select data-r="${i}" class="${mk||''}"${done||r.locked[i]?' disabled':''}><option value="">– wählen –</option>${(t.letters?r.olist.map((_,i)=>LET[i]):r.olist).map(o=>`<option${v===plain(o)?' selected':''}>${esc(plain(o))}</option>`).join('')}</select><span class="mk ${mk||''}">${mk==='ok'?'✓':mk==='bad'?'✗':''}${r.auto[i]?'<span class="auto">*</span>':''}</span>`;});
+    h+='</div>';}
+  if(t.t==='re'){h+=`<div class="frows">`;r.d.fields.forEach((f,i)=>{const v=r.ans.v?r.ans.v[i]||'':'',mk=r.mk?r.mk[i]:'';
+      h+=`<div class="fl">${f.l}</div><input type="text" inputmode="decimal" autocomplete="off" data-f="${i}" value="${esc(v)}" class="${mk||''}"${done||r.locked[i]?' disabled':''} aria-label="${esc(plain(f.l))}"><span class="fu">${f.u||''}</span><span class="mk ${mk||''}">${mk==='ok'?'✓':mk==='bad'?'✗':''}${r.auto[i]?'<span class="auto">*</span>':''}</span>`;});h+='</div>';
+    if(r.d.fields.some(f=>!f.int))h+=`<p class="hint" style="margin:8px 0 0">Dezimalkomma oder Punkt; Zehnerpotenzen z. B. als 3,3e-9 oder 3,3·10^-9. Ergebnisse auf drei gültige Ziffern runden${r.d.fields.some(f=>f.tol===TOLP)?', pH-Werte auf zwei Nachkommastellen':''}.</p>`;}
+  if(t.t==='ord'){h+=`<div class="ordl">`;const n=r.order.length;
+    r.order.forEach((k,p)=>{const mk=r.mk?r.mk[p]:'';
+      h+=`<div class="ordr${mk?' '+mk:''}"><span class="ordn">${p+1}</span><span class="ordt">${t.items[k]}${r.autoS[k]?' <span class="auto">*</span>':''}</span><span class="ordb"><button type="button" class="mv" data-p="${p}" data-d="-1" aria-label="nach oben"${done||p===0?' disabled':''}>▲</button><button type="button" class="mv" data-p="${p}" data-d="1" aria-label="nach unten"${done||p===n-1?' disabled':''}>▼</button></span></div>`;});h+='</div>';}
+  if(t.t==='lt'){let gi=0;const html=t.text.replace(/\{\{(.+?)\}\}/g,()=>{const i=gi++,v=r.ans.sel?r.ans.sel[i]:'',mk=r.mk?r.mk[i]:'';
+      return `<select data-r="${i}" class="ltsel ${mk||''}"${done||r.locked[i]?' disabled':''}><option value="">…</option>${r.olist.map(o=>`<option${v===plain(o)?' selected':''}>${esc(plain(o))}</option>`).join('')}</select>${r.auto[i]?'<span class="auto">*</span>':''}`;});
+    h+=`<div class="ltext">${html}</div>`;}
+  if(t.t==='kk'){const n=r.deck.length;
+    if(!done){const k=r.deck[r.pos],c=t.cards[k];
+      h+=`<div class="kk"><div class="kkc${r.flip?' fl':''}"><div class="kkn">Karte ${r.pos+1} von ${n}</div><div class="kkf">${c[0]}</div>${r.flip?`<div class="kkb">${c[1]}</div>`:''}</div></div>`;}
+    else{h+=`<div class="fb info">${r.known} von ${r.ktot} Karten gewusst.</div><ul class="kkl">${r.res.map(([k,ok])=>`<li class="${ok?'g':'r'}"><b>${t.cards[k][0]}</b> – ${t.cards[k][1]} ${ok?'✓':'✗'}</li>`).join('')}</ul>`;}}
+  // Knöpfe
+  h+='<div class="acts">';
+  if(t.t==='kk'){
+    if(!done){h+=r.flip?`<button type="button" class="btn pri" id="kkYes">✓ gewusst</button><button type="button" class="btn" id="kkNo">✗ noch nicht</button>`:`<button type="button" class="btn pri" id="kkFlip">Umdrehen</button>`;}
+    else h+=`<button type="button" class="btn pri" id="aNext">Nächste Aufgabe ▸</button><button type="button" class="btn" id="aAgain">Noch einmal</button>${r.res.some(x=>!x[1])?'<button type="button" class="btn" id="kkRep">Nicht gewusste wiederholen</button>':''}`;
+    h+='</div>';P.innerHTML=h;return;}
+  if(!done){h+=`<button type="button" class="btn pri" id="aChk">Prüfen</button><button type="button" class="btn" id="aTip">Tipp</button>`;
+    if(t.t==='re'&&r.d.fields.length>2)h+=`<button type="button" class="btn" id="aRest"${(r.okN||0)>=2?'':' disabled'} title="nach zwei selbst richtig berechneten Werten">Rest ausfüllen</button>`;
+    h+=`<button type="button" class="btn" id="aSol">Lösung zeigen</button>`;}
+  else{h+=`<button type="button" class="btn pri" id="aNext">Nächste Aufgabe ▸</button><button type="button" class="btn" id="aAgain">${t.t==='re'?'Neue Zahlen':'Noch einmal bearbeiten'}</button>`;}
+  h+='</div>';
+  if(r.tipShown&&t.t==='re')h+=`<div class="fb info"><b>Tipp:</b> ${r.d.tip}</div>`;
+  if(r.fb)h+=`<div class="fb ${r.fbc}">${r.fb}</div>`;
+  if(done)h+=solBox(r);
+  P.innerHTML=h;
+}
+function solBox(r){
+  const t=r.t;let s='';
+  if(t.t==='re')s=`<p>${r.d.sol}</p>`;
+  else if(t.t==='ord')s=`<ol style="margin:2px 0;padding-left:20px">${t.items.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+  else if(t.t==='lt')s=`<p>${ltSol(t)}</p>`;
+  else if(t.t==='mc')s=`<p><b>Richtig:</b></p><ul style="margin:2px 0 6px;padding-left:20px">${t.ok.map(i=>`<li>${t.opts[i]}</li>`).join('')}</ul>${t.expl?`<p>${t.expl}</p>`:''}`;
+  else s=(t.t==='zu'?t.rows.map(x=>`<p>${x[0]} → <b>${x[1]}</b></p>`):t.labels.map((l,i)=>`<p>${i+1} → <b>${l}</b></p>`)).join('')+(t.expl?`<p>${t.expl}</p>`:'');
+  return `<div class="solbox"><h4>${r.st==='shown'?'Lösung':'Lösung und Erklärung'}</h4>${s}</div>`;
+}
+const ltSol=t=>t.text.replace(/\{\{(.+?)\}\}/g,'<b><u>$1</u></b>');
+function readAns(r){
+  const P=$('taskPanel'),t=r.t;
+  if(t.t==='zu'||t.t==='be'||t.t==='lt'){r.ans.sel=[...P.querySelectorAll('select[data-r]')].map(s=>s.value);}
+  if(t.t==='re'){r.ans.v=[...P.querySelectorAll('input[data-f]')].map(i=>i.value);}
+}
+function finish(r,st){
+  r.st=st;
+  if(st==='first')S.streak++;else S.streak=0;
+  if(st==='shown'){if(S.solved[r.t.id]!=='ok')S.solved[r.t.id]='shown';}else S.solved[r.t.id]='ok';
+  renderStats();renderChList();renderStrip();renderInh(r.t.ch);
+}
+function doneStatus(r){return r.help?'help':r.tries===1?'first':'ok';}
+function check(){
+  const r=S.recs[S.task.id],t=r.t;readAns(r);
+  if(t.t==='ord'){touch(r);r.tries++;const okv=r.order.map((k,p)=>k===p),n=okv.filter(Boolean).length;
+    if(n===okv.length){r.mk=okv.map(()=>'ok');r.fb='Richtige Reihenfolge – die Kausalkette ist schlüssig!';r.fbc='good';finish(r,doneStatus(r));renderTask();return;}
+    if(r.tries>=2){r.mk=okv.map(o=>o?'ok':'bad');r.fb=`${n} von ${okv.length} Sätzen stehen an der richtigen Stelle. Die falschen sind rot markiert.`;}
+    else{r.mk=null;r.fb=`${n} von ${okv.length} Sätzen stehen an der richtigen Stelle. Überlege: Was ist die Ursache, was folgt daraus?`;}
+    r.fbc='bad';renderTask();return;}
+  if(t.t==='mc'){const sel=r.ans.sel||[];if(!sel.length){r.fb='Bitte zuerst eine Antwort auswählen.';r.fbc='info';renderTask();return;}
+    touch(r);r.tries++;const ok=new Set(t.ok),wrong=sel.filter(i=>!ok.has(i)),miss=t.ok.filter(i=>!sel.includes(i));
+    if(!wrong.length&&!miss.length){r.mk={};sel.forEach(i=>r.mk[i]='ok');r.fb='Richtig!';r.fbc='good';finish(r,doneStatus(r));renderTask();return;}
+    r.mk={};if(r.tries>=2){wrong.forEach(i=>r.mk[i]='bad');
+      r.fb='Noch nicht richtig.<ul>'+(wrong.length?`<li>${wrong.length===1?'Die rot markierte Aussage ist':'Die rot markierten Aussagen sind'} falsch.</li>`:'')+(miss.length?`<li>Es fehlt noch ${miss.length===1?'eine richtige Aussage':miss.length+' richtige Aussagen'}.</li>`:'')+'</ul>';}
+    else r.fb=t.ok.length===1?'Leider falsch. Lies die Antworten noch einmal genau.':'Deine Auswahl ist noch nicht richtig. Prüfe jede Aussage einzeln.';
+    r.fbc='bad';renderTask();return;}
+  if(t.t==='zu'||t.t==='be'||t.t==='lt'){const sel=r.ans.sel,c=corr(r);if(sel.every(v=>!v)){r.fb=t.t==='ord'?'Bitte zuerst Nummern vergeben.':'Bitte zuerst eine Auswahl treffen.';r.fbc='info';renderTask();return;}
+    touch(r);r.tries++;const okv=sel.map((v,i)=>plain(c[i])===v),n=okv.filter(Boolean).length;
+    if(n===c.length){r.mk=okv.map(()=>'ok');r.fb=t.t==='ord'?'Richtige Reihenfolge – die Kausalkette ist schlüssig!':t.t==='lt'?'Alle Lücken richtig gefüllt!':'Alles richtig zugeordnet!';r.fbc='good';finish(r,doneStatus(r));renderTask();return;}
+    if(r.tries>=2){r.mk=okv.map((o,i)=>o?'ok':(sel[i]?'bad':'bad'));const dup=sel.filter((v,i)=>v&&sel.indexOf(v)!==i&&(t.t==='be'||t.t==='ord'));
+      r.fb=`${n} von ${c.length} ${t.t==='ord'?'Nummern':t.t==='lt'?'Lücken':'Zuordnungen'} stimmen. Die falschen sind rot markiert.${dup.length?' Hinweis: Jede '+(t.t==='ord'?'Nummer':'Beschriftung')+' kommt nur einmal vor.':''}`;}
+    else{r.mk=null;r.fb=`${n} von ${c.length} ${t.t==='ord'?'Nummern':t.t==='lt'?'Lücken':'Zuordnungen'} stimmen.${sel.some(v=>!v)?' Es sind noch nicht alle Felder ausgefüllt.':''}`;}
+    r.fbc='bad';renderTask();return;}
+  if(t.t==='re'){const F=r.d.fields,raw=r.ans.v;const u=raw.map(parseNum);
+    if(u.every(x=>isNaN(x))){r.fb='Bitte zuerst Werte eintragen.';r.fbc='info';renderTask();return;}
+    touch(r);r.tries++;const use=F.map((f,i)=>isNaN(u[i])?f.v:u[i]);const mk=[],msg=[];let okN=0;
+    F.forEach((f,i)=>{if(r.auto[i]){mk[i]='ok';okN++;return;}const x=u[i];if(isNaN(x)){mk[i]=raw[i]&&raw[i].trim()?'bad':'';if(raw[i]&&raw[i].trim())msg.push(`${plain(f.l)}: Eingabe nicht als Zahl lesbar.`);return;}
+      if(f.int){if(x===f.v){mk[i]='ok';okN++;}else mk[i]='bad';return;}
+      const exp=f.f?f.f(use):f.v;
+      if(within(x,f.v,f.tol)||within(x,exp,f.tol)){mk[i]='ok';okN++;return;}
+      mk[i]='bad';
+      if(within(-x,exp,f.tol)||within(-x,f.v,f.tol))msg.push(`${plain(f.l)}: Prüfe das Vorzeichen.`);
+      else if(within(x/1000,exp,f.tol)||within(x*1000,exp,f.tol))msg.push(`${plain(f.l)}: Faktor 1000 – prüfe die Einheit.`);
+      else if(f.tol===TOLP&&within(-x,-exp,{abs:.2}))msg.push(`${plain(f.l)}: knapp daneben – auf zwei Nachkommastellen runden.`);});
+    r.mk=mk;r.okN=okN;
+    if(okN===F.length){r.fb='Alle Werte richtig!';r.fbc='good';finish(r,doneStatus(r));renderTask();return;}
+    if(r.d.ratio&&u.every(x=>Number.isInteger(x)&&x>0)){const k=u[0]/F[0].v;if(Number.isInteger(k)&&k>1&&F.every((f,i)=>u[i]===k*f.v))msg.unshift('Die Verhältnisse stimmen, aber es sind nicht die kleinsten ganzzahligen Koeffizienten.');}
+    r.fb=`${okN} von ${F.length} Werten richtig.`+(msg.length?'<ul>'+msg.map(m=>`<li>${m}</li>`).join('')+'</ul>':(r.tries>=2?' Nutze den Tipp, wenn du nicht weiterkommst.':''));r.fbc='bad';renderTask();return;}
+}
+function tip(){
+  const r=S.recs[S.task.id],t=r.t;readAns(r);touch(r);r.help=true;
+  if(t.t==='re'){r.tipShown=true;renderTask();return;}
+  if(t.t==='ord'){const p=r.order.findIndex((k,i)=>k!==i);if(p<0){r.fb='Die Reihenfolge stimmt bereits – jetzt prüfen.';r.fbc='info';renderTask();return;}
+    const q=r.order.indexOf(p);[r.order[p],r.order[q]]=[r.order[q],r.order[p]];r.autoS[p]=true;r.mk=null;r.fb=`Tipp: Der ${p+1}. Satz steht jetzt an der richtigen Stelle (mit * gekennzeichnet).`;r.fbc='info';renderTask();return;}
+  if(t.t==='mc'){const cand=r.order.filter(i=>!t.ok.includes(i)&&!r.locked[i]);if(cand.length<2){r.fb='Es lässt sich keine weitere Antwort streichen.';r.fbc='info';renderTask();return;}
+    const i=pick(cand);r.locked[i]=true;r.ans.sel=(r.ans.sel||[]).filter(x=>x!==i);r.fb='Tipp: Eine falsche Antwort wurde gestrichen.';r.fbc='info';renderTask();return;}
+  const c=corr(r),sel=r.ans.sel||[];const idx=c.map((_,i)=>i).filter(i=>!r.locked[i]&&sel[i]!==plain(c[i]));
+  if(!idx.length){r.fb='Alle Felder sind bereits richtig – jetzt prüfen.';r.fbc='info';renderTask();return;}
+  const i=idx[0];r.ans.sel[i]=plain(c[i]);r.locked[i]=true;r.auto[i]=true;r.fb=`Tipp: ${t.t==='lt'?'Lücke':t.t==='ord'?'Satz':'Zeile'} ${i+1} wurde richtig ausgefüllt (mit * gekennzeichnet).`;r.fbc='info';renderTask();
+}
+function rest(){const r=S.recs[S.task.id];readAns(r);r.help=true;r.d.fields.forEach((f,i)=>{if(!r.mk||r.mk[i]!=='ok'){r.ans.v[i]=fmtF(f);r.auto[i]=true;}});r.mk=r.d.fields.map(()=>'ok');r.fb='Die übrigen Werte wurden ergänzt (*). Die Aufgabe zählt als „mit Hilfen“ gelöst.';r.fbc='info';if(!r.tries)r.tries=1;touch(r);finish(r,'help');renderTask();}
+function showSol(){
+  const r=S.recs[S.task.id],t=r.t;readAns(r);touch(r);
+  if(t.t==='mc'){r.ans.sel=t.ok.slice();r.mk={};t.ok.forEach(i=>r.mk[i]='ok');}
+  if(t.t==='ord'){r.order=t.items.map((_,i)=>i);r.mk=r.order.map(()=>'ok');}
+  if(t.t==='zu'||t.t==='be'||t.t==='lt'){const c=corr(r);c.forEach((v,i)=>{if(r.ans.sel[i]!==plain(v)){r.auto[i]=true;}r.ans.sel[i]=plain(v);});r.mk=c.map(()=>'ok');}
+  if(t.t==='re'){r.d.fields.forEach((f,i)=>{if(!r.mk||r.mk[i]!=='ok'){r.ans.v[i]=fmtF(f);r.auto[i]=true;}});r.mk=r.d.fields.map(()=>'ok');}
+  r.fb='';finish(r,'shown');renderTask();
+}
+function kkStep(ok){const r=S.recs[S.task.id];touch(r);r.res.push([r.deck[r.pos],ok]);r.pos++;r.flip=false;
+  if(r.pos>=r.deck.length){r.known=r.res.filter(x=>x[1]).length;r.ktot=r.res.length;r.st='self';S.solved[r.t.id]='ok';renderStats();renderChList();renderStrip();renderInh(r.t.ch);}
+  renderTask();}
+function kkRepeat(){const old=S.recs[S.task.id],t=S.task,r=makeRec(t);r.deck=shuffle(old.res.filter(x=>!x[1]).map(x=>x[0]));S.recs[t.id]=r;openTask(t);}
+function again(){const t=S.task;S.recs[t.id]=makeRec(t);openTask(t);}
+
+/* ===================== PDF ===================== */
+function printTask(r){
+  if(r.stored)return r.stored.task;
+  const t=r.t;let h=`<p style="margin:0 0 3pt">${t.t==='re'?r.d.q:t.q}</p>`;
+  if(t.t==='re'&&r.d.given)h+=`<p class="bk-small" style="margin:0">Gegeben: ${r.d.given}</p>`;
+  if(t.t==='mc')h+=`<ol type="a" style="margin:2pt 0 0 14pt;padding:0">${r.order.map(i=>`<li>${t.opts[i]}</li>`).join('')}</ol>`;
+  if(t.t==='zu')h+=`<p class="bk-small" style="margin:2pt 0 0">${t.rows.map(x=>x[0]).join(' · ')}</p>`;
+  if(t.t==='be')h+=`<div class="figure">${DRAW[t.draw]()}</div>`;
+  if(t.t==='ord')h+=`<p class="bk-small" style="margin:2pt 0 0">Sätze (ungeordnet): ${r.order.map(k=>t.items[k]).join(' · ')}</p>`;
+  if(t.t==='lt')h+=`<p class="bk-small" style="margin:2pt 0 0">${t.text.replace(/\{\{(.+?)\}\}/g,'____')}</p>`;
+  return h;
+}
+function printSol(r){
+  if(r.stored)return r.stored.sol;
+  const t=r.t;
+  if(t.t==='re')return r.d.fields.map(f=>`${f.l} = <b>${fmtF(f)}</b> ${f.u||''}`).join(' · ')+`<p>${r.d.sol}</p>`;
+  if(t.t==='mc')return `<ul>${t.ok.map(i=>`<li>${t.opts[i]}</li>`).join('')}</ul>${t.expl?`<p>${t.expl}</p>`:''}`;
+  if(t.t==='zu')return t.rows.map(x=>`<p>${x[0]} → <b>${x[1]}</b></p>`).join('');
+  if(t.t==='ord')return `<ol>${t.items.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+  if(t.t==='lt')return `<p>${ltSol(t)}</p>`;
+  if(t.t==='kk')return `<p>${r.known||0} von ${r.ktot||0} Karten gewusst (Selbstkontrolle).</p><ul>${(r.res||[]).map(([k,ok])=>`<li>${ok?'✓':'✗'} <b>${t.cards[k][0]}</b> – ${t.cards[k][1]}</li>`).join('')}</ul>`;
+  return t.labels.map((l,i)=>`<p>${i+1} → <b>${l}</b></p>`).join('');
+}
+function themesPdf(){
+  let h='<h2 class="bk-h2">Themen – Stand der Bearbeitung</h2>';
+  CH.forEach(c=>{const v=tasksOf(c);h+=`<div class="bk-sec"><h3 class="bk-h3">${c.name}</h3><table class="bk-t"><thead><tr><th>Thema</th><th style="width:16%">beherrsche ich</th><th style="width:20%">gelöste Aufgaben</th></tr></thead><tbody>${c.inh.map((it,i)=>{if(it[1]&&!S.filt.ea)return '';const ts=v.filter(t=>t.inh.includes(i)),d=ts.filter(t=>S.solved[t.id]==='ok').length;
+    return `<tr><td>${it[0]}${it[1]?' (nur eA)':''}</td><td>${S.ms[mKey(c,i)]?'✓':'–'}</td><td>${d} von ${ts.length}</td></tr>`;}).join('')}</tbody></table></div>`;});
+  return h;
+}
+function buildPdf(){
+  return themesPdf()+BK.tasks(S.hist.map(r=>({no:r.no,st:r.st==='self'?`Karteikarten: ${r.known} von ${r.ktot} gewusst`:DONE[r.st]?r.st:'open',tries:r.tries,kind:`${r.t.ch.name} · ${TYPN[r.t.t]}`,task:printTask(r),sol:printSol(r)})));
+}
+
+/* ===================== Modale Fenster ===================== */
+let glIdx=-1;
+function modal(html,wide){$('modalBody').innerHTML=html;$('modalBox').classList.toggle('wide',!!wide);$('modal').hidden=false;}
+function closeModal(){$('modal').hidden=true;glIdx=-1;}
+function showGL(i){glIdx=i;const g=GL[i];modal(`<h2>${g.t}</h2>${g.h}<div class="nav"><button type="button" class="btn" id="glPrev"${i?'':' disabled'}>◂ Vorheriges Thema</button><span class="hint">${i+1} von ${GL.length}</span><button type="button" class="btn" id="glNext"${i<GL.length-1?'':' disabled'}>Nächstes Thema ▸</button></div>`,true);}
+const ANL=`<h2>Anleitung</h2><p>Der Fachsprachentrainer übt das, was in Abituraufgaben neben dem Fachwissen zählt: Operatoren richtig umsetzen, Stoff- und Teilchenebene trennen, präzise formulieren, schlüssig erklären, Fachbegriffe und Formelsprache sicher verwenden.</p>
+<h3>Bausteine</h3><ol><li><b>Operatoren</b> nach der Operatorenliste Niedersachsen: zu jedem Operator die passende Erläuterung finden, passende Antworten erkennen, ähnliche Operatoren unterscheiden.</li><li><b>Stoffebene und Teilchenebene</b>: Aussagen zuordnen, vermischte Aussagen erkennen.</li><li><b>Fehlformulierungen verbessern</b>: die fachlich korrekte Fassung wählen.</li><li><b>Kausalketten bauen</b>: die Sätze einer Erklärung mit den Pfeilen ▲ ▼ in die richtige Reihenfolge bringen und Lückentexte ergänzen.</li><li><b>Fachbegriffe</b>: Definitionen zuordnen und mit Karteikarten wiederholen.</li><li><b>Formelsprache</b>: Zeichen, Symbole, Größen und Einheiten.</li></ol>
+<p>Über der Aufgabe stehen alle Aufgaben des Bausteins als Nummern (A = Auswahl, Z = Zuordnen, K = Kausalkette, L = Lückentext, KK = Karteikarten); grün = gelöst, orange = begonnen, rot = Lösung angesehen.</p>
+<h3>Hilfen und Bewertung</h3><p>„Tipp“ streicht eine falsche Antwort, füllt eine Zeile bzw. Lücke aus oder setzt einen Satz an die richtige Stelle. Aufgaben mit Hilfen zählen nicht als „im 1. Versuch“. Karteikarten sind Selbstkontrolle: Du entscheidest selbst, ob du die Definition gewusst hast; sie zählen nicht zur Erfolgsquote.</p>
+<h3>Themen, Bilanz und Speichern</h3><p>Unter der Aufgabe kannst du die Themen des Bausteins abhaken, die du beherrschst. „Bilanz zurücksetzen“ löscht nach einer Rückfrage die bearbeiteten Aufgaben; Häkchen bleiben. „Zwischenstand speichern“ lädt eine Datei mit deinem Stand herunter, „Zwischenstand laden“ stellt ihn wieder her. „Zusammenfassung als PDF“ erstellt eine Übersicht mit allen Lösungen. Die Seite speichert nichts im Browser und überträgt keine Daten.</p>`;
+const VERS=`<h2>Versionshinweise</h2><h3>Version 1.0 – 08.12.2026</h3><ul><li>Fachsprachentrainer mit sechs Bausteinen: Operatoren (Operatorenliste Niedersachsen, Stand 4. Oktober 2023), Stoff- und Teilchenebene, Fehlformulierungen, Kausalketten und Lückentexte, Fachbegriffe mit Karteikarten, Formelsprache.</li><li>@@N@@ Aufgaben; Aufgabenarten Auswahl, Zuordnen, Kausalkette, Lückentext, Karteikarten.</li><li>Themen zum Abhaken, Bilanz mit Erfolgsquote und „Bilanz zurücksetzen“, Zusammenfassung als PDF, Zwischenstand als Datei, Grundlagen mit 6 Themen.</li></ul>`;
+
+/* ===================== Ereignisse ===================== */
+$('chList').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(b)openChapter(b.dataset.ch,true);});
+$('tiles').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(b)openChapter(b.dataset.ch,true);});
+$('strip').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=CH.flatMap(c=>c.tasks).find(x=>x.id===b.dataset.t);if(t)openTask(t);});
+$('btnNew').addEventListener('click',newTask);
+$('inhList').addEventListener('change',e=>{const i=e.target.closest('input[data-m]');if(!i)return;S.ms[i.dataset.m]=i.checked;if(!i.checked)delete S.ms[i.dataset.m];renderChList();renderTiles();const c=S.task?S.task.ch:chById(S.cur);if(c)renderInh(c);});
+/* Zwischenstand als Datei */
+function saveState(){
+  const d={app:'fachsprachentrainer',v:'1.0',saved:new Date().toISOString().slice(0,10),filt:S.filt,ms:Object.keys(S.ms).filter(k=>S.ms[k]),streak:S.streak,no:S.no,
+    hist:S.hist.map(r=>({no:r.no,id:r.t.id,st:r.st,known:r.known||0,ktot:r.ktot||0,tries:r.tries,help:!!r.help,task:printTask(r),sol:printSol(r)}))};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download='Fachsprachentrainer_Zwischenstand.json';document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);$('saveHint').textContent='Zwischenstand gespeichert (Datei „Fachsprachentrainer_Zwischenstand.json“).';
+}
+function loadState(file){const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(!d||d.app!=='fachsprachentrainer')throw new Error('keine Zwischenstand-Datei dieser Seite');
+    const ALL={};CH.forEach(c=>c.tasks.forEach(t=>ALL[t.id]=t));
+    S.ms={};(Array.isArray(d.ms)?d.ms:[]).forEach(k=>{const m=/^(k\d+)-(\d+)$/.exec(String(k));const c=m&&chById(m[1]);if(c&&+m[2]<c.inh.length)S.ms[k]=true;});
+    const ST={first:1,ok:1,help:1,shown:1,open:1,self:1};
+    S.hist=(Array.isArray(d.hist)?d.hist:[]).filter(h=>h&&ALL[h.id]&&ST[h.st]).map(h=>({t:ALL[h.id],st:String(h.st),known:+h.known||0,ktot:+h.ktot||0,tries:+h.tries||0,help:!!h.help,no:+h.no||0,stored:{task:String(h.task||''),sol:String(h.sol||'')}}));
+    S.hist.sort((a,b)=>a.no-b.no);S.hist.forEach((r,i)=>r.no=i+1);S.no=S.hist.length;S.streak=+d.streak||0;
+    S.solved={};S.hist.forEach(r=>{if(r.st==='first'||r.st==='ok'||r.st==='help'||r.st==='self')S.solved[r.t.id]='ok';else if(r.st==='shown'&&S.solved[r.t.id]!=='ok')S.solved[r.t.id]='shown';});
+    S.recs={};renderStats();renderChList();renderTiles();if(S.cur)openChapter(S.cur,false);
+    $('saveHint').textContent=`Zwischenstand geladen (gespeichert am ${String(d.saved||'').split('-').reverse().join('.')}).`;
+  }catch(err){$('saveHint').textContent='Laden nicht möglich: '+err.message+'.';}};fr.readAsText(file);}
+$('saveBtn').addEventListener('click',saveState);
+/* Bilanz zurücksetzen (zweistufig: erst Rückfrage am Knopf, dann zurücksetzen) */
+let resetArm=null;
+$('btnReset').addEventListener('click',()=>{const b=$('btnReset'),h=$('resetHint');
+  if(!resetArm){if(!S.hist.length){h.hidden=false;h.textContent='Es gibt noch nichts zurückzusetzen.';setTimeout(()=>h.hidden=true,2500);return;}
+    b.textContent='Wirklich zurücksetzen?';b.classList.add('warn');h.hidden=false;h.textContent='Alle bearbeiteten Aufgaben, der Verlauf und die Bilanz werden gelöscht; abgehakte Themen bleiben erhalten. Zum Bestätigen noch einmal tippen.';
+    resetArm=setTimeout(()=>{resetArm=null;b.textContent='Bilanz zurücksetzen';b.classList.remove('warn');h.hidden=true;},5000);return;}
+  clearTimeout(resetArm);resetArm=null;b.textContent='Bilanz zurücksetzen';b.classList.remove('warn');
+  S.hist=[];S.solved={};S.recs={};S.no=0;S.streak=0;
+  renderStats();renderChList();renderTiles();if(S.cur)openChapter(S.cur,false);
+  h.hidden=false;h.textContent='Bilanz zurückgesetzt.';setTimeout(()=>h.hidden=true,2500);});
+$('loadBtn').addEventListener('click',()=>$('loadFile').click());
+$('loadFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)loadState(f);e.target.value='';});
+$('taskPanel').addEventListener('click',e=>{
+  const o=e.target.closest('.opt');const r=S.task&&S.recs[S.task.id];
+  if(o&&r&&!o.disabled){const i=+o.dataset.o,t=r.t;let sel=r.ans.sel||[];if(t.ok.length===1)sel=[i];else sel=sel.includes(i)?sel.filter(x=>x!==i):sel.concat([i]);r.ans.sel=sel;r.mk=null;
+    $('taskPanel').querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.o;b.classList.toggle('on',sel.includes(k));b.classList.remove('ok','bad');});return;}
+  const id=e.target.id;
+  if(id==='kkFlip'){const r=S.recs[S.task.id];r.flip=true;renderTask();return;}
+  if(id==='kkYes'){kkStep(true);return;}if(id==='kkNo'){kkStep(false);return;}if(id==='kkRep'){kkRepeat();return;}
+  const mv=e.target.closest('.mv');if(mv&&r&&!mv.disabled){const p=+mv.dataset.p,q=p+(+mv.dataset.d);[r.order[p],r.order[q]]=[r.order[q],r.order[p]];r.mk=null;renderTask();const nb=$('taskPanel').querySelector(`.mv[data-p="${q}"][data-d="${mv.dataset.d}"]`)||$('taskPanel').querySelector(`.mv[data-p="${q}"]`);if(nb)nb.focus();return;}
+  const oc=e.target.closest('.ordc');if(oc&&r&&!oc.disabled){const p=+oc.dataset.p;if(r.selO<0){r.selO=p;}else if(r.selO===p){r.selO=-1;}else{const q=r.selO;[r.order[p],r.order[q]]=[r.order[q],r.order[p]];r.selO=-1;r.mk=null;}renderTask();return;}
+  if(id==='aChk')check();else if(id==='aTip')tip();else if(id==='aSol')showSol();else if(id==='aRest')rest();else if(id==='aNext')newTask();else if(id==='aAgain')again();
+});
+$('taskPanel').addEventListener('change',e=>{const r=S.task&&S.recs[S.task.id];if(!r)return;readAns(r);const s=e.target;if(s.matches('select,input')){s.classList.remove('ok','bad');const m=s.nextElementSibling&&s.nextElementSibling.classList.contains('mk')?s.nextElementSibling:(s.nextElementSibling&&s.nextElementSibling.nextElementSibling);if(m&&m.classList.contains('mk')&&!m.querySelector('.auto')){m.textContent='';m.className='mk';}}});
+$('taskPanel').addEventListener('input',e=>{const r=S.task&&S.recs[S.task.id];if(r&&e.target.matches('input[data-f]'))readAns(r);});
+$('taskPanel').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input[data-f]')){e.preventDefault();check();}});
+
+$('glToggle').addEventListener('click',()=>{const l=$('glList'),o=l.hidden;l.hidden=!o;$('glToggle').setAttribute('aria-expanded',String(o));});
+$('glList').innerHTML=GL.map((g,i)=>`<button type="button" data-g="${i}">${g.t}</button>`).join('');$('glTitle').textContent=`Grundlagen · ${GL.length} Themen`;
+$('glList').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)showGL(+b.dataset.g);});
+$('btnAnl').addEventListener('click',()=>modal(ANL));
+$('btnVers').addEventListener('click',()=>modal(VERS));
+$('modalX').addEventListener('click',closeModal);
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal();const id=e.target.id;if(id==='glPrev'&&glIdx>0)showGL(glIdx-1);if(id==='glNext'&&glIdx<GL.length-1)showGL(glIdx+1);});
+document.addEventListener('keydown',e=>{if($('modal').hidden)return;if(e.key==='Escape')closeModal();else if(glIdx>=0&&e.key==='ArrowRight'&&glIdx<GL.length-1)showGL(glIdx+1);else if(glIdx>=0&&e.key==='ArrowLeft'&&glIdx>0)showGL(glIdx-1);});
+function fromHash(){const h=(location.hash||'').slice(1);if(h==='mix'||chById(h))openChapter(h,false);else goHome(false);}
+window.addEventListener('popstate',fromHash);window.addEventListener('hashchange',fromHash);
+renderStats();fromHash();
+
+</script>
+<script id="bk-kit">
+/* ===== Baustein QR-Code + Auswertung als PDF (einheitlich nach Leitfaden, keine Bibliotheken) ===== */
+(()=>{
+'use strict';
+const QR=(()=>{
+  const ECC=[7,10,15,20,26,18,20,24,30,18],NB=[1,1,1,1,1,2,2,2,2,4];
+  const raw=v=>{let r=(16*v+128)*v+64;if(v>=2){const n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36}return r};
+  const dataCw=v=>Math.floor(raw(v)/8)-ECC[v-1]*NB[v-1];
+  const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z};
+  const divisor=d=>{const r=new Array(d).fill(0);r[d-1]=1;let root=1;for(let i=0;i<d;i++){for(let j=0;j<d;j++){r[j]=mul(r[j],root);if(j+1<d)r[j]^=r[j+1]}root=mul(root,2)}return r};
+  const rem=(data,div)=>{const r=new Array(div.length).fill(0);for(const b of data){const f=b^r.shift();r.push(0);div.forEach((c,i)=>{r[i]^=mul(c,f)})}return r};
+  const bit=(x,i)=>((x>>>i)&1)!==0;
+  function make(text){
+    const bytes=[...new TextEncoder().encode(text)];
+    let ver=0;for(let v=1;v<=10;v++){if(4+(v<10?8:16)+8*bytes.length<=dataCw(v)*8){ver=v;break}}
+    if(!ver)throw new Error('Text zu lang');
+    const bits=[];const put=(val,n)=>{for(let i=n-1;i>=0;i--)bits.push((val>>>i)&1)};
+    put(4,4);put(bytes.length,ver<10?8:16);bytes.forEach(b=>put(b,8));
+    const cap=dataCw(ver)*8;put(0,Math.min(4,cap-bits.length));put(0,(8-bits.length%8)%8);
+    for(let p=0xEC;bits.length<cap;p^=0xEC^0x11)put(p,8);
+    const data=[];for(let i=0;i<bits.length;i+=8){let b=0;for(let j=0;j<8;j++)b=(b<<1)|bits[i+j];data.push(b)}
+    const nb=NB[ver-1],el=ECC[ver-1],rc=Math.floor(raw(ver)/8),ns=nb-rc%nb,sl=Math.floor(rc/nb),div=divisor(el),blocks=[];
+    for(let i=0,k=0;i<nb;i++){const d=data.slice(k,k+sl-el+(i<ns?0:1));k+=d.length;const e=rem(d,div);if(i<ns)d.push(0);blocks.push(d.concat(e))}
+    const all=[];for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!==sl-el||j>=ns)all.push(b[i])});
+    const size=ver*4+17,m=[],fn=[];for(let i=0;i<size;i++){m.push(new Array(size).fill(false));fn.push(new Array(size).fill(false))}
+    const sf=(x,y,d)=>{m[y][x]=d;fn[y][x]=true};
+    for(let i=0;i<size;i++){sf(6,i,i%2===0);sf(i,6,i%2===0)}
+    const finder=(x,y)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy)),xx=x+dx,yy=y+dy;if(xx>=0&&xx<size&&yy>=0&&yy<size)sf(xx,yy,d!==2&&d!==4)}};
+    finder(3,3);finder(size-4,3);finder(3,size-4);
+    let pos=[];if(ver>1){const n=Math.floor(ver/7)+2,step=Math.ceil((ver*4+4)/(n*2-2))*2;pos=[6];for(let p=size-7;pos.length<n;p-=step)pos.splice(1,0,p)}
+    pos.forEach((px,i)=>pos.forEach((py,j)=>{if((i===0&&j===0)||(i===0&&j===pos.length-1)||(i===pos.length-1&&j===0))return;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)sf(px+dx,py+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}));
+    const fmt=mask=>{const d=(1<<3)|mask;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=((d<<10)|r)^0x5412;
+      for(let i=0;i<=5;i++)sf(8,i,bit(b,i));sf(8,7,bit(b,6));sf(8,8,bit(b,7));sf(7,8,bit(b,8));for(let i=9;i<15;i++)sf(14-i,8,bit(b,i));
+      for(let i=0;i<8;i++)sf(size-1-i,8,bit(b,i));for(let i=8;i<15;i++)sf(8,size-15+i,bit(b,i));sf(8,size-8,true)};
+    fmt(0);
+    if(ver>=7){let r=ver;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=(ver<<12)|r;for(let i=0;i<18;i++){const c=bit(b,i),a=size-11+i%3,bb=Math.floor(i/3);sf(a,bb,c);sf(bb,a,c)}}
+    let k=0;for(let right=size-1;right>=1;right-=2){if(right===6)right=5;for(let v=0;v<size;v++)for(let j=0;j<2;j++){const x=right-j,up=((right+1)&2)===0,y=up?size-1-v:v;if(!fn[y][x]&&k<all.length*8){m[y][x]=bit(all[k>>>3],7-(k&7));k++}}}
+    const MF=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+    const apply=mk=>{for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!fn[y][x]&&MF[mk](x,y))m[y][x]=!m[y][x]};
+    const pen=()=>{let p=0;
+      for(let t=0;t<2;t++)for(let a=0;a<size;a++){let run=1;for(let b=1;b<size;b++){const c=t?m[b][a]:m[a][b],d=t?m[b-1][a]:m[a][b-1];if(c===d){run++;if(run===5)p+=3;else if(run>5)p++}else run=1}}
+      for(let y=0;y<size-1;y++)for(let x=0;x<size-1;x++){const c=m[y][x];if(c===m[y][x+1]&&c===m[y+1][x]&&c===m[y+1][x+1])p+=3}
+      let dark=0;m.forEach(r=>r.forEach(c=>{if(c)dark++}));p+=Math.floor(Math.abs(dark*20-size*size*10)/(size*size))*10;return p};
+    let best=0,bp=1e9;for(let mk=0;mk<8;mk++){apply(mk);fmt(mk);const p=pen();if(p<bp){bp=p;best=mk}apply(mk)}
+    apply(best);fmt(best);return m;
+  }
+  function svg(text,px){const m=make(text),n=m.length,q=4,tot=n+2*q;let d='';
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(m[y][x])d+=`M${x+q},${y+q}h1v1h-1z`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 ${tot} ${tot}" shape-rendering="crispEdges" role="img" aria-label="QR-Code"><rect width="${tot}" height="${tot}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`}
+  return{make,svg};
+})();
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
+const today=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()};
+const BK={runs:[],cfg:null,nm:'',ku:'',esc,today,_id:0};
+window.BK=BK;
+
+/* ---------- Diagramme für den Ausdruck: Helligkeit umkehren (weißer Hintergrund, dunkle Linien) ---------- */
+function invertCanvas(src){
+  const w=src.width,h=src.height;if(!w||!h)return '';
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+  x.drawImage(src,0,0);
+  let d;try{d=x.getImageData(0,0,w,h)}catch(_){return ''}
+  const p=d.data;
+  for(let i=0;i<p.length;i+=4){
+    if(p[i+3]===0)continue;
+    const r=p[i],g=p[i+1],b=p[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+    if(mx<46&&mx-mn<16){p[i]=p[i+1]=p[i+2]=255;continue}          // dunkler Hintergrund → weiß
+    const s=255-(mx+mn);                                             // Helligkeit spiegeln, Farbton behalten
+    const R=r+s,G=g+s,B=b+s;
+    p[i]=R<0?0:R>255?255:R;p[i+1]=G<0?0:G>255?255:G;p[i+2]=B<0?0:B>255?255:B;
+  }
+  x.putImageData(d,0,0);
+  return c.toDataURL('image/png');
+}
+/* Linienfarbe wie im invertierten Diagramm (für Legenden) */
+BK.ink=hex=>{const m=/^#?([0-9a-f]{6})$/i.exec(String(hex).trim());if(!m)return hex;const n=parseInt(m[1],16),r=n>>16,g=(n>>8)&255,b=n&255,s=255-(Math.max(r,g,b)+Math.min(r,g,b));
+  return '#'+[r+s,g+s,b+s].map(v=>Math.max(0,Math.min(255,v)).toString(16).padStart(2,'0')).join('')};
+BK.cimg=cv=>{try{return cv&&cv.width?invertCanvas(cv):''}catch(_){return ''}};
+const SVGP=['fill','stroke','stroke-width','stroke-dasharray','stroke-linecap','stroke-linejoin','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','font-style','text-anchor','dominant-baseline','visibility','display','letter-spacing'];
+BK.simg=svg=>new Promise(res=>{
+  try{
+    const r=svg.getBoundingClientRect(),W=Math.max(1,Math.round(r.width||svg.clientWidth||300)),H=Math.max(1,Math.round(r.height||svg.clientHeight||200));
+    const cl=svg.cloneNode(true),a=[svg,...svg.querySelectorAll('*')],b=[cl,...cl.querySelectorAll('*')];
+    a.forEach((n,i)=>{const cs=getComputedStyle(n);b[i].setAttribute('style',SVGP.map(k=>k+':'+cs.getPropertyValue(k)).join(';'))});
+    cl.setAttribute('width',W);cl.setAttribute('height',H);cl.setAttribute('xmlns','http://www.w3.org/2000/svg');
+    if(!cl.getAttribute('viewBox')&&svg.viewBox&&svg.viewBox.baseVal&&svg.viewBox.baseVal.width){const v=svg.viewBox.baseVal;cl.setAttribute('viewBox',`${v.x} ${v.y} ${v.width} ${v.height}`)}
+    const im=new Image(),sc=2;
+    im.onload=()=>{const c=document.createElement('canvas');c.width=W*sc;c.height=H*sc;const x=c.getContext('2d');x.scale(sc,sc);x.drawImage(im,0,0,W,H);res(invertCanvas(c))};
+    im.onerror=()=>res('');
+    im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl));
+  }catch(_){res('')}
+});
+BK.imgTag=(src,alt)=>src?`<img class="bk-img" src="${src}" alt="${esc(alt||'Diagramm')}">`:'<p class="bk-small">Diagramm nicht verfügbar.</p>';
+BK.leg=items=>items&&items.length?`<div class="bk-leg">${items.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>`:'';
+/* Tabelle der Seite sauber übernehmen (ohne Knöpfe, Eingaben als Text) */
+BK.tbl=(t,opt)=>{
+  opt=opt||{};if(!t)return '';
+  const c=t.cloneNode(true);
+  c.querySelectorAll('button,script,.empty-hint').forEach(n=>{const tr=n.closest('tr');if(n.classList.contains('empty-hint')&&tr)tr.remove();else n.remove()});
+  c.querySelectorAll('input,select,textarea').forEach(n=>{const v=n.tagName==='SELECT'?(n.options[n.selectedIndex]||{}).text:(n.type==='checkbox'?(n.checked?'✓':''):n.value);n.replaceWith(document.createTextNode(v||''))});
+  c.querySelectorAll('[style]').forEach(n=>{n.style.color='';n.style.background='';n.style.backgroundColor=''});
+  c.removeAttribute('id');c.className='bk-t';
+  if(opt.reverse){const tb=c.tBodies[0];if(tb)[...tb.rows].reverse().forEach(r=>tb.appendChild(r))}
+  const rows=c.tBodies[0]?c.tBodies[0].rows.length:0;
+  if(!rows&&opt.emptyText)return `<p class="bk-small">${opt.emptyText}</p>`;
+  return c.outerHTML;
+};
+BK.condRows=list=>`<table class="bk-t"><tbody>${list.filter(x=>x&&x[1]!==''&&x[1]!=null).map(([k,v])=>`<tr><th style="width:42%">${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>`;
+BK.sec=(h,body,long)=>`<div class="bk-sec${long?' bk-long':''}">${h?`<h3 class="bk-h3">${h}</h3>`:''}${body}</div>`;
+
+/* Reiter kurz sichtbar machen, Diagramme neu zeichnen lassen (resize), fn ausführen, zurücksetzen */
+BK.showing=(panels,fn)=>{
+  panels=(Array.isArray(panels)?panels:[panels]).map(p=>typeof p==='string'?document.querySelector(p):p).filter(Boolean);
+  const keep=panels.map(p=>p.style.display);panels.forEach(p=>p.style.display='block');
+  window.dispatchEvent(new Event('resize'));
+  let r;try{r=fn()}finally{panels.forEach((p,i)=>p.style.display=keep[i]);window.dispatchEvent(new Event('resize'))}
+  return r;
+};
+BK.ro=sel=>[...document.querySelectorAll(sel||'.readout')].filter(r=>r.querySelector('.k')&&r.querySelector('.v')).map(r=>[r.querySelector('.k').innerHTML,r.querySelector('.v').innerHTML]);
+BK.COL=['#4fd1c5','#ffb454','#7fd68a','#e4785b','#b79cf2','#6cb6ff','#f2a3c7','#c9d36a'];
+
+/* Einstellungen der linken Spalte als Tabelle (sichtbare Bereiche, ohne Grundlagen/Darstellung/Beispiele) */
+BK.side=(root,skip)=>{
+  root=typeof root==='string'?document.querySelector(root):(root||document.querySelector('.sidebar'));const rows=[];if(!root)return rows;
+  skip=skip||/^(Darstellung|Beispiel|Diagramm|Grundlagen)/;
+  const vis=e=>e&&e.offsetParent!==null&&!e.closest('[hidden]');
+  root.querySelectorAll('section.block').forEach(sec=>{
+    if(!vis(sec)||sec.querySelector('.gl-toggle'))return;
+    const h2=sec.querySelector('h2'),h=h2?h2.firstChild.textContent.trim():'';if(skip.test(h))return;
+    sec.querySelectorAll('.mode-toggle,.seg').forEach(mt=>{if(!vis(mt))return;const a=mt.querySelector('button.active,button.on');if(a)rows.push([h,a.textContent.trim()])});
+    sec.querySelectorAll('select').forEach(x=>{if(!vis(x))return;const lab=x.id&&sec.querySelector('label[for="'+x.id+'"]');rows.push([(lab?lab.textContent:h).trim(),x.selectedOptions[0]?x.selectedOptions[0].text:''])});
+    sec.querySelectorAll('.row').forEach(r=>{if(!vis(r))return;const l=r.querySelector('label'),v=r.querySelector('.val');if(l&&v)rows.push([l.textContent.trim(),v.textContent.trim()])});
+    sec.querySelectorAll('label.sw').forEach(sw=>{if(!vis(sw))return;const i=sw.querySelector('input'),t=sw.querySelector('.sw-text');if(!i||!t)return;rows.push([t.childNodes[0].textContent.trim(),i.checked?'ein':'aus'])});
+  });
+  return rows.map(([k,v])=>[BK.esc(k),BK.esc(v)]);
+};
+
+/* ---------- QR-Schaltfläche ---------- */
+BK.qr=(url,what)=>{
+  const hd=document.querySelector('header');if(!hd||document.querySelector('.bk-qr'))return;
+  const b=el('button','bk-qr','<span class="bk-qs"></span><span><b>Auf dem Mobilgerät öffnen</b>QR-Code antippen zum Vergrößern</span>');
+  b.type='button';b.title='QR-Code vergrößern';b.setAttribute('aria-haspopup','dialog');
+  const st=hd.querySelector('#statusBadge,#status,.status'),grp=el('div','bk-hr');
+  if(st&&st.parentNode===hd){hd.insertBefore(grp,st);grp.appendChild(b);grp.appendChild(st)}else{hd.appendChild(grp);grp.appendChild(b)}
+  b.querySelector('.bk-qs').innerHTML=QR.svg(url,66);
+  const ov=el('div','bk-ov',`<div class="bk-qrbox" role="dialog" aria-modal="true" aria-label="QR-Code zu dieser Seite"><div class="bk-qbig"></div><p class="bk-url">${esc(decodeURI(url.replace(/^https?:\/\//,'')))}</p><p class="bk-qhint">Mit der Kamera scannen, um diese ${esc(what||'Simulation')} auf dem eigenen Gerät zu öffnen.</p><button type="button" class="bk-b bk-qclose">Schließen</button></div>`);
+  document.body.appendChild(ov);ov.querySelector('.bk-qbig').innerHTML=QR.svg(url,520);
+  const open=()=>{ov.classList.add('open');ov.querySelector('.bk-qclose').focus()},shut=()=>{ov.classList.remove('open');b.focus()};
+  b.addEventListener('click',open);ov.querySelector('.bk-qclose').addEventListener('click',shut);
+  ov.addEventListener('click',e=>{if(e.target===ov)shut()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('open'))shut()});
+};
+
+/* ---------- Läufe ---------- */
+BK.addRun=r=>{if(!r)return;r.id=++BK._id;BK.runs.push(r);if(BK.runs.length>(BK.cfg&&BK.cfg.maxRuns||16))BK.runs.shift();return r};
+BK.clearRuns=()=>{BK.runs=[]};
+
+/* ---------- Dialog „Auswertung als PDF“ ---------- */
+let dlg,C=null,cur=[];
+function hostEl(){
+  let h=C.printHost?document.querySelector(C.printHost):document.getElementById('bkPrint');
+  if(!h){h=el('div');h.id='bkPrint';document.body.appendChild(h)}
+  h.classList.add('bk-print-host');return h;
+}
+function ensure(){
+  if(dlg)return;
+  dlg=el('div','bk-ov',`<div class="bk-dlg" role="dialog" aria-modal="true" aria-labelledby="bkDlgT">
+    <div class="bk-dhead"><h2 id="bkDlgT">Auswertung als PDF</h2><button type="button" class="bk-x" aria-label="Schließen">×</button></div>
+    <div class="bk-dh" id="bkSelH"></div>
+    <div id="bkSel"></div>
+    <div class="bk-runs" id="bkOpts"></div>
+    <div class="bk-dh">Angaben (optional)</div>
+    <div class="bk-row"><input id="bkName" placeholder="Name" autocomplete="off" maxlength="60" aria-label="Name"><input id="bkKurs" placeholder="Kurs" autocomplete="off" maxlength="40" aria-label="Kurs"></div>
+    <p class="bk-hint" id="bkHint"></p>
+    <p class="bk-hint"><b>So speicherst du das PDF:</b> Nach „PDF erstellen“ öffnet sich der Druckdialog des Browsers. Dort als Drucker bzw. Ziel <b>„Als PDF speichern“</b> wählen und auf „Speichern“ tippen (am iPad: Teilen → „In Dateien sichern“). Es wird nichts gedruckt oder übertragen.</p>
+    <div class="bk-btns"><button type="button" class="bk-b pri" id="bkGo">PDF erstellen</button><button type="button" class="bk-b" id="bkCancel">Abbrechen</button></div></div>`);
+  document.body.appendChild(dlg);
+  const shut=()=>dlg.classList.remove('open');
+  dlg.querySelector('.bk-x').addEventListener('click',shut);dlg.querySelector('#bkCancel').addEventListener('click',shut);
+  dlg.addEventListener('click',e=>{if(e.target===dlg)shut()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('open')){e.stopPropagation();shut()}},true);
+  dlg.querySelector('#bkSel').addEventListener('change',()=>{if(C&&C.sim)dlg.querySelector('#bkGo').disabled=!dlg.querySelector('#bkSel input:checked')});
+  dlg.querySelector('#bkGo').addEventListener('click',go);
+  window.addEventListener('afterprint',()=>document.body.classList.remove('bk-pr'));
+}
+BK.open=over=>{
+  C=Object.assign({},BK.cfg,over||{});ensure();
+  const sel=dlg.querySelector('#bkSel'),btn=dlg.querySelector('#bkGo');
+  dlg.querySelector('#bkSelH').textContent=C.sim?'Welche Läufe sollen ins PDF?':'Statistik';
+  sel.className=C.sim?'bk-runs':'bk-stat';
+  const oe=dlg.querySelector('#bkOpts');
+  oe.innerHTML=C.sim&&C.opts?C.opts.map(o=>`<label><input type="checkbox" data-opt="${o.id}"${o.checked===false?'':' checked'}><span>${o.label}</span></label>`).join(''):'';
+  dlg.querySelector('#bkHint').innerHTML=C.hint||'';
+  if(C.sim){
+    cur=runList();
+    sel.innerHTML=cur.length?cur.map(r=>`<label><input type="checkbox" value="${esc(r.id)}" checked><i style="background:${r.color||'var(--teal,#4fd1c5)'}"></i><span>${r.label}</span></label>`).join(''):`<p class="bk-none">${C.noRuns||'Noch kein Lauf abgeschlossen.'}</p>`;
+    btn.disabled=!cur.length;
+  }else{
+    const s=C.stats();
+    sel.innerHTML=s.items.map(([k,v])=>`<span>${k}</span><span>${v}</span>`).join('');
+    btn.disabled=!s.ready;
+  }
+  dlg.querySelector('#bkName').value=BK.nm;dlg.querySelector('#bkKurs').value=BK.ku;
+  dlg.classList.add('open');setTimeout(()=>btn.focus(),30);
+};
+const runList=()=>{let l=C.runs?C.runs():BK.runs.slice();if(C.live){const lv=C.live();if(lv){lv.id=lv.id||'live';l=l.concat([lv])}}return l};
+async function go(){
+  const c=C,btn=dlg.querySelector('#bkGo');
+  BK.nm=dlg.querySelector('#bkName').value.trim().slice(0,60);BK.ku=dlg.querySelector('#bkKurs').value.trim().slice(0,40);
+  btn.disabled=true;
+  let body='';
+  try{
+    if(c.sim){
+      const ids=[...dlg.querySelectorAll('#bkSel input:checked')].map(i=>i.value);
+      const runs=cur.filter(r=>ids.includes(String(r.id)));
+      const opts={};dlg.querySelectorAll('#bkOpts input').forEach(i=>{opts[i.dataset.opt]=i.checked});
+      if(c.pre)body+=await c.pre(runs,opts);
+      for(const r of runs){const h=await (typeof r.html==='function'?r.html():r.html);body+=`<div class="bk-run"><h2 class="bk-h2">${r.label}</h2>${h||''}</div>`}
+      if(c.extra)body+=await c.extra(runs);
+    }else{
+      const s=c.stats();
+      body+=`<h2 class="bk-h2">Statistik</h2><table class="bk-sum"><tbody>${s.items.map(([k,v],i)=>i%2?'':`<tr><td>${k}:</td><td><b>${v}</b></td>${s.items[i+1]?`<td>${s.items[i+1][0]}:</td><td><b>${s.items[i+1][1]}</b></td>`:''}</tr>`).join('')}</tbody></table>`;
+      if(s.note)body+=`<p class="bk-small">${s.note}</p>`;
+      body+=await c.build();
+    }
+  }catch(err){body+=`<p>Fehler beim Erstellen: ${esc(err.message)}</p>`}
+  const host=hostEl();
+  host.innerHTML=`<div class="bk-sheet"><div class="bk-kick">${esc(c.kick||(c.sim?'Simulation':'Übung'))}</div><h1 class="bk-h1">${c.printTitle}</h1>
+  <table class="bk-meta"><tr><td>Name: <span class="bk-line">${esc(BK.nm)}&nbsp;</span></td><td>Kurs: <span class="bk-line">${esc(BK.ku)}&nbsp;</span></td><td>Datum: <span class="bk-line">${today()}&nbsp;</span></td></tr></table>
+  ${body}
+  <div class="bk-foot">${c.footName} V${c.version} · Bastian Baumgart · chemie.mail-baumgart.de · Lizenz CC BY-NC-SA 4.0${c.sim||c.simNote?' · Simulierte Daten zu Lehrzwecken':''}</div></div>`;
+  dlg.classList.remove('open');btn.disabled=false;
+  document.body.classList.add('bk-pr');
+  const imgs=[...host.querySelectorAll('img')].filter(i=>!i.complete);
+  await Promise.all(imgs.map(i=>new Promise(r=>{i.onload=i.onerror=r})));
+  setTimeout(()=>window.print(),80);
+}
+
+/* ---------- Einrichtung ---------- */
+BK.button=(p,over)=>{
+  const c=Object.assign({},BK.cfg,over||{});
+  const b=el('button',(p.cls||c.btnClass||'btn')+' bk-pdfbtn',p.label||(c.sim?'Ausgabe als PDF':'Zusammenfassung als PDF'));b.type='button';
+  b.addEventListener('click',()=>BK.open(over));
+  const ref=typeof p.ref==='string'?document.querySelector(p.ref):p.ref;if(!ref)return b;
+  if(p.wrap){const w=el('div','bk-pdfrow');w.appendChild(b);ref.insertAdjacentElement(p.pos||'afterend',w)}
+  else ref.insertAdjacentElement(p.pos||'afterend',b);
+  return b;
+};
+BK.setup=cfg=>{
+  BK.cfg=cfg;
+  if(cfg.url)BK.qr(cfg.url,cfg.what||(cfg.sim?'Simulation':'Übung'));
+  (cfg.buttons||[]).forEach(p=>BK.button(p,p.over));
+};
+
+/* Aufgaben mit richtiger Lösung und Vermerk, ob richtig gelöst */
+const VERD={first:['ok','✓ richtig gelöst – im 1. Versuch'],clean:['ok','✓ richtig gelöst – ohne Fehlversuch'],ok:['ok','✓ richtig gelöst – nach Fehlversuch'],help:['ok','✓ richtig gelöst – mit Hilfen'],
+  shown:['bad','✗ nicht selbst gelöst – Lösung angesehen'],selfbad:['bad','✗ nicht richtig gelöst (Selbstkontrolle: Fehler)'],bad:['bad','✗ nicht richtig gelöst'],open:['open','– nicht beendet (abgebrochen)']};
+BK.verdict=(st,tries)=>{const v=VERD[st]||['open',String(st||'–')];let t=v[1];if(st==='ok'&&tries>1)t='✓ richtig gelöst – nach '+(tries-1)+' Fehlversuch'+(tries>2?'en':'');return {cls:v[0],txt:t}};
+BK.tasks=list=>{
+  list=(list||[]).filter(Boolean).slice().sort((a,b)=>(a.no||0)-(b.no||0));
+  if(!list.length)return '<p class="bk-small">Keine Aufgaben bearbeitet.</p>';
+  const n={ok:0,bad:0,open:0};list.forEach(i=>n[BK.verdict(i.st,i.tries).cls]++);
+  return `<h2 class="bk-h2">Aufgaben mit Lösung</h2><p class="bk-small">${list.length} Aufgabe${list.length>1?'n':''}: ${n.ok} richtig gelöst · ${n.bad} nicht richtig gelöst bzw. Lösung angesehen · ${n.open} nicht beendet. Zu jeder Aufgabe steht die richtige Lösung.</p>`
+   +list.map(i=>{const v=BK.verdict(i.st,i.tries);return `<div class="bk-sec bk-task bk-task-${v.cls}"><div class="bk-tk"><span><b>Aufgabe ${i.no}</b>${i.kind?' · '+i.kind:''}</span><span class="bk-v bk-v-${v.cls}">${v.txt}</span></div>
+     ${i.task?`<div class="bk-tq">${i.task}</div>`:''}<div class="bk-sol"><span class="bk-sl">Richtige Lösung</span><div class="bk-sb">${i.sol||'–'}</div></div>${i.note?`<div class="bk-tnote">${i.note}</div>`:''}</div>`}).join('');
+};
+
+/* ---------- Trainer mit Zählern und Verlauf (DOM-basiert) ---------- */
+BK.trainer=o=>{
+  const $=id=>document.getElementById(id),n=id=>{const e=$(id);return e?(parseInt(e.textContent,10)||0):0};
+  const fid=o.firstId||'roFirst';
+  const stats=()=>{
+    const so=n('roSolved'),fi=n(fid),se=n('roStreak'),sh=n('roShown'),done=so+sh,q=done?Math.round(fi/done*100):null;
+    return{ready:done>0,items:[['Aufgaben gelöst',so],[o.firstLabel||'beim 1. Versuch richtig',fi],['Serie',se],['Lösung angesehen',sh],['<b>Erfolgsquote</b>',q===null?'–':q+' %']],
+      note:`Erfolgsquote = Anteil der abgeschlossenen Aufgaben (gelöst oder Lösung angesehen), die ${o.firstLabel?'„'+o.firstLabel+'“ waren':'beim ersten Prüfen richtig waren'}. Aufgaben mit „Lösung zeigen“ zählen nicht als richtig.`};
+  };
+  const hb=$(o.histId||'histBody');
+  const bar=$('roSolved')&&$('roSolved').closest('.readout-bar');
+  BK.setup(Object.assign({sim:false,stats,
+    hint:'Die Auswertung enthält alle bearbeiteten Aufgaben aus dem Verlauf mit Ergebnis und Bewertung sowie die Statistik mit der Erfolgsquote.',
+    buttons:bar?[{ref:bar,wrap:true}]:[],
+    build:()=>(o.items?BK.tasks(o.items()):`<h2 class="bk-h2">Bearbeitete Aufgaben</h2><div class="bk-sec bk-long">${BK.tbl(hb&&hb.closest('table'),{reverse:o.reverse!==false,emptyText:'Keine Aufgaben im Verlauf.'})}</div>`)+(o.after?o.after():'')},o));
+};
+})();
+
+</script>
+<script id="bk-frac">
+/* Bruchdarstellung: setzt „a / b“ (Schrägstrich mit Leerzeichen) in Formeln als Bruch mit Bruchstrich – wie im Chemie-Rechner. */
+(function(){
+'use strict';
+var INL={sub:1,sup:1,i:1,b:1,strong:1,em:1,span:1,small:1};
+var UNIT=/^(kJ|J|mol|mmol|g|kg|mg|L|mL|K|V|s|min|h|W|Pa|kPa|hPa|bar|°C|ppm|%|cm|mm|dm|m|nm|pm|u)(\/[A-Za-z(][A-Za-z·()⁻¹²³\-]*)?$/;
+var UNITR=/^ (kJ|J|mol|mmol|g|kg|mg|L|mL|K|V|s|min|h|W|Pa|kPa|hPa|bar|°C|ppm|%|cm|mm|dm|m|nm|pm|u)(\/[A-Za-z(][A-Za-z·()⁻¹²³\-]*)?(?![A-Za-zäöüÄÖÜ])/;
+function sp(c){return c===' '||c==='\n'||c==='\t'||c===' ';}
+function strip(t){return t.replace(/<[^>]*>/g,'');}
+function tagAt(s,k){ // Tag, der bei k beginnt: {end,name,close}
+  if(s[k]!=='<')return null;var e=s.indexOf('>',k);if(e<0)return null;
+  var m=/^<(\/?)([a-zA-Z0-9]+)/.exec(s.slice(k,e+1));if(!m)return null;
+  return {end:e+1,name:m[2].toLowerCase(),close:m[1]==='/'};
+}
+function tagBefore(s,e){ // Tag, der vor e (exklusiv) endet
+  if(s[e-1]!=='>')return null;var b=s.lastIndexOf('<',e-1);if(b<0)return null;
+  var t=tagAt(s,b);if(!t||t.end!==e)return null;t.start=b;return t;
+}
+function balanced(h){
+  var st=[],re=/<(\/?)([a-zA-Z0-9]+)[^>]*>/g,m;
+  while((m=re.exec(h))){var n=m[2].toLowerCase();if(n==='br')continue;
+    if(m[1]){if(st.pop()!==n)return false}else st.push(n)}
+  return st.length===0;
+}
+/* ----- rechts: Nenner ----- */
+function readRight(s,j){
+  var n=s.length,k=j,depth=0,pd=0,c,stk=[];
+  if(k>=n)return -1;
+  while(k<n){
+    c=s[k];
+    if(c==='<'){var t=tagAt(s,k);if(!t||!INL[t.name])break;
+      if(t.close){if(!stk.length||stk[stk.length-1]!==t.name)break;stk.pop()}else stk.push(t.name);
+      if(t.name==='sub'||t.name==='sup')depth+=t.close?-1:1;k=t.end;continue}
+    if(sp(c))break;
+    if(c==='('){pd++;k++;
+      while(k<n&&pd>0){var d=s[k];if(d==='(')pd++;else if(d===')')pd--;k++}
+      if(pd>0)return -1;continue}
+    if(c===')')break;
+    if(depth===0&&(c===','||c==='.'||c===';'||c===':'||c==='!'||c==='?')){
+      var nx=s[k+1];if(nx===undefined||sp(nx)||nx==='<'||nx===')')break}
+    if(depth===0&&(c==='='||c==='≈'||c==='⇒'||c==='→'))break;
+    k++;
+  }
+  if(k===j)return -1;
+  var fac=strip(s.slice(j,k));
+  if(/^[−+\-]?\d[\d.,]*(·10.*)?$/.test(fac)){var m=UNITR.exec(s.slice(k));if(m)k+=m[0].length}
+  return k;
+}
+/* ----- links: ein Faktor, der vor e endet ----- */
+function readLeftFactor(s,e){
+  var k=e,depth=0,c,pd=0,stk=[];
+  if(k<=0)return -1;
+  while(k>0){
+    c=s[k-1];
+    if(c==='>'){var t=tagBefore(s,k);if(!t||!INL[t.name])break;
+      if(t.close)stk.push(t.name);else{if(!stk.length||stk[stk.length-1]!==t.name)break;stk.pop()}
+      if(t.name==='sub'||t.name==='sup')depth+=t.close?1:-1;k=t.start;continue}
+    if(sp(c))break;
+    if(c===')'){pd=1;k--;
+      while(k>0&&pd>0){var d=s[k-1];if(d===')')pd++;else if(d==='(')pd--;k--}
+      if(pd>0)return -1;continue}
+    if(c==='(')break;
+    if(depth===0&&(c===';'||c===':'||c==='='||c==='≈'||c==='⇒'||c==='→'))break;
+    if(depth===0&&c===','){var pv=s[k-2];if(!(pv&&/\d/.test(pv)))break}
+    k--;
+  }
+  if(k===e)return -1;
+  return k;
+}
+function readLeftChain(s,e){
+  var st=readLeftFactor(s,e);if(st<0)return -1;
+  var fac=strip(s.slice(st,e));
+  // Einheit hinter Zahl: „0,500 g“, „−11,2 kJ“
+  if(UNIT.test(fac)&&s[st-1]===' '){
+    var st2=readLeftFactor(s,st-1);
+    if(st2>=0&&/^[−+\-]?\d[\d.,]*(·10.*)?$/.test(strip(s.slice(st2,st-1))))st=st2;
+  }
+  // Produktkette: „n · R · T“
+  while(st>=3){
+    var sep=s.slice(st-3,st);
+    if(sep===' · '||sep===' × '||sep===' * '){
+      var st3=readLeftFactor(s,st-3);if(st3<0)break;
+      var f2=strip(s.slice(st3,st-3));
+      var st4=st3;
+      if(UNIT.test(f2)&&s[st3-1]===' '){var st5=readLeftFactor(s,st3-1);if(st5>=0&&/^[−+\-]?\d[\d.,]*(·10.*)?$/.test(strip(s.slice(st5,st3-1))))st4=st5}
+      st=st4;
+    }else break;
+  }
+  return st;
+}
+function mathy(h){
+  var t=strip(h.replace(/<(sub|sup)>.*?<\/\1>/g,'')).replace(/\([^()]*\)/g,'()').replace(/\b(mol|min|ppm|bar|exp|log|lg|ln|kJ|kg|kPa|hPa)\b/g,'');
+  t=t.trim();
+  if(!t)return false;
+  if(/[a-zäöüß]{3,}/.test(t))return false;
+  if(/^[δΔ]?[+−\-]$/.test(strip(h).trim()))return false;
+  return true;
+}
+function unwrap(h){
+  var t=h.trim();
+  if(t[0]==='('&&t[t.length-1]===')'){var pd=0,ok=true;
+    for(var i=0;i<t.length;i++){var c=t[i];if(c==='(')pd++;else if(c===')'){pd--;if(pd===0&&i<t.length-1){ok=false;break}}}
+    if(ok)return t.slice(1,-1).trim()}
+  return t;
+}
+var BOUND=/<br\s*\/?>|[;:](?=\s)|[.!?]\s+(?=[A-ZÄÖÜ])/g;
+function ctxOK(s,start,whole,numH,denH){
+  var pre=s.slice(0,start),last=0,m;
+  BOUND.lastIndex=0;
+  while((m=BOUND.exec(pre)))last=m.index+m[0].length;
+  var clause=pre.slice(last);
+  var q=clause.search(/[=≈⇒]/);
+  if(q>=0){
+    var lhs=strip(clause.slice(0,q)).trim();
+    return lhs.length>0;
+  }
+  // Zahl (mit Einheit) durch einzelne Größe, z. B. „0,059 V / z“
+  var ns=strip(numH).trim(),ds=strip(denH).trim();
+  if(/^[−+\-]?\d[\d.,]*( (V|J|kJ|K|mol|g|L|s))?$/.test(ns)&&/^[A-Za-zΔν]$/.test(strip(denH.replace(/<sub>.*?<\/sub>/g,'')).trim()))return true;
+  // freistehender Ausdruck (z. B. Tabellenzelle „n / ν“)
+  var w=strip(whole).replace(/\s+/g,' ').trim();
+  var own=(strip(numH)+' / '+strip(denH)).replace(/\s+/g,' ').trim();
+  var strict=function(x){var t=strip(x).trim();return /[νρηΣΔϑαβγλμπσ]/.test(t)||/^[A-Za-z]$/.test(t)||/<su[bp]>/.test(x)};
+  return w===own&&strict(numH)&&strict(denH)&&!/[δ]/.test(w);
+}
+function tryAt(s,i,whole){
+  var ns=readLeftChain(s,i);if(ns<0)return null;
+  var de=readRight(s,i+3);if(de<0)return null;
+  var numH=s.slice(ns,i),denH=s.slice(i+3,de);
+  if(!balanced(numH)||!balanced(denH))return null;
+  var nu=unwrap(numH),dn=unwrap(denH);
+  if(!nu||!dn||!mathy(nu)||!mathy(dn))return null;
+  if(!ctxOK(s,ns,whole,numH,denH))return null;
+  var html='<span class="bkfrac"><span class="bkn">'+nu+'</span><span class="bkd">'+dn+'</span></span>';
+  return {s:s.slice(0,ns)+html+s.slice(de),next:ns+html.length};
+}
+function conv(h,whole){
+  if(h.indexOf(' / ')<0)return h;
+  var pos=0,guard=0,i;
+  while(guard++<60){
+    i=h.indexOf(' / ',pos);if(i<0)break;
+    var lt=h.lastIndexOf('<',i),gt=h.lastIndexOf('>',i);
+    if(lt>gt){pos=i+3;continue}
+    var r=tryAt(h,i,whole||h);
+    if(r){h=r.s;pos=r.next}else pos=i+3;
+  }
+  return h;
+}
+/* ----- DOM ----- */
+var BLK='div,p,li,td,th,tr,table,ul,ol,h1,h2,h3,h4,h5,h6,dl,dt,dd,section,pre,details,summary,canvas,svg,select,textarea,input,button,img,form,nav,header,footer,main,aside,figure';
+var BLOCKISH={DIV:1,P:1,LI:1,TD:1,TH:1,H1:1,H2:1,H3:1,H4:1,H5:1,H6:1,DT:1,DD:1,LABEL:1,BUTTON:1,SUMMARY:1,FIGCAPTION:1,CAPTION:1};
+var SKIPT={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1,NOSCRIPT:1,TITLE:1,SVG:1,CANVAS:1};
+var done=new WeakMap();
+function isCand(e){
+  if(e.nodeType!==1||SKIPT[e.tagName]||!e.tagName)return false;
+  if(e.namespaceURI!=='http://www.w3.org/1999/xhtml')return false;
+  if(e.closest('svg,script,style,textarea,[data-nofrac],[contenteditable="true"]'))return false;
+  if(e.querySelector(BLK))return false;
+  var ok=BLOCKISH[e.tagName]||(e.parentElement&&e.parentElement.querySelector(BLK)&&e.tagName!=='BODY');
+  return !!ok;
+}
+function proc(e){
+  var h=e.innerHTML;
+  if(h.indexOf(' / ')<0)return;
+  if(done.get(e)===h)return;
+  var n=conv(h,h);
+  if(n!==h){e.innerHTML=n;done.set(e,e.innerHTML)}else done.set(e,h);
+}
+function scan(root){
+  if(!root||root.nodeType!==1||!root.isConnected)return;
+  var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,seen=new Set(),list=[];
+  while((n=tw.nextNode())){
+    if(n.nodeValue.indexOf(' / ')<0)continue;
+    for(var a=n.parentElement;a;a=a.parentElement){
+      if(a===document.body||a===document.documentElement)break;
+      if(isCand(a)){if(!seen.has(a)){seen.add(a);list.push(a)}break}
+    }
+  }
+  list.forEach(proc); // erst nach dem Durchlauf umbauen (der TreeWalker verliert sonst seine Position)
+}
+var dirty=new Set(),sched=false;
+function flush(){sched=false;var arr=Array.from(dirty);dirty.clear();arr.forEach(scan)}
+function mark(n){
+  if(!n)return;var el=n.nodeType===1?n:n.parentElement;if(!el)return;
+  dirty.add(el);if(!sched){sched=true;(window.requestAnimationFrame||setTimeout)(flush)}
+}
+function start(){
+  scan(document.body);
+  new MutationObserver(function(ms){
+    ms.forEach(function(m){
+      if(m.type==='characterData')mark(m.target);
+      else{mark(m.target);for(var i=0;i<m.addedNodes.length;i++)mark(m.addedNodes[i])}
+    });
+  }).observe(document.body,{childList:true,subtree:true,characterData:true});
+  // vor dem Drucken/PDF sofort umwandeln (nicht erst im nächsten Frame)
+  window.addEventListener('beforeprint',function(){flush();scan(document.body)});
+}
+window.BKFRAC={conv:conv,scan:scan,isCand:isCand,proc:proc,done:done,flush:flush};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+
+</script>
+<script id="bk-page">
+(()=>{
+BK.setup({url:'https://chemie.mail-baumgart.de/Abiturvorbereitung/5-Fachsprachentrainer.html',what:'Übung',footName:'Fachsprachentrainer Chemie (Übung)',version:'1.0',sim:false,kick:'Übung',
+  printTitle:'Fachsprachentrainer Chemie – Zusammenfassung der Übungen',stats,build:buildPdf,
+  hint:'Die Zusammenfassung enthält alle bearbeiteten Aufgaben aus allen Bausteinen mit richtiger Lösung und Bewertung sowie die Statistik mit der Erfolgsquote.'});
+document.getElementById('btnPdf').addEventListener('click',()=>BK.open());
+})();
+</script>
+</body>
+</html>
