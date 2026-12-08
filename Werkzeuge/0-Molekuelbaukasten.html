@@ -148,7 +148,7 @@ code{background:var(--screen);padding:1px 5px;border-radius:3px;font-size:13px}
 .mdrag{display:inline-flex;align-items:center;gap:8px;margin-right:6px}
 #hintWW svg{margin:0 2px}
 /* Vollbild */
-#cvPanel.fsmode{position:fixed;inset:0;z-index:950;margin:0;border-radius:0;display:flex;flex-direction:column;padding:10px 12px;overflow:auto}
+#cvPanel.fsmode{position:fixed;inset:0;z-index:950;margin:0;border-radius:0;display:flex;flex-direction:column;padding:10px 12px;overflow:auto;overscroll-behavior:contain}
 #cvPanel.fsmode .canvaswrap{flex:1 1 auto;min-height:0;display:flex}
 #cvPanel.fsmode #cv{height:auto;flex:1;min-height:240px}
 #cvPanel.fsmode>.hint,#cvPanel.fsmode>#hintF,#cvPanel.fsmode>#hintH{display:none}
@@ -405,7 +405,7 @@ header>.tag{flex:1 1 160px;min-width:0}
       <button class="btn sm" id="fitBtn" type="button">Einpassen</button>
       <button class="btn sm" id="zoomOut" type="button" aria-label="Verkleinern">−</button>
       <button class="btn sm" id="zoomIn" type="button" aria-label="Vergrößern">+</button>
-      <button class="btn sm" id="fsBtn" type="button" title="Zeichenfläche mit den Bedienelementen bildschirmfüllend anzeigen">⛶ Vollbild</button>
+      <button class="btn sm" id="fsBtn" type="button" title="Zeichenfläche mit den Bedienelementen bildschirmfüllend anzeigen; zurück mit „Vollbild beenden“">⛶ Vollbild</button>
       <span class="sp"></span>
       <span id="t2e" style="display:contents">
       <button class="btn sm" id="delSel" type="button">Atom entfernen</button>
@@ -486,7 +486,7 @@ header>.tag{flex:1 1 160px;min-width:0}
 <li>QR-Code und „Auswertung als PDF“ über den einheitlichen Baustein der Chemieseiten.</li>
 <li>Mehrere Verbindungen werden immer gemeinsam dargestellt: einzeln auswählen, verschieben und entfernen; „Alles löschen“ setzt das Bild zurück; auch im Zwischenstand und im PDF.</li>
 <li>Intermolekulare Wechselwirkungen (Wasserstoffbrücken, Dipol-Dipol-Wechselwirkungen, Van-der-Waals-/London-Kräfte zwischen unpolaren Atomen) mit δ+/δ− und automatischer Ausrichtung der Moleküle in 2D und 3D; Grundlagen-Thema „Intermolekulare Wechselwirkungen“.</li>
-<li>Vollbild für die Zeichenfläche mit den Bedienelementen.</li>
+<li>Vollbild für die Zeichenfläche mit den Bedienelementen; beendet wird es nur mit „✕ Vollbild beenden“ (am Rechner auch mit Esc), auf dem Tablet nicht mehr durch Wischen.</li>
 <li>Zeichnen von Hand erst nach Einschalten von „Von Hand zeichnen“ (Bereich Bauen); sonst verschiebt Ziehen die Verbindungen in der Zeichenfläche (2D und, bei mehreren Verbindungen, 3D).</li></ul>
 <h3>V1.3 · 30.11.2026</h3>
 <ul><li>Stereochemie: Keil und Strichkeil, Stereozentren (*) mit R/S nach den CIP-Regeln (pseudoasymmetrische C-Atome mit r/s), E/Z und cis/trans an Doppelbindungen, CIP-Prioritäten am markierten Stereozentrum.</li>
@@ -3993,16 +3993,18 @@ $('drawChk').onchange=e=>setDraw(e.target.checked);
 $('wwChk').onchange=e=>{ww=e.target.checked;M3=null;key3='';if(ww&&scene.length>1){arrangeAll();}else{update();}};
 $('wwAlign').onclick=()=>arrangeAll();
 /* Vollbild */
-let fsOn=false;
+let fsOn=false;const fsTouch=(()=>{try{return matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>1}catch(e){return false}})();
 function fsSet(on){
   const p=$('cvPanel');fsOn=on;p.classList.toggle('fsmode',on);$('fsBtn').classList.toggle('on',on);
-  $('fsBtn').textContent=on?'✕ Vollbild beenden':'⛶ Vollbild';document.body.style.overflow=on?'hidden':'';
-  if(on){try{if(p.requestFullscreen&&!document.fullscreenElement)p.requestFullscreen().catch(()=>{});}catch(e){}}
+  $('fsBtn').textContent=on?'✕ Vollbild beenden':'⛶ Vollbild';document.body.style.overflow=on?'hidden':'';document.documentElement.style.overflow=on?'hidden':'';
+  // Browser-Vollbild nur am Rechner; auf Tablets (Wischgeste beendet es) nur das Seiten-Vollbild, beendet über „Vollbild beenden“
+  if(on&&!fsTouch){try{if(p.requestFullscreen&&!document.fullscreenElement)p.requestFullscreen().catch(()=>{});}catch(e){}}
   else{try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});}catch(e){}}
   setTimeout(()=>{try{fit();}catch(e){}},60);
 }
 $('fsBtn').onclick=()=>fsSet(!fsOn);
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&fsOn)fsSet(false);});
+// Verlassen des Browser-Vollbilds (Esc, Wischgeste) lässt die Vollbild-Ansicht stehen; beendet wird sie mit „Vollbild beenden“ (oder Esc)
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&fsOn)setTimeout(()=>{try{fit();}catch(e){}},60);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fsOn)fsSet(false);});
 window.addEventListener('resize',()=>{if(fsOn)setTimeout(()=>{try{fit();}catch(e){}},60);});
 
@@ -4455,7 +4457,7 @@ function saltRows(S,L){
   h+='<tr><td>Ladungsbilanz</td><td>'+esc(S.bilanz)+'</td></tr>';
   h+='<tr><td>Stoffklasse</td><td>Salz ('+esc(S.cls)+')</td></tr>';
   h+='<tr><td>Molare Masse</td><td>'+S.mass.toFixed(2).replace('.',',')+' g/mol (je Formeleinheit)</td></tr>';
-  if(!c.poly&&!a.poly)h+='<tr><td>Ionenradien (Richtwerte)</td><td>r('+esc(c.f+SALT.supU(c.q,1))+') ≈ '+c.r+' pm, r('+esc(a.f+SALT.supU(a.q,-1))+') ≈ '+a.r+' pm, Quotient <span class="bkfrac"><span class="bkn">r<sub>+</sub></span><span class="bkd">r<sub>−</sub></span></span> ≈ '+rr+'</td></tr>';
+  if(!c.poly&&!a.poly)h+='<tr><td>Ionenradien (Richtwerte)</td><td>r('+esc(c.f+SALT.supU(c.q,1))+') ≈ '+c.r+' pm, r('+esc(a.f+SALT.supU(a.q,-1))+') ≈ '+a.r+' pm, Quotient r<sub>+</sub>/r<sub>–</sub> ≈ '+rr+'</td></tr>';
   if(L){const k=L.kz,fm=x=>Number.isInteger(x)?String(x):String(Math.round(x*10)/10).replace('.',',');
     h+='<tr><td>Gittertyp</td><td>'+esc(L.name)+'</td></tr>';
     h+='<tr><td>Koordinationszahlen</td><td>Kation '+fm(k.c)+', Anion '+fm(k.a)+'</td></tr>';
@@ -4614,12 +4616,14 @@ if(rgRet){
     if(!SQ.q&&!SQ.qs)$('rgTxt').innerHTML='Übergabe aus den <b>Reaktionsgleichungen</b>: Die Zeichenfläche ist leer, du möchtest ein <b>'+(P?'Produkt':'Edukt')+'</b> zeichnen. Zeichne den Stoff (oder gib Name bzw. Formel ein); direkt unter der Zeichenfläche übernimmst du ihn mit „Als '+(P?'Produkt':'Edukt')+' übernehmen ▸“.';}
   $('rgBack').onclick=()=>{if(rgPost({cancel:true}))return;location.href=RG_URL;};
   if(SQ.qs){const L=String(SQ.qs).split('|').map(x=>x.trim()).filter(Boolean).slice(0,12);const W=SQ.what||'Produkte';
-    $('rgTxt').innerHTML='Übergabe aus den <b>Reaktionsgleichungen</b>: '+esc(W)+' <b>'+L.map(esc).join(', ')+'</b> werden dargestellt (alle liegen auch in der Sammlung unten).'+WHERE+(SQ.rep==='1'?' Mit „Alle angezeigten als '+(SQ.side==='R'?'Produkte':'Edukte')+'“ ersetzt du die bisherigen '+esc(W)+' in der Gleichung.':'');
+    // Anzeigenamen (die Reaktionsgleichungen schicken Stoffe mit Struktur als SMILES, dazu ihre Schreibweise in ns)
+    const NS=SQ.ns?String(SQ.ns).split('|').map(x=>x.trim()):[];const disp=i=>NS[i]||L[i];
+    $('rgTxt').innerHTML='Übergabe aus den <b>Reaktionsgleichungen</b>: '+esc(W)+' <b>'+L.map((x,i)=>esc(disp(i))).join(', ')+'</b> werden dargestellt (alle liegen auch in der Sammlung unten).'+WHERE+(SQ.rep==='1'?' Mit „Alle angezeigten als '+(SQ.side==='R'?'Produkte':'Edukte')+'“ ersetzt du die bisherigen '+esc(W)+' in der Gleichung.':'');
     setTimeout(()=>{const salts=[],skip=[];let firstSalt=false;
       L.forEach((q,i)=>{const k0=JSON.stringify(ser(mol))+'|'+scene.length;rgLoad(q);
         if(mode==='salt'){if(curSalt){salts.push(curSalt.name);try{const sp=rgSpec();if(sp)rgSalts.push({i:i,f:sp.f,name:sp.name});}catch(e){}}if(i===0)firstSalt=true;setMode('2d');}
         else if(JSON.stringify(ser(mol))+'|'+scene.length!==k0){if(mol.atoms.length)coll.push(ser(mol));}
-        else skip.push(q);});
+        else skip.push(disp(i));});
       renderColl();if(firstSalt)rgLoad(L[0]);else if(scene.length)setActive(0);
       ['fMsg','nameMsg'].forEach(id=>{$(id).className='msg';$(id).textContent='';});$('fIn').value='';$('nameIn').value='';
       let ex='';if(salts.length)ex+=' Salze ('+salts.join(', ')+') stehen nicht in der Sammlung (Formel eingeben, um sie anzuzeigen), bleiben aber bei „Alle angezeigten …“ erhalten.';
