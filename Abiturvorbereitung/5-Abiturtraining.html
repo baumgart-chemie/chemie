@@ -343,7 +343,7 @@ header>.tag{flex:1 1 160px;min-width:0}
   <section id="vHome">
     <div class="panel">
       <h2>Abiturvorbereitung</h2>
-      <p class="hint" style="margin:0">Wähle links oder hier ein Kapitel. Die Kapitel folgen dem schuleigenen Arbeitsplan der IGS Peine (Halbjahre 12.1 bis 13.2). Zu jedem Thema gibt es mehrere Aufgaben: Wissensfragen, Berechnungen mit neuen Zahlen bei jedem Durchgang und Zeichnungen zum Beschriften. In jedem Kapitel kannst du die Themen abhaken, die du beherrschst; mit „Zwischenstand speichern“ nimmst du deinen Stand mit.</p>
+      <p class="hint" style="margin:0">Wähle links oder hier ein Kapitel. Die Kapitel gehören zu den Halbjahren 12.1 bis 13.2. Zu jedem Thema gibt es mehrere Aufgaben: Wissensfragen, Berechnungen mit neuen Zahlen bei jedem Durchgang und Zeichnungen zum Beschriften. In jedem Kapitel kannst du die Themen abhaken, die du beherrschst; mit „Zwischenstand speichern“ nimmst du deinen Stand mit.</p>
     </div>
     <div id="tiles" style="margin-top:16px"></div>
   </section>
@@ -364,7 +364,7 @@ header>.tag{flex:1 1 160px;min-width:0}
 </div>
 
 <footer>
-  <p class="footer-note">Aufgaben zu Lehrzwecken. Tabellenwerte gerundet, überwiegend nach der IQB-Formelsammlung bzw. üblichen Schulbuch-Tabellenwerten; Kalorimeter idealisiert (Wärmeverluste und Wärmekapazität des Gefäßes vernachlässigt). Zahlenwerte der Rechenaufgaben werden zufällig erzeugt.</p>
+  <p class="footer-note">Aufgaben zu Lehrzwecken. Tabellenwerte gerundet nach gängigen Literatur- und Schulbuchwerten (u. a. NIST, CRC Handbook); Kalorimeter idealisiert (Wärmeverluste und Wärmekapazität des Gefäßes vernachlässigt). Zahlenwerte der Rechenaufgaben werden zufällig erzeugt.</p>
   <p class="footer-credit">Bastian Baumgart · Abiturvorbereitung Chemie (Übung) V1.0 · <button class="lk" id="btnVers" type="button">Versionshinweise</button> · <a href="../impressum.html#impressum">Impressum</a> · <a href="../impressum.html#datenschutz">Datenschutz</a></p>
 </footer>
 
@@ -431,7 +431,7 @@ DRAW.energie=()=>`<svg class="dg" viewBox="0 0 520 320" role="img" aria-label="E
  <path class="cv2" d="M150,170 C200,170 215,118 260,118 C305,118 322,230 372,230"/>
  <line class="dash" x1="104" y1="60" x2="256" y2="60"/><line class="dash" x1="150" y1="170" x2="446" y2="170"/>
  ${arrow(120,168,120,64)}${arrow(436,172,436,226)}
- ${M(1,100,140,100,168)}${M(2,262,34,260,58)}${M(3,90,106,118,106)}${M(4,474,198,438,198)}${M(5,184,154,214,136)}${M(6,410,258,410,232)}
+ ${M(1,100,140,100,168)}${M(2,262,34,260,58)}${M(3,90,106,118,106)}${M(4,474,188,438,198)}${M(5,184,154,214,136)}${M(6,410,258,410,232)}
 </svg>`;
 DRAW.swe=()=>`<svg class="dg" viewBox="0 0 540 320" role="img" aria-label="Standard-Wasserstoffhalbzelle">
  <rect x="60" y="150" width="170" height="135" rx="4" class="ln"/><rect x="62" y="172" width="166" height="111" class="liq"/>
@@ -543,13 +543,13 @@ DRAW.pep=()=>{const u=48,ox=72,oy=150,C=(x,y)=>['C',x,y],H=(x,y)=>['H',x,y];
 /* ===================== Rechenaufgaben (Generatoren) ===================== */
 const G={};
 G.kalo=()=>{const f=pick([{n:'Ethanol',M:46.07,H:-1367},{n:'Methanol',M:32.04,H:-726},{n:'Propan-1-ol',M:60.10,H:-2021},{n:'Heptan',M:100.21,H:-4817}]);
-  const mW=rndStep(150,400,50),mF=rnd(0.50,1.20,2),dT=Math.round(mF/f.M*(-f.H)*1000/(4.19*mW)*10)/10;
-  const Q=4.19*mW*dT/1000,n=mF/f.M,H=-Q/n;
+  const mW=rndStep(150,400,50),mF=rnd(0.50,1.20,2),dT=Math.round(mF/f.M*(-f.H)*1000/(4.18*mW)*10)/10;
+  const Q=4.18*mW*dT/1000,n=mF/f.M,H=-Q/n;
   return {q:`In einem Verbrennungskalorimeter werden <b>${FX(mF,2)} g ${f.n}</b> vollständig verbrannt. Das Wasser im Kalorimetergefäß (m = ${mW} g) erwärmt sich dabei um <b>${FX(dT,1)} K</b>. Berechne die molare Verbrennungsenthalpie (idealisiertes Kalorimeter).`,
-   given:`c(Wasser) = 4,19 J/(g·K) · M(${f.n}) = ${FX(f.M,2)} g/mol`,
+   given:`c(Wasser) = 4,18 J/(g·K) · M(${f.n}) = ${FX(f.M,2)} g/mol`,
    fields:[{l:'Wärme Q',u:'kJ',v:Q,tol:TOL3},{l:`Stoffmenge n(${f.n})`,u:'mol',v:n,tol:TOL3},{l:'Δ<sub>R</sub>H<sub>m</sub>',u:'kJ/mol',v:H,f:u=>-u[0]/u[1],tol:TOL3,neg:true}],
    tip:'Q = c(W) · m(W) · ΔT (in J, dann in kJ umrechnen) · n = m / M · Δ<sub>R</sub>H<sub>m</sub> = −Q / n (Wärme wird abgegeben → negatives Vorzeichen).',
-   sol:`Q = 4,19 J/(g·K) · ${mW} g · ${FX(dT,1)} K = ${F(Q*1000)} J = ${F(Q)} kJ<br>n = ${FX(mF,2)} g / ${FX(f.M,2)} g/mol = ${F(n)} mol<br>Δ<sub>R</sub>H<sub>m</sub> = −Q / n = −${F(Q)} kJ / ${F(n)} mol ≈ ${F(H)} kJ/mol (Literatur: ${F(f.H,4)} kJ/mol)`};};
+   sol:`Q = 4,18 J/(g·K) · ${mW} g · ${FX(dT,1)} K = ${F(Q*1000)} J = ${F(Q)} kJ<br>n = ${FX(mF,2)} g / ${FX(f.M,2)} g/mol = ${F(n)} mol<br>Δ<sub>R</sub>H<sub>m</sub> = −Q / n = −${F(Q)} kJ / ${F(n)} mol ≈ ${F(H)} kJ/mol (Literatur: ${F(f.H,4)} kJ/mol)`};};
 G.hess=()=>{const f=pick([{n:'Methan',z:'Methan + 2 Sauerstoff ⟶ Kohlenstoffdioxid + 2 Wasser',a:1,b:2,o:2,H:-74.6,M:16.04,st:'(g)'},
   {n:'Ethanol',z:'Ethanol + 3 Sauerstoff ⟶ 2 Kohlenstoffdioxid + 3 Wasser',a:2,b:3,o:3,H:-277.6,M:46.07,st:'(l)'},
   {n:'Propan',z:'Propan + 5 Sauerstoff ⟶ 3 Kohlenstoffdioxid + 4 Wasser',a:3,b:4,o:5,H:-103.8,M:44.10,st:'(g)'},
@@ -569,12 +569,12 @@ G.gibbs=()=>{const s=pick([{n:'Ammoniaksynthese (N₂ + 3 H₂ ⇌ 2 NH₃)',H:-
    tip:'Gibbs-Helmholtz-Gleichung: Δ<sub>R</sub>G = Δ<sub>R</sub>H − T · Δ<sub>R</sub>S. Achtung: Δ<sub>R</sub>S in kJ/(mol·K) umrechnen (÷ 1000). Grenztemperatur aus 0 = Δ<sub>R</sub>H − T · Δ<sub>R</sub>S.',
    sol:`Δ<sub>R</sub>G = ${FX(s.H,1)} kJ/mol − ${T} K · (${FX(s.S/1000,4)} kJ/(mol·K)) = ${FX(G0,1)} kJ/mol → ${G0<0?'exergon, die Reaktion läuft freiwillig ab':'endergon, die Reaktion läuft nicht freiwillig ab'}<br>T = Δ<sub>R</sub>H / Δ<sub>R</sub>S = ${FX(s.H*1000,0)} J/mol / ${FX(s.S,1)} J/(mol·K) = ${F(TG)} K → ${s.H<0?'freiwillig unterhalb':'freiwillig oberhalb'} dieser Temperatur`};};
 G.loesung=()=>{const s=pick([{n:'Ammoniumnitrat',M:80.04,H:25.7},{n:'Kaliumnitrat',M:101.10,H:34.9},{n:'Natriumhydroxid',M:40.00,H:-44.5},{n:'Calciumchlorid',M:110.98,H:-81.3}]);
-  const mS=rnd(4,10,2),mW=pick([100,150,200]),n=mS/s.M,dT=Math.round(n*Math.abs(s.H)*1000/(4.19*mW)*10)/10,T1=rnd(19,22,1),T2=s.H>0?T1-dT:T1+dT,Q=4.19*mW*dT/1000,L=(s.H>0?1:-1)*Q/n;
+  const mS=rnd(4,10,2),mW=pick([100,150,200]),n=mS/s.M,dT=Math.round(n*Math.abs(s.H)*1000/(4.18*mW)*10)/10,T1=rnd(19,22,1),T2=s.H>0?T1-dT:T1+dT,Q=4.18*mW*dT/1000,L=(s.H>0?1:-1)*Q/n;
   return {q:`<b>${FX(mS,2)} g ${s.n}</b> werden in ${mW} g Wasser gelöst. Die Temperatur ändert sich von ${FX(T1,1)} °C auf <b>${FX(T2,1)} °C</b>. Berechne die molare Lösungsenthalpie. (Masse und Wärmekapazität der Lösung wie bei reinem Wasser, Kalorimeter idealisiert.)`,
-   given:`c(Wasser) = 4,19 J/(g·K) · M(${s.n}) = ${FX(s.M,2)} g/mol`,
+   given:`c(Wasser) = 4,18 J/(g·K) · M(${s.n}) = ${FX(s.M,2)} g/mol`,
    fields:[{l:'Wärme |Q| (Betrag)',u:'kJ',v:Q,tol:TOL3},{l:`n(${s.n})`,u:'mol',v:n,tol:TOL3},{l:'Δ<sub>L</sub>H<sub>m</sub>',u:'kJ/mol',v:L,f:u=>(s.H>0?1:-1)*Math.abs(u[0])/u[1],tol:TOL3,neg:true}],
    tip:'|Q| = c · m(Wasser) · |ΔT|. Sinkt die Temperatur, nimmt das System Wärme aus der Umgebung auf: Lösungsvorgang endotherm, Δ<sub>L</sub>H > 0. Steigt sie, ist Δ<sub>L</sub>H < 0.',
-   sol:`|Q| = 4,19 J/(g·K) · ${mW} g · ${FX(dT,1)} K = ${F(Q)} kJ<br>n = ${FX(mS,2)} g / ${FX(s.M,2)} g/mol = ${F(n)} mol<br>Temperatur ${s.H>0?'sinkt → endotherm':'steigt → exotherm'}: Δ<sub>L</sub>H<sub>m</sub> = ${s.H>0?'+':'−'}${F(Q)} kJ / ${F(n)} mol = ${F(L)} kJ/mol`};};
+   sol:`|Q| = 4,18 J/(g·K) · ${mW} g · ${FX(dT,1)} K = ${F(Q)} kJ<br>n = ${FX(mS,2)} g / ${FX(s.M,2)} g/mol = ${F(n)} mol<br>Temperatur ${s.H>0?'sinkt → endotherm':'steigt → exotherm'}: Δ<sub>L</sub>H<sub>m</sub> = ${s.H>0?'+':'−'}${F(Q)} kJ / ${F(n)} mol = ${F(L)} kJ/mol`};};
 G.brenn=()=>{const fa=rnd(5,30,1),kh=rnd(30,65,1),ei=rnd(3,15,1),p=rndStep(25,60,5),E=fa*37+kh*17+ei*17,Ep=E*p/100;
   return {q:`Ein Müsliriegel enthält je 100 g: <b>${FX(fa,1)} g Fett, ${FX(kh,1)} g Kohlenhydrate und ${FX(ei,1)} g Eiweiß</b>. Berechne den physiologischen Brennwert je 100 g und für einen Riegel von ${p} g.`,
    given:'Brennwerte: Fett 37 kJ/g · Kohlenhydrate 17 kJ/g · Eiweiß 17 kJ/g · 1 kcal = 4,184 kJ',
@@ -611,7 +611,7 @@ G.kl=()=>{const KL=3.3e-9,cCa=rnd(0.008,0.012,4),c=Math.sqrt(KL);
    fields:[{l:'Löslichkeit c(CaCO₃)',u:'mol/L',v:c,tol:TOL3},{l:'Löslichkeit β(CaCO₃)',u:'g/L',v:c*100.09,f:u=>u[0]*100.09,tol:TOL3},{l:'c(CO₃²⁻) im Meerwasser (max.)',u:'mol/L',v:KL/cCa,tol:TOL3}],
    tip:'K<sub>L</sub> = c(Ca²⁺) · c(CO₃²⁻). In reinem Wasser sind beide Konzentrationen gleich: c = √K<sub>L</sub>. Mit vorgegebenem c(Ca²⁺): c(CO₃²⁻) = K<sub>L</sub> / c(Ca²⁺).',
    sol:`c = √(3,3·10⁻⁹) mol/L = ${F(c)} mol/L; β = ${F(c)} mol/L · 100,09 g/mol = ${F(c*100.09)} g/L<br>c(CO₃²⁻) = 3,3·10⁻⁹ / ${F(cCa)} mol/L = ${F(KL/cCa)} mol/L – mehr Carbonat führt zur Fällung von Calciumcarbonat.`};};
-const EPOT={Mg:[-2.37,'Magnesium','Mg²⁺'],Al:[-1.66,'Aluminium','Al³⁺'],Zn:[-0.76,'Zink','Zn²⁺'],Fe:[-0.41,'Eisen','Fe²⁺'],Ni:[-0.23,'Nickel','Ni²⁺'],Pb:[-0.13,'Blei','Pb²⁺'],Cu:[0.34,'Kupfer','Cu²⁺'],Ag:[0.80,'Silber','Ag⁺']};
+const EPOT={Mg:[-2.37,'Magnesium','Mg²⁺'],Al:[-1.66,'Aluminium','Al³⁺'],Zn:[-0.76,'Zink','Zn²⁺'],Fe:[-0.45,'Eisen','Fe²⁺'],Ni:[-0.26,'Nickel','Ni²⁺'],Pb:[-0.13,'Blei','Pb²⁺'],Cu:[0.34,'Kupfer','Cu²⁺'],Ag:[0.80,'Silber','Ag⁺']};
 G.zell=()=>{let a,b;do{a=pick(Object.keys(EPOT));b=pick(Object.keys(EPOT));}while(a===b||Math.abs(EPOT[a][0]-EPOT[b][0])<0.2);
   const [lo,hi]=EPOT[a][0]<EPOT[b][0]?[a,b]:[b,a],dE=EPOT[hi][0]-EPOT[lo][0];
   return {q:`Eine galvanische Zelle wird aus einer <b>${EPOT[a][1]}-Halbzelle</b> (${a}/${EPOT[a][2]}) und einer <b>${EPOT[b][1]}-Halbzelle</b> (${b}/${EPOT[b][2]}) aufgebaut (Standardbedingungen). Berechne die Zellspannung.`,
@@ -1194,7 +1194,7 @@ Object.keys(ADD3).forEach(k=>{const c=CH.find(x=>x.id===k);ADD3[k].forEach(t=>c.
 /* ===================== Grundlagen (Kurzwiederholung je Kapitel) ===================== */
 const GL=[
 {t:'Treibstoffe und Energetik',h:`<p>Alkane (C<sub>n</sub>H<sub>2n+2</sub>) sind unpolar; zwischen den Molekülen wirken nur Van-der-Waals-Kräfte, die mit der Kettenlänge zunehmen. Alkanole tragen die Hydroxygruppe –OH und bilden Wasserstoffbrücken: höhere Siedetemperaturen, kurze Alkanole sind wasserlöslich.</p>
-<h3>Kalorimetrie</h3><div class="fm"><div>Q = c(W) · m(W) · ΔT &nbsp;&nbsp; c(W) = 4,19 J/(g·K)</div><div>Δ<sub>R</sub>H<sub>m</sub> = −Q / n</div></div>
+<h3>Kalorimetrie</h3><div class="fm"><div>Q = c(W) · m(W) · ΔT &nbsp;&nbsp; c(W) = 4,18 J/(g·K)</div><div>Δ<sub>R</sub>H<sub>m</sub> = −Q / n</div></div>
 <h3>Satz von Hess</h3><div class="fm"><div>Δ<sub>R</sub>H° = Σ ν · Δ<sub>f</sub>H°(Produkte) − Σ ν · Δ<sub>f</sub>H°(Edukte)</div></div><p>Elemente in ihrer stabilsten Form haben Δ<sub>f</sub>H° = 0. Innere Energie U: Summe aller Energien der Teilchen; Δ<sub>R</sub>H: bei konstantem Druck ausgetauschte Wärme.</p>
 <h3>Entropie (nur eA)</h3><div class="fm"><div>Δ<sub>R</sub>G = Δ<sub>R</sub>H − T · Δ<sub>R</sub>S</div></div><p>Δ<sub>R</sub>G &lt; 0: exergon (freiwillig). Grenztemperatur bei Δ<sub>R</sub>G = 0. Benzol: delokalisierte π-Elektronen, Mesomerieenergie, bevorzugt elektrophile Substitution.</p>`},
 {t:'Kinetik und Gleichgewicht',h:`<p>Durchschnittsgeschwindigkeit: <span class="fm" style="display:inline-block;margin:0">v = Δc / Δt</span> (bei Edukten mit Minuszeichen). Temperatur, Konzentration, Zerteilungsgrad und Katalysatoren beeinflussen die Geschwindigkeit; ein Katalysator senkt die Aktivierungsenergie.</p>
@@ -1477,7 +1477,7 @@ let glIdx=-1;
 function modal(html,wide){$('modalBody').innerHTML=html;$('modalBox').classList.toggle('wide',!!wide);$('modal').hidden=false;}
 function closeModal(){$('modal').hidden=true;glIdx=-1;}
 function showGL(i){glIdx=i;const g=GL[i];modal(`<h2>${g.t}</h2>${g.h}<div class="nav"><button type="button" class="btn" id="glPrev"${i?'':' disabled'}>◂ Vorheriges Thema</button><span class="hint">${i+1} von ${GL.length}</span><button type="button" class="btn" id="glNext"${i<GL.length-1?'':' disabled'}>Nächstes Thema ▸</button></div>`,true);}
-const ANL=`<h2>Anleitung</h2><p>Diese Übung deckt alle Kapitel des schuleigenen Arbeitsplans Chemie (Halbjahre 12.1 bis 13.2) ab. Zu jedem Thema gibt es mehrere Aufgaben.</p>
+const ANL=`<h2>Anleitung</h2><p>Diese Übung deckt alle Kapitel der Halbjahre 12.1 bis 13.2 ab. Zu jedem Thema gibt es mehrere Aufgaben.</p>
 <h3>Kapitel wählen</h3><p>Wähle links ein Kapitel oder „Gemischt“. Über der Aufgabe stehen alle Aufgaben des Kapitels als Nummern (W = Wissen, R = Rechnen, B = Beschriften); grün = gelöst, orange = begonnen, rot = Lösung angesehen. „Neue Aufgabe“ wählt eine noch nicht gelöste Aufgabe zufällig aus.</p>
 <h3>Aufgabenarten</h3><ul><li><b>Wissen:</b> richtige Aussagen auswählen oder Begriffe zuordnen.</li><li><b>Rechnen:</b> Werte eintragen; jeder Wert wird einzeln geprüft. Folgefehler werden berücksichtigt. Mit „Neue Zahlen“ erhältst du dieselbe Aufgabe mit anderen Werten.</li><li><b>Beschriften:</b> Zu jeder Nummer in der Zeichnung die passende Beschriftung wählen.</li></ul>
 <p>Links kannst du Aufgabenarten abwählen und Inhalte „nur eA“ ausblenden.</p>

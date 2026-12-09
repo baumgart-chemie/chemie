@@ -389,7 +389,7 @@ header>.tag{flex:1 1 160px;min-width:0}
 </div>
 
 <footer>
-  <p class="footer-note">Übungen zu Lehrzwecken. Erläuterungen der Operatoren nach der Operatorenliste für die Naturwissenschaften (Biologie, Chemie, Physik) des Niedersächsischen Kultusministeriums, Stand 4. Oktober 2023.</p>
+  <p class="footer-note">Übungen zu Lehrzwecken. Die Erläuterungen der Operatoren sind eigene Formulierungen und keine amtlichen Angaben.</p>
   <p class="footer-credit">Bastian Baumgart · Fachsprachentrainer Chemie (Übung) V1.0 · <button class="lk" id="btnVers" type="button">Versionshinweise</button> · <a href="../impressum.html#impressum">Impressum</a> · <a href="../impressum.html#datenschutz">Datenschutz</a></p>
 </footer>
 
@@ -424,46 +424,46 @@ const G={},DRAW={};
 
 /* ===================== Fachsprachentrainer: Bausteine und Aufgaben =====================
    t: mc (Auswahl), zu (Zuordnen), ord (Reihenfolge), lt (Lückentext), kk (Karteikarten); inh: Index der Themen des Bausteins */
-/* Operatoren für die Naturwissenschaften, Niedersächsisches Kultusministerium, Stand 4. Oktober 2023 */
+/* Operatoren: eigene Formulierungen der Erläuterungen */
 const OPS={
- 'angeben, nennen':'Formeln, Regeln, Sachverhalte, Begriffe, Daten ohne Erläuterung aufzählen bzw. wiedergeben',
- 'beschreiben':'Beobachtungen, Strukturen, Sachverhalte, Methoden, Verfahren oder Zusammenhänge strukturiert und unter Verwendung der Fachsprache formulieren',
- 'darstellen':'Strukturen, Sachverhalte oder Zusammenhänge strukturiert und unter Verwendung der Fachsprache formulieren, auch mithilfe von Zeichnungen und Tabellen',
- 'zusammenfassen':'das Wesentliche in konzentrierter Form herausstellen',
- 'skizzieren':'Sachverhalte, Prozesse, Strukturen oder Ergebnisse übersichtlich grafisch darstellen',
- 'zeichnen':'Objekte grafisch exakt darstellen',
- 'erklären':'einen Sachverhalt nachvollziehbar und verständlich machen, indem man ihn auf Regeln und Gesetzmäßigkeiten zurückführt',
- 'erläutern':'einen Sachverhalt veranschaulichend darstellen und durch zusätzliche Informationen verständlich machen',
- 'begründen':'Gründe oder Argumente für eine Vorgehensweise oder einen Sachverhalt nachvollziehbar darstellen',
- 'interpretieren, deuten':'naturwissenschaftliche Ergebnisse, Beschreibungen und Annahmen vor dem Hintergrund einer Fragestellung oder Hypothese in einen nachvollziehbaren Zusammenhang bringen',
- 'ableiten':'auf der Grundlage von Erkenntnissen oder Daten sachgerechte Schlüsse ziehen',
- 'herleiten':'mithilfe bekannter Gesetzmäßigkeiten einen Zusammenhang zwischen chemischen bzw. physikalischen Größen herstellen',
- 'beurteilen':'das zu fällende Sachurteil ist mit Hilfe fachlicher Kriterien zu begründen',
- 'bewerten':'einen Sachverhalt vor dem Hintergrund gesellschaftlicher Werte und Normen einschätzen und dadurch zu einem Werturteil gelangen',
- 'diskutieren, erörtern':'Argumente zu einer Aussage oder These einander gegenüberstellen und abwägen',
- 'prüfen, überprüfen':'Sachverhalte oder Aussagen an Fakten oder innerer Logik messen und eventuelle Widersprüche aufdecken',
- 'bestätigen':'die Gültigkeit einer Aussage (z. B. einer Hypothese, einer Modellvorstellung, eines Naturgesetzes) zu einem Experiment, zu vorliegenden Daten oder zu Schlussfolgerungen feststellen',
- 'vergleichen':'Gemeinsamkeiten und Unterschiede kriteriengeleitet herausarbeiten',
- 'berechnen':'die Berechnung ist ausgehend von einem Ansatz darzustellen',
- 'abschätzen':'durch begründete Überlegungen Größenwerte angeben',
- 'ermitteln':'ein Ergebnis oder einen Zusammenhang rechnerisch, grafisch oder experimentell bestimmen',
- 'dokumentieren (mit GTR/CAS)':'bei Verwendung eines elektronischen Rechners den Lösungsweg nachvollziehbar darstellen',
- 'auswerten':'Beobachtungen, Daten, Einzelergebnisse oder Informationen in einen Zusammenhang stellen und daraus Schlussfolgerungen ziehen',
- 'analysieren':'wichtige Bestandteile, Eigenschaften oder Zusammenhänge auf eine bestimmte Fragestellung hin herausarbeiten; in der Chemie zusätzlich: einen Sachverhalt experimentell prüfen',
- 'aufbauen eines Experiments':'Objekte und Geräte zielgerichtet anordnen und kombinieren',
- 'durchführen eines Experiments':'an einer Experimentieranordnung zielgerichtete Messungen und Änderungen vornehmen oder eine Experimentieranleitung umsetzen',
- 'planen':'zu einem vorgegebenen Problem (auch experimentelle) Lösungswege entwickeln und dokumentieren',
- 'protokollieren':'Beobachtungen oder die Durchführung von Experimenten zeichnerisch bzw. fachsprachlich richtig wiedergeben',
- 'untersuchen':'Sachverhalte oder Phänomene mithilfe fachspezifischer Arbeitsweisen erschließen',
- 'anwenden':'einen bekannten Sachverhalt oder eine bekannte Methode auf etwas Neues beziehen',
- 'entwickeln':'Sachverhalte und Methoden zielgerichtet miteinander verknüpfen: eine Hypothese, eine Skizze, ein Experiment, ein Modell oder eine Theorie schrittweise weiterführen und ausbauen',
- 'Hypothesen aufstellen':'eine Vermutung über einen unbekannten Sachverhalt formulieren, die fachlich fundiert begründet wird',
- 'aufstellen, formulieren':'chemische Formeln, Gleichungen, Reaktionsgleichungen (Wort- oder Formelgleichungen), Reaktionsmechanismen entwickeln',
- 'ordnen, zuordnen':'Begriffe oder Gegenstände auf der Grundlage bestimmter Merkmale systematisch einteilen'};
+ 'angeben, nennen':'ohne Erklärung nur das Verlangte aufführen, etwa Begriffe, Formeln, Regeln oder Werte',
+ 'beschreiben':'Beobachtungen, Aufbau, Abläufe oder Zusammenhänge geordnet und in Fachsprache in Worten darlegen',
+ 'darstellen':'einen Sachverhalt oder Zusammenhang geordnet in Fachsprache wiedergeben, wobei Skizzen oder Tabellen helfen können',
+ 'zusammenfassen':'nur die Kernpunkte knapp wiedergeben',
+ 'skizzieren':'einen Sachverhalt, Vorgang oder Aufbau als übersichtliche Zeichnung festhalten, ohne jedes Detail',
+ 'zeichnen':'etwas genau und maßgerecht als Zeichnung ausführen',
+ 'erklären':'zeigen, warum etwas so ist, indem man es auf bekannte Regeln und Gesetzmäßigkeiten zurückführt',
+ 'erläutern':'einen Sachverhalt mit Beispielen oder weiteren Angaben anschaulich und verständlich machen',
+ 'begründen':'für eine Aussage oder ein Vorgehen stichhaltige Argumente anführen',
+ 'interpretieren, deuten':'Ergebnisse, Beschreibungen oder Annahmen im Licht der Fragestellung oder Hypothese sinnvoll einordnen und ihre Bedeutung klären',
+ 'ableiten':'aus Daten oder Erkenntnissen begründete Folgerungen ziehen',
+ 'herleiten':'einen Zusammenhang zwischen Größen mithilfe bekannter Gesetze Schritt für Schritt entwickeln',
+ 'beurteilen':'zu einem Sachverhalt ein Urteil fällen und es anhand fachlicher Maßstäbe begründen',
+ 'bewerten':'einen Sachverhalt an Werten und Normen der Gesellschaft messen und zu einem eigenen Werturteil kommen',
+ 'diskutieren, erörtern':'Argumente für und gegen eine Aussage oder These gegeneinander abwägen',
+ 'prüfen, überprüfen':'untersuchen, ob eine Aussage zu den Fakten und zur Logik passt, und dabei Widersprüche finden',
+ 'bestätigen':'feststellen, dass eine Aussage, etwa eine Hypothese oder ein Modell, durch ein Experiment, durch Daten oder durch Folgerungen gestützt wird',
+ 'vergleichen':'nach festgelegten Gesichtspunkten Gemeinsamkeiten und Unterschiede benennen',
+ 'berechnen':'ein Ergebnis rechnerisch bestimmen und dabei Ansatz und Rechenweg zeigen',
+ 'abschätzen':'eine Größe durch begründete Überlegungen grob angeben',
+ 'ermitteln':'ein Ergebnis oder einen Zusammenhang durch Rechnung, Grafik oder Experiment finden',
+ 'dokumentieren (bei Rechnereinsatz)':'bei der Nutzung eines Rechners den Lösungsweg so aufschreiben, dass andere ihn verfolgen können',
+ 'auswerten':'Beobachtungen, Daten oder Informationen miteinander verknüpfen und Schlüsse daraus ziehen',
+ 'analysieren':'einen Sachverhalt in seine wesentlichen Teile und Zusammenhänge zerlegen, bezogen auf eine Fragestellung; in der Chemie gehört auch die experimentelle Überprüfung dazu',
+ 'aufbauen eines Experiments':'Geräte und Materialien passend zum Ziel zusammenstellen und anordnen',
+ 'durchführen eines Experiments':'an der Versuchsanordnung gezielt messen und verändern oder einer Versuchsvorschrift folgen',
+ 'planen':'für ein gegebenes Problem, auch ein experimentelles, einen Lösungsweg entwerfen und festhalten',
+ 'protokollieren':'Beobachtungen oder den Versuchsablauf durch Zeichnung oder in korrekter Fachsprache festhalten',
+ 'untersuchen':'einen Sachverhalt oder ein Phänomen mit fachtypischen Methoden erschließen',
+ 'anwenden':'Bekanntes auf eine neue Situation übertragen',
+ 'entwickeln':'Schritt für Schritt etwas Neues aufbauen, etwa eine Hypothese, ein Modell, ein Experiment oder eine Skizze, indem man Wissen und Methoden kombiniert',
+ 'Hypothesen aufstellen':'eine begründete Vermutung über einen noch ungeklärten Sachverhalt formulieren',
+ 'aufstellen, formulieren':'chemische Formeln, Wort- oder Formelgleichungen und Reaktionsmechanismen entwickeln und aufschreiben',
+ 'ordnen, zuordnen':'Begriffe oder Objekte anhand von Merkmalen in ein System einteilen'};
 const OPG=[['Wiedergeben und Darstellen',['angeben, nennen','beschreiben','darstellen','zusammenfassen','skizzieren','zeichnen']],
  ['Erklären und Deuten',['erklären','erläutern','begründen','interpretieren, deuten','ableiten','herleiten']],
  ['Urteilen und Prüfen',['beurteilen','bewerten','diskutieren, erörtern','prüfen, überprüfen','bestätigen','vergleichen']],
- ['Rechnen und Auswerten',['berechnen','abschätzen','ermitteln','dokumentieren (mit GTR/CAS)','auswerten','analysieren']],
+ ['Rechnen und Auswerten',['berechnen','abschätzen','ermitteln','dokumentieren (bei Rechnereinsatz)','auswerten','analysieren']],
  ['Experimentieren',['aufbauen eines Experiments','durchführen eines Experiments','planen','protokollieren','untersuchen']],
  ['Anwenden und Entwickeln',['anwenden','entwickeln','Hypothesen aufstellen','aufstellen, formulieren','ordnen, zuordnen']]];
 const OPA=(q,opts,expl)=>({t:'mc',inh:[1],q,opts,ok:[0],expl});
@@ -529,9 +529,9 @@ const GLOSS=[
  ['Makromoleküle',[['Monomer','kleines Molekül, aus dem ein Polymer aufgebaut wird'],['Polykondensation','Verknüpfung von Monomeren unter Abspaltung kleiner Moleküle'],['Thermoplast','unvernetzter Kunststoff, der beim Erwärmen weich und formbar wird'],['Peptidbindung','Amidbindung zwischen der Carboxygruppe einer und der Aminogruppe einer anderen Aminosäure'],['Denaturierung','Verlust der räumlichen Struktur eines Proteins'],['glykosidische Bindung','Verknüpfung zweier Zuckerbausteine über ein O-Atom']]],
  ['Bindung und Wechselwirkungen',[['Elektronegativität','Fähigkeit eines Atoms, in einer Bindung die Bindungselektronen anzuziehen'],['Dipol','Molekül, dessen positiver und negativer Ladungsschwerpunkt nicht zusammenfallen'],['Wasserstoffbrücke','Wechselwirkung zwischen einem positiv polarisierten H-Atom und einem freien Elektronenpaar eines N-, O- oder F-Atoms'],['Van-der-Waals-Kräfte','schwache Anziehung zwischen Molekülen durch kurzzeitig verschobene Elektronenwolken'],['Ionengitter','regelmäßige räumliche Anordnung von Kationen und Anionen'],['Hydratation','Umhüllung von Ionen oder Molekülen mit Wassermolekülen']]]];
 const CH=[
-{id:'b1',name:'Operatoren',sub:'Was verlangt die Aufgabe?',inh:[['Bedeutung der Operatoren (Operatorenliste Niedersachsen)'],['Antworten passend zum Operator formulieren'],['Ähnliche Operatoren unterscheiden']],
+{id:'b1',name:'Operatoren',sub:'Was verlangt die Aufgabe?',inh:[['Bedeutung der Operatoren'],['Antworten passend zum Operator formulieren'],['Ähnliche Operatoren unterscheiden']],
  tasks:[
-  ...OPG.map(([g,ops])=>({t:'zu',inh:[0],q:`Operatoren „${g}“: Welche Erläuterung gehört zum Operator?`,opts:ops.map(o=>OPS[o]),shuf:1,longOpts:1,rows:ops.map(o=>[o,OPS[o]]),expl:'Erläuterungen nach der Operatorenliste für die Naturwissenschaften (Niedersächsisches Kultusministerium, Stand 4. Oktober 2023).'})),
+  ...OPG.map(([g,ops])=>({t:'zu',inh:[0],q:`Operatoren „${g}“: Welche Erläuterung gehört zum Operator?`,opts:ops.map(o=>OPS[o]),shuf:1,longOpts:1,rows:ops.map(o=>[o,OPS[o]]),expl:'Die Erläuterungen sind eigene Formulierungen und keine amtlichen Angaben.'})),
   OPA('„Nennen Sie zwei Faktoren, die die Geschwindigkeit einer Reaktion erhöhen.“ Welche Antwort erfüllt genau den Operator?',['Temperaturerhöhung; Zugabe eines Katalysators.','Eine Temperaturerhöhung beschleunigt die Reaktion, weil mehr Teilchen die Aktivierungsenergie erreichen; ein Katalysator senkt die Aktivierungsenergie.','Die Reaktionsgeschwindigkeit ist die Konzentrationsänderung je Zeit.','Man sollte die Reaktion möglichst schnell ablaufen lassen.'],'„Nennen“ verlangt eine Aufzählung ohne Erläuterung. Die zweite Antwort ist nicht falsch, geht aber über den Operator hinaus und kostet in der Prüfung Zeit.'),
   OPA('„Beschreiben Sie Ihre Beobachtungen beim Einleiten von Ethen in Bromwasser.“',['Die zunächst gelbbraune Lösung entfärbt sich.','Brom addiert an die C=C-Doppelbindung, es entsteht 1,2-Dibromethan.','Die Lösung entfärbt sich, weil das Brom verbraucht wird.','Ethen ist ein ungesättigter Kohlenwasserstoff.'],'Eine Beschreibung von Beobachtungen enthält nur das, was man sieht, riecht oder misst – keine Deutung.'),
   OPA('„Erklären Sie, warum Ethanol eine höhere Siedetemperatur als Propan hat.“',['Zwischen Ethanol-Molekülen bilden sich wegen der polaren O–H-Bindung Wasserstoffbrücken, die stärker sind als die Van-der-Waals-Kräfte zwischen Propan-Molekülen. Zum Sieden muss daher mehr Energie zugeführt werden.','Ethanol siedet bei 78 °C, Propan bei −42 °C.','Ethanol ist ein Alkohol und Propan ein Alkan.','Ethanol ist schwerer als Propan.'],'„Erklären“ heißt: auf Regeln und Gesetzmäßigkeiten zurückführen (hier: Struktur → Wechselwirkungen → Energiebedarf).'),
@@ -547,10 +547,10 @@ const CH=[
   {t:'mc',inh:[1],q:'Welche Merkmale muss eine Antwort zum Operator „diskutieren“ haben?',opts:['Argumente für eine These werden genannt.','Gegenargumente werden ebenfalls genannt.','Die Argumente werden gegeneinander abgewogen.','Es wird nur die eigene Meinung dargelegt.','Es wird nur eine Seite der Argumentation dargestellt.'],ok:[0,1,2],expl:'Diskutieren/erörtern: Argumente zu einer Aussage oder These einander gegenüberstellen und abwägen.'},
   {t:'mc',inh:[2],q:'Worin unterscheiden sich „beurteilen“ und „bewerten“?',opts:['Beurteilen führt zu einem Sachurteil mit fachlichen Kriterien, bewerten zu einem Werturteil vor dem Hintergrund gesellschaftlicher Werte und Normen.','Beurteilen und bewerten bedeuten dasselbe.','Beurteilen verlangt ein Werturteil, bewerten ein Sachurteil.','Beim Bewerten werden Noten vergeben.'],ok:[0]},
   {t:'mc',inh:[2],q:'Worin unterscheiden sich „erklären“ und „erläutern“?',opts:['Erklären führt einen Sachverhalt auf Regeln und Gesetzmäßigkeiten zurück; erläutern stellt ihn veranschaulichend dar und ergänzt zusätzliche Informationen.','Erläutern ist eine kürzere Form des Erklärens.','Erklären verlangt ein Werturteil.','Erläutern bedeutet, nur Begriffe aufzuzählen.'],ok:[0]},
-  {t:'mc',inh:[2],q:'Worin unterscheiden sich „ableiten“ und „herleiten“?',opts:['Ableiten: aus Erkenntnissen oder Daten sachgerechte Schlüsse ziehen; herleiten: mithilfe bekannter Gesetzmäßigkeiten einen Zusammenhang zwischen Größen herstellen.','Beide Operatoren verlangen eine Zeichnung.','Herleiten bedeutet, Daten ohne Erläuterung wiederzugeben.','Ableiten wird nur in Mathematik verwendet.'],ok:[0]},
+  {t:'mc',inh:[2],q:'Worin unterscheiden sich „ableiten“ und „herleiten“?',opts:['Ableiten: aus Daten oder Erkenntnissen begründete Folgerungen ziehen; herleiten: einen Zusammenhang zwischen Größen mithilfe bekannter Gesetze schrittweise entwickeln.','Beide Operatoren verlangen eine Zeichnung.','Herleiten bedeutet, Daten ohne Erläuterung wiederzugeben.','Ableiten wird nur in Mathematik verwendet.'],ok:[0]},
   {t:'mc',inh:[2],q:'Worin unterscheiden sich „beschreiben“ und „darstellen“?',opts:['Beim Darstellen dürfen bzw. sollen auch Zeichnungen und Tabellen verwendet werden.','Beim Beschreiben muss man eine Begründung angeben.','Darstellen verlangt ein Werturteil.','Es gibt keinen Unterschied in der Bedeutung, nur in der Länge.'],ok:[0]},
-  {t:'mc',inh:[2],q:'Worin unterscheiden sich „skizzieren“ und „zeichnen“?',opts:['Eine Skizze stellt übersichtlich grafisch dar; eine Zeichnung stellt Objekte grafisch exakt dar.','Eine Skizze muss maßstabsgetreu sein, eine Zeichnung nicht.','Skizzieren bedeutet, einen Text zu schreiben.','Zeichnen ist nur in Biologie ein Operator.'],ok:[0]},
-  {t:'mc',inh:[2],q:'Worin unterscheiden sich „auswerten“ und „interpretieren“?',opts:['Auswerten stellt Daten und Beobachtungen in einen Zusammenhang und zieht Schlussfolgerungen; interpretieren bringt Ergebnisse vor dem Hintergrund einer Fragestellung oder Hypothese in einen Zusammenhang.','Interpretieren bedeutet, Messwerte abzulesen.','Auswerten verlangt ein Werturteil.','Beide Operatoren bedeuten „nennen“.'],ok:[0]},
+  {t:'mc',inh:[2],q:'Worin unterscheiden sich „skizzieren“ und „zeichnen“?',opts:['Eine Skizze hält Wesentliches als übersichtliche Zeichnung fest; eine Zeichnung wird genau und maßgerecht ausgeführt.','Eine Skizze muss maßstabsgetreu sein, eine Zeichnung nicht.','Skizzieren bedeutet, einen Text zu schreiben.','Zeichnen ist nur in Biologie ein Operator.'],ok:[0]},
+  {t:'mc',inh:[2],q:'Worin unterscheiden sich „auswerten“ und „interpretieren“?',opts:['Auswerten verknüpft Beobachtungen und Daten miteinander und zieht Schlüsse daraus; interpretieren ordnet Ergebnisse im Licht einer Fragestellung oder Hypothese ein und klärt ihre Bedeutung.','Interpretieren bedeutet, Messwerte abzulesen.','Auswerten verlangt ein Werturteil.','Beide Operatoren bedeuten „nennen“.'],ok:[0]},
   {t:'zu',inh:[2],q:'Welcher Operator passt zur Aufgabe?',opts:['nennen','beschreiben','erklären','beurteilen','bewerten','vergleichen'],rows:[['Geben Sie zwei Produkte der Verseifung an – ohne Begründung.','nennen'],['Geben Sie den Ablauf des Versuchs strukturiert in Fachsprache wieder.','beschreiben'],['Führen Sie die Beobachtung auf die Wechselwirkungen zwischen den Teilchen zurück.','erklären'],['Fällen Sie mit fachlichen Kriterien ein Urteil über die Eignung des Verfahrens.','beurteilen'],['Nehmen Sie Stellung vor dem Hintergrund gesellschaftlicher Werte und Normen.','bewerten'],['Arbeiten Sie Gemeinsamkeiten und Unterschiede beider Verfahren heraus.','vergleichen']]}
  ]},
 {id:'b2',name:'Stoffebene und Teilchenebene',sub:'Makroskopisch beschreiben – submikroskopisch erklären',inh:[['Aussagen der Stoff- oder der Teilchenebene zuordnen'],['Unzulässig vermischte Aussagen erkennen und verbessern']],
@@ -599,8 +599,8 @@ const CH=[
 
 /* ===================== Grundlagen ===================== */
 const GL=[
-{t:'Operatoren richtig umsetzen',h:`<p>Operatoren sind die Verben in einer Aufgabenstellung. Sie legen fest, <b>was</b> und <b>wie ausführlich</b> geantwortet werden soll. Grundlage ist die Operatorenliste für die Naturwissenschaften des Niedersächsischen Kultusministeriums (Stand 4. Oktober 2023).</p>
-<ul><li><b>nennen, angeben:</b> nur aufzählen – keine Begründung.</li><li><b>beschreiben:</b> strukturiert in Fachsprache wiedergeben – Beobachtungen ohne Deutung.</li><li><b>erklären:</b> auf Regeln und Gesetzmäßigkeiten zurückführen („weil …“).</li><li><b>erläutern:</b> wie erklären, zusätzlich veranschaulichen (z. B. mit einem Beispiel).</li><li><b>beurteilen:</b> Sachurteil mit fachlichen Kriterien. <b>bewerten:</b> Werturteil vor dem Hintergrund gesellschaftlicher Werte und Normen.</li><li><b>vergleichen:</b> Gemeinsamkeiten und Unterschiede kriteriengeleitet.</li><li><b>berechnen:</b> immer mit Ansatz, Rechenweg und Einheit.</li></ul>
+{t:'Operatoren richtig umsetzen',h:`<p>Operatoren sind die Verben in einer Aufgabenstellung. Sie legen fest, <b>was</b> und <b>wie ausführlich</b> geantwortet werden soll. Die Erläuterungen hier sind eigene Formulierungen und keine amtlichen Angaben.</p>
+<ul><li><b>nennen, angeben:</b> nur aufführen – keine Begründung.</li><li><b>beschreiben:</b> geordnet in Fachsprache darlegen – Beobachtungen ohne Deutung.</li><li><b>erklären:</b> zeigen, warum etwas so ist („weil …“), und auf Regeln zurückführen.</li><li><b>erläutern:</b> verständlich machen und dabei anschaulich ergänzen, etwa mit einem Beispiel.</li><li><b>beurteilen:</b> ein Urteil, das mit fachlichen Maßstäben begründet wird. <b>bewerten:</b> ein Werturteil, das sich an gesellschaftlichen Werten und Normen misst.</li><li><b>vergleichen:</b> Gemeinsamkeiten und Unterschiede nach festgelegten Gesichtspunkten benennen.</li><li><b>berechnen:</b> immer mit Ansatz, Rechenweg und Einheit.</li></ul>
 <p>Tipp: Unterstreiche in jeder Aufgabe den Operator, bevor du antwortest.</p>`},
 {t:'Stoffebene und Teilchenebene',h:`<p><b>Stoffebene</b> (makroskopisch): was man beobachten oder messen kann – Farbe, Geruch, Aggregatzustand, Siedetemperatur, Leitfähigkeit, pH-Wert.</p><p><b>Teilchenebene</b> (submikroskopisch): Atome, Ionen, Moleküle, Elektronen und ihre Bindungen und Wechselwirkungen.</p>
 <p>Ein häufiger Fehler ist das Vermischen: Einzelne Teilchen haben <b>keine</b> Farbe, keine Temperatur, keinen Geschmack und keinen Aggregatzustand. Nicht „das Molekül schmilzt“, sondern „beim Schmelzen werden Wechselwirkungen zwischen den Molekülen überwunden“.</p>
@@ -900,11 +900,11 @@ function modal(html,wide){$('modalBody').innerHTML=html;$('modalBox').classList.
 function closeModal(){$('modal').hidden=true;glIdx=-1;}
 function showGL(i){glIdx=i;const g=GL[i];modal(`<h2>${g.t}</h2>${g.h}<div class="nav"><button type="button" class="btn" id="glPrev"${i?'':' disabled'}>◂ Vorheriges Thema</button><span class="hint">${i+1} von ${GL.length}</span><button type="button" class="btn" id="glNext"${i<GL.length-1?'':' disabled'}>Nächstes Thema ▸</button></div>`,true);}
 const ANL=`<h2>Anleitung</h2><p>Der Fachsprachentrainer übt das, was in Abituraufgaben neben dem Fachwissen zählt: Operatoren richtig umsetzen, Stoff- und Teilchenebene trennen, präzise formulieren, schlüssig erklären, Fachbegriffe und Formelsprache sicher verwenden.</p>
-<h3>Bausteine</h3><ol><li><b>Operatoren</b> nach der Operatorenliste Niedersachsen: zu jedem Operator die passende Erläuterung finden, passende Antworten erkennen, ähnliche Operatoren unterscheiden.</li><li><b>Stoffebene und Teilchenebene</b>: Aussagen zuordnen, vermischte Aussagen erkennen.</li><li><b>Fehlformulierungen verbessern</b>: die fachlich korrekte Fassung wählen.</li><li><b>Kausalketten bauen</b>: die Sätze einer Erklärung mit den Pfeilen ▲ ▼ in die richtige Reihenfolge bringen und Lückentexte ergänzen.</li><li><b>Fachbegriffe</b>: Definitionen zuordnen und mit Karteikarten wiederholen.</li><li><b>Formelsprache</b>: Zeichen, Symbole, Größen und Einheiten.</li></ol>
+<h3>Bausteine</h3><ol><li><b>Operatoren</b>: zu jedem Operator die passende Erläuterung finden, passende Antworten erkennen, ähnliche Operatoren unterscheiden.</li><li><b>Stoffebene und Teilchenebene</b>: Aussagen zuordnen, vermischte Aussagen erkennen.</li><li><b>Fehlformulierungen verbessern</b>: die fachlich korrekte Fassung wählen.</li><li><b>Kausalketten bauen</b>: die Sätze einer Erklärung mit den Pfeilen ▲ ▼ in die richtige Reihenfolge bringen und Lückentexte ergänzen.</li><li><b>Fachbegriffe</b>: Definitionen zuordnen und mit Karteikarten wiederholen.</li><li><b>Formelsprache</b>: Zeichen, Symbole, Größen und Einheiten.</li></ol>
 <p>Über der Aufgabe stehen alle Aufgaben des Bausteins als Nummern (A = Auswahl, Z = Zuordnen, K = Kausalkette, L = Lückentext, KK = Karteikarten); grün = gelöst, orange = begonnen, rot = Lösung angesehen.</p>
 <h3>Hilfen und Bewertung</h3><p>„Tipp“ streicht eine falsche Antwort, füllt eine Zeile bzw. Lücke aus oder setzt einen Satz an die richtige Stelle. Aufgaben mit Hilfen zählen nicht als „im 1. Versuch“. Karteikarten sind Selbstkontrolle: Du entscheidest selbst, ob du die Definition gewusst hast; sie zählen nicht zur Erfolgsquote.</p>
 <h3>Themen, Bilanz und Speichern</h3><p>Unter der Aufgabe kannst du die Themen des Bausteins abhaken, die du beherrschst. „Bilanz zurücksetzen“ löscht nach einer Rückfrage die bearbeiteten Aufgaben; Häkchen bleiben. „Zwischenstand speichern“ lädt eine Datei mit deinem Stand herunter, „Zwischenstand laden“ stellt ihn wieder her. „Zusammenfassung als PDF“ erstellt eine Übersicht mit allen Lösungen. Die Seite speichert nichts im Browser und überträgt keine Daten.</p>`;
-const VERS=`<h2>Versionshinweise</h2><h3>Version 1.0 – 08.12.2026</h3><ul><li>Fachsprachentrainer mit sechs Bausteinen: Operatoren (Operatorenliste Niedersachsen, Stand 4. Oktober 2023), Stoff- und Teilchenebene, Fehlformulierungen, Kausalketten und Lückentexte, Fachbegriffe mit Karteikarten, Formelsprache.</li><li>@@N@@ Aufgaben; Aufgabenarten Auswahl, Zuordnen, Kausalkette, Lückentext, Karteikarten.</li><li>Themen zum Abhaken, Bilanz mit Erfolgsquote und „Bilanz zurücksetzen“, Zusammenfassung als PDF, Zwischenstand als Datei, Grundlagen mit 6 Themen.</li></ul>`;
+const VERS=`<h2>Versionshinweise</h2><h3>Version 1.0 – 08.12.2026</h3><ul><li>Fachsprachentrainer mit sechs Bausteinen: Operatoren, Stoff- und Teilchenebene, Fehlformulierungen, Kausalketten und Lückentexte, Fachbegriffe mit Karteikarten, Formelsprache.</li><li>@@N@@ Aufgaben; Aufgabenarten Auswahl, Zuordnen, Kausalkette, Lückentext, Karteikarten.</li><li>Themen zum Abhaken, Bilanz mit Erfolgsquote und „Bilanz zurücksetzen“, Zusammenfassung als PDF, Zwischenstand als Datei, Grundlagen mit 6 Themen.</li></ul>`;
 
 /* ===================== Ereignisse ===================== */
 $('chList').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(b)openChapter(b.dataset.ch,true);});
