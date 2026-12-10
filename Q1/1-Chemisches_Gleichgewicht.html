@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chemisches Gleichgewicht (Simulation &amp; Übung)</title>
 <style>
@@ -412,6 +413,13 @@ canvas#hbEnergy{height:270px;}
 .ex-rq .ex-sp{width:112px;}
 .ex-rq .ex-exp{margin-left:1px;}
 .ex-fr-flat{display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;}
+.ex-slot .ex-vl{width:104px; font-size:15px; padding:6px 8px; min-height:40px; margin:0 1px;}
+.ex-vs{font-size:17px;}
+.ex-step.opt{border-style:dashed;}
+.ex-opt-tag{font-size:11px; font-weight:400; color:var(--text-faint); margin-left:6px;}
+.ex-badge.skip{color:var(--text-faint); border-color:var(--line);}
+.ex-chk{display:flex; gap:9px; align-items:flex-start; font-size:13px; line-height:1.4; color:var(--text); cursor:pointer; margin:0 0 8px;}
+.ex-chk input{margin:2px 0 0; width:16px; height:16px; accent-color:var(--amber); flex:none;}
 .sec-h{font-size:12.5px; color:var(--text-dim); font-weight:600; margin:26px 0 10px; padding-bottom:8px; border-bottom:1px solid var(--line);}
 </style>
 <style id="bk-style">
@@ -546,6 +554,8 @@ header>.tag{flex:1 1 160px;min-width:0}
       <h3>3 · Aufgaben zum Massenwirkungsgesetz</h3>
       <p>Wähle links die <strong>Aufgabenart</strong> (Gleichgewichtskonstante berechnen oder Konzentration berechnen) und die <strong>Schwierigkeit</strong> (Leicht, Mittel, Schwer). Voreingestellt sind „Gleichgewichtskonstante berechnen“ und „Leicht“. Jede Aufgabe ist in Schritte gegliedert, die nacheinander freigeschaltet werden; jeder Wert wird sofort geprüft. Im ersten Schritt trägst du die Formeln der Stoffe und die Exponenten in das vorgegebene Gerüst des Massenwirkungsgesetzes ein. Als Hilfe lässt sich stattdessen eine <strong>Auswahl</strong> von vier Ausdrücken anzeigen; die Aufgabe zählt dann als „mit Hilfe“ gelöst. „Tipp“ zeigt den Rechenweg mit deinen Zahlen, „Lösung zeigen“ setzt die Lösung ein (gekennzeichnet mit *). „Neue Aufgabe“ steht oben im Hauptfenster. Rechenbeispiele zu allen Aufgabenarten findest du unter „Grundlagen“.</p>
       <p><strong>Weitere Aufgabenarten:</strong> „Löslichkeitsprodukt (K<sub>L</sub>) berechnen“ (K<sub>L</sub> aus der Löslichkeit, auch aus der Massenkonzentration in mg/L), „Löslichkeit berechnen“ (Löslichkeit aus K<sub>L</sub>, gleichioniger Zusatz) und „Druckgleichgewicht“ (K<sub>p</sub> aus Partialdrücken, aus Gesamtdruck und Stoffmengenanteilen, aus Stoffmengen mit p = n · R · T / V und Umrechnung K<sub>p</sub> = K<sub>c</sub> · (R·T)<sup>Δn</sup>). Die Aufgabenarten sind mehrfach wählbar; die Aufgaben werden dann gemischt.</p>
+      <p><strong>Ohne Wiederholung:</strong> Innerhalb einer Aufgabenart und Schwierigkeit kommen zuerst alle Reaktionen bzw. Salze einmal dran, bevor sich eine wiederholt; bei einer Wiederholung wechselt die Variante (z. B. welcher Stoff gesucht ist, Angabe als Konzentration, Stoffmenge oder Umsatz in %). Die Zahlenwerte werden jedes Mal neu erzeugt.</p>
+      <p><strong>Optionen:</strong> „Einheit von K<sub>c</sub> und K<sub>p</sub> abfragen“ ist standardmäßig ausgeschaltet; eingeschaltet trägst du hinter dem Zahlenwert die Exponenten der Einheit ein (zählt nicht als Hilfe). Beim Löslichkeitsprodukt K<sub>L</sub> wird die Einheit immer abgefragt. <strong>Werte einsetzen (freiwillig):</strong> Nach dem Aufstellen des Massenwirkungsgesetzes (bzw. nach dem Berechnen der benötigten Werte) kannst du die Zahlenwerte in den Bruch eintragen und prüfen lassen, bevor du das Ergebnis berechnest – bei K<sub>c</sub>, c, K<sub>L</sub>, L und K<sub>p</sub>. Die gesuchte Größe schreibst du dabei als x (bei der Löslichkeit als L), Umsatzterme z. B. als 0,5 − x oder 2x. Der Schritt kann übersprungen werden und geht nicht in die Bewertung ein.</p>
       <p><strong>Textaufgaben (alle Bereiche):</strong> Die breite Schaltfläche unter den vier Aufgabenarten mischt Textaufgaben mit Alltags- und Technikbezug zu allen Bereichen: Gleichgewichtskonstante, Konzentration, Löslichkeit, Druckgleichgewicht und Le Chatelier (Verschiebung des Gleichgewichts und Änderung der Gleichgewichtskonstante). Die Angaben stehen nur im Aufgabentext und müssen selbst herausgesucht werden.</p>
       <p><strong>Eingabe:</strong> Dezimalkomma oder -punkt, Zehnerpotenzen als 7,14·10^-4 oder 7,14e-4; geprüft wird auf drei gültige Ziffern (±3 %). Formeln werden normal eingetippt (z. B. Cl2, SO42-, Fe3+); im Feld erscheinen die Indizes automatisch tiefgestellt und Ladungen hochgestellt (Cl₂, SO₄²⁻, Fe³⁺).</p>
 
@@ -565,6 +575,13 @@ header>.tag{flex:1 1 160px;min-width:0}
       <button class="modal-close" id="closeChangelog" aria-label="Schließen">×</button>
     </div>
     <div class="modal-body">
+      <div class="vh-ver"><span class="v">V1.8</span><span class="d">10.12.2026</span></div>
+      <ul>
+        <li><strong>Aufgaben ohne Wiederholung:</strong> In jeder Aufgabenart und Schwierigkeit kommen zuerst alle Reaktionen bzw. Salze dran, erst danach wiederholt sich eine – dann in einer anderen Variante. Auch bei Mehrfachauswahl wechseln die Aufgabenarten reihum.</li>
+        <li><strong>Mehr Aufgaben:</strong> 51 statt 13 Reaktionen (u. a. Veresterung, Methanol- und Ethanolsynthese, Dampfreformierung, Ostwald-Verfahren, Komplexbildung, Rückreaktionen), 52 statt 13 schwer lösliche Salze, 18 statt 6 Datensätze für K<sub>c</sub> → K<sub>p</sub> und 31 statt 9 Reaktionen für Le-Chatelier-Textaufgaben. Neue Varianten: Stoffmengen und Volumen (Mittel), Gleichgewichtsangabe eines Edukts und Umsatz in % (Schwer), gesuchter Stoff wechselt, Löslichkeit in g/L und mg/100 mL, gleichioniger Zusatz von Kation oder Anion, K<sub>p</sub> → K<sub>c</sub>.</li>
+        <li><strong>Einheit zuschaltbar:</strong> Die Einheit von K<sub>c</sub> und K<sub>p</sub> wird nur noch abgefragt, wenn unter „Optionen“ eingeschaltet (Standard: aus; zählt nicht als Hilfe).</li>
+        <li><strong>Werte einsetzen (freiwillig):</strong> Neuer optionaler Schritt vor der Berechnung: Zahlenwerte bzw. Terme mit x in den Bruch eintragen und prüfen lassen (K<sub>c</sub>, c, K<sub>L</sub>, L, K<sub>p</sub>). Er kann übersprungen werden und zählt nicht zur Bewertung.</li>
+      </ul>
       <div class="vh-ver"><span class="v">V1.7</span><span class="d">04.12.2026</span></div>
       <ul>
         <li><strong>Haber-Bosch – Vergrößerung auf Molekülebene für alle Anlagenteile:</strong> Antippen von N₂-Quelle, H₂-Quelle, Mischer, Verdichter, Vorwärmer, Reaktor, Kühler, Abscheider oder NH₃-Tank öffnet je zwei bewegte Abbildungen mit Erläuterung (z. B. Luftzerlegung, Dampfreformierung mit Bindungsumlagerung, Partialdrücke, p-V-Diagramm der Stufenverdichtung, Gegenstrom und Gitterschwingungen, Kondensation mit Wasserstoffbrücken, Phasengrenze, Bau des NH₃-Moleküls). Der Knopf „Reaktor vergrößern“ entfällt; unter dem Anlagenbild stehen Schaltflächen für alle Anlagenteile.</li>
@@ -696,11 +713,16 @@ header>.tag{flex:1 1 160px;min-width:0}
     <section class="block">
       <h2>Schwierigkeit</h2>
       <div class="seg" id="exLv"><button type="button" data-v="L" class="active">Leicht</button><button type="button" data-v="M">Mittel</button><button type="button" data-v="S">Schwer</button></div>
-      <p class="hint" style="margin:0"><b>Leicht:</b> alle Faktoren 1, Werte direkt einsetzen. <b>Mittel:</b> Faktoren 2 (Exponenten, Wurzel), Stoffmengenanteile. <b>Schwer:</b> Umsatztabelle, quadratische Gleichung, Umrechnungen (mg/L, p = n · R · T / V, K<sub>c</sub> → K<sub>p</sub>) und gleichioniger Zusatz.</p>
+      <p class="hint" style="margin:0"><b>Leicht:</b> alle Faktoren 1, Werte direkt einsetzen. <b>Mittel:</b> Faktoren 2 (Exponenten, Wurzel), Stoffmengenanteile. <b>Schwer:</b> Umsatztabelle (auch mit Umsatz in %), quadratische Gleichung, Umrechnungen (mg/L, g/L, mg/100 mL, p = n · R · T / V, K<sub>c</sub> ⇄ K<sub>p</sub>) und gleichioniger Zusatz.</p>
+    </section>
+    <section class="block">
+      <h2>Optionen</h2>
+      <label class="ex-chk"><input type="checkbox" id="exUnit"><span>Einheit von K<sub>c</sub> und K<sub>p</sub> abfragen</span></label>
+      <p class="hint" style="margin:0">Standardmäßig aus; die Abfrage zählt nicht als Hilfe. Beim Löslichkeitsprodukt K<sub>L</sub> wird die Einheit immer abgefragt. Das Einsetzen der Werte in den Bruch ist in jeder Rechenaufgabe ein freiwilliger Schritt.</p>
     </section>
     <section class="block">
       <h2>Eingabe</h2>
-      <p class="hint" style="margin:0">Dezimalkomma oder -punkt; Zehnerpotenzen als 7,14·10^-4 oder 7,14e-4. Geprüft wird auf drei gültige Ziffern (±3 %).</p>
+      <p class="hint" style="margin:0">Dezimalkomma oder -punkt; Zehnerpotenzen als 7,14·10^-4 oder 7,14e-4. Geprüft wird auf drei gültige Ziffern (±3 %). Beim Einsetzen schreibst du die gesuchte Größe als x (bei der Löslichkeit als L), z. B. 0,5 − x oder 2x.</p>
     </section>
     </div>
   </div>
@@ -918,7 +940,7 @@ header>.tag{flex:1 1 160px;min-width:0}
 
 <footer>
   <p class="footer-note">Simulierte Daten zu Lehrzwecken · Gasreaktionen im Zylinder mit arretiertem Kolben (konstantes Volumen, ideales Gas); Temperaturabhängigkeit nach Van ’t Hoff mit konstantem ΔH<sub>r</sub>. K<sub>c</sub>- und ΔH<sub>r</sub>-Werte gerundet, bei Eisen-thiocyanat und Cobalt-Komplex Modellwerte. Die Geschwindigkeit der Gleichgewichtseinstellung ist rein illustrativ. Haber-Bosch: K<sub>p</sub> nach Gillespie/Beattie für ideale Gase (Druck in bar ≈ atm); Annäherung an das Gleichgewicht im Reaktor und Produktionsleistung sind Modellwerte.</p>
-  <p class="footer-credit">Bastian Baumgart · Simulation „Chemisches Gleichgewicht“ V1.7 · <a href="#" id="btnChangelog">Versionshinweise</a> · <a href="../impressum.html#impressum">Impressum</a> · <a href="../impressum.html#datenschutz">Datenschutz</a></p>
+  <p class="footer-credit">Bastian Baumgart · Simulation „Chemisches Gleichgewicht“ V1.8 · <a href="#" id="btnChangelog">Versionshinweise</a> · <a href="../impressum.html#impressum">Impressum</a> · <a href="../impressum.html#datenschutz">Datenschutz</a></p>
 </footer>
 
 <script>
@@ -2530,24 +2552,79 @@ const near=(a,b,t=TOL)=>isFinite(a)&&isFinite(b)&&(b===0?Math.abs(a)<1e-12:Math.
 
 /* ---------- Reaktionen ---------- */
 const S=(f,nu,ph="g")=>({f,nu,ph});
+const FM={
+  CO:"CO",H2:"H<sub>2</sub>",H2O:"H<sub>2</sub>O",CO2:"CO<sub>2</sub>",Cl2:"Cl<sub>2</sub>",I2:"I<sub>2</sub>",Br2:"Br<sub>2</sub>",O2:"O<sub>2</sub>",N2:"N<sub>2</sub>",O3:"O<sub>3</sub>",
+  NO:"NO",NO2:"NO<sub>2</sub>",N2O4:"N<sub>2</sub>O<sub>4</sub>",SO2:"SO<sub>2</sub>",SO3:"SO<sub>3</sub>",NH3:"NH<sub>3</sub>",HI:"HI",HBr:"HBr",HCl:"HCl",
+  NOCl:"NOCl",SO2Cl2:"SO<sub>2</sub>Cl<sub>2</sub>",PCl3:"PCl<sub>3</sub>",PCl5:"PCl<sub>5</sub>",COCl2:"COCl<sub>2</sub>",CH4:"CH<sub>4</sub>",C2H4:"C<sub>2</sub>H<sub>4</sub>",C2H6:"C<sub>2</sub>H<sub>6</sub>",
+  C2H5OH:"C<sub>2</sub>H<sub>5</sub>OH",CH3OH:"CH<sub>3</sub>OH",H2S:"H<sub>2</sub>S",CS2:"CS<sub>2</sub>",
+  HAc:"CH<sub>3</sub>COOH",Ac:"CH<sub>3</sub>COO<sup>−</sup>",Est:"CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>",
+  I:"I",Br:"Br"
+};
+const Gs=(k,nu)=>S(FM[k],nu), Ls=(k,nu)=>S(FM[k],nu,"l"), Aq=(f,nu)=>S(f,nu,"aq");
 const RX={
-  co:{eq:[S("CO",-1),S("H<sub>2</sub>O",-1),S("CO<sub>2</sub>",1),S("H<sub>2</sub>",1)],quad:"ab"},
-  pcl5:{eq:[S("PCl<sub>5</sub>",-1),S("PCl<sub>3</sub>",1),S("Cl<sub>2</sub>",1)],quad:"a1"},
-  cocl2:{eq:[S("CO",-1),S("Cl<sub>2</sub>",-1),S("COCl<sub>2</sub>",1)]},
-  fescn:{eq:[S("Fe<sup>3+</sup>",-1,"aq"),S("SCN<sup>−</sup>",-1,"aq"),S("[Fe(SCN)]<sup>2+</sup>",1,"aq")],small:true},
-  so2no2:{eq:[S("SO<sub>2</sub>",-1),S("NO<sub>2</sub>",-1),S("SO<sub>3</sub>",1),S("NO",1)]},
-  hi:{eq:[S("H<sub>2</sub>",-1),S("I<sub>2</sub>",-1),S("HI",2)],quad:"hi"},
-  n2o4:{eq:[S("N<sub>2</sub>O<sub>4</sub>",-1),S("NO<sub>2</sub>",2)],quad:"n2o4"},
-  no2:{eq:[S("NO",-2),S("O<sub>2</sub>",-1),S("NO<sub>2</sub>",2)]},
-  no:{eq:[S("N<sub>2</sub>",-1),S("O<sub>2</sub>",-1),S("NO",2)]},
-  so3:{eq:[S("SO<sub>2</sub>",-2),S("O<sub>2</sub>",-1),S("SO<sub>3</sub>",2)]},
-  nh3:{eq:[S("N<sub>2</sub>",-1),S("H<sub>2</sub>",-3),S("NH<sub>3</sub>",2)]},
-  hi2:{eq:[S("HI",-2),S("H<sub>2</sub>",1),S("I<sub>2</sub>",1)]},
-  deacon:{eq:[S("HCl",-4),S("O<sub>2</sub>",-1),S("Cl<sub>2</sub>",2),S("H<sub>2</sub>O",2)]}
+  co:{eq:[Gs("CO",-1),Gs("H2O",-1),Gs("CO2",1),Gs("H2",1)],quad:"ab"},
+  pcl5:{eq:[Gs("PCl5",-1),Gs("PCl3",1),Gs("Cl2",1)],quad:"a1"},
+  cocl2:{eq:[Gs("CO",-1),Gs("Cl2",-1),Gs("COCl2",1)]},
+  fescn:{eq:[Aq("Fe<sup>3+</sup>",-1),Aq("SCN<sup>−</sup>",-1),Aq("[Fe(SCN)]<sup>2+</sup>",1)],small:true,noP:true},
+  so2no2:{eq:[Gs("SO2",-1),Gs("NO2",-1),Gs("SO3",1),Gs("NO",1)]},
+  hi:{eq:[Gs("H2",-1),Gs("I2",-1),Gs("HI",2)],quad:"hi"},
+  n2o4:{eq:[Gs("N2O4",-1),Gs("NO2",2)],quad:"n2o4"},
+  no2:{eq:[Gs("NO",-2),Gs("O2",-1),Gs("NO2",2)]},
+  no:{eq:[Gs("N2",-1),Gs("O2",-1),Gs("NO",2)],quad:"hi"},
+  so3:{eq:[Gs("SO2",-2),Gs("O2",-1),Gs("SO3",2)]},
+  nh3:{eq:[Gs("N2",-1),Gs("H2",-3),Gs("NH3",2)]},
+  hi2:{eq:[Gs("HI",-2),Gs("H2",1),Gs("I2",1)]},
+  deacon:{eq:[Gs("HCl",-4),Gs("O2",-1),Gs("Cl2",2),Gs("H2O",2)]},
+  /* ---- neu in V1.8 ---- */
+  est:{eq:[Ls("HAc",-1),Ls("C2H5OH",-1),Ls("Est",1),Ls("H2O",1)],quad:"ab",noP:true},
+  no3:{eq:[Gs("NO",-1),Gs("O3",-1),Gs("NO2",1),Gs("O2",1)],quad:"ab"},
+  noco:{eq:[Gs("NO2",-1),Gs("CO",-1),Gs("NO",1),Gs("CO2",1)],quad:"ab"},
+  so2cl2:{eq:[Gs("SO2",-1),Gs("Cl2",-1),Gs("SO2Cl2",1)]},
+  so2cl2_r:{eq:[Gs("SO2Cl2",-1),Gs("SO2",1),Gs("Cl2",1)],quad:"a1"},
+  eth:{eq:[Gs("C2H4",-1),Gs("H2",-1),Gs("C2H6",1)]},
+  ethoh:{eq:[Gs("C2H4",-1),Gs("H2O",-1),Gs("C2H5OH",1)]},
+  i3:{eq:[Aq("I<sub>2</sub>",-1),Aq("I<sup>−</sup>",-1),Aq("I<sub>3</sub><sup>−</sup>",1)],noP:true},
+  fescn2:{eq:[Aq("[Fe(SCN)]<sup>2+</sup>",-1),Aq("SCN<sup>−</sup>",-1),Aq("[Fe(SCN)<sub>2</sub>]<sup>+</sup>",1)],small:true,noP:true},
+  pcl5_r:{eq:[Gs("PCl3",-1),Gs("Cl2",-1),Gs("PCl5",1)]},
+  co_r:{eq:[Gs("CO2",-1),Gs("H2",-1),Gs("CO",1),Gs("H2O",1)],quad:"ab"},
+  cocl2_r:{eq:[Gs("COCl2",-1),Gs("CO",1),Gs("Cl2",1)],quad:"a1"},
+  so2no2_r:{eq:[Gs("SO3",-1),Gs("NO",-1),Gs("SO2",1),Gs("NO2",1)],quad:"ab"},
+  hac:{eq:[Aq(FM.HAc,-1),Aq(FM.Ac,1),Aq("H<sup>+</sup>",1)],small:true,quad:"a1",noP:true,noC:true},
+  c2h6:{eq:[Gs("C2H6",-1),Gs("C2H4",1),Gs("H2",1)],quad:"a1"},
+  hbr:{eq:[Gs("H2",-1),Gs("Br2",-1),Gs("HBr",2)],quad:"hi"},
+  hcl:{eq:[Gs("H2",-1),Gs("Cl2",-1),Gs("HCl",2)],quad:"hi"},
+  nocl:{eq:[Gs("NO",-2),Gs("Cl2",-1),Gs("NOCl",2)]},
+  nocl_r:{eq:[Gs("NOCl",-2),Gs("NO",2),Gs("Cl2",1)]},
+  noco2:{eq:[Gs("NO",-2),Gs("CO",-2),Gs("N2",1),Gs("CO2",2)]},
+  co2o2:{eq:[Gs("CO",-2),Gs("O2",-1),Gs("CO2",2)]},
+  h2o:{eq:[Gs("H2",-2),Gs("O2",-1),Gs("H2O",2)]},
+  no2h2:{eq:[Gs("NO",-2),Gs("H2",-2),Gs("N2",1),Gs("H2O",2)]},
+  n2o2:{eq:[Gs("N2",-1),Gs("O2",-2),Gs("NO2",2)]},
+  agnh3:{eq:[Aq("Ag<sup>+</sup>",-1),Aq("NH<sub>3</sub>",-2),Aq("[Ag(NH<sub>3</sub>)<sub>2</sub>]<sup>+</sup>",1)],small:true,noP:true},
+  cunh3:{eq:[Aq("Cu<sup>2+</sup>",-1),Aq("NH<sub>3</sub>",-4),Aq("[Cu(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup>",1)],small:true,noP:true},
+  ch3oh:{eq:[Gs("CO",-1),Gs("H2",-2),Gs("CH3OH",1)]},
+  ch4h2o:{eq:[Gs("CH4",-1),Gs("H2O",-1),Gs("CO",1),Gs("H2",3)]},
+  ch4co2:{eq:[Gs("CH4",-1),Gs("H2O",-2),Gs("CO2",1),Gs("H2",4)]},
+  ch4h2s:{eq:[Gs("CH4",-1),Gs("H2S",-2),Gs("CS2",1),Gs("H2",4)]},
+  nh3ox:{eq:[Gs("NH3",-4),Gs("O2",-5),Gs("NO",4),Gs("H2O",6)]},
+  no2_r:{eq:[Gs("NO2",-2),Gs("NO",2),Gs("O2",1)]},
+  so3_r:{eq:[Gs("SO3",-2),Gs("SO2",2),Gs("O2",1)]},
+  nh3_r:{eq:[Gs("NH3",-2),Gs("N2",1),Gs("H2",3)]},
+  n2o4_r:{eq:[Gs("NO2",-2),Gs("N2O4",1)]},
+  deacon_r:{eq:[Gs("Cl2",-2),Gs("H2O",-2),Gs("HCl",4),Gs("O2",1)]},
+  i2d:{eq:[Gs("I2",-1),Gs("I",2)],quad:"n2o4"},
+  br2d:{eq:[Gs("Br2",-1),Gs("Br",2)],quad:"n2o4"}
 };
 const POOL={
-  K:{L:["co","pcl5","cocl2","fescn","so2no2"],M:["hi","n2o4","no2","no","so3","hi2"],S:["nh3","so3","hi","n2o4","pcl5","co","no2"]},
-  C:{L:["co","pcl5","cocl2","fescn","so2no2"],M:["hi","n2o4","no2","no","so3","hi2"],S:["co","pcl5","hi","n2o4"]}
+  K:{L:["co","pcl5","cocl2","fescn","so2no2","est","no3","noco","so2cl2","so2cl2_r","eth","ethoh","i3","fescn2","pcl5_r","cocl2_r","co_r","so2no2_r","c2h6","hac"],
+     M:["hi","n2o4","no2","no","so3","hi2","hbr","hcl","nocl","nocl_r","noco2","co2o2","h2o","n2o4_r","no2_r","so3_r","i2d","br2d","agnh3"],
+     S:["nh3","so3","hi","n2o4","pcl5","co","no2","deacon","deacon_r","n2o2","no2h2","ch3oh","ch4h2o","ch4co2","ch4h2s","cunh3","nh3_r","nh3ox","hbr","nocl","noco2","co2o2","h2o","nocl_r","hi2"]},
+  C:{L:["co","pcl5","cocl2","fescn","so2no2","est","no3","noco","so2cl2","so2cl2_r","eth","ethoh","i3","fescn2","pcl5_r","cocl2_r","co_r","so2no2_r","c2h6","hac"],
+     M:["hi","n2o4","no2","no","so3","hi2","hbr","hcl","nocl","nocl_r","noco2","co2o2","h2o","n2o4_r","no2_r","so3_r","i2d","br2d","agnh3"],
+     S:["co","est","no3","noco","co_r","so2no2_r","pcl5","so2cl2_r","cocl2_r","c2h6","hi","hbr","hcl","no","n2o4","i2d","br2d"]},
+  P:{L:["co","pcl5","cocl2","so2no2","no3","noco","so2cl2","so2cl2_r","eth","ethoh","pcl5_r","co_r","cocl2_r","so2no2_r","c2h6"],
+     M:["hi","n2o4","no2","no","so3","hi2","hbr","hcl","nocl","nocl_r","noco2","co2o2","h2o","n2o4_r","no2_r","so3_r","i2d","br2d"],
+     S:["nh3","so3","n2o4","pcl5","co","hi","n2o2","no2h2","ch3oh","ch4h2o","ch4co2","ch4h2s","nh3_r","deacon","deacon_r","nh3ox","hbr","nocl","c2h6","eth","so3_r","n2o4_r","pcl5_r","cocl2","no","hi2","no2"]}
 };
 const LV={L:"Leicht",M:"Mittel",S:"Schwer"};
 const ART={K:"Gleichgewichtskonstante berechnen",C:"Konzentration berechnen",L:"Löslichkeitsprodukt berechnen",S:"Löslichkeit berechnen",P:"Druckgleichgewicht",T:"Textaufgabe"};
@@ -2588,54 +2665,158 @@ function mwgOptions(r){
 }
 
 /* ---------- Aufgabe erzeugen ---------- */
-const st={art:"K",arts:new Set(["K"]),lv:"L",task:null,no:0,solved:0,first:0,streak:0,shown:0,items:[]};
+const st={art:"K",arts:new Set(["K"]),lv:"L",task:null,no:0,solved:0,first:0,streak:0,shown:0,items:[],unitOn:false,ns:""};
+/* Ziehen ohne Zurücklegen: Erst kommen alle Elemente einer Liste dran, dann wird neu gemischt (der letzte Treffer steht nie direkt wieder vorn). */
+const BAGS={};
+function draw(key,items){
+  items=items.slice(); const sg=items.join("|"); let b=BAGS[key];
+  if(!b||b.sg!==sg) b=BAGS[key]={sg,q:[],last:b?b.last:null};
+  if(!b.q.length){ b.q=shuffle(items); if(b.q.length>1&&b.q[0]===b.last){ const j=1+Math.floor(Math.random()*(b.q.length-1)); [b.q[0],b.q[j]]=[b.q[j],b.q[0]]; } }
+  b.last=b.q.shift(); return b.last;
+}
+const drawRx=(art,lv)=>draw(st.ns+"rx:"+art+lv,POOL[art][lv]);
+const drawVar=(key,list)=>draw(st.ns+"var:"+key,list);
+/* Einheit von K_c / K_p nur auf Wunsch; bei K_L immer */
+const needUnit=()=>KS==="L"||st.unitOn;
+const askU=()=>needUnit()?" mit Einheit":"";
+const resU=(d,pres)=>needUnit()?" "+(d===0?"(ohne Einheit)":(pres?"bar"+(d!==1?"<sup>"+d+"</sup>":""):unitTxt(d))):"";
+
+/* ---------- Freiwillig: Werte in den Bruch einsetzen ---------- */
+function parseLin(str){
+  if(str==null) return null;
+  let t=String(str).toLowerCase().replace(/\s+/g,"").replace(/[−–]/g,"-").replace(/[·×]/g,"*").replace(/,/g,".").replace(/l/g,"x");
+  if(!t) return null;
+  if(t[0]==="("&&t[t.length-1]===")"&&t.indexOf(")")===t.length-1) t=t.slice(1,-1);
+  const terms=[]; let cur="";
+  for(let i=0;i<t.length;i++){ const ch=t[i];
+    if((ch==="+"||ch==="-")&&cur!==""&&!/[e^*]$/.test(cur)){ terms.push(cur); cur=ch; } else cur+=ch; }
+  if(cur!=="") terms.push(cur);
+  let a=0,b=0;
+  for(const tm of terms){
+    const sg=tm[0]==="-"?-1:1, body=tm.replace(/^[+-]/,"");
+    if(!body) return null;
+    if(body.indexOf("x")>=0){ if((body.match(/x/g)||[]).length>1) return null; const rest=body.replace("x","").replace(/^\*+|\*+$/g,""); const co=rest===""?1:parseNum(rest); if(!isFinite(co)) return null; b+=sg*co; }
+    else { const v=parseNum(body); if(!isFinite(v)) return null; a+=sg*v; }
+  }
+  return {a,b};
+}
+const linNear=(u,w)=>near(u.a,w.a)&&near(u.b,w.b);
+function plainNum(x){ const ax=Math.abs(x); if(ax===0) return "0"; if(ax>=0.001&&ax<1000) return String(Number(x.toPrecision(3))).replace(".",","); return x.toExponential(2).replace(".",",").replace("e","·10^"); }
+function linTxt(l,vn){ const bx=l.b===0?"":((Math.abs(l.b)===1?"":plainNum(Math.abs(l.b))+"·")+vn);
+  if(l.b===0) return plainNum(l.a); if(l.a===0) return (l.b<0?"-":"")+bx; return plainNum(l.a)+(l.b<0?"-":"+")+bx; }
+function linHTML(l,vn){ const bx=l.b===0?"":((Math.abs(l.b)===1?"":fr(Math.abs(l.b))+"·")+vn);
+  if(l.b===0) return fr(l.a); if(l.a===0) return (l.b<0?"−":"")+bx; return fr(l.a)+(l.b<0?" − ":" + ")+bx; }
+/* Schritt „Werte einsetzen“: valFn(i) → {a,b} (Wert = a + b·x) für Stoff i */
+function subStep(r,valFn,o){
+  const P=[],E=[];
+  r.eq.forEach((s,i)=>{ const e={s,lin:valFn(i),n:Math.abs(s.nu)}; ((s.nu>0||r.solid)?P:E).push(e); });
+  const vn=o.vn||"x", one=e=>"("+linHTML(e.lin,vn)+")"+(e.n>1?"<sup>"+e.n+"</sup>":"");
+  const body=()=>{ const n=P.map(one).join(" · "), d=E.map(one).join(" · "); return o.lhs+" "+(E.length?frac(n,d):n); };
+  const ex=P[0]||E[0];
+  return {kind:"sub",opt:true,P,E,lhs:o.lhs,vn,title:"Werte einsetzen (freiwillig)",
+    desc:(o.desc||"Trage die Zahlenwerte in den Bruch ein: den Wert in die Klammer, den Exponenten in das kleine Feld dahinter (bei Exponent 1 leer lassen).")+" Dieser Schritt ist freiwillig – du kannst auch direkt weiterrechnen.",
+    tip:()=>"Setze für jeden Stoff den Wert in die Klammer ein, die an seiner Stelle im Massenwirkungsgesetz steht (Produkte oben, Edukte unten). Der Exponent ist der stöchiometrische Faktor. Beispiel: Für "+ex.s.f+" gehört <b>("+linHTML(ex.lin,vn)+")"+(ex.n>1?"<sup>"+ex.n+"</sup>":"")+"</b> in den "+(P.includes(ex)?"Zähler":"Nenner")+".",
+    solHTML:body};
+}
+function subSlots(s,side,list,dis){
+  return list.map((e,i)=>{ const v=(s.sv[side][i])||{v:"",ex:""}, ok=s.sOk&&s.sOk[side+i];
+    return `<span class="ex-slot ex-vs" data-side="${side}" data-i="${i}">(<input class="ex-vl${ok?" ok":""}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Wert" value="${escH(v.v)}" ${dis||ok?"disabled":""}>)<input class="ex-exp${ok?" ok":""}" maxlength="1" inputmode="numeric" autocomplete="off" aria-label="Exponent" value="${escH(v.ex)}" ${dis||ok?"disabled":""}></span>`; }).join(' <span class="ex-dot">·</span> ');
+}
+function readSub(s,el){
+  s.sv={n:[],d:[]};
+  ["n","d"].forEach(side=>el.querySelectorAll(`.ex-vs[data-side="${side}"]`).forEach(sl=>{ s.sv[side][+sl.dataset.i]={v:sl.querySelector(".ex-vl").value,ex:sl.querySelector(".ex-exp").value}; }));
+}
+function subCheck(s,el){
+  readSub(s,el); s.sOk=s.sOk||{};
+  const msgs=[]; let ok=true, filled=false;
+  const vn=s.vn;
+  [["n",s.P,s.E,"Zähler"],["d",s.E,s.P,"Nenner"]].forEach(([side,want,other,nm])=>{
+    const used=new Set(), sl=want.map((w,i)=>{ const v=s.sv[side][i]||{v:"",ex:""}; if(v.v.trim()) filled=true; return {i,v,lin:v.v.trim()?parseLin(v.v):null,ex:v.ex.trim()===""?1:parseInt(v.ex,10)}; });
+    const res=sl.map(()=>null);
+    sl.forEach(q=>{ if(!q.lin) return; const j=want.findIndex((w,jj)=>!used.has(jj)&&linNear(q.lin,w.lin)&&q.ex===w.n); if(j>=0){ used.add(j); res[q.i]="ok"; } });
+    sl.forEach(q=>{ if(res[q.i]) return; ok=false;
+      if(!q.v.v.trim()){ res[q.i]="empty"; msgs.push(nm+": Ein Feld ist noch leer."); return; }
+      if(!q.lin){ res[q.i]="bad"; msgs.push(`„${escH(q.v.v)}“ ist kein gültiger Wert (Beispiele: 0,25 oder 1,5 − 2x; die gesuchte Größe schreibst du als ${vn==="x"?"x":vn}).`); return; }
+      const jv=want.findIndex((w,jj)=>!used.has(jj)&&linNear(q.lin,w.lin));
+      if(jv>=0){ used.add(jv); res[q.i]="exp"; msgs.push(`${escH(q.v.v.trim())}: Der Exponent entspricht dem stöchiometrischen Faktor (${want[jv].n}).`); return; }
+      if(other.some(w=>linNear(q.lin,w.lin))){ res[q.i]="bad"; msgs.push(`${escH(q.v.v.trim())} gehört in den ${nm==="Zähler"?"Nenner":"Zähler"}.`); return; }
+      res[q.i]="bad"; msgs.push(`${escH(q.v.v.trim())} passt zu keinem Stoff im ${nm}.`); });
+    sl.forEach(q=>{ const e=el.querySelector(`.ex-vs[data-side="${side}"][data-i="${q.i}"]`); if(!e) return; const r0=res[q.i];
+      e.querySelector(".ex-vl").className="ex-vl "+(r0==="ok"||r0==="exp"?"ok":(r0==="bad"?"bad":""));
+      e.querySelector(".ex-exp").className="ex-exp "+(r0==="ok"?"ok":(r0==="exp"?"bad":"")); });
+  });
+  return {ok,filled,msgs:[...new Set(msgs)]};
+}
+function subShow(s){
+  s.sv={n:s.P.map(e=>({v:linTxt(e.lin,s.vn),ex:e.n>1?String(e.n):""})),d:s.E.map(e=>({v:linTxt(e.lin,s.vn),ex:e.n>1?String(e.n):""}))};
+}
+
 function genConcs(r){ return r.eq.map(()=>r.small?sig(rnd(0.001,0.02),2):sig(rnd(0.05,2.0),2)); }
+const sumNu=(r,sg)=>r.eq.filter(s=>s.nu*sg>0).reduce((a,s)=>a+Math.abs(s.nu),0);
 function makeTask(force){
-  st.art=force||pick([...st.arts]);
+  st.art=force||draw("art:"+[...st.arts].sort().join(","),[...st.arts]);
   if(st.art==="T") return makeText();
   SY=st.art==="P"?"p":"c"; KS=st.art==="P"?"p":(st.art==="L"||st.art==="S"?"L":"c");
   if(st.art==="L"||st.art==="S") return finishTask(makeKL(st.art==="L"?"K":"L"));
   if(st.art==="P") return finishTask(makeKP());
-  const id=pick(POOL[st.art][st.lv]), r=RX[id];
+  const id=drawRx(st.art,st.lv), r=RX[id];
   const T={id,r,art:st.art,lv:st.lv,steps:[],given:[],asked:"",sol:[]};
   const {mwgStep,unitStep,withUnit}=stepKit(r,T);
+  const d0=dnu(r);
 
   if(st.art==="K"&&(st.lv==="L"||st.lv==="M")){
-    const c=genConcs(r), K=Kfrom(r,c);
-    T.given=r.eq.map((s,i)=>cc(s)+" = "+fg(c[i])+" mol/L");
-    T.text="Im Gleichgewicht wurden folgende Konzentrationen gemessen:";
-    T.asked="Gleichgewichtskonstante mit Einheit";
+    const vr=st.lv==="M"?drawVar("K"+st.lv+":"+id,["conc","nV"]):"conc";
+    let c=genConcs(r), V=1, n=null;
+    if(vr==="nV"){ V=pick([0.5,1.0,2.0,2.5,4.0,5.0,10]); n=c.map(v=>sig(v*V,2)); c=n.map(v=>v/V); }
+    const K=Kfrom(r,c);
+    if(vr==="nV"){
+      T.text=`In einem geschlossenen Gefäß mit dem Volumen V = ${fz(V,2)} L liegen im Gleichgewicht folgende Stoffmengen vor:`;
+      T.given=["V = "+fz(V,2)+" L"].concat(r.eq.map((s,i)=>"n("+s.f+") = "+fg(n[i])+" mol"));
+    } else {
+      T.given=r.eq.map((s,i)=>cc(s)+" = "+fg(c[i])+" mol/L");
+      T.text="Im Gleichgewicht wurden folgende Konzentrationen gemessen:";
+    }
+    T.asked="Gleichgewichtskonstante"+askU();
     const inv=1/K, noexp=r.eq.reduce((p,s,i)=>p*Math.pow(c[i],Math.sign(s.nu)),1), fac=r.eq.reduce((p,s,i)=>p*Math.pow(Math.abs(s.nu)*c[i],Math.sign(s.nu)),1);
-    T.steps=[mwgStep(),
-      withUnit({kind:"vals",title:"Gleichgewichtskonstante berechnen",desc:"Setze die Gleichgewichtskonzentrationen in das Massenwirkungsgesetz ein (Zahlenwert mit drei gültigen Ziffern).",
-       fields:[{lab:"K<sub>c</sub> =",exp:()=>K,alt:[[inv,"Das ist der Kehrwert – die Produkte gehören in den Zähler."],[noexp,"Die Exponenten (stöchiometrische Faktoren) fehlen."],[fac,"Die Faktoren sind Exponenten, keine Vorfaktoren."]]}],
+    const cStep=vr==="nV"?{kind:"vals",title:"Konzentrationen berechnen",desc:"Rechne die Stoffmengen in Konzentrationen um: c = n / V.",
+      fields:r.eq.map((s,i)=>({lab:cc(s)+" =",unit:"mol/L",exp:()=>c[i],alt:[[n[i],"Das ist die Stoffmenge – teile durch das Volumen V."],[n[i]*V,"Teile durch V, statt zu multiplizieren."]].filter(q=>!near(q[0],c[i]))})),
+      tip:()=>r.eq.map((s,i)=>cc(s)+" = "+fr(n[i])+" mol : "+fz(V,2)+" L").join("; "),solHTML:()=>r.eq.map((s,i)=>cc(s)+" = "+fz(c[i])+" mol/L").join("; ")}:null;
+    const kStep=withUnit({kind:"vals",title:"Gleichgewichtskonstante berechnen",desc:"Setze die Gleichgewichtskonzentrationen in das Massenwirkungsgesetz ein (Zahlenwert mit drei gültigen Ziffern).",
+       fields:[{lab:"K<sub>c</sub> =",exp:()=>{ if(cStep){ const own=cStep.fields.map(f=>f.val); if(own.every(isFinite)) return Kfrom(r,own); } return K; },expAlt:()=>K,
+         alt:[[inv,"Das ist der Kehrwert – die Produkte gehören in den Zähler."],[noexp,"Die Exponenten (stöchiometrische Faktoren) fehlen."],[fac,"Die Faktoren sind Exponenten, keine Vorfaktoren."]]}],
        tip:()=>`K<sub>c</sub> = ${frac(r.eq.filter(s=>s.nu>0).map(s=>"("+fg(c[r.eq.indexOf(s)])+")"+(s.nu>1?"<sup>"+s.nu+"</sup>":"")).join(" · "),r.eq.filter(s=>s.nu<0).map(s=>"("+fg(c[r.eq.indexOf(s)])+")"+(-s.nu>1?"<sup>"+(-s.nu)+"</sup>":"")).join(" · "))}`,
-       solHTML:()=>"K<sub>c</sub> = "+fz(K)})];
-    T.result="K<sub>c</sub> = "+fz(K)+" "+(dnu(r)?unitTxt(dnu(r)):"(ohne Einheit)");
+       solHTML:()=>"K<sub>c</sub> = "+fz(K)});
+    T.steps=[mwgStep()].concat(cStep?[cStep]:[],[subStep(r,i=>({a:c[i],b:0}),{lhs:"K<sub>c</sub> ="}),kStep]);
+    T.result="K<sub>c</sub> = "+fz(K)+resU(d0);
   }
   else if(st.art==="K"&&st.lv==="S"){
-    // Umsatztabelle: Anfangskonzentrationen (oder Stoffmengen + Volumen) und eine Gleichgewichtsangabe
+    // Umsatztabelle: Anfangswerte (Konzentration oder Stoffmenge + Volumen) und eine Angabe zum Gleichgewicht
     const E=r.eq.map((s,i)=>i).filter(i=>r.eq[i].nu<0), P=r.eq.map((s,i)=>i).filter(i=>r.eq[i].nu>0);
-    const useN=Math.random()<0.5, V=useN?pick([0.5,2.0,2.5,4.0,5.0]):1;
-    let n0, c0, x, gi;
-    for(let tries=0;tries<200;tries++){
+    const vr=drawVar("KS:"+id,["c0P","c0E","n0","alpha"]);
+    const useN=vr==="n0", V=useN?pick([0.5,2.0,2.5,4.0,5.0]):1;
+    let n0, c0, x, gi=-1, e0=-1, pct=0;
+    for(let tries=0;tries<400;tries++){
       n0=r.eq.map(s=>s.nu<0?sig(rnd(0.6,3.0)*Math.max(1,-s.nu/1.5)*V,2):0);
       c0=n0.map(n=>n/V);
-      gi=pick(P);
       const xmax=Math.min(...E.map(i=>c0[i]/(-r.eq[i].nu)));
-      const ng=sig(rnd(0.2,0.7)*xmax*r.eq[gi].nu*V,2);
-      x=ng/V/r.eq[gi].nu;
+      if(vr==="alpha"){ e0=pick(E); pct=pick([20,25,30,35,40,45,50,55,60,65]); x=pct/100*c0[e0]/(-r.eq[e0].nu); }
+      else if(vr==="c0E"){ gi=pick(E); const x0=rnd(0.2,0.7)*xmax, cg=sig(c0[gi]+r.eq[gi].nu*x0,2); x=(c0[gi]-cg)/(-r.eq[gi].nu); }
+      else { gi=pick(P); const ng=sig(rnd(0.2,0.7)*xmax*r.eq[gi].nu*V,2); x=ng/V/r.eq[gi].nu; }
       if(x>0&&x<0.85*xmax) break;
     }
     const ceq=c0.map((c,i)=>round12(c+r.eq[i].nu*x)), K=Kfrom(r,ceq);
+    const gE=E.map(i=>"c<sub>0</sub>("+r.eq[i].f+") = "+fg(c0[i])+" mol/L");
     if(useN){
       T.text=`In einem geschlossenen Gefäß mit dem Volumen V = ${fz(V,2)} L werden ${E.map(i=>"n<sub>0</sub>("+r.eq[i].f+") = "+fg(n0[i])+" mol").join(" und ")} gegeben. Im Gleichgewicht liegen n(${r.eq[gi].f}) = ${fg(round12(x*r.eq[gi].nu*V))} mol vor.`;
       T.given=[ "V = "+fz(V,2)+" L" ].concat(E.map(i=>"n<sub>0</sub>("+r.eq[i].f+") = "+fg(n0[i])+" mol"),["n("+r.eq[gi].f+") im Gleichgewicht = "+fg(round12(x*r.eq[gi].nu*V))+" mol"]);
+    } else if(vr==="alpha"){
+      T.text=`Ein Gemisch mit ${gE.join(" und ")} reagiert, bis sich das Gleichgewicht eingestellt hat. Dann sind ${pct} % des eingesetzten ${r.eq[e0].f} umgesetzt.`;
+      T.given=gE.concat(["Umsatz von "+r.eq[e0].f+": "+pct+" %"]);
     } else {
-      T.text=`Ein Gemisch mit ${E.map(i=>"c<sub>0</sub>("+r.eq[i].f+") = "+fg(c0[i])+" mol/L").join(" und ")} reagiert, bis sich das Gleichgewicht eingestellt hat. Dann gilt c(${r.eq[gi].f}) = ${fg(ceq[gi])} mol/L.`;
-      T.given=E.map(i=>"c<sub>0</sub>("+r.eq[i].f+") = "+fg(c0[i])+" mol/L").concat(["c("+r.eq[gi].f+") im Gleichgewicht = "+fg(ceq[gi])+" mol/L"]);
+      T.text=`Ein Gemisch mit ${gE.join(" und ")} reagiert, bis sich das Gleichgewicht eingestellt hat. Dann gilt c(${r.eq[gi].f}) = ${fg(ceq[gi])} mol/L.`;
+      T.given=gE.concat(["c("+r.eq[gi].f+") im Gleichgewicht = "+fg(ceq[gi])+" mol/L"]);
     }
-    T.asked="Gleichgewichtskonzentrationen aller Stoffe und die Gleichgewichtskonstante mit Einheit";
+    T.asked="Gleichgewichtskonzentrationen aller Stoffe und die Gleichgewichtskonstante"+askU();
     const fields=r.eq.map((s,i)=>({lab:cc(s)+" =",unit:"mol/L",exp:()=>ceq[i],
       alt:[[c0[i]+Math.sign(s.nu)*x,"Beachte den stöchiometrischen Faktor: Die Konzentration ändert sich um "+Math.abs(s.nu)+" · x."],
            ...(useN?[[ceq[i]*V,"Das ist die Stoffmenge – teile durch das Volumen V."]]:[]),
@@ -2645,31 +2826,35 @@ function makeTask(force){
         alt:[[1/K,"Das ist der Kehrwert – die Produkte gehören in den Zähler."]]}],
       tip:()=>{ const own=T.steps[1].fields.map(f=>f.val); return "K<sub>c</sub> = "+frac(r.eq.filter(s=>s.nu>0).map(s=>"("+fz(own[r.eq.indexOf(s)])+")"+(s.nu>1?"<sup>"+s.nu+"</sup>":"")).join(" · "),r.eq.filter(s=>s.nu<0).map(s=>"("+fz(own[r.eq.indexOf(s)])+")"+(-s.nu>1?"<sup>"+(-s.nu)+"</sup>":"")).join(" · ")); },
       solHTML:()=>"K<sub>c</sub> = "+fz(K)};
+    const xTip=vr==="alpha"?`Aus dem Umsatz: x = α · c<sub>0</sub>(${r.eq[e0].f}) / ${-r.eq[e0].nu} = ${pct/100} · ${fr(c0[e0])} / ${-r.eq[e0].nu} = ${fr(x)} mol/L.`
+      :(r.eq[gi].nu>0?`Aus der Angabe zu ${r.eq[gi].f}: ${r.eq[gi].nu>1?r.eq[gi].nu+" · ":""}x = ${fr(ceq[gi])} mol/L → x = ${fr(x)} mol/L.`
+        :`Aus der Angabe zu ${r.eq[gi].f}: ${fr(ceq[gi])} = ${fr(c0[gi])} − ${-r.eq[gi].nu>1?(-r.eq[gi].nu)+" · ":""}x → x = ${fr(x)} mol/L.`);
     T.steps=[mwgStep(),
-      {kind:"vals",title:"Gleichgewichtskonzentrationen (Umsatztabelle)",desc:(useN?"Rechne zuerst alle Stoffmengen in Konzentrationen um (c = n / V). ":"")+"Bestimme aus der Gleichgewichtsangabe den Umsatz x und damit die Konzentrationen im Gleichgewicht: c = c<sub>0</sub> + ν · x (Edukte nehmen ab, Produkte zu).",
+      {kind:"vals",title:"Gleichgewichtskonzentrationen (Umsatztabelle)",desc:(useN?"Rechne zuerst alle Stoffmengen in Konzentrationen um (c = n / V). ":"")+"Bestimme aus der Angabe den Umsatz x und damit die Konzentrationen im Gleichgewicht: c = c<sub>0</sub> + ν · x (Edukte nehmen ab, Produkte zu).",
        fields,
        tip:()=>{ const rows=r.eq.map((s,i)=>`<tr><td>${s.f}</td><td>${fr(c0[i])}</td><td>${s.nu<0?"− ":"+ "}${Math.abs(s.nu)>1?Math.abs(s.nu)+"·":""}x</td></tr>`).join("");
-         return `${useN?"c<sub>0</sub> = n<sub>0</sub> / V. ":""}Aus der Angabe zu ${r.eq[gi].f}: ${r.eq[gi].nu>1?r.eq[gi].nu+" · ":""}x = ${fr(ceq[gi])} mol/L → x = ${fr(x)} mol/L.<table class="ex-ice"><tr><th>Stoff</th><th>c<sub>0</sub> in mol/L</th><th>Änderung</th></tr>${rows}</table>`; },
+         return `${useN?"c<sub>0</sub> = n<sub>0</sub> / V. ":""}${xTip}<table class="ex-ice"><tr><th>Stoff</th><th>c<sub>0</sub> in mol/L</th><th>Änderung</th></tr>${rows}</table>`; },
        solHTML:()=>r.eq.map((s,i)=>cc(s)+" = "+fz(ceq[i])+" mol/L").join("; ")},
+      subStep(r,i=>({a:ceq[i],b:0}),{lhs:"K<sub>c</sub> =",desc:"Setze die Gleichgewichtskonzentrationen aus der Umsatztabelle in den Bruch ein: den Wert in die Klammer, den Exponenten in das kleine Feld dahinter (bei Exponent 1 leer lassen)."}),
       withUnit(kStep)];
-    T.result="K<sub>c</sub> = "+fz(K)+" "+(dnu(r)?unitTxt(dnu(r)):"(ohne Einheit)");
+    T.result="K<sub>c</sub> = "+fz(K)+resU(d0);
   }
   else if(st.art==="C"&&(st.lv==="L"||st.lv==="M")){
-    let c, K, mi;
-    c=genConcs(r); K=sig(Kfrom(r,c),2);
-    mi=st.lv==="M"&&r.eq.some(s=>Math.abs(s.nu)>1)&&Math.random()<0.7 ? pick(r.eq.map((s,i)=>i).filter(i=>Math.abs(r.eq[i].nu)>1)) : Math.floor(Math.random()*r.eq.length);
+    const mi=+drawVar("C"+st.lv+":"+id,r.eq.map((s,i)=>String(i)));
+    const c=genConcs(r), K=sig(Kfrom(r,c),2);
     const s=r.eq[mi], others=r.eq.reduce((p,q,i)=>i===mi?p:p*Math.pow(c[i],q.nu),1);
     const val=Math.pow(K/others,1/s.nu);
-    const d=dnu(r);
+    const d=d0;
     T.text=`Bei einer bestimmten Temperatur gilt K<sub>c</sub> = ${fg(K)}${d?" "+unitTxt(d):""}. Im Gleichgewicht wurden gemessen:`;
     T.given=["K<sub>c</sub> = "+fg(K)+(d?" "+unitTxt(d):"")].concat(r.eq.map((q,i)=>i===mi?null:cc(q)+" = "+fg(c[i])+" mol/L").filter(Boolean));
     T.asked="Gleichgewichtskonzentration "+cc(s);
     const a=Math.abs(s.nu);
     T.steps=[mwgStep(),
+      subStep(r,i=>i===mi?{a:0,b:1}:{a:c[i],b:0},{lhs:"K<sub>c</sub> = "+fg(K)+" =",desc:"Setze die gegebenen Werte in den Bruch ein. Die gesuchte Konzentration "+cc(s)+" schreibst du als x. Trage den Wert in die Klammer und den Exponenten in das kleine Feld dahinter ein (bei Exponent 1 leer lassen)."}),
       {kind:"vals",req:(()=>{ const rest=r.eq.filter((q,i)=>i!==mi), E=rest.filter(q=>q.nu<0).map(q=>({sp:q})), P=rest.filter(q=>q.nu>0).map(q=>({sp:q}));
          return s.nu>0?{t:s,num:[{k:1}].concat(E),den:P}:{t:s,num:P,den:[{k:1}].concat(E)}; })(),
        title:"Nach "+cc(s)+" umstellen und berechnen",desc:"Stelle das Massenwirkungsgesetz nach der gesuchten Konzentration um"+(a>1?" (der Exponent "+a+" erfordert am Ende eine Wurzel)":"")+" und setze die Werte ein.",
-       fields:[{lab:cc(s)+" =",unit:"mol/L",exp:()=>val,alt:[[Math.pow(val,a),"Du hast "+term(s,"exp")+" berechnet – zieh noch die "+(a===2?"Quadrat":a===3?"dritte ":"")+"wurzel."],[Math.pow(others/K,1/s.nu),"Prüfe die Umstellung: Steht der Stoff im Zähler oder im Nenner?"],[Math.pow(K*others,1/s.nu),"Prüfe die Umstellung: Steht der Stoff im Zähler oder im Nenner?"]].filter(q=>!near(q[0],val))}],
+       fields:[{lab:cc(s)+" =",unit:"mol/L",exp:()=>val,alt:[[Math.pow(val,a),"Du hast "+term(s,"exp")+" berechnet – zieh noch die "+(a===2?"Quadrat":a===3?"dritte ":a+". ")+"wurzel."],[Math.pow(others/K,1/s.nu),"Prüfe die Umstellung: Steht der Stoff im Zähler oder im Nenner?"],[Math.pow(K*others,1/s.nu),"Prüfe die Umstellung: Steht der Stoff im Zähler oder im Nenner?"]].filter(q=>!near(q[0],val))}],
        tip:()=>{ const rest=r.eq.map((q,i)=>i===mi?null:q).filter(Boolean);
          const num=rest.filter(q=>q.nu<0).map(q=>term(q,"exp")), den=rest.filter(q=>q.nu>0).map(q=>term(q,"exp"));
          const lhs=term(s,"exp");
@@ -2699,23 +2884,23 @@ function makeTask(force){
     xs=[r1,r2].find(v=>v>0&&v<xmax); const xo=[r1,r2].find(v=>v!==xs);
     const c0=r.eq.map((s,i)=>s.nu<0?(i===0?a:b):0);
     const ceq=r.eq.map((s,i)=>c0[i]+s.nu*xs);
-    const ai=pick(r.eq.map((s,i)=>i)); asked=r.eq[ai];
-    const d=dnu(r);
+    const ai=+drawVar("CS:"+id,r.eq.map((s,i)=>String(i))); asked=r.eq[ai];
+    const d=d0;
     T.text=`Bei einer bestimmten Temperatur gilt K<sub>c</sub> = ${fg(K)}${d?" "+unitTxt(d):""}. Man setzt ${r.eq.filter(s=>s.nu<0).map((s,i)=>"c<sub>0</sub>("+s.f+") = "+fg(i===0?a:b)+" mol/L").join(" und ")} ein; Produkte sind anfangs nicht vorhanden.`;
     T.given=["K<sub>c</sub> = "+fg(K)+(d?" "+unitTxt(d):"")].concat(r.eq.filter(s=>s.nu<0).map((s,i)=>"c<sub>0</sub>("+s.f+") = "+fg(i===0?a:b)+" mol/L"));
     T.asked="Gleichgewichtskonzentration "+cc(asked);
     const ice=r.eq.map((s,i)=>`${cc(s)} = ${s.nu<0?fr(c0[i])+" − ":""}${Math.abs(s.nu)>1?Math.abs(s.nu):""}x`).join("; ");
     const pqP=B/A, pqQ=Cc/A;
     T.steps=[mwgStep(),
+      subStep(r,i=>({a:c0[i],b:r.eq[i].nu}),{lhs:"K<sub>c</sub> = "+fg(K)+" =",desc:"Drücke die Gleichgewichtskonzentrationen durch den Umsatz x aus (c = c<sub>0</sub> + ν · x, Edukte nehmen ab, Produkte zu) und trage sie in den Bruch ein, zum Beispiel 0,5 − x oder 2x. Den Exponenten schreibst du in das kleine Feld dahinter (bei Exponent 1 leer lassen)."}),
       {kind:"vals",title:"Umsatz x berechnen",desc:"Drücke alle Gleichgewichtskonzentrationen durch x aus ("+ice+"), setze sie in das Massenwirkungsgesetz ein und löse die entstehende quadratische Gleichung. Nur eine Lösung ist chemisch sinnvoll (0 < x < "+fr(xmax)+" mol/L).",
        fields:[{lab:"x =",unit:"mol/L",exp:()=>xs,alt:(xo!=null?[[xo,"Diese Lösung der quadratischen Gleichung ist chemisch nicht sinnvoll (negative Konzentration)."]]:[])}],
        tip:()=>{ const eqs={ab:`x<sup>2</sup> / ((${fr(a)} − x)(${fr(b)} − x)) = ${fr(K)}`,hi:`(2x)<sup>2</sup> / ((${fr(a)} − x)(${fr(b)} − x)) = ${fr(K)}`,a1:`x<sup>2</sup> / (${fr(a)} − x) = ${fr(K)}`,n2o4:`(2x)<sup>2</sup> / (${fr(a)} − x) = ${fr(K)}`}[q];
-         const sg=v=>(v<0?"− ":"+ ")+fz(Math.abs(v));
          const sg2=v=>(v<0?"− ":"+ ")+fr(Math.abs(v));
          return `${eqs}<br>Ausmultipliziert und geordnet: ${A===1?"":fr(A)+"·"}x<sup>2</sup> ${sg2(B)}·x ${sg2(Cc)} = 0`+(A===1?"":`<br>Normalform (durch ${fr(A)} teilen): x<sup>2</sup> ${sg2(pqP)}·x ${sg2(pqQ)} = 0`)+`<br>p-q-Formel: x = −p/2 ± √((p/2)<sup>2</sup> − q) mit p = ${fr(pqP)} und q = ${fr(pqQ)}`; },
        solHTML:()=>"x = "+fz(xs)+" mol/L"+(xo!=null?" (die zweite Lösung x = "+fz(xo)+" mol/L ist chemisch nicht sinnvoll)":"")},
       {kind:"vals",title:cc(asked)+" im Gleichgewicht",desc:"Berechne die gesuchte Konzentration mit deinem x.",
-       fields:[{lab:cc(asked)+" =",unit:"mol/L",exp:()=>{ const own=T.steps[1].fields[0].val; const xx=isFinite(own)?own:xs; return c0[ai]+asked.nu*xx; },expAlt:()=>ceq[ai],
+       fields:[{lab:cc(asked)+" =",unit:"mol/L",exp:()=>{ const own=T.steps[2].fields[0].val; const xx=isFinite(own)?own:xs; return c0[ai]+asked.nu*xx; },expAlt:()=>ceq[ai],
          alt:[[xs,"Das ist x – beachte, wie sich die Konzentration aus x ergibt ("+cc(asked)+" = "+(asked.nu<0?fr(c0[ai])+" − ":"")+(Math.abs(asked.nu)>1?Math.abs(asked.nu):"")+"x)."]].filter(q=>!near(q[0],ceq[ai]))}],
        tip:()=>`${cc(asked)} = ${asked.nu<0?fr(c0[ai])+" − ":""}${Math.abs(asked.nu)>1?Math.abs(asked.nu)+" · ":""}x`,
        solHTML:()=>cc(asked)+" = "+fz(ceq[ai])+" mol/L"}];
@@ -2725,7 +2910,7 @@ function makeTask(force){
   return finishTask(T);
 }
 function finishTask(T){
-  T.steps.forEach(s=>{ s.done=false; s.tries=0; s.shown=false; s.touched=false; s.vals={n:[],d:[]}; s.okSlots={}; if(s.fields) s.fields.forEach(f=>{f.val=NaN;f.ok=false;}); });
+  T.steps.forEach(s=>{ s.done=false; s.tries=0; s.shown=false; s.touched=false; s.vals={n:[],d:[]}; s.sv={n:[],d:[]}; s.sOk={}; s.okSlots={}; if(s.fields) s.fields.forEach(f=>{f.val=NaN;f.ok=false;}); });
   return T;
 }
 
@@ -2758,7 +2943,84 @@ const CTX={
   "PbCl2":"Blei(II)-chlorid ist ein weißes, in kaltem Wasser schwer lösliches Salz.",
   "Ag2CrO4":"Bei der Chlorid-Titration nach Mohr zeigt rotbraunes Silberchromat den Endpunkt an.",
   "Ag2SO4":"Silbersulfat ist ein in Wasser mäßig lösliches Salz.",
-  "Ag2CO3":"Silbercarbonat fällt als hellgelber Niederschlag aus, wenn Silbernitrat- und Natriumcarbonat-Lösung gemischt werden."};
+  "Ag2CO3":"Silbercarbonat fällt als hellgelber Niederschlag aus, wenn Silbernitrat- und Natriumcarbonat-Lösung gemischt werden.",
+  est:"Essigsäure und Ethanol reagieren unter Säurekatalyse zu Essigsäureethylester und Wasser (Veresterung).",
+  no3:"In der Atmosphäre reagiert Stickstoffmonooxid mit Ozon zu Stickstoffdioxid und Sauerstoff.",
+  noco:"In heißen Abgasen reagiert Stickstoffdioxid mit Kohlenstoffmonooxid zu Stickstoffmonooxid und Kohlenstoffdioxid.",
+  so2cl2:"Schwefeldioxid und Chlor reagieren in einem geschlossenen Gefäß zu Sulfurylchlorid.",
+  so2cl2_r:"Sulfurylchlorid zerfällt beim Erhitzen in einem geschlossenen Gefäß teilweise in Schwefeldioxid und Chlor.",
+  eth:"Ethen wird an einem Katalysator mit Wasserstoff zu Ethan hydriert.",
+  ethoh:"Ethanol wird großtechnisch durch die Addition von Wasserdampf an Ethen hergestellt.",
+  i3:"Iod löst sich gut in Kaliumiodid-Lösung, weil Iod-Moleküle mit Iodid-Ionen Triiodid-Ionen bilden.",
+  fescn2:"Gibt man zu einer Lösung des roten Eisen(III)-thiocyanat-Komplexes weitere Thiocyanat-Ionen, bildet sich ein zweiter Komplex.",
+  pcl5_r:"Phosphortrichlorid reagiert in einem geschlossenen Gefäß mit Chlor zu Phosphorpentachlorid.",
+  co_r:"Kohlenstoffdioxid und Wasserstoff reagieren bei hoher Temperatur teilweise zu Kohlenstoffmonooxid und Wasserdampf (Rückreaktion der Wassergas-Shift-Reaktion).",
+  cocl2_r:"Phosgen zerfällt beim Erhitzen in einem geschlossenen Gefäß teilweise in Kohlenstoffmonooxid und Chlor.",
+  so2no2_r:"Schwefeltrioxid und Stickstoffmonooxid reagieren in einem geschlossenen Gefäß zu Schwefeldioxid und Stickstoffdioxid.",
+  hac:"In wässriger Lösung ist Essigsäure nur zu einem kleinen Teil in Acetat-Ionen und Wasserstoff-Ionen (Oxonium-Ionen) zerfallen.",
+  c2h6:"Beim Steamcracken wird Ethan bei hoher Temperatur zu Ethen und Wasserstoff dehydriert.",
+  hbr:"Wasserstoff und Bromdampf reagieren in einem geschlossenen Gefäß zu Bromwasserstoff.",
+  hcl:"Wasserstoff und Chlor reagieren in einem geschlossenen Gefäß zu Chlorwasserstoff.",
+  nocl:"Stickstoffmonooxid und Chlor reagieren in einem geschlossenen Gefäß zu Nitrosylchlorid.",
+  nocl_r:"Nitrosylchlorid zerfällt beim Erhitzen teilweise in Stickstoffmonooxid und Chlor.",
+  noco2:"Im Abgaskatalysator werden Stickstoffmonooxid und Kohlenstoffmonooxid zu Stickstoff und Kohlenstoffdioxid umgesetzt.",
+  co2o2:"Kohlenstoffmonooxid wird mit Sauerstoff zu Kohlenstoffdioxid oxidiert.",
+  h2o:"Bei sehr hoher Temperatur stellt sich zwischen Wasserstoff, Sauerstoff und Wasserdampf ein Gleichgewicht ein.",
+  no2h2:"Stickstoffmonooxid wird mit Wasserstoff zu Stickstoff und Wasserdampf reduziert.",
+  n2o2:"Bei hohen Temperaturen reagieren Stickstoff und Sauerstoff zu Stickstoffdioxid.",
+  agnh3:"Silber-Ionen bilden mit Ammoniak den farblosen Diamminsilber(I)-Komplex.",
+  cunh3:"Kupfer(II)-Ionen bilden mit Ammoniak den tiefblauen Tetraamminkupfer(II)-Komplex.",
+  ch3oh:"Methanol wird großtechnisch aus Kohlenstoffmonooxid und Wasserstoff hergestellt.",
+  ch4h2o:"Bei der Dampfreformierung reagiert Methan mit Wasserdampf zu Kohlenstoffmonooxid und Wasserstoff.",
+  ch4co2:"Bei der Dampfreformierung kann Methan mit Wasserdampf auch zu Kohlenstoffdioxid und Wasserstoff reagieren.",
+  ch4h2s:"Kohlenstoffdisulfid lässt sich bei hoher Temperatur aus Methan und Schwefelwasserstoff herstellen.",
+  nh3ox:"Beim Ostwald-Verfahren wird Ammoniak mit Sauerstoff zu Stickstoffmonooxid und Wasserdampf oxidiert.",
+  no2_r:"Stickstoffdioxid zerfällt bei hohen Temperaturen teilweise in Stickstoffmonooxid und Sauerstoff.",
+  so3_r:"Schwefeltrioxid zerfällt bei hohen Temperaturen teilweise in Schwefeldioxid und Sauerstoff.",
+  nh3_r:"Ammoniak zerfällt an heißen Metalloberflächen teilweise in Stickstoff und Wasserstoff.",
+  n2o4_r:"Braunes Stickstoffdioxid bildet beim Abkühlen teilweise farbloses Distickstofftetraoxid.",
+  deacon_r:"Chlor und Wasserdampf reagieren bei hoher Temperatur teilweise zu Chlorwasserstoff und Sauerstoff.",
+  i2d:"Bei sehr hohen Temperaturen zerfallen Iod-Moleküle teilweise in Iod-Atome.",
+  br2d:"Bei sehr hohen Temperaturen zerfallen Brom-Moleküle teilweise in Brom-Atome.",
+  "AgI":"Silberiodid fällt als gelber Niederschlag aus, wenn Silbernitrat-Lösung zu Kaliumiodid-Lösung gegeben wird.",
+  "AgSCN":"Silberthiocyanat fällt bei der Titration nach Volhard als weißer, schwer löslicher Niederschlag aus.",
+  "AgCN":"Silbercyanid fällt als weißer Niederschlag aus, wenn Silber-Ionen auf Cyanid-Ionen treffen.",
+  "BaCO3":"Bariumcarbonat ist ein weißes, in Wasser schwer lösliches Salz.",
+  "BaCrO4":"Gelbes Bariumchromat fällt beim Nachweis von Barium-Ionen mit Chromat-Lösung aus.",
+  "PbSO4":"Beim Entladen eines Bleiakkus entsteht an beiden Elektroden schwer lösliches Blei(II)-sulfat.",
+  "SrCO3":"Strontiumcarbonat kommt in der Natur als Mineral Strontianit vor.",
+  "ZnCO3":"Zinkcarbonat kommt in der Natur als Mineral Smithsonit vor.",
+  "MnCO3":"Mangan(II)-carbonat kommt in der Natur als Mineral Rhodochrosit (Manganspat) vor.",
+  "CuI":"Gibt man Kaliumiodid-Lösung zu einer Kupfer(II)-Lösung, fällt weißes Kupfer(I)-iodid aus.",
+  "FeCO3":"Eisen(II)-carbonat kommt in der Natur als Mineral Siderit (Eisenspat) vor.",
+  "PbCO3":"Blei(II)-carbonat kommt in der Natur als Mineral Cerussit vor.",
+  "ZnS":"Zinksulfid kommt als Zinkblende vor und wird als Leuchtstoff verwendet.",
+  "PbS":"Blei(II)-sulfid kommt als Bleiglanz vor, dem wichtigsten Bleierz.",
+  "CdS":"Cadmiumsulfid ist ein leuchtend gelbes, in Wasser äußerst schwer lösliches Pigment.",
+  "FeS":"Schwarzes Eisen(II)-sulfid fällt aus, wenn Eisen(II)-Ionen auf Sulfid-Ionen treffen.",
+  "CaC2O4":"Calciumoxalat ist in Wasser schwer löslich und ein häufiger Bestandteil von Nierensteinen.",
+  "MgCO3":"Magnesiumcarbonat kommt in der Natur als Mineral Magnesit vor und wird als Kletterkreide genutzt.",
+  "CdCO3":"Cadmiumcarbonat ist ein weißes, in Wasser schwer lösliches Salz.",
+  "PbCrO4":"Blei(II)-chromat wurde früher als gelbes Pigment („Chromgelb“) verwendet.",
+  "SrCrO4":"Strontiumchromat ist ein gelbes, in Wasser wenig lösliches Salz.",
+  "BaF2":"Bariumfluorid ist ein schwer lösliches Salz, aus dem optische Fenster hergestellt werden.",
+  "MgF2":"Magnesiumfluorid wird als dünne Entspiegelungsschicht auf Linsen aufgedampft.",
+  "SrF2":"Strontiumfluorid ist ein in Wasser schwer lösliches Salz.",
+  "PbF2":"Blei(II)-fluorid ist ein weißes, in Wasser schwer lösliches Salz.",
+  "PbBr2":"Blei(II)-bromid ist ein weißes, in kaltem Wasser schwer lösliches Salz.",
+  "Ca(OH)2":"Calciumhydroxid (gelöschter Kalk) löst sich nur wenig in Wasser; die Lösung heißt Kalkwasser.",
+  "Zn(OH)2":"Gibt man zu einer Zink-Lösung etwas Natronlauge, fällt weißes Zinkhydroxid aus.",
+  "Cu(OH)2":"Gibt man zu einer Kupfer(II)-Lösung Natronlauge, fällt hellblaues Kupfer(II)-hydroxid aus.",
+  "Fe(OH)2":"Aus Eisen(II)-Lösungen fällt mit Natronlauge grünlich-weißes Eisen(II)-hydroxid aus.",
+  "Pb(OH)2":"Aus Blei(II)-Lösungen fällt mit wenig Natronlauge weißes Blei(II)-hydroxid aus.",
+  "Cd(OH)2":"Cadmiumhydroxid fällt aus Cadmium-Lösungen mit Natronlauge als weißer Niederschlag aus.",
+  "Ag2C2O4":"Silberoxalat ist ein weißes, in Wasser schwer lösliches Salz.",
+  "Hg2Cl2":"Quecksilber(I)-chlorid (Kalomel) ist ein weißes, sehr schwer lösliches Salz.",
+  "Al(OH)3":"Aluminiumhydroxid fällt als weißer, gallertartiger Niederschlag aus und dient in Kläranlagen als Flockungsmittel.",
+  "Fe(OH)3":"Rotbraunes Eisen(III)-hydroxid fällt zum Beispiel bei der Enteisenung von Trinkwasser aus.",
+  "Cr(OH)3":"Aus Chrom(III)-Lösungen fällt mit Natronlauge graugrünes Chrom(III)-hydroxid aus.",
+  "Ag3PO4":"Gelbes Silberphosphat fällt beim Nachweis von Phosphat-Ionen mit Silbernitrat-Lösung aus.",
+  "Ca3(PO4)2":"Calciumphosphat ist ein Hauptbestandteil von Knochen und Zähnen und in Wasser sehr schwer löslich."};
 const artikel=a=>/^(Partialdruck |Löslichkeitsprodukt)/.test(a)?(/^Löslichkeitsprodukt/.test(a)?"das":"den"):"die";
 function joinList(a){ return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" und "+a[a.length-1]; }
 function narr(T){
@@ -2768,12 +3030,15 @@ function narr(T){
   const q=/\?|Berechne/.test(body)?"":" Berechne "+artikel(T.asked)+" "+T.asked+".";
   return (CTX[key]?CTX[key]+" ":"")+body+q;
 }
-const LCR=[{id:"nh3",dH:-92},{id:"so3",dH:-198},{id:"n2o4",dH:57},{id:"hi",dH:-9.4},{id:"co",dH:-41},{id:"no",dH:181},{id:"pcl5",dH:88},{id:"cocl2",dH:-108},{id:"fescn",dH:-7,aq:true}];
+const LCR=[{id:"nh3",dH:-92},{id:"so3",dH:-198},{id:"n2o4",dH:57},{id:"hi",dH:-9.4},{id:"co",dH:-41},{id:"no",dH:181},{id:"pcl5",dH:88},{id:"cocl2",dH:-108},{id:"fescn",dH:-7,aq:true},
+  {id:"no2",dH:-114},{id:"hi2",dH:9.4},{id:"deacon",dH:-114},{id:"so2cl2",dH:-67},{id:"so2cl2_r",dH:67},{id:"eth",dH:-137},{id:"ethoh",dH:-46},{id:"c2h6",dH:137},{id:"ch4h2o",dH:206},
+  {id:"ch3oh",dH:-91},{id:"co_r",dH:41},{id:"pcl5_r",dH:-88},{id:"nh3_r",dH:92},{id:"so3_r",dH:198},{id:"n2o4_r",dH:-57},{id:"hcl",dH:-184},{id:"nocl",dH:-77},{id:"h2o",dH:-484},
+  {id:"noco2",dH:-746},{id:"co2o2",dH:-566},{id:"ch4co2",dH:165},{id:"cocl2_r",dH:108}];
 function makeLC(){
-  const x=pick(LCR), r=RX[x.id], dn=dnu(r), exo=x.dH<0, lv=st.lv;
+  const xid=draw("T:lc",LCR.map(q=>q.id)), x=LCR.find(q=>q.id===xid), r=RX[x.id], dn=dnu(r), exo=x.dH<0, lv=st.lv;
   const dists=["T+","T-","add","rem","cat"].concat(x.aq?[]:["p+","p-"]);
-  const ds=pick(lv==="L"?dists.filter(v=>v!=="cat"&&!/^p/.test(v)||v==="cat"):dists);
-  const sp=pick(r.eq), nL=-r.eq.filter(s=>s.nu<0).reduce((a,s)=>a+s.nu,0), nR=r.eq.filter(s=>s.nu>0).reduce((a,s)=>a+s.nu,0);
+  const ds=draw("T:lcd:"+lv+x.id,lv==="L"?dists.filter(v=>!/^p/.test(v)):dists);
+  const sp=r.eq[draw("T:lcs:"+x.id,r.eq.map((q,i)=>i))], nL=-r.eq.filter(s=>s.nu<0).reduce((a,s)=>a+s.nu,0), nR=r.eq.filter(s=>s.nu>0).reduce((a,s)=>a+s.nu,0);
   let dir, kc, act, why, kwhy;
   const dHs=(x.dH>0?"+":"−")+String(Math.abs(x.dH)).replace(".",",");
   kwhy="Die Gleichgewichtskonstante hängt nur von der Temperatur ab.";
@@ -2802,10 +3067,13 @@ function makeLC(){
   return T;
 }
 function makeText(){
-  const sub=pick(["K","C","L","P","LC"]);
+  const sub=draw("T:sub",["K","C","L","P","LC"]);
   let T;
-  if(sub==="LC"){ SY="c"; KS="c"; T=finishTask(makeLC()); }
-  else { T=makeTask(sub==="L"?pick(["L","S"]):sub); T.text=narr(T); }
+  st.ns="T:";
+  try{
+    if(sub==="LC"){ SY="c"; KS="c"; T=finishTask(makeLC()); }
+    else { T=makeTask(sub==="L"?draw("T:LS",["L","S"]):sub); T.text=narr(T); }
+  } finally { st.ns=""; }
   st.art="T"; T.art="T"; T.sub=sub; T.textMode=true;
   return T;
 }
@@ -2830,7 +3098,7 @@ function stepKit(r,T){
     return {kind:"unit",d,np,ne,
       tip:()=>sol?`Jede Ionenkonzentration hat die Einheit mol/L: (mol/L)<sup>${np}</sup>, also mol<sup>${d}</sup>/L<sup>${d}</sup>.`:`Im Zähler steht (mol/L)<sup>${np}</sup>, im Nenner (mol/L)<sup>${ne}</sup>. Exponent: ${np} − ${ne} = ${d}, also mol<sup>${d}</sup>/L<sup>${d}</sup>.`,
       solHTML:()=>`mol<sup>${d}</sup>/L<sup>${d}</sup>`+(d===0?" → ohne Einheit":(d<0?" = "+unitTxt(d):""))}; };
-  const withUnit=st0=>{ const u=unitStep(), t=st0.tip, so=st0.solHTML;
+  const withUnit=st0=>{ if(!needUnit()) return st0; const u=unitStep(), t=st0.tip, so=st0.solHTML;
     st0.unit=u; st0.title=sol?"Löslichkeitsprodukt mit Einheit berechnen":"Gleichgewichtskonstante mit Einheit berechnen";
     st0.desc+=pres?" Trage direkt dahinter den Exponenten der Einheit ein: Jeder Partialdruck hat die Einheit bar (Exponent positiv, negativ oder 0)."
                   :" Trage direkt dahinter die Exponenten der Einheit ein: Jede Konzentration hat die Einheit mol/L (Exponent positiv, negativ oder 0).";
@@ -2844,27 +3112,85 @@ const kExpr=(r,vals,f)=>{ const t=termsVal(r,vals,f); return "K<sub>"+KS+"</sub>
 /* ---------- Löslichkeitsgleichgewicht (K_L) ---------- */
 const ION=(f,nu)=>({f,nu,ph:"aq"});
 const SALTS=[
-  {f:"AgCl",ions:[ION("Ag<sup>+</sup>",1),ION("Cl<sup>−</sup>",1)],K:1.8e-10,M:143.32,fr:"NaCl"},
-  {f:"AgBr",ions:[ION("Ag<sup>+</sup>",1),ION("Br<sup>−</sup>",1)],K:5.0e-13,M:187.77,fr:"NaBr"},
-  {f:"BaSO<sub>4</sub>",ions:[ION("Ba<sup>2+</sup>",1),ION("SO<sub>4</sub><sup>2−</sup>",1)],K:1.1e-10,M:233.39,fr:"Na<sub>2</sub>SO<sub>4</sub>"},
-  {f:"CaCO<sub>3</sub>",ions:[ION("Ca<sup>2+</sup>",1),ION("CO<sub>3</sub><sup>2−</sup>",1)],K:3.4e-9,M:100.09,fr:"Na<sub>2</sub>CO<sub>3</sub>"},
-  {f:"CaSO<sub>4</sub>",ions:[ION("Ca<sup>2+</sup>",1),ION("SO<sub>4</sub><sup>2−</sup>",1)],K:2.5e-5,M:136.14,fr:"Na<sub>2</sub>SO<sub>4</sub>"},
-  {f:"SrSO<sub>4</sub>",ions:[ION("Sr<sup>2+</sup>",1),ION("SO<sub>4</sub><sup>2−</sup>",1)],K:3.4e-7,M:183.68,fr:"Na<sub>2</sub>SO<sub>4</sub>"},
-  {f:"CaF<sub>2</sub>",ions:[ION("Ca<sup>2+</sup>",1),ION("F<sup>−</sup>",2)],K:3.9e-11,M:78.07,fr:"NaF"},
-  {f:"PbI<sub>2</sub>",ions:[ION("Pb<sup>2+</sup>",1),ION("I<sup>−</sup>",2)],K:7.1e-9,M:461.0,fr:"NaI"},
-  {f:"Mg(OH)<sub>2</sub>",ions:[ION("Mg<sup>2+</sup>",1),ION("OH<sup>−</sup>",2)],K:5.6e-12,M:58.32,fr:"NaOH"},
-  {f:"PbCl<sub>2</sub>",ions:[ION("Pb<sup>2+</sup>",1),ION("Cl<sup>−</sup>",2)],K:1.7e-5,M:278.1,fr:"NaCl"},
-  {f:"Ag<sub>2</sub>CrO<sub>4</sub>",ions:[ION("Ag<sup>+</sup>",2),ION("CrO<sub>4</sub><sup>2−</sup>",1)],K:1.1e-12,M:331.73,fr:"K<sub>2</sub>CrO<sub>4</sub>"},
-  {f:"Ag<sub>2</sub>SO<sub>4</sub>",ions:[ION("Ag<sup>+</sup>",2),ION("SO<sub>4</sub><sup>2−</sup>",1)],K:1.2e-5,M:311.80,fr:"Na<sub>2</sub>SO<sub>4</sub>"},
-  {f:"Ag<sub>2</sub>CO<sub>3</sub>",ions:[ION("Ag<sup>+</sup>",2),ION("CO<sub>3</sub><sup>2−</sup>",1)],K:8.5e-12,M:275.75,fr:"Na<sub>2</sub>CO<sub>3</sub>"}];
+  {f:"AgCl",ions:[ION("Ag<sup>+</sup>",1),ION("Cl<sup>−</sup>",1)],K:1.8e-10,M:143.32},
+  {f:"AgBr",ions:[ION("Ag<sup>+</sup>",1),ION("Br<sup>−</sup>",1)],K:5.0e-13,M:187.77},
+  {f:"BaSO<sub>4</sub>",ions:[ION("Ba<sup>2+</sup>",1),ION("SO<sub>4</sub><sup>2−</sup>",1)],K:1.1e-10,M:233.39},
+  {f:"CaCO<sub>3</sub>",ions:[ION("Ca<sup>2+</sup>",1),ION("CO<sub>3</sub><sup>2−</sup>",1)],K:3.4e-9,M:100.09},
+  {f:"CaSO<sub>4</sub>",ions:[ION("Ca<sup>2+</sup>",1),ION("SO<sub>4</sub><sup>2−</sup>",1)],K:2.5e-5,M:136.14},
+  {f:"SrSO<sub>4</sub>",ions:[ION("Sr<sup>2+</sup>",1),ION("SO<sub>4</sub><sup>2−</sup>",1)],K:3.4e-7,M:183.68},
+  {f:"CaF<sub>2</sub>",ions:[ION("Ca<sup>2+</sup>",1),ION("F<sup>−</sup>",2)],K:3.9e-11,M:78.07},
+  {f:"PbI<sub>2</sub>",ions:[ION("Pb<sup>2+</sup>",1),ION("I<sup>−</sup>",2)],K:7.1e-9,M:461.0},
+  {f:"Mg(OH)<sub>2</sub>",ions:[ION("Mg<sup>2+</sup>",1),ION("OH<sup>−</sup>",2)],K:5.6e-12,M:58.32},
+  {f:"PbCl<sub>2</sub>",ions:[ION("Pb<sup>2+</sup>",1),ION("Cl<sup>−</sup>",2)],K:1.7e-5,M:278.1},
+  {f:"Ag<sub>2</sub>CrO<sub>4</sub>",ions:[ION("Ag<sup>+</sup>",2),ION("CrO<sub>4</sub><sup>2−</sup>",1)],K:1.1e-12,M:331.73},
+  {f:"Ag<sub>2</sub>SO<sub>4</sub>",ions:[ION("Ag<sup>+</sup>",2),ION("SO<sub>4</sub><sup>2−</sup>",1)],K:1.2e-5,M:311.80},
+  {f:"Ag<sub>2</sub>CO<sub>3</sub>",ions:[ION("Ag<sup>+</sup>",2),ION("CO<sub>3</sub><sup>2−</sup>",1)],K:8.5e-12,M:275.75},
+  {f:"AgI",ions:[ION("Ag<sup>+</sup>",1),ION("I<sup>−</sup>",1)],K:8.5e-17,M:234.77},
+  {f:"AgSCN",ions:[ION("Ag<sup>+</sup>",1),ION("SCN<sup>−</sup>",1)],K:1.0e-12,M:165.95},
+  {f:"AgCN",ions:[ION("Ag<sup>+</sup>",1),ION("CN<sup>−</sup>",1)],K:6.0e-17,M:133.89},
+  {f:"BaCO<sub>3</sub>",ions:[ION("Ba<sup>2+</sup>",1),ION("CO<sub>3</sub><sup>2−</sup>",1)],K:2.6e-9,M:197.34},
+  {f:"BaCrO<sub>4</sub>",ions:[ION("Ba<sup>2+</sup>",1),ION("CrO<sub>4</sub><sup>2−</sup>",1)],K:1.2e-10,M:253.32},
+  {f:"PbSO<sub>4</sub>",ions:[ION("Pb<sup>2+</sup>",1),ION("SO<sub>4</sub><sup>2−</sup>",1)],K:1.6e-8,M:303.26},
+  {f:"SrCO<sub>3</sub>",ions:[ION("Sr<sup>2+</sup>",1),ION("CO<sub>3</sub><sup>2−</sup>",1)],K:5.6e-10,M:147.63},
+  {f:"ZnCO<sub>3</sub>",ions:[ION("Zn<sup>2+</sup>",1),ION("CO<sub>3</sub><sup>2−</sup>",1)],K:1.5e-10,M:125.39},
+  {f:"MnCO<sub>3</sub>",ions:[ION("Mn<sup>2+</sup>",1),ION("CO<sub>3</sub><sup>2−</sup>",1)],K:2.2e-11,M:114.95},
+  {f:"CuI",ions:[ION("Cu<sup>+</sup>",1),ION("I<sup>−</sup>",1)],K:1.3e-12,M:190.45},
+  {f:"FeCO<sub>3</sub>",ions:[ION("Fe<sup>2+</sup>",1),ION("CO<sub>3</sub><sup>2−</sup>",1)],K:3.1e-11,M:115.85},
+  {f:"PbCO<sub>3</sub>",ions:[ION("Pb<sup>2+</sup>",1),ION("CO<sub>3</sub><sup>2−</sup>",1)],K:7.4e-14,M:267.21},
+  {f:"ZnS",ions:[ION("Zn<sup>2+</sup>",1),ION("S<sup>2−</sup>",1)],K:1.6e-24,M:97.44},
+  {f:"PbS",ions:[ION("Pb<sup>2+</sup>",1),ION("S<sup>2−</sup>",1)],K:8.0e-28,M:239.26},
+  {f:"CdS",ions:[ION("Cd<sup>2+</sup>",1),ION("S<sup>2−</sup>",1)],K:8.0e-27,M:144.47},
+  {f:"FeS",ions:[ION("Fe<sup>2+</sup>",1),ION("S<sup>2−</sup>",1)],K:6.3e-18,M:87.91},
+  {f:"CaC<sub>2</sub>O<sub>4</sub>",ions:[ION("Ca<sup>2+</sup>",1),ION("C<sub>2</sub>O<sub>4</sub><sup>2−</sup>",1)],K:2.3e-9,M:128.10},
+  {f:"MgCO<sub>3</sub>",ions:[ION("Mg<sup>2+</sup>",1),ION("CO<sub>3</sub><sup>2−</sup>",1)],K:6.8e-6,M:84.31},
+  {f:"CdCO<sub>3</sub>",ions:[ION("Cd<sup>2+</sup>",1),ION("CO<sub>3</sub><sup>2−</sup>",1)],K:1.0e-12,M:172.42},
+  {f:"PbCrO<sub>4</sub>",ions:[ION("Pb<sup>2+</sup>",1),ION("CrO<sub>4</sub><sup>2−</sup>",1)],K:2.8e-13,M:323.19},
+  {f:"SrCrO<sub>4</sub>",ions:[ION("Sr<sup>2+</sup>",1),ION("CrO<sub>4</sub><sup>2−</sup>",1)],K:2.2e-5,M:203.61},
+  {f:"BaF<sub>2</sub>",ions:[ION("Ba<sup>2+</sup>",1),ION("F<sup>−</sup>",2)],K:1.8e-7,M:175.32},
+  {f:"MgF<sub>2</sub>",ions:[ION("Mg<sup>2+</sup>",1),ION("F<sup>−</sup>",2)],K:5.2e-11,M:62.30},
+  {f:"SrF<sub>2</sub>",ions:[ION("Sr<sup>2+</sup>",1),ION("F<sup>−</sup>",2)],K:4.3e-9,M:125.62},
+  {f:"PbF<sub>2</sub>",ions:[ION("Pb<sup>2+</sup>",1),ION("F<sup>−</sup>",2)],K:3.3e-8,M:245.20},
+  {f:"PbBr<sub>2</sub>",ions:[ION("Pb<sup>2+</sup>",1),ION("Br<sup>−</sup>",2)],K:6.6e-6,M:367.01},
+  {f:"Ca(OH)<sub>2</sub>",ions:[ION("Ca<sup>2+</sup>",1),ION("OH<sup>−</sup>",2)],K:5.5e-6,M:74.09},
+  {f:"Zn(OH)<sub>2</sub>",ions:[ION("Zn<sup>2+</sup>",1),ION("OH<sup>−</sup>",2)],K:3.0e-17,M:99.39},
+  {f:"Cu(OH)<sub>2</sub>",ions:[ION("Cu<sup>2+</sup>",1),ION("OH<sup>−</sup>",2)],K:2.2e-20,M:97.56},
+  {f:"Fe(OH)<sub>2</sub>",ions:[ION("Fe<sup>2+</sup>",1),ION("OH<sup>−</sup>",2)],K:4.9e-17,M:89.86},
+  {f:"Pb(OH)<sub>2</sub>",ions:[ION("Pb<sup>2+</sup>",1),ION("OH<sup>−</sup>",2)],K:1.4e-20,M:241.21},
+  {f:"Cd(OH)<sub>2</sub>",ions:[ION("Cd<sup>2+</sup>",1),ION("OH<sup>−</sup>",2)],K:7.2e-15,M:146.43},
+  {f:"Ag<sub>2</sub>C<sub>2</sub>O<sub>4</sub>",ions:[ION("Ag<sup>+</sup>",2),ION("C<sub>2</sub>O<sub>4</sub><sup>2−</sup>",1)],K:5.4e-12,M:303.75},
+  {f:"Hg<sub>2</sub>Cl<sub>2</sub>",ions:[ION("Hg<sub>2</sub><sup>2+</sup>",1),ION("Cl<sup>−</sup>",2)],K:1.4e-18,M:472.09},
+  {f:"Al(OH)<sub>3</sub>",ions:[ION("Al<sup>3+</sup>",1),ION("OH<sup>−</sup>",3)],K:3.0e-34,M:78.00},
+  {f:"Fe(OH)<sub>3</sub>",ions:[ION("Fe<sup>3+</sup>",1),ION("OH<sup>−</sup>",3)],K:2.8e-39,M:106.87},
+  {f:"Cr(OH)<sub>3</sub>",ions:[ION("Cr<sup>3+</sup>",1),ION("OH<sup>−</sup>",3)],K:6.3e-31,M:103.02},
+  {f:"Ag<sub>3</sub>PO<sub>4</sub>",ions:[ION("Ag<sup>+</sup>",3),ION("PO<sub>4</sub><sup>3−</sup>",1)],K:8.9e-17,M:418.57},
+  {f:"Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>",ions:[ION("Ca<sup>2+</sup>",3),ION("PO<sub>4</sub><sup>3−</sup>",2)],K:2.1e-33,M:310.17}];
+/* gut lösliche Salze als Quelle für ein gleichioniges Ion (liefern das Ion jeweils im Verhältnis 1 : 1) */
+const SRC={"Ag<sup>+</sup>":"AgNO<sub>3</sub>","Ba<sup>2+</sup>":"BaCl<sub>2</sub>","Ca<sup>2+</sup>":"CaCl<sub>2</sub>","Sr<sup>2+</sup>":"SrCl<sub>2</sub>","Pb<sup>2+</sup>":"Pb(NO<sub>3</sub>)<sub>2</sub>",
+  "Mg<sup>2+</sup>":"MgCl<sub>2</sub>","Zn<sup>2+</sup>":"ZnCl<sub>2</sub>","Cu<sup>2+</sup>":"CuCl<sub>2</sub>","Fe<sup>2+</sup>":"FeCl<sub>2</sub>","Fe<sup>3+</sup>":"FeCl<sub>3</sub>","Cd<sup>2+</sup>":"CdCl<sub>2</sub>",
+  "Al<sup>3+</sup>":"AlCl<sub>3</sub>","Cr<sup>3+</sup>":"CrCl<sub>3</sub>","Mn<sup>2+</sup>":"MnCl<sub>2</sub>","Hg<sub>2</sub><sup>2+</sup>":"Hg<sub>2</sub>(NO<sub>3</sub>)<sub>2</sub>",
+  "Cl<sup>−</sup>":"NaCl","Br<sup>−</sup>":"NaBr","I<sup>−</sup>":"NaI","F<sup>−</sup>":"NaF","OH<sup>−</sup>":"NaOH","SCN<sup>−</sup>":"KSCN","CN<sup>−</sup>":"KCN",
+  "SO<sub>4</sub><sup>2−</sup>":"Na<sub>2</sub>SO<sub>4</sub>","CO<sub>3</sub><sup>2−</sup>":"Na<sub>2</sub>CO<sub>3</sub>","CrO<sub>4</sub><sup>2−</sup>":"K<sub>2</sub>CrO<sub>4</sub>","S<sup>2−</sup>":"Na<sub>2</sub>S",
+  "C<sub>2</sub>O<sub>4</sub><sup>2−</sup>":"Na<sub>2</sub>C<sub>2</sub>O<sub>4</sub>","PO<sub>4</sub><sup>3−</sup>":"Na<sub>3</sub>PO<sub>4</sub>"};
+const C0S=[0.010,0.020,0.050,0.10,0.20];
+/* mögliche gleichionige Zusätze: Ion ci aus einem Fremdsalz; Näherung nur, wenn das Salz selbst höchstens 5 % dieses Ions beisteuert */
+function ciOpts(sa){
+  const K=sig(sa.K,2), res=[];
+  sa.ions.forEach((io,ci)=>{ if(!SRC[io.f]) return; const a=sa.ions[1-ci].nu, b=io.nu;
+    const cs=C0S.filter(c0=>{ const Lc=Math.pow(K/Math.pow(c0,b),1/a)/a; return b*Lc<=0.05*c0; });
+    if(cs.length) res.push({ci,cs}); });
+  return res;
+}
 const fM=m=>String(m).replace(".",",");
+const MV={mgL:{f:1,u:"mg/L"},gL:{f:1000,u:"g/L"},mg100:{f:10,u:"mg/100 mL"}};
 function makeKL(dirForce){
-  const lv=st.lv, pool=SALTS.filter(x=>lv==="L"?x.ions.every(i=>i.nu===1):(lv==="M"?x.ions.some(i=>i.nu>1):true));
-  const sa=pick(pool), r={solid:sa.f,eq:sa.ions}, T={id:"KL "+sa.f.replace(/<[^>]+>/g,""),r,art:(dirForce==="L"?"S":"L"),lv,steps:[],given:[],asked:""};
+  const lv=st.lv, dir=dirForce||pick(["K","L"]);
+  let pool=SALTS.filter(x=>lv==="L"?x.ions.every(i=>i.nu===1):(lv==="M"?x.ions.some(i=>i.nu>1):true));
+  if(dir==="L"&&lv==="S") pool=pool.filter(x=>ciOpts(x).length);
+  const fk=draw(st.ns+"salt:"+dir+lv,pool.map(x=>x.f)), sa=pool.find(x=>x.f===fk);
+  const r={solid:sa.f,eq:sa.ions}, T={id:"KL "+sa.f.replace(/<[^>]+>/g,""),r,art:(dir==="L"?"S":"L"),lv,steps:[],given:[],asked:""};
   const {mwgStep,withUnit}=stepKit(r,T);
   const fac=sa.ions.reduce((p,i)=>p*Math.pow(i.nu,i.nu),1), nsum=sa.ions.reduce((p,i)=>p+i.nu,0);
-  const Lexact=Math.pow(sa.K/fac,1/nsum);
-  const dir=dirForce||pick(["K","L"]), d=dnu(r);
+  const Lexact=Math.pow(sa.K/fac,1/nsum), d=dnu(r);
   const ionStep=Lget=>({kind:"vals",title:"Ionenkonzentrationen in der gesättigten Lösung",desc:"Bestimme aus der Löslichkeit L die Konzentrationen der Ionen (c = Faktor · L).",
      fields:sa.ions.map(io=>({lab:"c("+io.f+") =",unit:"mol/L",exp:()=>io.nu*Lget(),
        alt:io.nu>1?[[Lget(),"Pro Formeleinheit "+sa.f+" entstehen "+io.nu+" "+io.f+"-Ionen: c = "+io.nu+" · L."]]:[]})),
@@ -2872,43 +3198,54 @@ function makeKL(dirForce){
      solHTML:()=>sa.ions.map(io=>"c("+io.f+") = "+fz(io.nu*Lget())+" mol/L").join("; ")});
   if(dir==="K"){
     let L=sig(Lexact,2), giv=null;
-    if(lv==="S"){
-      const beta=sig(L*sa.M*1000,2);   // mg/L
-      L=beta/1000/sa.M;
-      T.text=`Die Löslichkeit von ${sa.f} in Wasser beträgt bei 25 °C β = ${fg(beta)} mg/L (M(${sa.f}) = ${fM(sa.M)} g/mol).`;
-      T.given=["β("+sa.f+") = "+fg(beta)+" mg/L","M("+sa.f+") = "+fM(sa.M)+" g/mol"];
-      giv={kind:"vals",title:"Löslichkeit in mol/L",desc:"Rechne die Massenkonzentration in die Stoffmengenkonzentration um: L = β / M (mg in g umrechnen).",
-        fields:[{lab:"L =",unit:"mol/L",exp:()=>L,alt:[[L*1000,"Rechne zuerst mg in g um (1 mg = 10<sup>−3</sup> g)."],[beta*sa.M,"Teile durch die molare Masse, statt zu multiplizieren."]]}],
-        tip:()=>`L = β / M = ${fr(beta/1000)} g/L : ${fM(sa.M)} g/mol`,solHTML:()=>"L = "+fz(L)+" mol/L"};
+    let vr=lv==="S"?drawVar("KLK:"+sa.f,["mgL","gL","mg100"]):"mol";
+    if(vr!=="mol"&&Lexact*sa.M*1000/MV[vr].f<0.001) vr="mol";   // extrem schwer lösliche Salze: Angabe in mol/L
+    if(vr!=="mol"){
+      const mv=MV[vr], beta=sig(L*sa.M*1000/mv.f,2);
+      L=beta*mv.f/1000/sa.M;
+      T.text=`Die Löslichkeit von ${sa.f} in Wasser beträgt bei 25 °C β = ${fg(beta)} ${mv.u} (M(${sa.f}) = ${fM(sa.M)} g/mol).`;
+      T.given=["β("+sa.f+") = "+fg(beta)+" "+mv.u,"M("+sa.f+") = "+fM(sa.M)+" g/mol"];
+      const conv={mgL:"Rechne die Massenkonzentration in die Stoffmengenkonzentration um: L = β / M (mg in g umrechnen).",
+                  gL:"Rechne die Massenkonzentration in die Stoffmengenkonzentration um: L = β / M.",
+                  mg100:"Rechne zuerst auf einen Liter um (100 mL = 0,1 L), dann mg in g, und teile durch die molare Masse: L = β / M."}[vr];
+      const alts={mgL:[[L*1000,"Rechne zuerst mg in g um (1 mg = 10<sup>−3</sup> g)."]],gL:[[L/1000,"Hier ist β schon in g/L angegeben – nicht noch einmal durch 1000 teilen."]],
+                  mg100:[[L/10,"β bezieht sich auf 100 mL: Für einen Liter ist die Masse zehnmal so groß."],[L*100,"Rechne mg in g um (1 mg = 10<sup>−3</sup> g)."]]}[vr];
+      giv={kind:"vals",title:"Löslichkeit in mol/L",desc:conv,
+        fields:[{lab:"L =",unit:"mol/L",exp:()=>L,alt:alts.concat([[beta*sa.M,"Teile durch die molare Masse, statt zu multiplizieren."]]).filter(q=>!near(q[0],L))}],
+        tip:()=>vr==="mg100"?`β = ${fr(beta)} mg in 100 mL = ${fr(beta*10)} mg/L = ${fr(beta/100)} g/L; L = ${fr(beta/100)} g/L : ${fM(sa.M)} g/mol`
+          :`L = β / M = ${fr(vr==="gL"?beta:beta/1000)} g/L : ${fM(sa.M)} g/mol`,
+        solHTML:()=>"L = "+fz(L)+" mol/L"};
     } else {
       T.text=`Die Löslichkeit von ${sa.f} in Wasser beträgt bei 25 °C L = ${fg(L)} mol/L.`;
       T.given=["L("+sa.f+") = "+fg(L)+" mol/L"];
     }
     const Lg=()=>{ const v=giv&&giv.fields[0].val; return giv&&isFinite(v)&&giv.fields[0].ok?v:L; };
     const Kv=Kfrom(r,sa.ions.map(io=>io.nu*L));
-    T.asked="Löslichkeitsprodukt mit Einheit";
+    T.asked="Löslichkeitsprodukt"+askU();
     const ions=ionStep(Lg);
     const kStep=withUnit({kind:"vals",title:"Löslichkeitsprodukt berechnen",desc:"Setze die Ionenkonzentrationen in das Löslichkeitsprodukt ein (Zahlenwert mit drei gültigen Ziffern).",
       fields:[{lab:"K<sub>L</sub> =",exp:()=>{ const own=ions.fields.map(f=>f.val); return own.every(isFinite)?Kfrom(r,own):Kv; },expAlt:()=>Kv,
         alt:[[Math.pow(L,nsum),"Die Ionenkonzentrationen sind nicht alle gleich L – beachte die Faktoren."],[sa.ions.reduce((p,io)=>p*io.nu*L,1),"Die Faktoren sind auch Exponenten."]].filter(q=>!near(q[0],Kv))}],
       tip:()=>{ const own=ions.fields.map(f=>f.val); return kExpr(r,own.every(isFinite)?own:sa.ions.map(io=>io.nu*L),fz); },
       solHTML:()=>"K<sub>L</sub> = "+fz(Kv)});
-    T.steps=[mwgStep()].concat(giv?[giv]:[],[ions,kStep]);
+    T.steps=[mwgStep()].concat(giv?[giv]:[],[ions,subStep(r,i=>({a:sa.ions[i].nu*L,b:0}),{lhs:"K<sub>L</sub> =",desc:"Setze die Ionenkonzentrationen in das Löslichkeitsprodukt ein: den Wert in die Klammer, den Exponenten in das kleine Feld dahinter (bei Exponent 1 leer lassen)."}),kStep]);
     T.result="K<sub>L</sub>("+sa.f+") = "+fz(Kv)+" "+unitTxt(d);
   } else {
     const K=sig(sa.K,2);
     if(lv==="S"){
-      // gleichioniger Zusatz: das Anion stammt zusätzlich aus einem gut löslichen Salz
-      const a=sa.ions[0].nu, b=sa.ions[1].nu, Lw=Math.pow(K/fac,1/nsum);
-      const ok=sa.ions.length===2&&[0.010,0.020,0.050,0.10,0.20].some(c=>b*Math.pow(K/Math.pow(c,b),1/a)/a<=0.05*c);
-      if(!ok) return makeKL(dirForce);
-      let c0,Lc; do{ c0=pick([0.010,0.020,0.050,0.10,0.20]); Lc=Math.pow(K/Math.pow(c0,b),1/a)/a; } while(b*Lc>0.05*c0);
-      T.text=`Für ${sa.f} gilt bei 25 °C K<sub>L</sub> = ${fg(K)} ${unitTxt(d)}. Wie groß ist die Löslichkeit von ${sa.f} in einer Lösung mit c(${sa.fr}) = ${fg(c0)} mol/L?`;
-      T.given=["K<sub>L</sub>("+sa.f+") = "+fg(K)+" "+unitTxt(d),"c("+sa.ions[1].f+") ≈ "+fg(c0)+" mol/L (aus "+sa.fr+")"];
+      // gleichioniger Zusatz: Kation oder Anion stammt zusätzlich aus einem gut löslichen Salz
+      const opts=ciOpts(sa), want=drawVar("KLL:"+sa.f,["cation","anion"])==="cation"?0:1, o=opts.find(q=>q.ci===want)||opts[0];
+      const ci=o.ci, oi=1-ci, ion=sa.ions[ci], oth=sa.ions[oi], a=oth.nu, b=ion.nu, Lw=Math.pow(K/fac,1/nsum);
+      const c0=pick(o.cs), Lc=Math.pow(K/Math.pow(c0,b),1/a)/a, src=SRC[ion.f];
+      T.text=`Für ${sa.f} gilt bei 25 °C K<sub>L</sub> = ${fg(K)} ${unitTxt(d)}. Wie groß ist die Löslichkeit von ${sa.f} in einer Lösung mit c(${src}) = ${fg(c0)} mol/L?`;
+      T.given=["K<sub>L</sub>("+sa.f+") = "+fg(K)+" "+unitTxt(d),"c("+ion.f+") ≈ "+fg(c0)+" mol/L (aus "+src+")"];
       T.asked="Löslichkeit L von "+sa.f+" in dieser Lösung";
-      T.steps=[mwgStep(),{kind:"vals",title:"Löslichkeit mit gleichionigem Zusatz",desc:`Die Konzentration von ${sa.ions[1].f} stammt fast vollständig aus ${sa.fr}: c(${sa.ions[1].f}) ≈ ${fg(c0)} mol/L. Setze in das Löslichkeitsprodukt ein und löse nach L auf (c(${sa.ions[0].f}) = ${a>1?a+" · ":""}L).`,
-        fields:[{lab:"L =",unit:"mol/L",exp:()=>Lc,alt:[[Lw,"Das ist die Löslichkeit in reinem Wasser – hier ist "+sa.ions[1].f+" bereits durch "+sa.fr+" vorhanden."],[K/c0,"Beachte die Exponenten bzw. Faktoren im Löslichkeitsprodukt."]].filter(q=>!near(q[0],Lc))}],
-        tip:()=>`K<sub>L</sub> = (${a>1?a+"·":""}L)${a>1?"<sup>"+a+"</sup>":""} · (${fr(c0)})${b>1?"<sup>"+b+"</sup>":""} → nach L auflösen`,
+      const tterm=(i)=>i===oi?`(${a>1?a+"·":""}L)${a>1?"<sup>"+a+"</sup>":""}`:`(${fr(c0)})${b>1?"<sup>"+b+"</sup>":""}`;
+      T.steps=[mwgStep(),
+        subStep(r,i=>i===oi?{a:0,b:a}:{a:c0,b:0},{lhs:"K<sub>L</sub> = "+fg(K)+" =",vn:"L",desc:`Setze in das Löslichkeitsprodukt ein: c(${ion.f}) ≈ ${fg(c0)} mol/L (aus ${src}), c(${oth.f}) = ${a>1?a+" · ":""}L. Schreibe die gesuchte Löslichkeit als L, zum Beispiel ${a>1?a+"L":"L"}; den Exponenten trägst du in das kleine Feld dahinter ein (bei Exponent 1 leer lassen).`}),
+        {kind:"vals",title:"Löslichkeit mit gleichionigem Zusatz",desc:`Die Konzentration von ${ion.f} stammt fast vollständig aus ${src}: c(${ion.f}) ≈ ${fg(c0)} mol/L. Setze in das Löslichkeitsprodukt ein und löse nach L auf (c(${oth.f}) = ${a>1?a+" · ":""}L).`,
+        fields:[{lab:"L =",unit:"mol/L",exp:()=>Lc,alt:[[Lw,"Das ist die Löslichkeit in reinem Wasser – hier ist "+ion.f+" bereits durch "+src+" vorhanden."],[K/c0,"Beachte die Exponenten bzw. Faktoren im Löslichkeitsprodukt."],[Math.pow(K/c0,1/a)/a,"Beachte den Exponenten von c("+ion.f+")."],[Math.pow(K/Math.pow(c0,b),1/a),"Beachte den Faktor: c("+oth.f+") = "+a+" · L."]].filter(q=>!near(q[0],Lc))}],
+        tip:()=>`K<sub>L</sub> = ${sa.ions.map((io,i)=>tterm(i)).join(" · ")} → nach L auflösen`,
         solHTML:()=>"L = "+fz(Lc)+" mol/L (in reinem Wasser: "+fz(Lw)+" mol/L)"}];
       T.result="L = "+fz(Lc)+" mol/L – deutlich kleiner als in reinem Wasser ("+fz(Lw)+" mol/L)";
     } else {
@@ -2920,7 +3257,9 @@ function makeKL(dirForce){
         fields:[{lab:"L =",unit:"mol/L",exp:()=>L,alt:[[Math.pow(K,1/nsum),"Beachte den Faktor "+fac+": K<sub>L</sub> = "+fac+" · L<sup>"+nsum+"</sup>."],[K/fac,"Zieh noch die "+(nsum===2?"Quadrat":nsum+". ")+"wurzel."],[Math.pow(K,1/2),"Für dieses Salz gilt nicht L = √K<sub>L</sub>."]].filter(q=>!near(q[0],L))}],
         tip:()=>`K<sub>L</sub> = ${sa.ions.map(io=>"("+(io.nu>1?io.nu+"·":"")+"L)"+(io.nu>1?"<sup>"+io.nu+"</sup>":"")).join(" · ")} = ${fac>1?fac+" · ":""}L<sup>${nsum}</sup> → L = ${nsum===2&&fac===1?"√K<sub>L</sub>":"(K<sub>L</sub>"+(fac>1?" / "+fac:"")+")<sup>1/"+nsum+"</sup>"}`,
         solHTML:()=>"L = "+fz(L)+" mol/L"};
-      T.steps=[mwgStep(),Lstep].concat(lv==="M"?[ionStep(()=>{ const v=Lstep.fields[0].val; return isFinite(v)&&Lstep.fields[0].ok?v:L; })]:[]);
+      T.steps=[mwgStep(),
+        subStep(r,i=>({a:0,b:sa.ions[i].nu}),{lhs:"K<sub>L</sub> = "+fg(K)+" =",vn:"L",desc:`Drücke die Ionenkonzentrationen durch die gesuchte Löslichkeit L aus (${sa.ions.map(io=>"c("+io.f+") = "+(io.nu>1?io.nu+" · ":"")+"L").join("; ")}) und trage sie in den Bruch ein, zum Beispiel L oder 2L. Den Exponenten trägst du in das kleine Feld dahinter ein (bei Exponent 1 leer lassen).`}),
+        Lstep].concat(lv==="M"?[ionStep(()=>{ const v=Lstep.fields[0].val; return isFinite(v)&&Lstep.fields[0].ok?v:L; })]:[]);
       T.result="L = "+fz(L)+" mol/L";
     }
   }
@@ -2929,66 +3268,90 @@ function makeKL(dirForce){
 
 /* ---------- Druckgleichgewicht (K_p) ---------- */
 const RG=0.08314;
-const KCDATA={nh3:{Kc:0.50,T:673},so3:{Kc:280,T:1000},n2o4:{Kc:4.6e-3,T:298},pcl5:{Kc:0.042,T:523},co:{Kc:1.0,T:1100},hi:{Kc:54,T:698}};
+/* K_c-Werte für die Umrechnung K_c → K_p (Übungswerte, an Literaturdaten angelehnt) */
+const KCDATA={nh3:{Kc:0.50,T:673},so3:{Kc:280,T:1000},n2o4:{Kc:4.6e-3,T:298},pcl5:{Kc:0.042,T:523},co:{Kc:1.0,T:1100},hi:{Kc:54,T:698},
+  no:{Kc:4.1e-4,T:2000},hi2:{Kc:0.0185,T:698},cocl2:{Kc:8.8e3,T:600},ch4h2o:{Kc:3.3e-3,T:1100},ch3oh:{Kc:20,T:500},c2h6:{Kc:2.8e-4,T:900},
+  eth:{Kc:5.2e5,T:700},so3_r:{Kc:3.6e-3,T:1000},nh3_r:{Kc:2.0,T:673},n2o4_r:{Kc:217,T:298},pcl5_r:{Kc:24,T:523},no2:{Kc:7.5e5,T:500}};
 function makeKP(){
-  const lv=st.lv, pools={L:["co","pcl5","cocl2","so2no2"],M:["hi","n2o4","no2","no","so3","hi2"],S:["nh3","so3","n2o4","pcl5","co","hi"]};
-  const id=pick(pools[lv]), r=RX[id], T={id:"Kp "+id,r,art:"P",lv,steps:[],given:[],asked:""};
+  const lv=st.lv, id=drawRx("P",lv), r=RX[id], T={id:"Kp "+id,r,art:"P",lv,steps:[],given:[],asked:""};
   const {mwgStep,withUnit}=stepKit(r,T), d=dnu(r), ut=d===0?"(ohne Einheit)":"bar"+(d!==1?"<sup>"+d+"</sup>":"");
   const genP=()=>r.eq.map(()=>sig(rnd(0.1,5),2));
+  const subP=(vals)=>subStep(r,i=>({a:vals[i],b:0}),{lhs:"K<sub>p</sub> =",desc:"Setze die Partialdrücke in bar in den Bruch ein: den Wert in die Klammer, den Exponenten in das kleine Feld dahinter (bei Exponent 1 leer lassen)."});
   const kStepFrom=(getVals,Kv,first)=>withUnit({kind:"vals",title:"Gleichgewichtskonstante berechnen",desc:"Setze die Partialdrücke in bar in das Massenwirkungsgesetz ein (Zahlenwert mit drei gültigen Ziffern).",
      fields:[{lab:"K<sub>p</sub> =",exp:()=>{ const own=getVals(); return own&&own.every(isFinite)?Kfrom(r,own):Kv; },expAlt:()=>Kv,
        alt:[[1/Kv,"Das ist der Kehrwert – die Produkte gehören in den Zähler."]].filter(q=>!near(q[0],Kv))}],
      tip:()=>{ const g=getVals(); return kExpr(r,(g&&g.every(isFinite))?g:first,fz); },solHTML:()=>"K<sub>p</sub> = "+fz(Kv)});
-  if(lv==="L"){
+  const vr=lv==="L"?"p":(lv==="M"?drawVar("PM:"+id,["xfrac","unk"]):drawVar("PS:"+id,KCDATA[id]?["kc2kp","kp2kc","nV"]:["kp2kc","nV"]));
+  if(vr==="p"){
     const p=genP(), Kv=Kfrom(r,p);
     T.text="Im Gleichgewicht wurden folgende Partialdrücke gemessen:"; T.given=r.eq.map((q,i)=>cc(q)+" = "+fg(p[i])+" bar");
-    T.asked="Gleichgewichtskonstante K<sub>p</sub> mit Einheit";
-    T.steps=[mwgStep(),kStepFrom(()=>null,Kv,p)]; T.result="K<sub>p</sub> = "+fz(Kv)+" "+ut;
-  } else if(lv==="M"&&Math.random()<0.5){
+    T.asked="Gleichgewichtskonstante K<sub>p</sub>"+askU();
+    T.steps=[mwgStep(),subP(p),kStepFrom(()=>null,Kv,p)]; T.result="K<sub>p</sub> = "+fz(Kv)+resU(d,true);
+  } else if(vr==="xfrac"){
     let x; do{ x=r.eq.map(()=>rnd(0.1,1)); const sm=x.reduce((a,b)=>a+b,0); x=x.map(v=>Math.round(v/sm*100)/100); x[x.length-1]=Math.round((1-x.slice(0,-1).reduce((a,b)=>a+b,0))*100)/100; } while(x.some(v=>v<0.05));
     const P=sig(rnd(1,20),2), p=x.map(v=>v*P), Kv=Kfrom(r,p), fx=v=>v.toFixed(2).replace(".",",");
     T.text=`Im Gleichgewicht beträgt der Gesamtdruck p = ${fg(P)} bar. Die Stoffmengenanteile sind:`;
     T.given=["p = "+fg(P)+" bar"].concat(r.eq.map((q,i)=>"x("+q.f+") = "+fx(x[i])));
-    T.asked="Partialdrücke und die Gleichgewichtskonstante K<sub>p</sub> mit Einheit";
+    T.asked="Partialdrücke und die Gleichgewichtskonstante K<sub>p</sub>"+askU();
     const pst={kind:"vals",title:"Partialdrücke berechnen",desc:"Partialdruck = Stoffmengenanteil · Gesamtdruck: p(X) = x(X) · p.",
       fields:r.eq.map((q,i)=>({lab:cc(q)+" =",unit:"bar",exp:()=>p[i],alt:[[x[i],"Multipliziere den Stoffmengenanteil mit dem Gesamtdruck."],[P/x[i],"p(X) = x(X) · p, nicht p / x(X)."]]})),
       tip:()=>r.eq.map((q,i)=>cc(q)+" = "+fx(x[i])+" · "+fr(P)+" bar").join("; "),solHTML:()=>r.eq.map((q,i)=>cc(q)+" = "+fz(p[i])+" bar").join("; ")};
-    T.steps=[mwgStep(),pst,kStepFrom(()=>pst.fields.map(f=>f.val),Kv,p)]; T.result="K<sub>p</sub> = "+fz(Kv)+" "+ut;
-  } else if(lv==="M"){
+    T.steps=[mwgStep(),pst,subP(p),kStepFrom(()=>pst.fields.map(f=>f.val),Kv,p)]; T.result="K<sub>p</sub> = "+fz(Kv)+resU(d,true);
+  } else if(vr==="unk"){
     const p=genP(), K=sig(Kfrom(r,p),2);
-    const mi=r.eq.some(s=>Math.abs(s.nu)>1)&&Math.random()<0.7?pick(r.eq.map((s,i)=>i).filter(i=>Math.abs(r.eq[i].nu)>1)):Math.floor(Math.random()*r.eq.length);
+    const mi=+drawVar("PMi:"+id,r.eq.map((s,i)=>String(i)));
     const sp=r.eq[mi], others=r.eq.reduce((q,s,i)=>i===mi?q:q*Math.pow(p[i],s.nu),1), val=Math.pow(K/others,1/sp.nu), a=Math.abs(sp.nu);
     T.text=`Bei einer bestimmten Temperatur gilt K<sub>p</sub> = ${fg(K)} ${ut}. Im Gleichgewicht wurden gemessen:`;
     T.given=["K<sub>p</sub> = "+fg(K)+" "+ut].concat(r.eq.map((q,i)=>i===mi?null:cc(q)+" = "+fg(p[i])+" bar").filter(Boolean));
     T.asked="Partialdruck "+cc(sp);
-    T.steps=[mwgStep(),{kind:"vals",title:"Nach "+cc(sp)+" umstellen und berechnen",desc:"Stelle das Massenwirkungsgesetz nach dem gesuchten Partialdruck um"+(a>1?" (der Exponent "+a+" erfordert am Ende eine Wurzel)":"")+" und setze die Werte ein.",
+    T.steps=[mwgStep(),
+      subStep(r,i=>i===mi?{a:0,b:1}:{a:p[i],b:0},{lhs:"K<sub>p</sub> = "+fg(K)+" =",desc:"Setze die gegebenen Partialdrücke in bar in den Bruch ein. Den gesuchten Partialdruck "+cc(sp)+" schreibst du als x. Trage den Wert in die Klammer und den Exponenten in das kleine Feld dahinter ein (bei Exponent 1 leer lassen)."}),
+      {kind:"vals",title:"Nach "+cc(sp)+" umstellen und berechnen",desc:"Stelle das Massenwirkungsgesetz nach dem gesuchten Partialdruck um"+(a>1?" (der Exponent "+a+" erfordert am Ende eine Wurzel)":"")+" und setze die Werte ein.",
       fields:[{lab:cc(sp)+" =",unit:"bar",exp:()=>val,alt:[[Math.pow(val,a),"Du hast "+term(sp,"exp")+" berechnet – zieh noch die Wurzel."],[Math.pow(others/K,1/sp.nu),"Prüfe die Umstellung: Steht der Stoff im Zähler oder im Nenner?"]].filter(q=>!near(q[0],val))}],
       tip:()=>{ const rest=r.eq.filter((q,i)=>i!==mi), num=rest.filter(q=>q.nu<0).map(q=>term(q,"exp")), den=rest.filter(q=>q.nu>0).map(q=>term(q,"exp"));
         return term(sp,"exp")+" = "+(sp.nu>0?frac(["K<sub>p</sub>"].concat(num).join(" · "),den.join(" · ")||"1"):frac(den.join(" · ")||"1",["K<sub>p</sub>"].concat(num).join(" · ")))+(a>1?" → anschließend die Wurzel ziehen.":""); },
       solHTML:()=>cc(sp)+" = "+fz(val)+" bar"}];
     T.result=cc(sp)+" = "+fz(val)+" bar";
-  } else if(Math.random()<0.5&&KCDATA[id]){
-    const kd=KCDATA[id], Kc=kd.Kc, Tk=kd.T, Kp=Kc*Math.pow(RG*Tk,d);
+  } else if(vr==="kc2kp"||vr==="kp2kc"){
+    const toP=vr==="kc2kp", kd=KCDATA[id]||{Kc:sig(Math.pow(10,rnd(-3,3)),2),T:pick([500,600,700,800,1000])};
+    const Tk=kd.T, Kc=toP?kd.Kc:null, Kp0=toP?Kc*Math.pow(RG*Tk,d):sig(kd.Kc*Math.pow(RG*Tk,d),2);
+    const KcV=toP?Kc:Kp0/Math.pow(RG*Tk,d), KpV=toP?Kp0:Kp0;
     const ucd=d===0?"(ohne Einheit)":unitTxt(d);
-    T.text=`Für die Reaktion gilt bei ϑ = ${Tk-273} °C K<sub>c</sub> = ${fr(Kc)} ${ucd}. Berechne K<sub>p</sub> (R = 0,08314 L·bar/(mol·K), T = ϑ + 273 K).`;
-    T.given=["K<sub>c</sub> = "+fr(Kc)+" "+ucd,"ϑ = "+(Tk-273)+" °C","R = 0,08314 L·bar/(mol·K)"];
-    T.asked="Gleichgewichtskonstante K<sub>p</sub> mit Einheit";
-    T.steps=[{kind:"vals",title:"Änderung der Gasteilchenzahl Δn",desc:"Δn = Summe der Faktoren der gasförmigen Produkte − Summe der Faktoren der gasförmigen Edukte (ganze Zahl, ggf. negativ oder 0).",
+    const dnStep={kind:"vals",title:"Änderung der Gasteilchenzahl Δn",desc:"Δn = Summe der Faktoren der gasförmigen Produkte − Summe der Faktoren der gasförmigen Edukte (ganze Zahl, ggf. negativ oder 0).",
        fields:[{lab:"Δn =",exp:()=>d,alt:d!==0?[[-d,"Vorzeichen: Produkte minus Edukte."]]:[]}],
-       tip:()=>{ const np=r.eq.filter(s=>s.nu>0).reduce((a,s)=>a+s.nu,0), ne=-r.eq.filter(s=>s.nu<0).reduce((a,s)=>a+s.nu,0); return `Δn = ${np} − ${ne}`; },solHTML:()=>"Δn = "+d},
-      withUnit({kind:"vals",title:"Gleichgewichtskonstante K<sub>p</sub>",desc:"Es gilt K<sub>p</sub> = K<sub>c</sub> · (R · T)<sup>Δn</sup> mit T in Kelvin.",
-       fields:[{lab:"K<sub>p</sub> =",exp:()=>Kp,alt:[[Kc*Math.pow(RG*Tk,-d),"Vorzeichen des Exponenten: K<sub>p</sub> = K<sub>c</sub> · (R·T)<sup>Δn</sup>."],[Kc*Math.pow(RG*(Tk-273),d),"Die Temperatur muss in Kelvin eingesetzt werden."],[Kc*Math.pow(8.314*Tk,d),"Verwende R = 0,08314 L·bar/(mol·K), damit der Druck in bar herauskommt."]].filter(q=>!near(q[0],Kp))}],
-       tip:()=>`K<sub>p</sub> = ${fr(Kc)} · (0,08314 · ${Tk})<sup>${d}</sup>`,solHTML:()=>"K<sub>p</sub> = "+fz(Kp)})];
-    T.result="K<sub>p</sub> = "+fz(Kp)+" "+ut+(d===0?" (Δn = 0: K<sub>p</sub> = K<sub>c</sub>)":"");
+       tip:()=>`Δn = ${sumNu(r,1)} − ${sumNu(r,-1)}`,solHTML:()=>"Δn = "+d};
+    if(toP){
+      T.text=`Für die Reaktion gilt bei ϑ = ${Tk-273} °C K<sub>c</sub> = ${fr(Kc)} ${ucd}. Berechne K<sub>p</sub> (R = 0,08314 L·bar/(mol·K), T = ϑ + 273 K).`;
+      T.given=["K<sub>c</sub> = "+fr(Kc)+" "+ucd,"ϑ = "+(Tk-273)+" °C","R = 0,08314 L·bar/(mol·K)"];
+      T.asked="Gleichgewichtskonstante K<sub>p</sub>"+askU();
+      T.steps=[dnStep,
+        withUnit({kind:"vals",title:"Gleichgewichtskonstante K<sub>p</sub>",desc:"Es gilt K<sub>p</sub> = K<sub>c</sub> · (R · T)<sup>Δn</sup> mit T in Kelvin.",
+         fields:[{lab:"K<sub>p</sub> =",exp:()=>KpV,alt:[[Kc*Math.pow(RG*Tk,-d),"Vorzeichen des Exponenten: K<sub>p</sub> = K<sub>c</sub> · (R·T)<sup>Δn</sup>."],[Kc*Math.pow(RG*(Tk-273),d),"Die Temperatur muss in Kelvin eingesetzt werden."],[Kc*Math.pow(8.314*Tk,d),"Verwende R = 0,08314 L·bar/(mol·K), damit der Druck in bar herauskommt."]].filter(q=>!near(q[0],KpV))}],
+         tip:()=>`K<sub>p</sub> = ${fr(Kc)} · (0,08314 · ${Tk})<sup>${d}</sup>`,solHTML:()=>"K<sub>p</sub> = "+fz(KpV)})];
+      T.result="K<sub>p</sub> = "+fz(KpV)+resU(d,true)+(d===0?" (Δn = 0: K<sub>p</sub> = K<sub>c</sub>)":"");
+    } else {
+      // K_p → K_c: Einheit (falls eingeschaltet) in mol/L
+      const sy=SY; SY="c"; const kitC=stepKit(r,T); SY=sy;
+      T.text=`Für die Reaktion gilt bei ϑ = ${Tk-273} °C K<sub>p</sub> = ${fr(Kp0)} ${ut}. Berechne K<sub>c</sub> (R = 0,08314 L·bar/(mol·K), T = ϑ + 273 K).`;
+      T.given=["K<sub>p</sub> = "+fr(Kp0)+" "+ut,"ϑ = "+(Tk-273)+" °C","R = 0,08314 L·bar/(mol·K)"];
+      T.asked="Gleichgewichtskonstante K<sub>c</sub>"+askU();
+      T.steps=[dnStep,
+        kitC.withUnit({kind:"vals",title:"Gleichgewichtskonstante K<sub>c</sub>",desc:"Es gilt K<sub>p</sub> = K<sub>c</sub> · (R · T)<sup>Δn</sup>, also K<sub>c</sub> = K<sub>p</sub> / (R · T)<sup>Δn</sup> mit T in Kelvin.",
+         fields:[{lab:"K<sub>c</sub> =",exp:()=>KcV,alt:[[Kp0*Math.pow(RG*Tk,d),"Umgekehrt: K<sub>c</sub> = K<sub>p</sub> / (R·T)<sup>Δn</sup>."],[Kp0/Math.pow(RG*(Tk-273),d),"Die Temperatur muss in Kelvin eingesetzt werden."],[Kp0/Math.pow(8.314*Tk,d),"Verwende R = 0,08314 L·bar/(mol·K)."]].filter(q=>!near(q[0],KcV))}],
+         tip:()=>`K<sub>c</sub> = ${fr(Kp0)} / (0,08314 · ${Tk})<sup>${d}</sup>`,solHTML:()=>"K<sub>c</sub> = "+fz(KcV)})];
+      // Titel/Beschreibung der Einheit beziehen sich hier auf K_c
+      const ks=T.steps[1]; if(ks.unit){ ks.title="Gleichgewichtskonstante K<sub>c</sub> mit Einheit berechnen"; }
+      T.result="K<sub>c</sub> = "+fz(KcV)+(needUnit()?" "+ucd:"")+(d===0?" (Δn = 0: K<sub>c</sub> = K<sub>p</sub>)":"");
+    }
   } else {
     const V=pick([1.0,2.0,5.0,10]), Tk=pick([500,600,700,800]), n=r.eq.map(()=>sig(rnd(0.05,1.5),2)), p=n.map(v=>v*RG*Tk/V), Kv=Kfrom(r,p);
     T.text=`In einem Gefäß mit V = ${fz(V,2)} L liegen bei ϑ = ${Tk-273} °C im Gleichgewicht vor: ${r.eq.map((q,i)=>"n("+q.f+") = "+fg(n[i])+" mol").join(", ")} (R = 0,08314 L·bar/(mol·K)).`;
     T.given=["V = "+fz(V,2)+" L","ϑ = "+(Tk-273)+" °C","R = 0,08314 L·bar/(mol·K)"].concat(r.eq.map((q,i)=>"n("+q.f+") = "+fg(n[i])+" mol"));
-    T.asked="Partialdrücke und die Gleichgewichtskonstante K<sub>p</sub> mit Einheit";
+    T.asked="Partialdrücke und die Gleichgewichtskonstante K<sub>p</sub>"+askU();
     const pst={kind:"vals",title:"Partialdrücke berechnen",desc:"Ideales Gas: p(X) = n(X) · R · T / V mit T in Kelvin (T = ϑ + 273 K).",
       fields:r.eq.map((q,i)=>({lab:cc(q)+" =",unit:"bar",exp:()=>p[i],alt:[[n[i]*RG*(Tk-273)/V,"Setze die Temperatur in Kelvin ein."],[n[i]*8.314*Tk/V,"Verwende R = 0,08314 L·bar/(mol·K)."],[n[i]/V,"Das ist die Konzentration – multipliziere noch mit R · T."]]})),
       tip:()=>r.eq.map((q,i)=>cc(q)+" = "+fr(n[i])+" · 0,08314 · "+Tk+" / "+fr(V)).join("; "),solHTML:()=>r.eq.map((q,i)=>cc(q)+" = "+fz(p[i])+" bar").join("; ")};
-    T.steps=[mwgStep(),pst,kStepFrom(()=>pst.fields.map(f=>f.val),Kv,p)]; T.result="K<sub>p</sub> = "+fz(Kv)+" "+ut;
+    T.steps=[mwgStep(),pst,subP(p),kStepFrom(()=>pst.fields.map(f=>f.val),Kv,p)]; T.result="K<sub>p</sub> = "+fz(Kv)+resU(d,true);
   }
   return T;
 }
@@ -3090,18 +3453,31 @@ function taskHTML(T){
   return `<div class="ex-eq">${eqHTML(T.r)}</div><p class="ex-text">${T.text}</p>
     <div class="ex-gg"><div><span class="ex-l">Gegeben</span><ul>${T.given.map(g=>"<li>"+g+"</li>").join("")}</ul></div><div><span class="ex-l">Gesucht</span><p>${T.asked}</p></div></div>`;
 }
+const mand=T=>T.steps.filter(s=>!s.opt);
+const allDone=T=>mand(T).every(s=>s.done);
+let lastT=null;
 function render(){
   const T=st.task;
   $("exTitle").innerHTML=`Aufgabe ${st.no} · ${kindOf(T)} · ${LV[T.lv]}`;
   $("exTask").innerHTML=taskHTML(T);
-  const box=$("exSteps"); box.innerHTML="";
+  const box=$("exSteps");
+  // begonnene Eingaben offener Schritte beim Neuzeichnen erhalten
+  const keep={};
+  if(lastT===T) [...box.children].forEach((el,k)=>{ if(T.steps[k]&&!T.steps[k].done) keep[k]=[...el.querySelectorAll(".ex-field input:not([disabled]),.ex-ue:not([disabled]),.ex-vs input:not([disabled])")].map(i=>i.value); });
+  lastT=T;
+  box.innerHTML="";
+  const fin=allDone(T);
   T.steps.forEach((s,k)=>{
-    const unlocked=k===0||T.steps[k-1].done;
-    const d=document.createElement("div"); d.className="ex-step"+(s.done?" done":"")+(unlocked?"":" locked"); d.dataset.k=k;
+    const skipped=s.opt&&!s.done&&fin;
+    const unlocked=!skipped&&T.steps.slice(0,k).every(q=>q.opt||q.done);
+    const d=document.createElement("div"); d.className="ex-step"+(s.opt?" opt":"")+(s.done?" done":"")+(unlocked?"":" locked"); d.dataset.k=k;
     let body="";
     if(s.kind==="unit"){
       const v=s.uv||{m:"",l:""}, dis=s.done?"disabled":"", cls=s.done?" ok":"";
       body=`<div class="ex-mwg ex-unit"><span>Einheit:</span><span class="ex-uf">mol<input class="ex-exp ex-ue${cls}" data-u="m" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="Exponent bei mol" value="${v.m}" ${dis}><span class="ex-us">/</span>L<input class="ex-exp ex-ue${cls}" data-u="l" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="Exponent bei L" value="${v.l}" ${dis}></span>${s.done?`<span class="ex-small">${s.d===0?"→ ohne Einheit":(s.d<0?"= "+unitTxt(s.d):"")}</span>`:""}</div>`;
+    } else if(s.kind==="sub"){
+      const dis=s.done||skipped;
+      body=`<div class="ex-mwg"><span style="white-space:nowrap">${s.lhs}</span>${s.E.length?`<span class="frac ex-fr"><span>${subSlots(s,"n",s.P,dis)}</span><span>${subSlots(s,"d",s.E,dis)}</span></span>`:`<span class="ex-fr-flat">${subSlots(s,"n",s.P,dis)}</span>`}</div>`;
     } else if(s.kind==="mwg"&&!s.mc){
       const r=T.r, P=r.eq.filter(q=>q.nu>0), E=r.eq.filter(q=>q.nu<0);
       body=`<div class="ex-mwg"><span style="white-space:nowrap">K<sub>${KS}</sub> =</span>${E.length?`<span class="frac ex-fr"><span>${slotsHTML(s,"n",P,s.done)}</span><span>${slotsHTML(s,"d",E,s.done)}</span></span>`:`<span class="ex-fr-flat">${slotsHTML(s,"n",P,s.done)}</span>`}</div>`;
@@ -3110,28 +3486,28 @@ function render(){
     } else {
       body=(s.req?reqHTML(s):"")+`<div class="ex-fields">${s.fields.map((f,i)=>`<div class="ex-field"><label>${f.lab}</label><input type="text" inputmode="decimal" autocomplete="off" data-i="${i}" class="${f.ok?"ok":""}" value="${isFinite(f.val)?String(+f.val.toPrecision(6)).replace(".",","):""}" ${f.ok?"disabled":""}>${f.unit?`<span class="u">${f.unit}</span>`:""}${s.unit&&i===0?unitInputs(s):""}${f.auto?'<span class="ex-auto" title="per „Lösung zeigen“ eingesetzt">*</span>':""}</div>`).join("")}</div>`;
     }
-    d.innerHTML=`<div class="ex-sh"><span class="ex-num">${k+1}</span><span class="ex-st">${s.title}</span>${s.done?`<span class="ex-badge ${s.shown?"bad":"ok"}">${s.shown?"Lösung angesehen":"✓ richtig"}</span>`:""}</div>
+    d.innerHTML=`<div class="ex-sh"><span class="ex-num">${k+1}</span><span class="ex-st">${s.title}</span>${s.done?`<span class="ex-badge ${s.shown?"bad":"ok"}">${s.shown?"Lösung angesehen":"✓ richtig"}</span>`:(skipped?'<span class="ex-badge skip">übersprungen</span>':"")}</div>
       <p class="ex-desc">${s.kind==="mwg"&&s.mc?s.descMc:s.desc}</p>${body}
       <div class="ex-fb" id="fb${k}"></div>
       <div class="ex-tip" id="tip${k}" hidden></div>
-      ${s.done?"":`<div class="ex-act"><button class="btn primary" data-a="check">Prüfen</button><button class="btn" data-a="tip">Tipp</button><button class="btn ghost" data-a="show">Lösung zeigen</button>${s.kind==="mwg"?`<button class="btn ghost" data-a="mc">${s.mc?"Formeln selbst eintragen":"Hilfe: Auswahl anzeigen"}</button>`:""}</div>`}${s.kind==="mwg"&&s.helped&&!s.shown?'<p class="ex-small" style="margin:8px 0 0">Hilfe „Auswahl“ genutzt.</p>':""}`;
+      ${s.done||skipped?"":`<div class="ex-act"><button class="btn primary" data-a="check">Prüfen</button><button class="btn" data-a="tip">Tipp</button><button class="btn ghost" data-a="show">Lösung zeigen</button>${s.kind==="mwg"?`<button class="btn ghost" data-a="mc">${s.mc?"Formeln selbst eintragen":"Hilfe: Auswahl anzeigen"}</button>`:""}</div>`}${s.kind==="mwg"&&s.helped&&!s.shown?'<p class="ex-small" style="margin:8px 0 0">Hilfe „Auswahl“ genutzt.</p>':""}`;
     box.appendChild(d);
     if(!s.done&&unlocked){
       d.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>act(k,b.dataset.a)));
       d.querySelectorAll(".ex-sp").forEach(inp=>inp.addEventListener("input",()=>liveF(inp)));
       d.querySelectorAll(".ex-field input,.ex-slot input,.ex-ue,.ex-rq input").forEach(inp=>inp.addEventListener("keydown",e=>{ if(e.key==="Enter") act(k,"check"); }));
+      if(keep[k]){ const ins=[...d.querySelectorAll(".ex-field input:not([disabled]),.ex-ue:not([disabled]),.ex-vs input:not([disabled])")]; if(ins.length===keep[k].length) ins.forEach((i,j)=>{ if(!i.value&&keep[k][j]) i.value=keep[k][j]; }); }
     }
   });
-  const fin=T.steps.every(s=>s.done);
   $("exDone").hidden=!fin;
-  if(fin){ const any=T.steps.some(s=>s.shown); $("exDone").innerHTML=`<b>${any?"Aufgabe abgeschlossen (mit angesehener Lösung).":"Aufgabe richtig gelöst!"}</b> Ergebnis: ${T.result}${T.allEq?"<br><span class=\"ex-small\">Alle Gleichgewichtskonzentrationen: "+T.allEq+"</span>":""}<br><span class="ex-small">Mit „Neue Aufgabe“ geht es weiter.</span>`; $("exDone").className="ex-done "+(any?"bad":"ok"); }
+  if(fin){ const any=mand(T).some(s=>s.shown); $("exDone").innerHTML=`<b>${any?"Aufgabe abgeschlossen (mit angesehener Lösung).":"Aufgabe richtig gelöst!"}</b> Ergebnis: ${T.result}${T.allEq?"<br><span class=\"ex-small\">Alle Gleichgewichtskonzentrationen: "+T.allEq+"</span>":""}<br><span class="ex-small">Mit „Neue Aufgabe“ geht es weiter.</span>`; $("exDone").className="ex-done "+(any?"bad":"ok"); }
   status();
 }
 function status(){
   if(window.__mode!=="ex"||!st.task) return;
-  const T=st.task, k=T.steps.findIndex(s=>!s.done);
+  const T=st.task, M=mand(T), k=M.findIndex(s=>!s.done);
   $("statusBadge").className="status"+(k<0?" eq":"");
-  $("statusText").textContent=k<0?"Aufgabe "+st.no+" abgeschlossen":"Aufgabe "+st.no+" · Schritt "+(k+1)+"/"+T.steps.length;
+  $("statusText").textContent=k<0?"Aufgabe "+st.no+" abgeschlossen":"Aufgabe "+st.no+" · Schritt "+(k+1)+"/"+M.length+" (Pflicht)";
 }
 function fb(k,html,ok){ const e=$("fb"+k); if(e){ e.innerHTML=html; e.className="ex-fb "+(ok?"ok":"bad"); } }
 function act(k,a){
@@ -3147,10 +3523,18 @@ function act(k,a){
       s.vals={n:P.map(q=>({sp:uniF(plain(q)),ex:Math.abs(q.nu)>1?String(Math.abs(q.nu)):""})),d:E.map(q=>({sp:uniF(plain(q)),ex:Math.abs(q.nu)>1?String(Math.abs(q.nu)):""}))};
       P.forEach((q,i)=>s.okSlots["n"+i]=true); E.forEach((q,i)=>s.okSlots["d"+i]=true); }
     if(s.fields) s.fields.forEach(f=>{ if(!f.ok){ const v=f.expAlt?f.expAlt():f.exp(); f.val=+v.toPrecision(3); f.ok=true; f.auto=true; } });
+    if(s.kind==="sub") subShow(s);
     finishStep(); return;
   }
   // Prüfen
   s.touched=true;
+  if(s.kind==="sub"){
+    const r0=subCheck(s,el);
+    if(!r0.filled){ fb(k,"Trage zuerst die Werte ein – oder rechne direkt im nächsten Schritt weiter.",false); return; }
+    s.tries++;
+    if(r0.ok){ s.done=true; finishStep(); } else fb(k,"✗ "+r0.msgs.join("<br>"),false);
+    return;
+  }
   if(s.kind==="unit"){
     const im=el.querySelector('.ex-ue[data-u="m"]'), il=el.querySelector('.ex-ue[data-u="l"]');
     s.uv={m:im.value.trim(),l:il.value.trim()};
@@ -3243,17 +3627,17 @@ function act(k,a){
 }
 function finishStep(){
   const T=st.task;
-  if(T.steps.every(s=>s.done)){
-    const any=T.steps.some(s=>s.shown), helped=T.steps.some(s=>s.helped), first=!any&&!helped&&T.steps.every(s=>s.tries<=1);
+  if(allDone(T)&&!T.recorded){
+    const M=mand(T), any=M.some(s=>s.shown), helped=M.some(s=>s.helped), first=!any&&!helped&&M.every(s=>s.tries<=1);
     if(any){ st.shown++; st.streak=0; } else { st.solved++; if(first){ st.first++; st.streak++; } else st.streak=0; }
-    T.verdict=any?"shown":(first?"first":(helped?"help":"ok")); T.maxTries=Math.max(...T.steps.map(s=>s.tries||1));
-    record(T);
+    T.verdict=any?"shown":(first?"first":(helped?"help":"ok")); T.maxTries=Math.max(...M.map(s=>s.tries||1));
+    T.recorded=true; record(T);
   }
   render(); counters();
   const nx=$("exSteps").querySelector(".ex-step:not(.done):not(.locked) input");
   if(nx&&nx.type==="text") nx.focus();
 }
-function solHTML(T){ return T.steps.map((s,k)=>`<p><b>${k+1}. ${s.title}:</b> ${s.solHTML()}${s.shown?" <i>(Lösung angesehen)</i>":""}</p>`).join(""); }
+function solHTML(T){ return T.steps.filter(s=>!s.opt||s.done).map((s,k)=>`<p><b>${k+1}. ${s.title}:</b> ${s.solHTML()}${s.shown?" <i>(Lösung angesehen)</i>":""}</p>`).join(""); }
 function record(T){
   st.items=st.items.filter(i=>i.no!==st.no);
   st.items.push({no:st.no,kind:kindOf(T)+" · "+LV[T.lv],task:taskHTML(T),sol:solHTML(T),st:T.verdict,tries:T.maxTries});
@@ -3271,7 +3655,7 @@ function counters(){
 }
 function newTask(){
   const T=st.task;
-  if(T&&!T.steps.every(s=>s.done)&&T.steps.some(s=>s.touched)){ T.verdict="open"; st.items=st.items.filter(i=>i.no!==st.no); st.items.push({no:st.no,kind:kindOf(T)+" · "+LV[T.lv],task:taskHTML(T),sol:solHTML(T),st:"open",tries:1}); histRows(); }
+  if(T&&!allDone(T)&&T.steps.some(s=>s.touched)){ T.verdict="open"; st.items=st.items.filter(i=>i.no!==st.no); st.items.push({no:st.no,kind:kindOf(T)+" · "+LV[T.lv],task:taskHTML(T),sol:solHTML(T),st:"open",tries:1}); histRows(); }
   st.no++; st.task=makeTask(); render();
 }
 $("exNew").addEventListener("click",newTask);
@@ -3282,6 +3666,8 @@ document.querySelectorAll("#exArt button").forEach(b=>b.addEventListener("click"
   document.querySelectorAll("#exArt button").forEach(x=>x.classList.toggle("active",st.arts.has(x.dataset.v)));
   newTask(); }));
 seg("exLv","lv");
+$("exUnit").checked=false;
+$("exUnit").addEventListener("change",e=>{ st.unitOn=e.target.checked; if(st.task) newTask(); });
 window.addEventListener("modechange",e=>{ if(e.detail==="ex"){ if(!st.task){ st.no=1; st.task=makeTask(); render(); } status(); } });
 window.__ex={st,stats:()=>{ const done=st.solved+st.shown; return {ready:st.items.some(i=>i.st!=="open")||st.items.length>0,items:[["Aufgaben gelöst",st.solved],["beim 1. Versuch richtig",st.first],["Serie",st.streak],["Lösung angesehen",st.shown],["<b>Erfolgsquote</b>",done?Math.round(st.first/done*100)+" %":"–"]],
   note:"Erfolgsquote = Anteil der abgeschlossenen Aufgaben (gelöst oder Lösung angesehen), die in allen Schritten beim ersten Prüfen und ohne Hilfe richtig waren. Aufgaben mit „Lösung zeigen“ zählen nicht als richtig, Aufgaben mit der Hilfe „Auswahl“ nicht als „beim 1. Versuch richtig“."}; },
@@ -3591,7 +3977,7 @@ function snap(label){
     +BK.sec('Protokoll der Änderungen',BK.tbl($('logBody').closest('table'),{emptyText:'Keine Änderungen vorgenommen.'}),true);
   return {label:(label||'Lauf '+n)+': '+G.rx.name+' · '+$('lT').textContent+($('lP').textContent!=='–'?' · '+$('lP').textContent:''),color:BK.COL[(n-1)%BK.COL.length],html};
 }
-BK.setup({url:'https://chemie.mail-baumgart.de/Q1/1-Chemisches_Gleichgewicht.html',sim:true,footName:'Simulation „Chemisches Gleichgewicht“',version:'1.7',printTitle:'Chemisches Gleichgewicht – Auswertung',
+BK.setup({url:'https://chemie.mail-baumgart.de/Q1/1-Chemisches_Gleichgewicht.html',sim:true,footName:'Simulation „Chemisches Gleichgewicht“',version:'1.8',printTitle:'Chemisches Gleichgewicht – Auswertung',
   hint:'Die Auswertung enthält je gewähltem Lauf die Reaktionsgleichung, die Bedingungen, die Ergebnisse (Konzentrationen mit K<sub>c</sub> und Q<sub>c</sub> bzw. NH₃-Anteile bei der Haber-Bosch-Synthese), das Diagramm und das Protokoll der Änderungen. Ein Lauf endet mit „Zurücksetzen“ oder dem Wechsel der Reaktion; der laufende Versuch des geöffneten Bereichs steht als „aktueller Lauf“ zur Wahl.',
   noRuns:'Noch kein Lauf vorhanden. Starte die Reaktion bzw. die Anlage.',
   buttons:[{ref:'#btnExport',pos:'afterend'},{ref:'#hbCsv',pos:'afterend'}],btnClass:'btn ghost',
