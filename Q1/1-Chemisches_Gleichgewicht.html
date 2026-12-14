@@ -550,7 +550,7 @@ header>.tag{flex:1 1 160px;min-width:0}
       <p>Beim Öffnen der Seite wählst du einen von drei Bereichen – über die Karten im Hauptfenster oder unter „Bereich wählen“ in der linken Spalte. Dort lässt sich jederzeit wechseln: <strong>1</strong> Simulation des Gleichgewichts spezifischer chemischer Reaktionen, <strong>2</strong> Simulation Haber-Bosch-Synthese, <strong>3</strong> Aufgaben zum Massenwirkungsgesetz.</p>
 
       <h3>1 · Gleichgewicht spezifischer Reaktionen</h3>
-      <p>Im Dropdown „Reaktion“ stehen acht Gleichgewichtsreaktionen zur Auswahl – fünf Gasreaktionen (z. B. Ammoniak-Synthese, NO₂/N₂O₄) und drei Reaktionen in Lösung (Veresterung, Eisen-thiocyanat, Cobalt-Komplex). Nach dem Laden liegen nur die Edukte vor; nichts bewegt sich. Temperatur, Druck und Konzentrationen lassen sich jetzt als Startbedingungen einstellen. Über dem Reaktionsgefäß stehen die Knöpfe <strong>Start/Pause</strong>, <strong>Katalysator</strong> und <strong>Zurücksetzen</strong>.</p>
+      <p>Im Dropdown „Reaktion“ stehen sieben Gleichgewichtsreaktionen zur Auswahl – vier Gasreaktionen (z. B. NO₂/N₂O₄, Iodwasserstoff) und drei Reaktionen in Lösung (Veresterung, Eisen-thiocyanat, Cobalt-Komplex). Nach dem Laden liegen nur die Edukte vor; nichts bewegt sich. Temperatur, Druck und Konzentrationen lassen sich jetzt als Startbedingungen einstellen. Über dem Reaktionsgefäß stehen die Knöpfe <strong>Start/Pause</strong>, <strong>Katalysator</strong> und <strong>Zurücksetzen</strong>.</p>
       <p><strong>Temperatur:</strong> verändert K<sub>c</sub> (exotherme Hinreaktion: K<sub>c</sub> sinkt beim Erwärmen, endotherme: K<sub>c</sub> steigt). <strong>Druck:</strong> Kolben verschieben – bei unterschiedlicher Gasteilchenzahl verschiebt sich das Gleichgewicht zur Seite mit weniger Teilchen, der Druck geht teilweise zurück. <strong>Konzentrationen:</strong> + gibt einen Stoff zu, − halbiert seine Stoffmenge; K<sub>c</sub> bleibt gleich, nur Q<sub>c</sub> ändert sich. <strong>Katalysator:</strong> Das Gleichgewicht stellt sich schneller ein, seine Lage bleibt gleich.</p>
       <p>Das Reaktionsgefäß zeigt die Teilchen, das c-t-Diagramm die Konzentrationen (Störungen gestrichelt; Klick auf einen Stoff in der Legende blendet ihn aus). Jede Störung steht im Reiter „Protokoll“; der Reiter „Temperaturabhängigkeit“ zeigt K<sub>c</sub>(ϑ).</p>
 
@@ -585,6 +585,7 @@ header>.tag{flex:1 1 160px;min-width:0}
       <div class="vh-ver"><span class="v">V1.9</span><span class="d">14.12.2026</span></div>
       <ul>
         <li><strong>Konzentration berechnen (Leicht und Mittel):</strong> Das freiwillige Einsetzen der Werte steht jetzt unter der umgestellten Gleichung im Rechenschritt. Eingesetzt wird in die nach dem gesuchten Stoff umgestellte Gleichung (K<sub>c</sub> und die gegebenen Konzentrationen); der eigene Schritt davor entfällt.</li>
+        <li><strong>Simulation spezifischer Reaktionen ohne Ammoniak-Synthese:</strong> Die Ammoniak-Synthese ist dort entfernt, weil sie im eigenen Bereich „Simulation Haber-Bosch-Synthese“ ausführlich behandelt wird; die Auswahl enthält jetzt sieben Reaktionen.</li>
         <li><strong>„Lösung zeigen“ mit Rechenweg:</strong> Nach „Lösung zeigen“ erscheint im Schritt der vollständige Rechenweg mit den Zahlen der Aufgabe und das Ergebnis – beim Umstellen nach einer Konzentration, einem Partialdruck oder der Löslichkeit Schritt für Schritt (umstellen, einsetzen, Wurzel ziehen).</li>
         <li><strong>Eingaben deutlicher erklärt:</strong> Jeder offene Schritt zeigt unter der Aufgabenbeschreibung einen Kasten „Eingabe“: was in welches Feld gehört und ob dort eine Formel, ein Wert oder ein Term (mit x bzw. L) einzutragen ist – beim Einsetzen mit Angabe, für welche Stoffe ein Term und für welche ein Wert gilt. Die Felder haben zusätzlich Platzhalter („Formel“ und „Wert“).</li>
         <li><strong>Tipps zur Löslichkeit:</strong> Wurzeln werden als Wurzelzeichen angezeigt (z. B. L = ∛(K<sub>L</sub> / 4)) statt als Exponent 1/3, jeweils auch mit eingesetzten Zahlen; beim gleichionigen Zusatz zeigt der Tipp die nach L aufgelöste Gleichung.</li>
@@ -753,7 +754,7 @@ header>.tag{flex:1 1 160px;min-width:0}
         <p>Wähle einen der drei Bereiche. Du kannst jederzeit über „Bereich wählen“ in der linken Spalte wechseln.</p>
       </div>
       <div class="start-cards">
-        <button type="button" class="start-card" data-mode="sim"><span class="sc-nr">1</span><h3>Simulation des Gleichgewichts spezifischer chemischer Reaktionen</h3><p>Acht Gleichgewichtsreaktionen: Temperatur, Druck und Konzentrationen verändern, Verschiebung nach Le Chatelier, K<sub>c</sub> und Q<sub>c</sub> verfolgen.</p><span class="go">Öffnen →</span></button>
+        <button type="button" class="start-card" data-mode="sim"><span class="sc-nr">1</span><h3>Simulation des Gleichgewichts spezifischer chemischer Reaktionen</h3><p>Sieben Gleichgewichtsreaktionen: Temperatur, Druck und Konzentrationen verändern, Verschiebung nach Le Chatelier, K<sub>c</sub> und Q<sub>c</sub> verfolgen.</p><span class="go">Öffnen →</span></button>
         <button type="button" class="start-card" data-mode="hb"><span class="sc-nr">2</span><h3>Simulation Haber-Bosch-Synthese</h3><p>Ammoniakanlage mit Verdichter, Reaktor, Kühler und Kreislauf; Reaktion am Eisen-Katalysator im Teilchenmodell; Druck, Temperatur, Zusammensetzung und Katalysator variieren.</p><span class="go">Öffnen →</span></button>
         <button type="button" class="start-card" data-mode="ex"><span class="sc-nr">3</span><h3>Aufgaben zum Massenwirkungsgesetz</h3><p>Gleichgewichtskonstante oder Gleichgewichtskonzentrationen berechnen – in den Stufen Leicht, Mittel und Schwer mit Tipps und sofortiger Prüfung.</p><span class="go">Öffnen →</span></button>
       </div>
@@ -967,15 +968,6 @@ const R = 0.08314;   // L·bar/(mol·K)
 const RJ = 8.314;    // J/(mol·K)
 
 const REACTIONS = [
-{
-  id:"nh3", name:"Ammoniak-Synthese (Haber-Bosch)", phase:"gas",
-  species:[
-    {html:"N<sub>2</sub>", txt:"N₂", nu:-1, color:"#6fb7ff", init:1},
-    {html:"H<sub>2</sub>", txt:"H₂", nu:-3, color:"#c9ced4", init:3},
-    {html:"NH<sub>3</sub>", txt:"NH₃", nu:2, color:"#7fd68a", init:0}],
-  dH:-92.4, K0:0.50, T0:673.15, T:[250,700,450], p:[10,400,200,5], step:0.5,
-  info:"Technisch: ca. 450 °C, 200–300 bar, Eisen-Katalysator."
-},
 {
   id:"n2o4", name:"Stickstoffdioxid-Gleichgewicht (NO₂/N₂O₄)", phase:"gas",
   species:[
