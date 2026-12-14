@@ -198,7 +198,7 @@ table.gt .rm{background:none;border:0;color:var(--text-faint);cursor:pointer;fon
       <select id="jumpSel"><option value="">– wählen –</option>
         <optgroup label="Einführungsphase"><option value="treibhauseffekt">Treibhauseffekt</option></optgroup>
         <optgroup label="Q1"><option value="kalorimetrie">Kalorimetrie</option><option value="reaktionsgeschwindigkeit">Reaktionsgeschwindigkeit</option><option value="gleichgewicht">Chemisches Gleichgewicht</option></optgroup>
-        <optgroup label="Q2"><option value="titration">Titration</option></optgroup>
+        <optgroup label="Q2"><option value="titration">Titration</option><option value="elektrolyse">Elektrolyse (I-U-Kurve, Polarisation, Hofmann-Apparat)</option></optgroup>
         <optgroup label="Q4"><option value="aminosaeuren">Aminosäuren (pH-Wert und Ladung)</option></optgroup>
       </select></label>
     <div class="row"><button class="btn sm" id="jumpGo" type="button" disabled>Simulation öffnen ▸</button></div>
@@ -334,7 +334,7 @@ table.gt .rm{background:none;border:0;color:var(--text-faint);cursor:pointer;fon
 <div class="modal" id="mHelp" hidden><div class="mbox"><button class="x" data-close aria-label="Schließen">×</button>
 <h2>Anleitung</h2>
 <ol>
-<li><b>Daten holen:</b> Unter „Messwerte aus einer Simulation“ wählst du eine Simulation und öffnest sie mit „Simulation öffnen ▸“ in einem neuen Tab. Dort nimmst du Messwerte auf und tippst auf „Messwerte übernehmen ▸“; die Werte kommen hierher zurück, der Tab der Simulation schließt sich, und deine Daten hier bleiben erhalten. Umgekehrt gibt es in den Simulationen Kalorimetrie, Reaktionsgeschwindigkeit, Titration, Chemisches Gleichgewicht und Treibhauseffekt gibt es den Knopf „Im Graphen auswerten“. Er öffnet dieses Werkzeug in einem neuen Tab und übergibt die Messwerte; die Simulation bleibt mit allen Eingaben geöffnet. Zusätzlich lassen sich CSV-Dateien laden, Tabellen aus der Zwischenablage einfügen (Spalten durch Tabulator, Semikolon oder Leerzeichen, Dezimalkomma oder -punkt) und Werte von Hand eintragen. Die erste Spalte ist x, jede weitere eine eigene Reihe.</li>
+<li><b>Daten holen:</b> Unter „Messwerte aus einer Simulation“ wählst du eine Simulation und öffnest sie mit „Simulation öffnen ▸“ in einem neuen Tab. Dort nimmst du Messwerte auf und tippst auf „Messwerte übernehmen ▸“; die Werte kommen hierher zurück, der Tab der Simulation schließt sich, und deine Daten hier bleiben erhalten. Umgekehrt gibt es in den Simulationen Kalorimetrie, Reaktionsgeschwindigkeit, Chemisches Gleichgewicht, Titration, Elektrolyse, Treibhauseffekt und Aminosäuren einen Knopf „Im Graphen auswerten“ (oder ähnlich). Er öffnet dieses Werkzeug in einem neuen Tab und übergibt die Messwerte; die Simulation bleibt mit allen Eingaben geöffnet. Zusätzlich lassen sich CSV-Dateien laden, Tabellen aus der Zwischenablage einfügen (Spalten durch Tabulator, Semikolon oder Leerzeichen, Dezimalkomma oder -punkt) und Werte von Hand eintragen. Die erste Spalte ist x, jede weitere eine eigene Reihe.</li>
 <li><b>Achsenbeschriftung:</b> Unter „Achsen und Darstellung“ lassen sich die Beschriftungen der x-Achse und beider y-Achsen frei eintragen, z. B. „Konzentration c(Ethanol) in mol/L“. Ein leeres Feld bedeutet automatische Beschriftung aus Größe und Einheit.</li>
 <li><b>Werte eingeben:</b> „Werte eingeben ▸“ unter „Daten“ öffnet die Tabelle mit einer leeren Zeile (gibt es noch keine Reihe, wird eine angelegt). Die Eingabetaste springt von x zu y und weiter in die nächste Zeile; Name und Einheit der Reihe stehen über der Tabelle.</li>
 <li><b>Zeichnen:</b> Im Tab „Tabelle“ lassen sich Reihen benennen, Werte ändern, Linien (gerade oder glatt) und die rechte y-Achse für Reihen mit anderer Einheit wählen. Mit „Punkte im Diagramm setzen“ trägst du Punkte direkt ein (standardmäßig nur mit Stift).</li>
@@ -354,7 +354,8 @@ table.gt .rm{background:none;border:0;color:var(--text-faint);cursor:pointer;fon
 <h2>Versionshinweise</h2>
 <h3>V1.1 · 30.11.2026</h3>
 <ul><li>Auswahlmenü „Messwerte aus einer Simulation“: neue Gruppe Q4 mit „Aminosäuren (pH-Wert und Ladung)“. Die Seite öffnet sich direkt bei der Titration; nach „Messwerte übernehmen ▸“ erscheinen die pH-Kurven hier.</li>
-<li>Werte, die die Aminosäuren-Seite über ihren Knopf schickt, werden mit Namen der Quelle angezeigt.</li></ul>
+<li>Werte, die die Aminosäuren-Seite über ihren Knopf schickt, werden mit Namen der Quelle angezeigt.</li>
+<li>Ergänzung: Im Auswahlmenü steht unter Q2 auch „Elektrolyse“ – Stromstärke-Spannungs-Kurven, die Abklingkurve der Polarisationsspannung und die Gasvolumina im Hofmannschen Wasserzersetzungsapparat lassen sich übernehmen.</li></ul>
 <h3>V1.0 · 26.11.2026</h3>
 <ul><li>Erste Fassung von „Graphen zeichnen und auswerten“.</li>
 <li>Messreihen zeichnen, mit zwei y-Achsen, Linien und Linearisierung (ln, lg, 1/…).</li>
@@ -1690,7 +1691,7 @@ $('pdfGo').onclick=()=>{
 
 /* ====================== Übernahme aus anderen Seiten (postMessage) ====================== */
 const Q=new URLSearchParams(location.search);
-const SRC_NAMES={kalorimetrie:'Kalorimetrie',reaktionsgeschwindigkeit:'Reaktionsgeschwindigkeit',titration:'Titration',gleichgewicht:'Chemisches Gleichgewicht',treibhauseffekt:'Treibhauseffekt',aminosaeuren:'Aminosäuren (pH-Wert und Ladung)'};
+const SRC_NAMES={kalorimetrie:'Kalorimetrie',reaktionsgeschwindigkeit:'Reaktionsgeschwindigkeit',titration:'Titration',gleichgewicht:'Chemisches Gleichgewicht',treibhauseffekt:'Treibhauseffekt',aminosaeuren:'Aminosäuren (pH-Wert und Ladung)',elektrolyse:'Elektrolyse'};
 let srcWin=null;
 try{srcWin=window.opener&&!window.opener.closed&&Q.get('from')?window.opener:null;}catch(e){srcWin=null;}
 const TGT=location.protocol==='file:'?'*':location.origin;
@@ -1709,7 +1710,7 @@ function cleanDs(d){
 }
 let askTimer=0,gotData=false;
 /* Simulation aus dem Werkzeug öffnen (Auswahlmenü) – Rückgabe per postMessage */
-const SIM_URL={treibhauseffekt:'../EP/EP-Treibhauseffekt.html',kalorimetrie:'../Q1/1-Kalorimetrie.html',reaktionsgeschwindigkeit:'../Q1/1-Reaktionsgeschwindigkeit.html',gleichgewicht:'../Q1/1-Chemisches_Gleichgewicht.html',titration:'../Q2/2-Titration.html',aminosaeuren:'../Q4/4-Aminosaeuren_Proteine.html#ph'};
+const SIM_URL={treibhauseffekt:'../EP/EP-Treibhauseffekt.html',kalorimetrie:'../Q1/1-Kalorimetrie.html',reaktionsgeschwindigkeit:'../Q1/1-Reaktionsgeschwindigkeit.html',gleichgewicht:'../Q1/1-Chemisches_Gleichgewicht.html',titration:'../Q2/2-Titration.html',elektrolyse:'../Q2/2-Elektrolyse.html',aminosaeuren:'../Q4/4-Aminosaeuren_Proteine.html#ph'};
 const jumpWins=new Map();
 function jumpMsg(cls,t){$('jumpInfo').className='msg'+(cls?' '+cls:'');$('jumpInfo').textContent=t;}
 $('jumpSel').onchange=()=>{$('jumpGo').disabled=!$('jumpSel').value;};
