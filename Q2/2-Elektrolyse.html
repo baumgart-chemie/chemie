@@ -432,6 +432,7 @@ header>.tag{flex:1 1 160px;min-width:0}
         <button class="btn" id="iuAuto" type="button">Automatische Messreihe ▶</button>
         <button class="btn" id="iuNew" type="button">Neue Messreihe</button>
         <button class="btn" id="iuPol" type="button">Spannungsquelle abtrennen</button>
+        <button class="btn" id="btnPolGraph" type="button">Abklingkurve im Graphen-Werkzeug ▸</button>
       </div>
       <div class="reads" id="iuReads"></div>
       <div class="obs" id="iuObs"></div>
@@ -477,6 +478,7 @@ header>.tag{flex:1 1 160px;min-width:0}
         <div class="seg" id="tcSpeed" style="min-width:230px"><button type="button" data-v="60">×60</button><button type="button" data-v="600" class="on">×600</button><button type="button" data-v="3600">×3600</button></div>
       </div>
       <div class="reads" id="tcReads"></div>
+      <div class="row" id="tcGraphRow" style="margin-top:10px" hidden><button class="btn" id="btnGasGraph" type="button">Gasvolumina im Graphen-Werkzeug ▸</button><span class="small faint">V(H₂) und V(O₂) gegen die Zeit aus dem Hofmann-Apparat</span></div>
     </div>
     <div class="panel">
       <h2>Elektrodenvorgänge</h2>
@@ -869,11 +871,11 @@ function iuStep(dt){
     if(p.x<xl){p.x=xl;p.vx=Math.abs(p.vx);}if(p.x>xr){p.x=xr;p.vx=-Math.abs(p.vx);}
   });
   if(on){
-    const q=I*dt*8;IU.charge+=q;
+    const q=I*dt*8;IU.charge+=q;if(IU.charge>=0.5&&IU.charge-q<0.5)iuButtons();
     if(st.kc.kind==='metal')IU.dep=Math.min(1,IU.dep+q*0.05);else{IU.ohK=Math.min(1,IU.ohK+q*0.08);if(Math.random()<I*dt*60)addBub('K');}
     if(st.ac.kind==='X'){IU.halo=Math.min(1,IU.halo+q*0.06);if(st.ac.gas&&Math.random()<I*dt*40)addBub('A');}else{IU.hA=Math.min(1,IU.hA+q*0.08);if(Math.random()<I*dt*30)addBub('A');}
   }
-  if(IU.pol){IU.polT+=dt;IU.polU=IU.polU0*Math.exp(-IU.polT/45);IU.halo*=Math.exp(-dt/60);IU.hA*=Math.exp(-dt/60);IU.ohK*=Math.exp(-dt/60);if(Math.floor(IU.polT*4)!==Math.floor((IU.polT-dt)*4)){iuReads();iuObs();}}
+  if(IU.pol){IU.polT+=dt;IU.polU=IU.polU0*Math.exp(-IU.polT/45);if(IU.polPts&&IU.polT-IU.polPts[IU.polPts.length-1][0]>=1&&IU.polPts.length<1200)IU.polPts.push([Math.round(IU.polT),r3(IU.polU*(1+(Math.random()-0.5)*0.004))]);IU.halo*=Math.exp(-dt/60);IU.hA*=Math.exp(-dt/60);IU.ohK*=Math.exp(-dt/60);if(Math.floor(IU.polT*4)!==Math.floor((IU.polT-dt)*4)){iuReads();iuObs();}}
   IU.bubbles.forEach(b=>{b.y-=b.v*dt;b.x+=Math.sin(b.y/9)*0.25;});IU.bubbles=IU.bubbles.filter(b=>b.y>BX.y0-2);
   if(on)IU.eDots=(IU.eDots+dt*Math.min(3,0.4+I*12))%1;
 }
@@ -981,7 +983,7 @@ function iuFit(){
 function iuPolToggle(){
   if(IU.pol){IU.pol=false;iuLive();iuButtons();return;}
   const st=IU.cur?IU.cur.st:iuState();
-  IU.pol=true;IU.polT=0;IU.polU0=Math.max(0,st.dE*(0.97+0.03*Math.random()));IU.polU=IU.polU0;IU.I=0;iuLive();iuButtons();
+  IU.pol=true;IU.polT=0;IU.polU0=Math.max(0,st.dE*(0.97+0.03*Math.random()));IU.polU=IU.polU0;IU.polPts=[[0,r3(IU.polU0)]];IU.polEl=st.el.f;IU.I=0;iuLive();iuButtons();
 }
 /* ----- Animation ----- */
 let iuRaf=0;
@@ -1019,6 +1021,7 @@ function iuInitUI(){
   });
   $('iuPdf1').addEventListener('click',()=>BK.open(iuCfg()));$('iuPdf2').addEventListener('click',()=>BK.open(iuCfg()));
   $('btnToGraph').addEventListener('click',()=>graphOpen($('btnToGraph'),'elektrolyse',graphData,'Noch keine Messwerte – nimm zuerst mindestens zwei Messwerte auf.'));
+  $('btnPolGraph').addEventListener('click',()=>graphOpen($('btnPolGraph'),'elektrolyse',polGraphData,'Noch keine Abklingkurve – trenne nach einer Messung die Spannungsquelle ab und warte einige Sekunden.'));
   varUI();iuInitParts();iuNewSeries();
 }
 ON_SHOW.iu=()=>{IU.view=true;iuRender();if(!iuRaf){IU.last=0;iuRaf=requestAnimationFrame(iuLoop);}};
@@ -1030,6 +1033,9 @@ function graphData(){
   if(!all.length)return null;
   return {title:'Elektrolyse – Stromstärke-Spannungs-Kurve',xName:'U',xUnit:'V',series:all.map(r=>({name:'I (Reihe '+r.nr+', '+r.st.el.f+')',unit:'mA',x:r.pts.map(p=>r2(p.U)),y:r.pts.map(p=>Math.round(p.I*100000)/100)}))};
 }
+function polGraphData(){const P=IU.polPts;if(!P||P.length<3)return null;return {title:'Elektrolyse – Polarisationsspannung nach dem Abtrennen',xName:'t',xUnit:'s',series:[{name:'U ('+IU.polEl+')',unit:'V',x:P.map(p=>p[0]),y:P.map(p=>p[1])}]};}
+function gasGraphData(){const R=(TC.gasRuns||[]).concat(TC.p==='h2'&&TC.gasPts&&TC.gasPts.length>=2?[{irel:TC.irel,pts:TC.gasPts}]:[]).slice(-6);if(!R.length)return null;const s=[];const one=R.length===1;R.forEach(r=>{const I=one?'':' bei '+fmt(50*r.irel/100,0)+' mA';s.push({name:'V(H₂)'+I,unit:'mL',x:r.pts.map(p=>r3(p[0])),y:r.pts.map(p=>r3(p[1]))});s.push({name:'V(O₂)'+I,unit:'mL',x:r.pts.map(p=>r3(p[0])),y:r.pts.map(p=>r3(p[1]/2))});});return {title:'Wasserelektrolyse (Hofmann-Apparat) – Gasvolumen gegen Zeit'+(one?', I = '+fmt(50*R[0].irel/100,0)+' mA':''),xName:'t',xUnit:'min',series:s};}
+function graphAny(){if(VIEW==='tech')return gasGraphData();if(VIEW==='iu'&&IU.pol)return polGraphData()||graphData();return graphData()||polGraphData()||gasGraphData();}
 const GRAPH={win:null,fn:null,tgt:(/^https?:$/.test(location.protocol)&&location.origin&&location.origin!=='null')?location.origin:'*'};
 function graphRet(){try{return new URLSearchParams(location.search).get('ret')==='graph'&&window.opener&&!window.opener.closed?window.opener:null;}catch(e){return null;}}
 function graphNote(btn,t){let n=btn._gn;if(!n||!n.isConnected){n=document.createElement('span');n.className='graph-note';n.style.cssText='margin-left:8px;font-size:12.5px;color:#9aa2a9';btn.insertAdjacentElement('afterend',n);btn._gn=n;}n.textContent=t;clearTimeout(n._t);n._t=setTimeout(()=>{n.textContent='';},7000);}
@@ -1151,6 +1157,7 @@ function tcRunTbl(){
 function tcResFor(r){const keep=TC.p;TC.p=r.p;const x=tcRes(r.I,r.t);TC.p=keep;return x;}
 function tcNewRun(){TC.cur={nr:TC.nr+1,p:TC.p,I:tcI(),U:tcU(),irel:TC.var?TC.irel:100,spec:tcSpec(),col:RUNCOL[TC.nr%RUNCOL.length]};}
 function tcEnd(){
+  if(TC.p==='h2'&&TC.gasPts&&TC.gasPts.length>=3){TC.gasRuns=(TC.gasRuns||[]).concat([{irel:TC.irel,pts:TC.gasPts}]).slice(-5);}TC.gasPts=null;TC.vH=0;
   if(TC.cur&&TC.t>0){const r=Object.assign({},TC.cur,{t:TC.t});r.res=tcResFor(r);TC.nr=r.nr;TC.runs.push(r);if(TC.runs.length>12)TC.runs.shift();}
   TC.run=false;TC.t=0;TC.anode=1;TC.sludge=0;TC.cath=0;TC.al=0;TC.gas=0;TC.vent=0;TC.bub=[];tcInitParts();tcNewRun();
   $('tcRun').textContent='Anlage starten ▶';setStatus('Bereit');tcRunTbl();tcReads();
@@ -1193,7 +1200,9 @@ function tcStep(dt){
   });
   if(p==='cu'){TC.anode=Math.max(0.35,TC.anode-0.0006*f*dt*TC.speed/60);TC.sludge=Math.min(1,TC.sludge+0.0004*f*dt*TC.speed/60);}
   if(p==='al'){TC.anode=Math.max(0.4,TC.anode-0.0004*f*dt*TC.speed/60);}
-  if(p==='h2'){if((TC.vent||0)>0){TC.vent-=dt;TC.gas=Math.max(0,(TC.gas||0)-dt*1.2);}else{TC.gas=(TC.gas||0)+f*dt*TC.speed/3600*0.3;if(TC.gas>=1){TC.gas=1;TC.vent=1;}}}
+  if(p==='h2'){/* Schulversuch im Modell: I = 50 mA bei Nennstrom; V(H₂) = I · t · Vm / (2 F) */const dV=0.05*f*dt*TC.speed*24000/(2*FC);TC.vH=(TC.vH||0)+dV;
+    if((TC.vent||0)>0){TC.vent-=dt;TC.gas=Math.max(0,(TC.gas||0)-dt*1.2);}else{TC.gas=(TC.gas||0)+dV/50;if(TC.gas>=1){TC.gas=1;TC.vent=1;}}
+    const tm=TC.t/60,G=TC.gasPts||(TC.gasPts=[[0,0]]);if(tm-G[G.length-1][0]>=Math.max(0.5,tm/400)&&G.length<2000)G.push([tm,TC.vH]);}
   TC.bub.forEach(b=>{b.y-=b.v*dt;});if(p==='h2'){const lv=h2Levels();TC.bub=TC.bub.filter(b=>b.y>(b.s==='O'?lv.yO:lv.yH)+2);}else TC.bub=TC.bub.filter(b=>p==='al'?b.y>150:b.y>176);
 }
 
@@ -1225,7 +1234,7 @@ function tcCostInit(){
 let tcRaf=0;
 function tcLoop(t){if($('viewTech').hidden){tcRaf=0;return;}const dt=Math.min(0.05,(t-(TC.last||t))/1000);TC.last=t;tcStep(dt);if(TC.run)TC.fph+=dt;tcDraw();if(TC.run&&Math.floor(t/250)!==Math.floor((t-dt*1000)/250))tcReads();if(TC.run&&Math.floor(t/1000)!==Math.floor((t-dt*1000)/1000))tcRunTbl();tcRaf=requestAnimationFrame(tcLoop);}
 function tcDraw(){if(TC.view==='cell')drawTech($('cvTech'),PD);else drawPlant($('cvPlant'),PD);}
-function tcRender(){$('tcCellT').textContent=TCT[TC.p];tcCostUI();tcCost();$('tcIOut').textContent=tcIOutTxt();tcInfo();tcReads();tcRunTbl();tcDraw();}
+function tcRender(){$('tcCellT').innerHTML=TCT[TC.p];$('tcGraphRow').hidden=TC.p!=='h2';tcCostUI();tcCost();$('tcIOut').textContent=tcIOutTxt();tcInfo();tcReads();tcRunTbl();tcDraw();}
 function tcSwitch(p){if(TC.p===p)return;tcEnd();closePart();TC.p=p;TC.hov=null;partBtns();tcInitParts();tcNewRun();document.querySelectorAll('#techSel .choice').forEach(b=>b.classList.toggle('sel',b.dataset.p===p));tcRender();}
 function tcInitUI(){
   $('techSel').innerHTML=Object.keys(PROC).map(k=>'<button type="button" class="choice'+(k===TC.p?' sel':'')+'" data-p="'+k+'"><span class="mk"></span><span><b>'+PROC[k].name+'</b><br><span class="small faint">'+PROC[k].sub+'</span></span></button>').join('');
@@ -1233,6 +1242,7 @@ function tcInitUI(){
   $('tcRun').addEventListener('click',()=>{TC.run=!TC.run;$('tcRun').textContent=TC.run?'Anlage anhalten ■':'Anlage weiterlaufen lassen ▶';setStatus(TC.run?'Anlage läuft':'Angehalten',TC.run);if(!TC.cur)tcNewRun();});
   $('tcReset').addEventListener('click',()=>{tcEnd();tcRender();});
   segInit('tcSpeed',v=>{TC.speed=+v;});
+  $('btnGasGraph').addEventListener('click',()=>graphOpen($('btnGasGraph'),'elektrolyse',gasGraphData,'Noch keine Gasvolumina – starte die Anlage bei der Wasserelektrolyse.'));
   tcCostInit();
   segInit('tcView',v=>{TC.view=v;$('boxPlant').hidden=v!=='plant';$('boxCell').hidden=v!=='cell';if(v!=='plant')closePart();tcDraw();});
   const varUI=()=>{const v=TC.var;['tcI','tcExp','tcStd'].forEach(i=>$(i).disabled=!v);$('tcIBox').classList.toggle('off',!v);$('tcExpL').classList.toggle('off',!v);};
@@ -2258,7 +2268,7 @@ PH2.o2={nav:'Sauerstoff',t:'Sauerstoff: Nebenprodukt der Wasserelektrolyse',s1:'
 const TW=900,TH=470;
 /* Hofmann-Apparat: Gasgrenzen aus dem Füllstand TC.gas (0…1 entspricht 0…50 mL H₂) */
 function h2Levels(){const f=clamp(TC.gas||0,0,1),YT=160,YB=396,top=YT+6,len=YB-YT-66;const yH=top+f*len,yO=top+f*len/2,v=f*1.5;return {f,yH,yO,yB:152-v*24,open:(TC.vent||0)>0};}
-const TCT={chlor:'Membranzelle im Schema, Teilchenebene vereinfacht.',cu:'Elektrolysebad im Schema, Teilchenebene vereinfacht.',al:'Elektrolysezelle im Schema, Teilchenebene vereinfacht.',h2:'Hofmannscher Wasserzersetzungsapparat: die Wasserelektrolyse im Schulversuch (Modell). Gasvolumina und Zeit sind nicht maßstäblich zur Anlage; Teilchenebene vereinfacht.'};
+const TCT={chlor:'Membranzelle im Schema, Teilchenebene vereinfacht.',cu:'Elektrolysebad im Schema, Teilchenebene vereinfacht.',al:'Elektrolysezelle im Schema, Teilchenebene vereinfacht.',h2:'Hofmannscher Wasserzersetzungsapparat: die Wasserelektrolyse im Schulversuch (Modell mit 50 mA bei 100 % Stromstärke; Gasvolumen nach dem Faraday-Gesetz, V<sub>m</sub> = 24 L/mol). Nicht maßstäblich zur Anlage; Teilchenebene vereinfacht.'};
 /* Netzgerät oben mit Anzeige und Polklemmen; Leitungen mit wandernden Elektronen */
 function tsSource(c,P,xl,xr,yT,extR,extL){
   const L=P.light;box3(c,384,10,132,58,L?'#d8dde2':'#2a3239',{r:8});
@@ -2351,7 +2361,7 @@ function drawTech(cv,P,dpr){
     tsLbl(c,P,'Wasserstoff',700,YT+24,{w:'600',s:12.5,c:L?'#333':'#e7f2ff',a:'left'});tsLbl(c,P,'V(H₂) = '+fmt(vH,1)+' mL',700,YT+42,{s:11.5,a:'left',mono:true});
     tsLbl(c,P,'Vorratsgefäß',XM+54,104,{s:10.5,a:'left'});tsLbl(c,P,'Hofmannscher Wasserzersetzungsapparat',16,20,{s:12,w:'600',c:P.text,a:'left'});
     tsLbl(c,P,'verdünnte Kalilauge (K⁺, OH⁻)',XM,YB+BH+16,{s:11,bg:lb});
-    tsLbl(c,P,'V(H₂) : V(O₂) = 2 : 1',790,262,{w:'600',s:13,c:P.amber,bg:lb});tsLbl(c,P,'2 H₂O ⟶ 2 H₂ + O₂',790,284,{s:11.5,bg:lb});
+    tsLbl(c,P,'I = '+fmt(50*tcI()/PROC.h2.In,0)+' mA (Schulversuch)',790,236,{s:11,c:P.dim,bg:lb});tsLbl(c,P,'V(H₂) : V(O₂) = 2 : 1',790,262,{w:'600',s:13,c:P.amber,bg:lb});tsLbl(c,P,'2 H₂O ⟶ 2 H₂ + O₂',790,284,{s:11.5,bg:lb});
     if(lv.open)tsLbl(c,P,'Hähne geöffnet: Gase entweichen',790,312,{s:10.5,c:P.amber,bg:lb});
   }else{
     tsSource(c,P,244,826,114,[[826,410],[776,410]]);
@@ -2688,7 +2698,7 @@ $('btnAnl').addEventListener('click',()=>openModal('<h2>Anleitung</h2>'
  +'<p>Die Seite besteht aus zwei Simulationen und einer Übung. Wähle auf der Startseite eine Kachel; „◂ Zur Auswahl“ führt zurück. Die <b>Grundlagen</b> oben links erklären die Fachinhalte (blättern mit den Pfeiltasten).</p>'
  +'<h3>Simulation „Zersetzungsspannung messen“</h3><p>Wähle links einen Elektrolyten (Standard: Zinkbromid-Lösung mit Graphitelektroden). Stelle mit dem Regler (oder den Knöpfen − und +) die Spannung der Gleichspannungsquelle ein und tippe bei jeder Einstellung auf <b>„Messwert aufnehmen“</b>. Amperemeter und Voltmeter zeigen die Messwerte, die Animation zeigt Ionenwanderung, Elektronenfluss und die Produkte. „Automatische Messreihe ▶“ nimmt Messwerte von 0 bis 4,6 V in Schritten von 0,2 V auf.</p>'
  +'<p><b>„Zersetzungsspannung ermitteln“</b> legt eine Gerade durch den steilen Teil der Kurve und liest U<sub>Z</sub> am Schnittpunkt mit der U-Achse ab; darunter steht der Vergleich mit der Zellspannung der Elektrolyseprodukte und den Überspannungen. Nach einer Elektrolyse kannst du die <b>Spannungsquelle abtrennen</b>: Das Voltmeter zeigt dann die Spannung der galvanischen Zelle aus den Produkten (Polarisation).</p>'
- +'<p>„Neue Messreihe“ beginnt eine weitere Reihe; auch ein Wechsel des Elektrolyten oder der Bedingungen schließt die laufende Reihe ab. Unter <b>„Bedingungen variieren“</b> lassen sich Konzentration, Elektrodenabstand und die Überspannungen verändern und Erklärungen (Tabelle „Welche Reaktion läuft ab?“) einblenden. Der <b>Universalindikator</b> zeigt, wo bei der Elektrolyse von Wasser Hydroxid- bzw. Oxonium-Ionen entstehen. Messreihen lassen sich als CSV speichern, als PDF ausgeben oder an das Werkzeug „Graphen zeichnen und auswerten“ übergeben.</p>'
+ +'<p>„Neue Messreihe“ beginnt eine weitere Reihe; auch ein Wechsel des Elektrolyten oder der Bedingungen schließt die laufende Reihe ab. Unter <b>„Bedingungen variieren“</b> lassen sich Konzentration, Elektrodenabstand und die Überspannungen verändern und Erklärungen (Tabelle „Welche Reaktion läuft ab?“) einblenden. Der <b>Universalindikator</b> zeigt, wo bei der Elektrolyse von Wasser Hydroxid- bzw. Oxonium-Ionen entstehen. Messreihen lassen sich als CSV speichern, als PDF ausgeben oder an das Werkzeug „Graphen zeichnen und auswerten“ übergeben. Nach „Spannungsquelle abtrennen“ schickt „Abklingkurve im Graphen-Werkzeug ▸“ den Verlauf der Polarisationsspannung (U gegen t); dort lässt sich z. B. eine exponentielle Ausgleichskurve anpassen. Bei der Wasserelektrolyse überträgt „Gasvolumina im Graphen-Werkzeug ▸“ V(H₂) und V(O₂) gegen die Zeit; aus der Steigung lässt sich mit dem Faraday-Gesetz die Stromstärke berechnen.</p>'
  +'<h3>Simulation „Technische Elektrolysen“</h3><p>Wähle links ein Verfahren und starte die Anlage. Im Zeitraffer (×60, ×600 oder ×3600) siehst du, wie viel Produkt entsteht und wie viel elektrische Energie verbraucht wird. Unter „Bedingungen variieren“ kannst du die Stromstärke ändern. Mit „Zurücksetzen“ oder dem Wechsel des Verfahrens wird ein Lauf gespeichert; Läufe lassen sich als PDF ausgeben.</p><p>Das <b>Anlagenbild</b> oben zeigt die ganze Anlage mit Stoffströmen. Tippe auf ein Anlagenteil (Lupe): Die <b>Vergrößerung</b> zeigt links das Bauteil und rechts die <b>Teilchenebene</b>, darunter eine Erklärung. Mit den Knöpfen oben in der Vergrößerung wechselst du zwischen den Anlagenteilen; Esc oder × schließt sie. Mit dem Umschalter über dem Bild wechselst du zum <b>Zellschema</b>: Es zeigt die Ionenwanderung, den Elektronenfluss und die Produkte in einer Zelle; bei der Wasserelektrolyse ist es der <b>Hofmannsche Wasserzersetzungsapparat</b> mit Gasvolumina im Verhältnis 2 : 1.</p><p>Unter <b>„Herstellungskosten (Strom)“</b> wählst du einen Stoff, eine Menge (kg oder t) und den Strompreis; berechnet werden Ladung, elektrische Energie und Stromkosten bei der aktuellen Zellspannung.</p>'
  +'<h3>Übung „Zersetzungsspannung und Faraday“</h3><p>Aufgabentypen: Zersetzungsspannung schrittweise berechnen (ab „Schwer“ mit der Nernst-Gleichung), Strom-Spannungs-Kurven auswerten und Stoffmengen, Massen, Volumina oder Zeiten mit dem Faraday-Gesetz berechnen. Jeder Schritt wird sofort geprüft („Prüfen“ neben dem Eingabefeld oder Enter); typische Fehler bekommen eine eigene Rückmeldung. Eingaben mit Komma oder Punkt, auch als Zehnerpotenz (z. B. 3,6e3). „Tipp“ zeigt die Rechnung zum aktuellen Schritt, „Rest ausfüllen“ ist nach zwei selbst berechneten Werten möglich, „Lösung zeigen“ füllt alles aus (mit * gekennzeichnet).</p><p>Mit der Option <b>„Überspannungen nicht berücksichtigen“</b> rechnest du im einfachen Modell: Die Reaktionen werden nur mit den Potenzialen bestimmt, und es gilt U<sub>Z</sub> = ΔE. Die Tabelle der Potenziale öffnest du mit dem Knopf neben „Neue Aufgabe“.</p>'
  +'<h3>Bilanz, PDF und Zwischenstand</h3><p>Die Übung hat eine Bilanz mit Verlauf. „Zusammenfassung als PDF“ enthält alle bearbeiteten Aufgaben mit Lösung. „Zwischenstand speichern“ lädt eine Datei herunter, die du später wieder laden kannst; sie enthält keinen Namen.</p>'
@@ -2699,7 +2709,7 @@ $('btnVers').addEventListener('click',()=>openModal('<h2>Versionshinweise</h2><p
  +'<li>Simulation „Technische Elektrolysen“: Chloralkali-Elektrolyse (Membranverfahren), Kupfer-Raffination, Aluminium-Schmelzflusselektrolyse und alkalische Wasserelektrolyse (Wasserstoff) mit Zellschema, Elektrodenvorgängen, Steckbrief, Produktion nach dem Faraday-Gesetz, Energiebedarf und Rechner für die Stromkosten einer wählbaren Menge (Strompreis einstellbar).</li>'
  +'<li>Anlagenbilder der vier Verfahren mit Stoffströmen; je sieben Anlagenteile mit Vergrößerung, Teilchenebene und Erklärung (Chloralkali: Solereinigung, Gleichrichter, Membranzelle, Chlor, Wasserstoff, Natronlauge, Entchlorung · Kupfer: Anodenherstellung, Gleichrichter, Elektrolysebad, Kathoden, Elektrolytumlauf, Elektrolytreinigung, Anodenschlamm · Aluminium: Bayer-Verfahren, Tonerde-Dosierung, Elektrolysezelle, Gleichrichter, Anodenfabrik, Abgasreinigung, Gießerei · Wasserstoff: Wasseraufbereitung, Gleichrichter, Elektrolyse-Stack, Gasabscheider und Lauge, Gasreinigung, Verdichtung und Speicher, Sauerstoff). Umschalter zwischen Anlagenbild und Zellschema (bei der Wasserelektrolyse: Hofmannscher Wasserzersetzungsapparat); beide auch im PDF.</li>'
  +'<li>Übung „Zersetzungsspannung und Faraday“ (Zersetzungsspannung berechnen, Kurven auswerten, Faraday-Gesetz), wahlweise ohne Überspannungen, mit Bilanz, Zusammenfassung als PDF und Zwischenstand.</li>'
- +'<li>Grundlagen mit '+GL.length+' Themen, Ausgabe als PDF, CSV-Export, Übergabe an „Graphen zeichnen und auswerten“, QR-Code.</li></ul>'));
+ +'<li>Grundlagen mit '+GL.length+' Themen, Ausgabe als PDF, CSV-Export, Übergabe an „Graphen zeichnen und auswerten“ (I-U-Kurven, Abklingkurve der Polarisationsspannung, Gasvolumina im Hofmann-Apparat; auch aus dem Werkzeug heraus über „Messwerte aus einer Simulation“), QR-Code.</li></ul>'));
 /* Kachelbilder */
 function tiles(){
   $('tileSvg1').innerHTML='<path d="M10 52V6M10 52H250" stroke="#5f6870" stroke-width="1.5" fill="none"/><path d="M10 50 C60 49 90 47 104 44 S118 34 128 26 L230 8" stroke="#4fd1c5" stroke-width="2.5" fill="none"/><path d="M118 52 L230 8" stroke="#ffb454" stroke-width="1.4" stroke-dasharray="5 4" fill="none"/>';
@@ -2709,7 +2719,7 @@ function tiles(){
 }
 /* ---------- Start ---------- */
 initGL();tiles();iuInitUI();tcInitUI();exInitUI();
-graphRetSetup('elektrolyse',graphData,'Noch keine Messwerte – nimm zuerst mindestens zwei Messwerte auf.','unter dem Diagramm');
+graphRetSetup('elektrolyse',graphAny,'Noch keine Messwerte – nimm eine I-U-Kurve auf, trenne die Spannungsquelle ab (Polarisation) oder lass bei den technischen Elektrolysen die Wasserelektrolyse laufen (Hofmann-Apparat).','unter der I-U-Kurve, bei der Polarisation oder bei der Wasserelektrolyse');
 window.ELY={iuCfg};
 show(graphRet()?'iu':fromHash(),false);
 })();
