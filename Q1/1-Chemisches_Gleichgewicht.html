@@ -362,6 +362,11 @@ canvas#hbEnergy{height:270px;}
 .ex-badge{margin-left:auto; font-size:11.5px; padding:2px 8px; border-radius:10px; border:1px solid;}
 .ex-badge.ok{color:var(--good); border-color:var(--good);} .ex-badge.bad{color:var(--danger); border-color:var(--danger);}
 .ex-desc{font-size:13px; color:var(--text-dim); line-height:1.55; margin:6px 0 10px;}
+.ex-inp{font-size:12.5px; color:var(--text-dim); line-height:1.55; margin:-2px 0 12px; padding:7px 11px; border-left:2px solid var(--teal-dim,#2c5b56); background:var(--panel-alt);}
+.ex-inp b{color:var(--text);}
+.ex-inp ul{margin:2px 0 0; padding-left:17px;}
+.ex-inp li{margin:1px 0;}
+.ex-step input::placeholder{color:var(--text-faint); opacity:.8;}
 .ex-opts{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;}
 @media (max-width:700px){ .ex-opts{grid-template-columns:1fr;} }
 .ex-opt{display:flex; align-items:center; gap:10px; border:1px solid var(--line); border-radius:4px; padding:8px 12px; min-height:52px; cursor:pointer; background:var(--panel-alt); font-size:14px;}
@@ -554,10 +559,10 @@ header>.tag{flex:1 1 160px;min-width:0}
       <h3>3 · Aufgaben zum Massenwirkungsgesetz</h3>
       <p>Wähle links die <strong>Aufgabenart</strong> (Gleichgewichtskonstante berechnen oder Konzentration berechnen) und die <strong>Schwierigkeit</strong> (Leicht, Mittel, Schwer). Voreingestellt sind „Gleichgewichtskonstante berechnen“ und „Leicht“. Jede Aufgabe ist in Schritte gegliedert, die nacheinander freigeschaltet werden; jeder Wert wird sofort geprüft. Im ersten Schritt trägst du die Formeln der Stoffe und die Exponenten in das vorgegebene Gerüst des Massenwirkungsgesetzes ein. Als Hilfe lässt sich stattdessen eine <strong>Auswahl</strong> von vier Ausdrücken anzeigen; die Aufgabe zählt dann als „mit Hilfe“ gelöst. „Tipp“ zeigt den Rechenweg mit deinen Zahlen, „Lösung zeigen“ setzt die Lösung ein (gekennzeichnet mit *). „Neue Aufgabe“ steht oben im Hauptfenster. Rechenbeispiele zu allen Aufgabenarten findest du unter „Grundlagen“.</p>
       <p><strong>Weitere Aufgabenarten:</strong> „Löslichkeitsprodukt (K<sub>L</sub>) berechnen“ (K<sub>L</sub> aus der Löslichkeit, auch aus der Massenkonzentration in mg/L), „Löslichkeit berechnen“ (Löslichkeit aus K<sub>L</sub>, gleichioniger Zusatz) und „Druckgleichgewicht“ (K<sub>p</sub> aus Partialdrücken, aus Gesamtdruck und Stoffmengenanteilen, aus Stoffmengen mit p = n · R · T / V und Umrechnung K<sub>p</sub> = K<sub>c</sub> · (R·T)<sup>Δn</sup>). Die Aufgabenarten sind mehrfach wählbar; die Aufgaben werden dann gemischt.</p>
-      <p><strong>Ohne Wiederholung:</strong> Innerhalb einer Aufgabenart und Schwierigkeit kommen zuerst alle Reaktionen bzw. Salze einmal dran, bevor sich eine wiederholt; bei einer Wiederholung wechselt die Variante (z. B. welcher Stoff gesucht ist, Angabe als Konzentration, Stoffmenge oder Umsatz in %). Die Zahlenwerte werden jedes Mal neu erzeugt.</p>
-      <p><strong>Optionen:</strong> „Einheit von K<sub>c</sub> und K<sub>p</sub> abfragen“ ist standardmäßig ausgeschaltet; eingeschaltet trägst du hinter dem Zahlenwert die Exponenten der Einheit ein (zählt nicht als Hilfe). Beim Löslichkeitsprodukt K<sub>L</sub> wird die Einheit immer abgefragt. <strong>Werte einsetzen (freiwillig):</strong> Nach dem Aufstellen des Massenwirkungsgesetzes (bzw. nach dem Berechnen der benötigten Werte) kannst du die Zahlenwerte in den Bruch eintragen und prüfen lassen, bevor du das Ergebnis berechnest – bei K<sub>c</sub>, c, K<sub>L</sub>, L und K<sub>p</sub>. Die gesuchte Größe schreibst du dabei als x (bei der Löslichkeit als L), Umsatzterme z. B. als 0,5 − x oder 2x. Der Schritt kann übersprungen werden und geht nicht in die Bewertung ein.</p>
-      <p><strong>Textaufgaben (alle Bereiche):</strong> Die breite Schaltfläche unter den vier Aufgabenarten mischt Textaufgaben mit Alltags- und Technikbezug zu allen Bereichen: Gleichgewichtskonstante, Konzentration, Löslichkeit, Druckgleichgewicht und Le Chatelier (Verschiebung des Gleichgewichts und Änderung der Gleichgewichtskonstante). Die Angaben stehen nur im Aufgabentext und müssen selbst herausgesucht werden.</p>
-      <p><strong>Eingabe:</strong> Dezimalkomma oder -punkt, Zehnerpotenzen als 7,14·10^-4 oder 7,14e-4; geprüft wird auf drei gültige Ziffern (±3 %). Formeln werden normal eingetippt (z. B. Cl2, SO42-, Fe3+); im Feld erscheinen die Indizes automatisch tiefgestellt und Ladungen hochgestellt (Cl₂, SO₄²⁻, Fe³⁺).</p>
+      <p><strong>Ohne Wiederholung:</strong> Innerhalb einer Aufgabenart und Schwierigkeit kommen zuerst alle Reaktionen bzw. Salze einmal dran, bevor sich eine wiederholt; bei einer Wiederholung wechselt die Variante (z. B. welcher Stoff gesucht ist, Angabe als Konzentration, Stoffmenge oder Umsatz in %). Die Werte werden jedes Mal neu erzeugt.</p>
+      <p><strong>Optionen:</strong> „Einheit von K<sub>c</sub> und K<sub>p</sub> abfragen“ ist standardmäßig ausgeschaltet; eingeschaltet trägst du hinter dem Wert die Exponenten der Einheit ein (zählt nicht als Hilfe). Beim Löslichkeitsprodukt K<sub>L</sub> wird die Einheit immer abgefragt. <strong>Werte einsetzen (freiwillig):</strong> Nach dem Aufstellen des Massenwirkungsgesetzes (bzw. nach dem Berechnen der benötigten Werte) kannst du die Werte in den Bruch eintragen und prüfen lassen, bevor du das Ergebnis berechnest – bei K<sub>c</sub>, c, K<sub>L</sub>, L und K<sub>p</sub>. Die gesuchte Größe schreibst du dabei als x (bei der Löslichkeit als L), Umsatzterme z. B. als 0,5 − x oder 2x. Der Schritt kann übersprungen werden und geht nicht in die Bewertung ein. Bei „Konzentration berechnen“ sind die Angaben teils als Stoffmengen mit Volumen gegeben (erst c = n / V rechnen) oder es ist zusätzlich die Stoffmenge gesucht (n = c · V). Bei „Konzentration berechnen“ (Leicht und Mittel) steht das Einsetzen unter der umgestellten Gleichung: Dort setzt du K<sub>c</sub> und die gegebenen Konzentrationen in die nach dem gesuchten Stoff umgestellte Gleichung ein.</p>
+      <p><strong>Textaufgaben:</strong> Die breite Schaltfläche unter den vier Aufgabenarten mischt Textaufgaben mit Alltags- und Technikbezug zu allen Bereichen: Gleichgewichtskonstante, Konzentration, Löslichkeit, Druckgleichgewicht und Le Chatelier (Verschiebung des Gleichgewichts und Änderung der Gleichgewichtskonstante). Die Angaben stehen nur im Aufgabentext und müssen selbst herausgesucht werden. Ist „Textaufgaben“ markiert, werden nur Textaufgaben gestellt – und zwar aus den Bereichen, die zusätzlich markiert sind (z. B. „Textaufgaben“ + „Löslichkeitsprodukt“ + „Gleichgewichtskonstante“: nur Textaufgaben zu diesen beiden Bereichen). Ist „Textaufgaben“ allein markiert, kommen alle Bereiche einschließlich Le Chatelier dran.</p>
+      <p><strong>Eingabe:</strong> Dezimalkomma oder -punkt, Zehnerpotenzen als 7,14·10^-4, 7,14*10-4, 7,14+10-4 oder 7,14e-4; geprüft wird auf drei gültige Ziffern (±3 %). Formeln werden normal eingetippt (z. B. Cl2, SO42-, Fe3+); im Feld erscheinen die Indizes automatisch tiefgestellt und Ladungen hochgestellt (Cl₂, SO₄²⁻, Fe³⁺).</p>
 
       <h3>Auswertung als PDF</h3>
       <p>In den Simulationen erstellt „Ausgabe als PDF“ (in den Reitern „Protokoll“) eine Auswertung der gewählten Läufe. Ein Lauf endet mit „Zurücksetzen“ oder dem Wechsel der Reaktion. Bei den Aufgaben erstellt „Zusammenfassung als PDF“ eine Übersicht aller bearbeiteten Aufgaben mit Lösung und Statistik.</p>
@@ -575,12 +580,21 @@ header>.tag{flex:1 1 160px;min-width:0}
       <button class="modal-close" id="closeChangelog" aria-label="Schließen">×</button>
     </div>
     <div class="modal-body">
+      <div class="vh-ver"><span class="v">V1.9</span><span class="d">14.12.2026</span></div>
+      <ul>
+        <li><strong>Konzentration berechnen (Leicht und Mittel):</strong> Das freiwillige Einsetzen der Werte steht jetzt unter der umgestellten Gleichung im Rechenschritt. Eingesetzt wird in die nach dem gesuchten Stoff umgestellte Gleichung (K<sub>c</sub> und die gegebenen Konzentrationen); der eigene Schritt davor entfällt.</li>
+        <li><strong>Eingaben deutlicher erklärt:</strong> Jeder offene Schritt zeigt unter der Aufgabenbeschreibung einen Kasten „Eingabe“: was in welches Feld gehört und ob dort eine Formel, ein Wert oder ein Term (mit x bzw. L) einzutragen ist – beim Einsetzen mit Angabe, für welche Stoffe ein Term und für welche ein Wert gilt. Die Felder haben zusätzlich Platzhalter („Formel“ und „Wert“).</li>
+        <li><strong>Tipps zur Löslichkeit:</strong> Wurzeln werden als Wurzelzeichen angezeigt (z. B. L = ∛(K<sub>L</sub> / 4)) statt als Exponent 1/3, jeweils auch mit eingesetzten Zahlen; beim gleichionigen Zusatz zeigt der Tipp die nach L aufgelöste Gleichung.</li>
+        <li><strong>Eingabe von Zehnerpotenzen:</strong> Neben 7,14·10^-4 und 7,14e-4 werden auch 7,14+10-4 und 7,14*10-4 angenommen (z. B. wenn beim Stern die Umschalttaste fehlt).</li>
+        <li><strong>Bereiche der Textaufgaben wählbar:</strong> Ist „Textaufgaben“ markiert, werden nur Textaufgaben aus den zusätzlich markierten Aufgabenarten gestellt (z. B. nur zu Löslichkeitsprodukt und Gleichgewichtskonstante). „Textaufgaben“ allein mischt alle Bereiche einschließlich Le Chatelier.</li>
+        <li><strong>Konzentration berechnen mit Stoffmengen:</strong> In allen Stufen gibt es zwei neue Varianten: Die Angaben stehen als Stoffmengen mit Volumen da (zuerst c = n / V berechnen), oder neben der Konzentration ist auch die Stoffmenge im Gefäß gesucht (zum Schluss n = c · V). Die Varianten wechseln sich mit der bisherigen Form reihum ab.</li>
+      </ul>
       <div class="vh-ver"><span class="v">V1.8</span><span class="d">10.12.2026</span></div>
       <ul>
         <li><strong>Aufgaben ohne Wiederholung:</strong> In jeder Aufgabenart und Schwierigkeit kommen zuerst alle Reaktionen bzw. Salze dran, erst danach wiederholt sich eine – dann in einer anderen Variante. Auch bei Mehrfachauswahl wechseln die Aufgabenarten reihum.</li>
         <li><strong>Mehr Aufgaben:</strong> 51 statt 13 Reaktionen (u. a. Veresterung, Methanol- und Ethanolsynthese, Dampfreformierung, Ostwald-Verfahren, Komplexbildung, Rückreaktionen), 52 statt 13 schwer lösliche Salze, 18 statt 6 Datensätze für K<sub>c</sub> → K<sub>p</sub> und 31 statt 9 Reaktionen für Le-Chatelier-Textaufgaben. Neue Varianten: Stoffmengen und Volumen (Mittel), Gleichgewichtsangabe eines Edukts und Umsatz in % (Schwer), gesuchter Stoff wechselt, Löslichkeit in g/L und mg/100 mL, gleichioniger Zusatz von Kation oder Anion, K<sub>p</sub> → K<sub>c</sub>.</li>
         <li><strong>Einheit zuschaltbar:</strong> Die Einheit von K<sub>c</sub> und K<sub>p</sub> wird nur noch abgefragt, wenn unter „Optionen“ eingeschaltet (Standard: aus; zählt nicht als Hilfe).</li>
-        <li><strong>Werte einsetzen (freiwillig):</strong> Neuer optionaler Schritt vor der Berechnung: Zahlenwerte bzw. Terme mit x in den Bruch eintragen und prüfen lassen (K<sub>c</sub>, c, K<sub>L</sub>, L, K<sub>p</sub>). Er kann übersprungen werden und zählt nicht zur Bewertung.</li>
+        <li><strong>Werte einsetzen (freiwillig):</strong> Neuer optionaler Schritt vor der Berechnung: Werte bzw. Terme mit x in den Bruch eintragen und prüfen lassen (K<sub>c</sub>, c, K<sub>L</sub>, L, K<sub>p</sub>). Er kann übersprungen werden und zählt nicht zur Bewertung.</li>
       </ul>
       <div class="vh-ver"><span class="v">V1.7</span><span class="d">04.12.2026</span></div>
       <ul>
@@ -708,7 +722,7 @@ header>.tag{flex:1 1 160px;min-width:0}
     <div id="side-ex" hidden>
     <section class="block">
       <h2>Aufgabenart <span class="h2-note">(Mehrfachauswahl)</span></h2>
-      <div class="seg seg-multi" id="exArt" role="group" aria-label="Aufgabenarten (Mehrfachauswahl)"><button type="button" data-v="K" class="active">Gleichgewichts­konstante berechnen</button><button type="button" data-v="C">Konzentration berechnen</button><button type="button" data-v="L">Löslichkeits­produkt (K<sub>L</sub>) berechnen</button><button type="button" data-v="S">Löslichkeit berechnen</button><button type="button" data-v="P">Druck­gleichgewicht (K<sub>p</sub>)</button><button type="button" data-v="T">Textaufgaben (alle Bereiche)</button></div>
+      <div class="seg seg-multi" id="exArt" role="group" aria-label="Aufgabenarten (Mehrfachauswahl)"><button type="button" data-v="K" class="active">Gleichgewichts­konstante berechnen</button><button type="button" data-v="C">Konzentration berechnen</button><button type="button" data-v="L">Löslichkeits­produkt (K<sub>L</sub>) berechnen</button><button type="button" data-v="S">Löslichkeit berechnen</button><button type="button" data-v="P">Druck­gleichgewicht (K<sub>p</sub>)</button><button type="button" data-v="T">Textaufgaben</button></div>
     </section>
     <section class="block">
       <h2>Schwierigkeit</h2>
@@ -722,7 +736,7 @@ header>.tag{flex:1 1 160px;min-width:0}
     </section>
     <section class="block">
       <h2>Eingabe</h2>
-      <p class="hint" style="margin:0">Dezimalkomma oder -punkt; Zehnerpotenzen als 7,14·10^-4 oder 7,14e-4. Geprüft wird auf drei gültige Ziffern (±3 %). Beim Einsetzen schreibst du die gesuchte Größe als x (bei der Löslichkeit als L), z. B. 0,5 − x oder 2x.</p>
+      <p class="hint" style="margin:0">Dezimalkomma oder -punkt; Zehnerpotenzen als 7,14·10^-4, 7,14+10-4 oder 7,14e-4. Geprüft wird auf drei gültige Ziffern (±3 %). Beim Einsetzen schreibst du die gesuchte Größe als x (bei der Löslichkeit als L), z. B. 0,5 − x oder 2x.</p>
     </section>
     </div>
   </div>
@@ -940,7 +954,7 @@ header>.tag{flex:1 1 160px;min-width:0}
 
 <footer>
   <p class="footer-note">Simulierte Daten zu Lehrzwecken · Gasreaktionen im Zylinder mit arretiertem Kolben (konstantes Volumen, ideales Gas); Temperaturabhängigkeit nach Van ’t Hoff mit konstantem ΔH<sub>r</sub>. K<sub>c</sub>- und ΔH<sub>r</sub>-Werte gerundet, bei Eisen-thiocyanat und Cobalt-Komplex Modellwerte. Die Geschwindigkeit der Gleichgewichtseinstellung ist rein illustrativ. Haber-Bosch: K<sub>p</sub> nach Gillespie/Beattie für ideale Gase (Druck in bar ≈ atm); Annäherung an das Gleichgewicht im Reaktor und Produktionsleistung sind Modellwerte.</p>
-  <p class="footer-credit">Bastian Baumgart · Simulation „Chemisches Gleichgewicht“ V1.8 · <a href="#" id="btnChangelog">Versionshinweise</a> · <a href="../impressum.html#impressum">Impressum</a> · <a href="../impressum.html#datenschutz">Datenschutz</a></p>
+  <p class="footer-credit">Bastian Baumgart · Simulation „Chemisches Gleichgewicht“ V1.9 · <a href="#" id="btnChangelog">Versionshinweise</a> · <a href="../impressum.html#impressum">Impressum</a> · <a href="../impressum.html#datenschutz">Datenschutz</a></p>
 </footer>
 
 <script>
@@ -2543,6 +2557,7 @@ function parseNum(s){
   s=s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g,m=>"^"+[...m].map(ch=>SUPM[ch]).join(""));
   s=s.replace(/\s+/g,"").replace(/,/g,".").replace(/[·×xX*]/g,"*").replace(/[−–]/g,"-");
   s=s.replace(/(mol|l\/).*$/i,"");
+  s=s.replace(/^([+-]?(?:\d+\.?\d*|\.\d+))\+10(?:\^\(?([+-]?\d+)\)?|([+-]\d+))$/,(m,z,e1,e2)=>z+"*10^"+(e1!=null?e1:e2));   // 7,14+10-4 (ohne Umschalttaste getippt)
   let m=s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:\*10\^?\(?([+-]?\d+)\)?|e([+-]?\d+))?$/i);
   if(m){ const b=parseFloat(m[1]), e=m[2]!=null?+m[2]:(m[3]!=null?+m[3]:0); return b*Math.pow(10,e); }
   m=s.match(/^10\^\(?([+-]?\d+)\)?$/); if(m) return Math.pow(10,+m[1]);
@@ -2628,7 +2643,7 @@ const POOL={
 };
 const LV={L:"Leicht",M:"Mittel",S:"Schwer"};
 const ART={K:"Gleichgewichtskonstante berechnen",C:"Konzentration berechnen",L:"Löslichkeitsprodukt berechnen",S:"Löslichkeit berechnen",P:"Druckgleichgewicht",T:"Textaufgabe"};
-const SUBN={K:"Gleichgewichtskonstante",C:"Konzentration",L:"Löslichkeit",P:"Druckgleichgewicht",LC:"Le Chatelier"};
+const SUBN={K:"Gleichgewichtskonstante",C:"Konzentration",L:"Löslichkeitsprodukt",S:"Löslichkeit",P:"Druckgleichgewicht",LC:"Le Chatelier"};
 const kindOf=T=>T.art==="T"?"Textaufgabe – "+SUBN[T.sub]:ART[T.art];
 function eqHTML(r){
   if(r.solid) return r.solid+'<span class="ph">(s)</span> ⇌ '+r.eq.map(s=>(s.nu>1?s.nu+" ":"")+s.f+'<span class="ph">(aq)</span>').join(" + ");
@@ -2687,6 +2702,7 @@ function parseLin(str){
   let t=String(str).toLowerCase().replace(/\s+/g,"").replace(/[−–]/g,"-").replace(/[·×]/g,"*").replace(/,/g,".").replace(/l/g,"x");
   if(!t) return null;
   if(t[0]==="("&&t[t.length-1]===")"&&t.indexOf(")")===t.length-1) t=t.slice(1,-1);
+  t=t.replace(/(\d)[+*]10(?:\^\(?([+-]?\d+)\)?|([+-]\d+))(?![\d.x])/g,(m,z,e1,e2)=>z+"*10^"+(e1!=null?e1:e2));   // 7,14+10-4 bzw. 7,14*10-4 als Zehnerpotenz
   const terms=[]; let cur="";
   for(let i=0;i<t.length;i++){ const ch=t[i];
     if((ch==="+"||ch==="-")&&cur!==""&&!/[e^*]$/.test(cur)){ terms.push(cur); cur=ch; } else cur+=ch; }
@@ -2718,9 +2734,21 @@ function subStep(r,valFn,o){
     tip:()=>"Setze für jeden Stoff den Wert in die Klammer ein, die an seiner Stelle im Massenwirkungsgesetz steht (Produkte oben, Edukte unten). Der Exponent ist der stöchiometrische Faktor. Beispiel: Für "+ex.s.f+" gehört <b>("+linHTML(ex.lin,vn)+")"+(ex.n>1?"<sup>"+ex.n+"</sup>":"")+"</b> in den "+(P.includes(ex)?"Zähler":"Nenner")+".",
     solHTML:body};
 }
+/* Einsetzen in die umgestellte Gleichung (Konzentration berechnen) */
+function subReq(q,K,cv){
+  const mk=x=>x.k?{s:{f:"K<sub>c</sub>"},lin:{a:K,b:0},n:1}:{s:x.sp,lin:{a:cv(x.sp),b:0},n:Math.abs(x.sp.nu)};
+  return {P:q.num.map(mk),E:q.den.map(mk),lhs:term(q.t,"exp")+" =",vn:"x",sv:{n:[],d:[]},sOk:{},done:false,shown:false};
+}
+function sub2HTML(s){
+  const b=s.sub2; if(s.done&&!b.done) return "";
+  const dis=b.done||s.done;
+  return `<div class="ex-req${b.done?" done":""}"><span class="ex-l">Werte einsetzen (freiwillig – kann übersprungen werden)</span>
+    <div class="ex-mwg"><span style="white-space:nowrap">${b.lhs}</span>${b.E.length?`<span class="frac ex-fr"><span>${subSlots(b,"n",b.P,dis)}</span><span>${subSlots(b,"d",b.E,dis)}</span></span>`:`<span class="ex-fr-flat">${subSlots(b,"n",b.P,dis)}</span>`}</div>
+    <span class="ex-small">${b.done?(b.shown?"So werden die Werte in die umgestellte Gleichung eingesetzt.":"✓ Die Werte sind richtig eingesetzt."):"Trage K<sub>c</sub> und die gegebenen Konzentrationen in die umgestellte Gleichung ein: den Wert in die Klammer, den Exponenten in das kleine Feld dahinter (bei Exponent 1 leer lassen)."}</span></div>`;
+}
 function subSlots(s,side,list,dis){
   return list.map((e,i)=>{ const v=(s.sv[side][i])||{v:"",ex:""}, ok=s.sOk&&s.sOk[side+i];
-    return `<span class="ex-slot ex-vs" data-side="${side}" data-i="${i}">(<input class="ex-vl${ok?" ok":""}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Wert" value="${escH(v.v)}" ${dis||ok?"disabled":""}>)<input class="ex-exp${ok?" ok":""}" maxlength="1" inputmode="numeric" autocomplete="off" aria-label="Exponent" value="${escH(v.ex)}" ${dis||ok?"disabled":""}></span>`; }).join(' <span class="ex-dot">·</span> ');
+    return `<span class="ex-slot ex-vs" data-side="${side}" data-i="${i}">(<input class="ex-vl${ok?" ok":""}" placeholder="${e.lin.b!==0?"Term":"Wert"}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Wert" value="${escH(v.v)}" ${dis||ok?"disabled":""}>)<input class="ex-exp${ok?" ok":""}" maxlength="1" inputmode="numeric" autocomplete="off" aria-label="Exponent" value="${escH(v.ex)}" ${dis||ok?"disabled":""}></span>`; }).join(' <span class="ex-dot">·</span> ');
 }
 function readSub(s,el){
   s.sv={n:[],d:[]};
@@ -2754,7 +2782,7 @@ function subShow(s){
 function genConcs(r){ return r.eq.map(()=>r.small?sig(rnd(0.001,0.02),2):sig(rnd(0.05,2.0),2)); }
 const sumNu=(r,sg)=>r.eq.filter(s=>s.nu*sg>0).reduce((a,s)=>a+Math.abs(s.nu),0);
 function makeTask(force){
-  st.art=force||draw("art:"+[...st.arts].sort().join(","),[...st.arts]);
+  st.art=force||(st.arts.has("T")?"T":draw("art:"+[...st.arts].sort().join(","),[...st.arts]));
   if(st.art==="T") return makeText();
   SY=st.art==="P"?"p":"c"; KS=st.art==="P"?"p":(st.art==="L"||st.art==="S"?"L":"c");
   if(st.art==="L"||st.art==="S") return finishTask(makeKL(st.art==="L"?"K":"L"));
@@ -2781,7 +2809,7 @@ function makeTask(force){
     const cStep=vr==="nV"?{kind:"vals",title:"Konzentrationen berechnen",desc:"Rechne die Stoffmengen in Konzentrationen um: c = n / V.",
       fields:r.eq.map((s,i)=>({lab:cc(s)+" =",unit:"mol/L",exp:()=>c[i],alt:[[n[i],"Das ist die Stoffmenge – teile durch das Volumen V."],[n[i]*V,"Teile durch V, statt zu multiplizieren."]].filter(q=>!near(q[0],c[i]))})),
       tip:()=>r.eq.map((s,i)=>cc(s)+" = "+fr(n[i])+" mol : "+fz(V,2)+" L").join("; "),solHTML:()=>r.eq.map((s,i)=>cc(s)+" = "+fz(c[i])+" mol/L").join("; ")}:null;
-    const kStep=withUnit({kind:"vals",title:"Gleichgewichtskonstante berechnen",desc:"Setze die Gleichgewichtskonzentrationen in das Massenwirkungsgesetz ein (Zahlenwert mit drei gültigen Ziffern).",
+    const kStep=withUnit({kind:"vals",title:"Gleichgewichtskonstante berechnen",desc:"Setze die Gleichgewichtskonzentrationen in das Massenwirkungsgesetz ein (Wert mit drei gültigen Ziffern).",
        fields:[{lab:"K<sub>c</sub> =",exp:()=>{ if(cStep){ const own=cStep.fields.map(f=>f.val); if(own.every(isFinite)) return Kfrom(r,own); } return K; },expAlt:()=>K,
          alt:[[inv,"Das ist der Kehrwert – die Produkte gehören in den Zähler."],[noexp,"Die Exponenten (stöchiometrische Faktoren) fehlen."],[fac,"Die Faktoren sind Exponenten, keine Vorfaktoren."]]}],
        tip:()=>`K<sub>c</sub> = ${frac(r.eq.filter(s=>s.nu>0).map(s=>"("+fg(c[r.eq.indexOf(s)])+")"+(s.nu>1?"<sup>"+s.nu+"</sup>":"")).join(" · "),r.eq.filter(s=>s.nu<0).map(s=>"("+fg(c[r.eq.indexOf(s)])+")"+(-s.nu>1?"<sup>"+(-s.nu)+"</sup>":"")).join(" · "))}`,
@@ -2841,18 +2869,27 @@ function makeTask(force){
   }
   else if(st.art==="C"&&(st.lv==="L"||st.lv==="M")){
     const mi=+drawVar("C"+st.lv+":"+id,r.eq.map((s,i)=>String(i)));
-    const c=genConcs(r), K=sig(Kfrom(r,c),2);
+    const md=drawVar("Cn"+st.lv+":"+id,["c","nGiven","nAsked"]), V=md==="c"?1:pick([0.5,1.0,2.0,2.5,4.0,5.0,10]);
+    const c=genConcs(r), n=r.eq.map(()=>NaN);
+    if(md==="nGiven") r.eq.forEach((q,i)=>{ if(i!==mi){ n[i]=sig(c[i]*V,2); c[i]=n[i]/V; } });
+    const K=sig(Kfrom(r,c),2);
     const s=r.eq[mi], others=r.eq.reduce((p,q,i)=>i===mi?p:p*Math.pow(c[i],q.nu),1);
-    const val=Math.pow(K/others,1/s.nu);
-    const d=d0;
-    T.text=`Bei einer bestimmten Temperatur gilt K<sub>c</sub> = ${fg(K)}${d?" "+unitTxt(d):""}. Im Gleichgewicht wurden gemessen:`;
-    T.given=["K<sub>c</sub> = "+fg(K)+(d?" "+unitTxt(d):"")].concat(r.eq.map((q,i)=>i===mi?null:cc(q)+" = "+fg(c[i])+" mol/L").filter(Boolean));
-    T.asked="Gleichgewichtskonzentration "+cc(s);
+    const val=Math.pow(K/others,1/s.nu), nval=val*V;
+    const d=d0, Kg="K<sub>c</sub> = "+fg(K)+(d?" "+unitTxt(d):"");
+    if(md==="nGiven"){
+      T.text=`Bei einer bestimmten Temperatur gilt ${Kg}. In einem geschlossenen Gefäß mit dem Volumen V = ${fz(V,2)} L liegen im Gleichgewicht vor:`;
+      T.given=[Kg,"V = "+fz(V,2)+" L"].concat(r.eq.map((q,i)=>i===mi?null:"n("+q.f+") = "+fg(n[i])+" mol").filter(Boolean));
+    } else {
+      T.text=md==="nAsked"?`Bei einer bestimmten Temperatur gilt ${Kg}. In einem geschlossenen Gefäß mit dem Volumen V = ${fz(V,2)} L wurden im Gleichgewicht gemessen:`
+                          :`Bei einer bestimmten Temperatur gilt ${Kg}. Im Gleichgewicht wurden gemessen:`;
+      T.given=[Kg].concat(md==="nAsked"?["V = "+fz(V,2)+" L"]:[],r.eq.map((q,i)=>i===mi?null:cc(q)+" = "+fg(c[i])+" mol/L").filter(Boolean));
+    }
+    T.asked="Gleichgewichtskonzentration "+cc(s)+(md==="nAsked"?" und Stoffmenge n("+s.f+")":"");
     const a=Math.abs(s.nu);
+    const rq=(()=>{ const rest=r.eq.filter((q,i)=>i!==mi), E=rest.filter(q=>q.nu<0).map(q=>({sp:q})), P=rest.filter(q=>q.nu>0).map(q=>({sp:q}));
+         return s.nu>0?{t:s,num:[{k:1}].concat(E),den:P}:{t:s,num:P,den:[{k:1}].concat(E)}; })();
     T.steps=[mwgStep(),
-      subStep(r,i=>i===mi?{a:0,b:1}:{a:c[i],b:0},{lhs:"K<sub>c</sub> = "+fg(K)+" =",desc:"Setze die gegebenen Werte in den Bruch ein. Die gesuchte Konzentration "+cc(s)+" schreibst du als x. Trage den Wert in die Klammer und den Exponenten in das kleine Feld dahinter ein (bei Exponent 1 leer lassen)."}),
-      {kind:"vals",req:(()=>{ const rest=r.eq.filter((q,i)=>i!==mi), E=rest.filter(q=>q.nu<0).map(q=>({sp:q})), P=rest.filter(q=>q.nu>0).map(q=>({sp:q}));
-         return s.nu>0?{t:s,num:[{k:1}].concat(E),den:P}:{t:s,num:P,den:[{k:1}].concat(E)}; })(),
+      {kind:"vals",req:rq,sub2:subReq(rq,K,sp=>c[r.eq.indexOf(sp)]),
        title:"Nach "+cc(s)+" umstellen und berechnen",desc:"Stelle das Massenwirkungsgesetz nach der gesuchten Konzentration um"+(a>1?" (der Exponent "+a+" erfordert am Ende eine Wurzel)":"")+" und setze die Werte ein.",
        fields:[{lab:cc(s)+" =",unit:"mol/L",exp:()=>val,alt:[[Math.pow(val,a),"Du hast "+term(s,"exp")+" berechnet – zieh noch die "+(a===2?"Quadrat":a===3?"dritte ":a+". ")+"wurzel."],[Math.pow(others/K,1/s.nu),"Prüfe die Umstellung: Steht der Stoff im Zähler oder im Nenner?"],[Math.pow(K*others,1/s.nu),"Prüfe die Umstellung: Steht der Stoff im Zähler oder im Nenner?"]].filter(q=>!near(q[0],val))}],
        tip:()=>{ const rest=r.eq.map((q,i)=>i===mi?null:q).filter(Boolean);
@@ -2861,7 +2898,22 @@ function makeTask(force){
          const rhs=s.nu>0? frac(["K<sub>c</sub>"].concat(num).join(" · "),den.join(" · ")||"1") : frac(den.join(" · ")||"1",["K<sub>c</sub>"].concat(num).join(" · "));
          return `${lhs} = ${rhs}${a>1?" → anschließend die "+(a===2?"Quadratwurzel":a+". Wurzel")+" ziehen.":""}`; },
        solHTML:()=>cc(s)+" = "+fz(val)+" mol/L"}];
-    T.result=cc(s)+" = "+fz(val)+" mol/L";
+    if(md==="nGiven"){
+      const oi=r.eq.map((q,i)=>i).filter(i=>i!==mi);
+      T.steps.splice(1,0,{kind:"vals",title:"Konzentrationen berechnen",desc:"Rechne die gegebenen Stoffmengen in Konzentrationen um: c = n / V.",
+        fields:oi.map(i=>({lab:cc(r.eq[i])+" =",unit:"mol/L",exp:()=>c[i],alt:[[n[i],"Das ist die Stoffmenge – teile durch das Volumen V."],[n[i]*V,"Teile durch V, statt zu multiplizieren."]].filter(q=>!near(q[0],c[i]))})),
+        tip:()=>oi.map(i=>cc(r.eq[i])+" = "+fr(n[i])+" mol : "+fz(V,2)+" L").join("; "),
+        solHTML:()=>oi.map(i=>cc(r.eq[i])+" = "+fz(c[i])+" mol/L").join("; ")});
+    }
+    if(md==="nAsked"){
+      const cs=T.steps[T.steps.length-1];
+      T.steps.push({kind:"vals",title:"Stoffmenge n("+s.f+") berechnen",desc:"Berechne mit deiner Konzentration die Stoffmenge im Gefäß: n = c · V.",
+        fields:[{lab:"n("+s.f+") =",unit:"mol",exp:()=>{ const v=cs.fields[0].val; return (isFinite(v)?v:val)*V; },expAlt:()=>nval,
+          alt:[[val/V,"Multipliziere mit dem Volumen, statt zu teilen: n = c · V."]].filter(q=>!near(q[0],nval))}],
+        tip:()=>"n("+s.f+") = "+cc(s)+" · V = "+fz(val)+" mol/L · "+fz(V,2)+" L",
+        solHTML:()=>"n("+s.f+") = "+fz(nval)+" mol"});
+    }
+    T.result=cc(s)+" = "+fz(val)+" mol/L"+(md==="nAsked"?"; n("+s.f+") = "+fz(nval)+" mol":"");
   }
   else { // C, Schwer: aus K und Anfangskonzentrationen über quadratische Gleichung
     const q=r.quad; let K,a,b=0,xs,asked;
@@ -2885,26 +2937,43 @@ function makeTask(force){
     const c0=r.eq.map((s,i)=>s.nu<0?(i===0?a:b):0);
     const ceq=r.eq.map((s,i)=>c0[i]+s.nu*xs);
     const ai=+drawVar("CS:"+id,r.eq.map((s,i)=>String(i))); asked=r.eq[ai];
-    const d=d0;
-    T.text=`Bei einer bestimmten Temperatur gilt K<sub>c</sub> = ${fg(K)}${d?" "+unitTxt(d):""}. Man setzt ${r.eq.filter(s=>s.nu<0).map((s,i)=>"c<sub>0</sub>("+s.f+") = "+fg(i===0?a:b)+" mol/L").join(" und ")} ein; Produkte sind anfangs nicht vorhanden.`;
-    T.given=["K<sub>c</sub> = "+fg(K)+(d?" "+unitTxt(d):"")].concat(r.eq.filter(s=>s.nu<0).map((s,i)=>"c<sub>0</sub>("+s.f+") = "+fg(i===0?a:b)+" mol/L"));
-    T.asked="Gleichgewichtskonzentration "+cc(asked);
+    const md=drawVar("CnS:"+id,["c","nGiven","nAsked"]), V=md==="c"?1:pick([0.5,1.0,2.0,2.5,4.0,5.0,10]);
+    const d=d0, Kg="K<sub>c</sub> = "+fg(K)+(d?" "+unitTxt(d):""), Ei=r.eq.map((s,i)=>i).filter(i=>r.eq[i].nu<0);
+    const n0=c0.map(v=>v*V), nEq=ceq[ai]*V;
+    if(md==="nGiven"){
+      T.text=`Bei einer bestimmten Temperatur gilt ${Kg}. In ein geschlossenes Gefäß mit dem Volumen V = ${fz(V,2)} L gibt man ${Ei.map(i=>"n<sub>0</sub>("+r.eq[i].f+") = "+fr(n0[i])+" mol").join(" und ")}; Produkte sind anfangs nicht vorhanden.`;
+      T.given=[Kg,"V = "+fz(V,2)+" L"].concat(Ei.map(i=>"n<sub>0</sub>("+r.eq[i].f+") = "+fr(n0[i])+" mol"));
+    } else {
+      T.text=`Bei einer bestimmten Temperatur gilt ${Kg}. ${md==="nAsked"?"In einem geschlossenen Gefäß mit dem Volumen V = "+fz(V,2)+" L setzt man":"Man setzt"} ${Ei.map(i=>"c<sub>0</sub>("+r.eq[i].f+") = "+fg(c0[i])+" mol/L").join(" und ")} ein; Produkte sind anfangs nicht vorhanden.`;
+      T.given=[Kg].concat(md==="nAsked"?["V = "+fz(V,2)+" L"]:[],Ei.map(i=>"c<sub>0</sub>("+r.eq[i].f+") = "+fg(c0[i])+" mol/L"));
+    }
+    T.asked="Gleichgewichtskonzentration "+cc(asked)+(md==="nAsked"?" und Stoffmenge n("+asked.f+") im Gleichgewicht":"");
     const ice=r.eq.map((s,i)=>`${cc(s)} = ${s.nu<0?fr(c0[i])+" − ":""}${Math.abs(s.nu)>1?Math.abs(s.nu):""}x`).join("; ");
     const pqP=B/A, pqQ=Cc/A;
     T.steps=[mwgStep(),
       subStep(r,i=>({a:c0[i],b:r.eq[i].nu}),{lhs:"K<sub>c</sub> = "+fg(K)+" =",desc:"Drücke die Gleichgewichtskonzentrationen durch den Umsatz x aus (c = c<sub>0</sub> + ν · x, Edukte nehmen ab, Produkte zu) und trage sie in den Bruch ein, zum Beispiel 0,5 − x oder 2x. Den Exponenten schreibst du in das kleine Feld dahinter (bei Exponent 1 leer lassen)."}),
-      {kind:"vals",title:"Umsatz x berechnen",desc:"Drücke alle Gleichgewichtskonzentrationen durch x aus ("+ice+"), setze sie in das Massenwirkungsgesetz ein und löse die entstehende quadratische Gleichung. Nur eine Lösung ist chemisch sinnvoll (0 < x < "+fr(xmax)+" mol/L).",
+      {kind:"vals",xStep:true,title:"Umsatz x berechnen",desc:"Drücke alle Gleichgewichtskonzentrationen durch x aus ("+ice+"), setze sie in das Massenwirkungsgesetz ein und löse die entstehende quadratische Gleichung. Nur eine Lösung ist chemisch sinnvoll (0 < x < "+fr(xmax)+" mol/L).",
        fields:[{lab:"x =",unit:"mol/L",exp:()=>xs,alt:(xo!=null?[[xo,"Diese Lösung der quadratischen Gleichung ist chemisch nicht sinnvoll (negative Konzentration)."]]:[])}],
        tip:()=>{ const eqs={ab:`x<sup>2</sup> / ((${fr(a)} − x)(${fr(b)} − x)) = ${fr(K)}`,hi:`(2x)<sup>2</sup> / ((${fr(a)} − x)(${fr(b)} − x)) = ${fr(K)}`,a1:`x<sup>2</sup> / (${fr(a)} − x) = ${fr(K)}`,n2o4:`(2x)<sup>2</sup> / (${fr(a)} − x) = ${fr(K)}`}[q];
          const sg2=v=>(v<0?"− ":"+ ")+fr(Math.abs(v));
          return `${eqs}<br>Ausmultipliziert und geordnet: ${A===1?"":fr(A)+"·"}x<sup>2</sup> ${sg2(B)}·x ${sg2(Cc)} = 0`+(A===1?"":`<br>Normalform (durch ${fr(A)} teilen): x<sup>2</sup> ${sg2(pqP)}·x ${sg2(pqQ)} = 0`)+`<br>p-q-Formel: x = −p/2 ± √((p/2)<sup>2</sup> − q) mit p = ${fr(pqP)} und q = ${fr(pqQ)}`; },
        solHTML:()=>"x = "+fz(xs)+" mol/L"+(xo!=null?" (die zweite Lösung x = "+fz(xo)+" mol/L ist chemisch nicht sinnvoll)":"")},
       {kind:"vals",title:cc(asked)+" im Gleichgewicht",desc:"Berechne die gesuchte Konzentration mit deinem x.",
-       fields:[{lab:cc(asked)+" =",unit:"mol/L",exp:()=>{ const own=T.steps[2].fields[0].val; const xx=isFinite(own)?own:xs; return c0[ai]+asked.nu*xx; },expAlt:()=>ceq[ai],
+       fields:[{lab:cc(asked)+" =",unit:"mol/L",exp:()=>{ const own=T.steps.find(q=>q.xStep).fields[0].val; const xx=isFinite(own)?own:xs; return c0[ai]+asked.nu*xx; },expAlt:()=>ceq[ai],
          alt:[[xs,"Das ist x – beachte, wie sich die Konzentration aus x ergibt ("+cc(asked)+" = "+(asked.nu<0?fr(c0[ai])+" − ":"")+(Math.abs(asked.nu)>1?Math.abs(asked.nu):"")+"x)."]].filter(q=>!near(q[0],ceq[ai]))}],
        tip:()=>`${cc(asked)} = ${asked.nu<0?fr(c0[ai])+" − ":""}${Math.abs(asked.nu)>1?Math.abs(asked.nu)+" · ":""}x`,
        solHTML:()=>cc(asked)+" = "+fz(ceq[ai])+" mol/L"}];
-    T.result=cc(asked)+" = "+fz(ceq[ai])+" mol/L";
+    if(md==="nGiven") T.steps.splice(1,0,{kind:"vals",title:"Anfangskonzentrationen berechnen",desc:"Rechne die eingesetzten Stoffmengen in Konzentrationen um: c<sub>0</sub> = n<sub>0</sub> / V.",
+        fields:Ei.map(i=>({lab:"c<sub>0</sub>("+r.eq[i].f+") =",unit:"mol/L",exp:()=>c0[i],alt:[[n0[i],"Das ist die Stoffmenge – teile durch das Volumen V."],[n0[i]*V,"Teile durch V, statt zu multiplizieren."]].filter(q=>!near(q[0],c0[i]))})),
+        tip:()=>Ei.map(i=>"c<sub>0</sub>("+r.eq[i].f+") = "+fr(n0[i])+" mol : "+fz(V,2)+" L").join("; "),
+        solHTML:()=>Ei.map(i=>"c<sub>0</sub>("+r.eq[i].f+") = "+fz(c0[i])+" mol/L").join("; ")});
+    if(md==="nAsked"){ const cs=T.steps[T.steps.length-1];
+      T.steps.push({kind:"vals",title:"Stoffmenge n("+asked.f+") berechnen",desc:"Berechne mit deiner Gleichgewichtskonzentration die Stoffmenge im Gefäß: n = c · V.",
+        fields:[{lab:"n("+asked.f+") =",unit:"mol",exp:()=>{ const v=cs.fields[0].val; return (isFinite(v)?v:ceq[ai])*V; },expAlt:()=>nEq,
+          alt:[[ceq[ai]/V,"Multipliziere mit dem Volumen, statt zu teilen: n = c · V."]].filter(q=>!near(q[0],nEq))}],
+        tip:()=>"n("+asked.f+") = "+cc(asked)+" · V = "+fz(ceq[ai])+" mol/L · "+fz(V,2)+" L",
+        solHTML:()=>"n("+asked.f+") = "+fz(nEq)+" mol"}); }
+    T.result=cc(asked)+" = "+fz(ceq[ai])+" mol/L"+(md==="nAsked"?"; n("+asked.f+") = "+fz(nEq)+" mol":"");
     T.allEq=r.eq.map((s,i)=>cc(s)+" = "+fz(ceq[i])+" mol/L").join("; ");
   }
   return finishTask(T);
@@ -3067,12 +3136,14 @@ function makeLC(){
   return T;
 }
 function makeText(){
-  const sub=draw("T:sub",["K","C","L","P","LC"]);
+  // „Textaufgaben“ markiert: Textaufgaben aus den übrigen markierten Bereichen; allein: alle Bereiche einschließlich Le Chatelier
+  let subs=["K","C","L","S","P"].filter(v=>st.arts.has(v)); if(!subs.length) subs=["K","C","L","S","P","LC"];
+  const sub=draw("T:sub:"+subs.join(","),subs);
   let T;
   st.ns="T:";
   try{
     if(sub==="LC"){ SY="c"; KS="c"; T=finishTask(makeLC()); }
-    else { T=makeTask(sub==="L"?draw("T:LS",["L","S"]):sub); T.text=narr(T); }
+    else { T=makeTask(sub); T.text=narr(T); }
   } finally { st.ns=""; }
   st.art="T"; T.art="T"; T.sub=sub; T.textMode=true;
   return T;
@@ -3181,6 +3252,8 @@ function ciOpts(sa){
   return res;
 }
 const fM=m=>String(m).replace(".",",");
+/* n-te Wurzel als Wurzelzeichen: √, ∛, ∜, sonst mit hochgestelltem Wurzelexponenten */
+const rootH=(n,inner)=>n===1?inner:(n===2?"√":n===3?"∛":n===4?"∜":"<sup>"+n+"</sup>√")+"("+inner+")";
 const MV={mgL:{f:1,u:"mg/L"},gL:{f:1000,u:"g/L"},mg100:{f:10,u:"mg/100 mL"}};
 function makeKL(dirForce){
   const lv=st.lv, dir=dirForce||pick(["K","L"]);
@@ -3223,7 +3296,7 @@ function makeKL(dirForce){
     const Kv=Kfrom(r,sa.ions.map(io=>io.nu*L));
     T.asked="Löslichkeitsprodukt"+askU();
     const ions=ionStep(Lg);
-    const kStep=withUnit({kind:"vals",title:"Löslichkeitsprodukt berechnen",desc:"Setze die Ionenkonzentrationen in das Löslichkeitsprodukt ein (Zahlenwert mit drei gültigen Ziffern).",
+    const kStep=withUnit({kind:"vals",title:"Löslichkeitsprodukt berechnen",desc:"Setze die Ionenkonzentrationen in das Löslichkeitsprodukt ein (Wert mit drei gültigen Ziffern).",
       fields:[{lab:"K<sub>L</sub> =",exp:()=>{ const own=ions.fields.map(f=>f.val); return own.every(isFinite)?Kfrom(r,own):Kv; },expAlt:()=>Kv,
         alt:[[Math.pow(L,nsum),"Die Ionenkonzentrationen sind nicht alle gleich L – beachte die Faktoren."],[sa.ions.reduce((p,io)=>p*io.nu*L,1),"Die Faktoren sind auch Exponenten."]].filter(q=>!near(q[0],Kv))}],
       tip:()=>{ const own=ions.fields.map(f=>f.val); return kExpr(r,own.every(isFinite)?own:sa.ions.map(io=>io.nu*L),fz); },
@@ -3245,7 +3318,7 @@ function makeKL(dirForce){
         subStep(r,i=>i===oi?{a:0,b:a}:{a:c0,b:0},{lhs:"K<sub>L</sub> = "+fg(K)+" =",vn:"L",desc:`Setze in das Löslichkeitsprodukt ein: c(${ion.f}) ≈ ${fg(c0)} mol/L (aus ${src}), c(${oth.f}) = ${a>1?a+" · ":""}L. Schreibe die gesuchte Löslichkeit als L, zum Beispiel ${a>1?a+"L":"L"}; den Exponenten trägst du in das kleine Feld dahinter ein (bei Exponent 1 leer lassen).`}),
         {kind:"vals",title:"Löslichkeit mit gleichionigem Zusatz",desc:`Die Konzentration von ${ion.f} stammt fast vollständig aus ${src}: c(${ion.f}) ≈ ${fg(c0)} mol/L. Setze in das Löslichkeitsprodukt ein und löse nach L auf (c(${oth.f}) = ${a>1?a+" · ":""}L).`,
         fields:[{lab:"L =",unit:"mol/L",exp:()=>Lc,alt:[[Lw,"Das ist die Löslichkeit in reinem Wasser – hier ist "+ion.f+" bereits durch "+src+" vorhanden."],[K/c0,"Beachte die Exponenten bzw. Faktoren im Löslichkeitsprodukt."],[Math.pow(K/c0,1/a)/a,"Beachte den Exponenten von c("+ion.f+")."],[Math.pow(K/Math.pow(c0,b),1/a),"Beachte den Faktor: c("+oth.f+") = "+a+" · L."]].filter(q=>!near(q[0],Lc))}],
-        tip:()=>`K<sub>L</sub> = ${sa.ions.map((io,i)=>tterm(i)).join(" · ")} → nach L auflösen`,
+        tip:()=>`K<sub>L</sub> = ${sa.ions.map((io,i)=>tterm(i)).join(" · ")} → nach L auflösen: L = ${a>1?"1/"+a+" · ":""}${rootH(a,"K<sub>L</sub> / "+(b>1?"("+fr(c0)+")<sup>"+b+"</sup>":fr(c0)))}`,
         solHTML:()=>"L = "+fz(Lc)+" mol/L (in reinem Wasser: "+fz(Lw)+" mol/L)"}];
       T.result="L = "+fz(Lc)+" mol/L – deutlich kleiner als in reinem Wasser ("+fz(Lw)+" mol/L)";
     } else {
@@ -3255,7 +3328,7 @@ function makeKL(dirForce){
       T.asked="Löslichkeit L von "+sa.f+(lv==="M"?" und Ionenkonzentrationen":"")+" in reinem Wasser";
       const Lstep={kind:"vals",title:"Löslichkeit L berechnen",desc:`Drücke die Ionenkonzentrationen durch L aus (${sa.ions.map(io=>"c("+io.f+") = "+(io.nu>1?io.nu+" · ":"")+"L").join("; ")}), setze in das Löslichkeitsprodukt ein und löse nach L auf.`,
         fields:[{lab:"L =",unit:"mol/L",exp:()=>L,alt:[[Math.pow(K,1/nsum),"Beachte den Faktor "+fac+": K<sub>L</sub> = "+fac+" · L<sup>"+nsum+"</sup>."],[K/fac,"Zieh noch die "+(nsum===2?"Quadrat":nsum+". ")+"wurzel."],[Math.pow(K,1/2),"Für dieses Salz gilt nicht L = √K<sub>L</sub>."]].filter(q=>!near(q[0],L))}],
-        tip:()=>`K<sub>L</sub> = ${sa.ions.map(io=>"("+(io.nu>1?io.nu+"·":"")+"L)"+(io.nu>1?"<sup>"+io.nu+"</sup>":"")).join(" · ")} = ${fac>1?fac+" · ":""}L<sup>${nsum}</sup> → L = ${nsum===2&&fac===1?"√K<sub>L</sub>":"(K<sub>L</sub>"+(fac>1?" / "+fac:"")+")<sup>1/"+nsum+"</sup>"}`,
+        tip:()=>`K<sub>L</sub> = ${sa.ions.map(io=>"("+(io.nu>1?io.nu+"·":"")+"L)"+(io.nu>1?"<sup>"+io.nu+"</sup>":"")).join(" · ")} = ${fac>1?fac+" · ":""}L<sup>${nsum}</sup> → L = ${rootH(nsum,"K<sub>L</sub>"+(fac>1?" / "+fac:""))} = ${rootH(nsum,fg(K)+(fac>1?" / "+fac:""))}`,
         solHTML:()=>"L = "+fz(L)+" mol/L"};
       T.steps=[mwgStep(),
         subStep(r,i=>({a:0,b:sa.ions[i].nu}),{lhs:"K<sub>L</sub> = "+fg(K)+" =",vn:"L",desc:`Drücke die Ionenkonzentrationen durch die gesuchte Löslichkeit L aus (${sa.ions.map(io=>"c("+io.f+") = "+(io.nu>1?io.nu+" · ":"")+"L").join("; ")}) und trage sie in den Bruch ein, zum Beispiel L oder 2L. Den Exponenten trägst du in das kleine Feld dahinter ein (bei Exponent 1 leer lassen).`}),
@@ -3277,7 +3350,7 @@ function makeKP(){
   const {mwgStep,withUnit}=stepKit(r,T), d=dnu(r), ut=d===0?"(ohne Einheit)":"bar"+(d!==1?"<sup>"+d+"</sup>":"");
   const genP=()=>r.eq.map(()=>sig(rnd(0.1,5),2));
   const subP=(vals)=>subStep(r,i=>({a:vals[i],b:0}),{lhs:"K<sub>p</sub> =",desc:"Setze die Partialdrücke in bar in den Bruch ein: den Wert in die Klammer, den Exponenten in das kleine Feld dahinter (bei Exponent 1 leer lassen)."});
-  const kStepFrom=(getVals,Kv,first)=>withUnit({kind:"vals",title:"Gleichgewichtskonstante berechnen",desc:"Setze die Partialdrücke in bar in das Massenwirkungsgesetz ein (Zahlenwert mit drei gültigen Ziffern).",
+  const kStepFrom=(getVals,Kv,first)=>withUnit({kind:"vals",title:"Gleichgewichtskonstante berechnen",desc:"Setze die Partialdrücke in bar in das Massenwirkungsgesetz ein (Wert mit drei gültigen Ziffern).",
      fields:[{lab:"K<sub>p</sub> =",exp:()=>{ const own=getVals(); return own&&own.every(isFinite)?Kfrom(r,own):Kv; },expAlt:()=>Kv,
        alt:[[1/Kv,"Das ist der Kehrwert – die Produkte gehören in den Zähler."]].filter(q=>!near(q[0],Kv))}],
      tip:()=>{ const g=getVals(); return kExpr(r,(g&&g.every(isFinite))?g:first,fz); },solHTML:()=>"K<sub>p</sub> = "+fz(Kv)});
@@ -3317,7 +3390,7 @@ function makeKP(){
     const Tk=kd.T, Kc=toP?kd.Kc:null, Kp0=toP?Kc*Math.pow(RG*Tk,d):sig(kd.Kc*Math.pow(RG*Tk,d),2);
     const KcV=toP?Kc:Kp0/Math.pow(RG*Tk,d), KpV=toP?Kp0:Kp0;
     const ucd=d===0?"(ohne Einheit)":unitTxt(d);
-    const dnStep={kind:"vals",title:"Änderung der Gasteilchenzahl Δn",desc:"Δn = Summe der Faktoren der gasförmigen Produkte − Summe der Faktoren der gasförmigen Edukte (ganze Zahl, ggf. negativ oder 0).",
+    const dnStep={kind:"vals",title:"Änderung der Gasteilchenzahl Δn",desc:"Δn = Summe der Faktoren der gasförmigen Produkte − Summe der Faktoren der gasförmigen Edukte (ganzzahliger Wert, ggf. negativ oder 0).",
        fields:[{lab:"Δn =",exp:()=>d,alt:d!==0?[[-d,"Vorzeichen: Produkte minus Edukte."]]:[]}],
        tip:()=>`Δn = ${sumNu(r,1)} − ${sumNu(r,-1)}`,solHTML:()=>"Δn = "+d};
     if(toP){
@@ -3384,7 +3457,7 @@ function canon(t){
 const spCanon=s=>canon(s.f);
 function slotsHTML(s,side,list,dis){
   return list.map((q,i)=>{ const v=(s.vals[side][i]||{}), ok=s.okSlots[side+i];
-    return `<span class="ex-slot" data-side="${side}" data-i="${i}">${SY}<input class="ex-exp${ok?" ok":""}" maxlength="1" inputmode="numeric" autocomplete="off" aria-label="Exponent" value="${v.ex||""}" ${dis||ok?"disabled":""}>(<input class="ex-sp${ok?" ok":""}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Formel" value="${(v.sp||"").replace(/"/g,"&quot;")}" ${dis||ok?"disabled":""}>)</span>`; }).join(' <span class="ex-dot">·</span> ');
+    return `<span class="ex-slot" data-side="${side}" data-i="${i}">${SY}<input class="ex-exp${ok?" ok":""}" maxlength="1" inputmode="numeric" autocomplete="off" aria-label="Exponent" value="${v.ex||""}" ${dis||ok?"disabled":""}>(<input class="ex-sp${ok?" ok":""}" placeholder="Formel" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Formel" value="${(v.sp||"").replace(/"/g,"&quot;")}" ${dis||ok?"disabled":""}>)</span>`; }).join(' <span class="ex-dot">·</span> ');
 }
 function readSlots(s,el){
   ["n","d"].forEach(side=>el.querySelectorAll(`.ex-slot[data-side="${side}"]`).forEach(sl=>{ const i=+sl.dataset.i; s.vals[side][i]={sp:sl.querySelector(".ex-sp").value,ex:sl.querySelector(".ex-exp").value}; }));
@@ -3396,7 +3469,7 @@ function unitCheck(u,uv){
   const m=pi(uv.m), l=pi(uv.l);
   if(m===u.d&&l===u.d) return {ok:true,m:true,l:true};
   let msg;
-  if(isNaN(m)||isNaN(l)) msg="Trage ganze Zahlen ein (z. B. 2, −1 oder 0).";
+  if(isNaN(m)||isNaN(l)) msg="Trage ganzzahlige Werte ein (z. B. 2, −1 oder 0).";
   else if(m!==l) msg="Bei mol und L muss derselbe Exponent stehen, denn jede Konzentration hat die Einheit mol/L.";
   else if(m===-u.d) msg="Das Vorzeichen stimmt nicht: Exponent = Summe der Faktoren der Produkte − Summe der Faktoren der Edukte.";
   else if(m===u.np||m===u.ne) msg="Berücksichtige Zähler und Nenner: Die Exponenten werden subtrahiert ("+u.np+" − "+u.ne+").";
@@ -3453,6 +3526,39 @@ function taskHTML(T){
   return `<div class="ex-eq">${eqHTML(T.r)}</div><p class="ex-text">${T.text}</p>
     <div class="ex-gg"><div><span class="ex-l">Gegeben</span><ul>${T.given.map(g=>"<li>"+g+"</li>").join("")}</ul></div><div><span class="ex-l">Gesucht</span><p>${T.asked}</p></div></div>`;
 }
+/* Eingabehilfe je Schritt: was gehört in welches Feld? */
+function inpHint(s,T){
+  const L=[];
+  if(s.kind==="mwg"&&s.mc) L.push("Klicke den richtigen Ausdruck an und dann auf <b>Prüfen</b>.");
+  else if(s.kind==="mwg"){
+    L.push("<b>Großes Feld – Formel:</b> die Formel des Stoffes, so wie sie in der Reaktionsgleichung steht – Ziffern und Ladungen einfach mittippen (z. B. NH3, Fe3+, SO42-); sie werden automatisch tief- bzw. hochgestellt.");
+    L.push("<b>Kleines Feld oben (hinter "+SY+") – Wert:</b> der Exponent = stöchiometrischer Faktor aus der Gleichung; bei Faktor 1 leer lassen.");
+    L.push(T.r.solid?"Alle Ionen stehen nebeneinander (kein Bruch); der Feststoff kommt nicht vor.":"<b>Oben</b> (Zähler) stehen die Produkte, <b>unten</b> (Nenner) die Edukte; die Reihenfolge innerhalb von Zähler und Nenner ist egal.");
+  }
+  else if(s.kind==="choice") L.push("Wähle eine Antwort aus und klicke auf <b>Prüfen</b>.");
+  else if(s.kind==="sub"){
+    const all=s.P.concat(s.E), nm=e=>e.s.f.indexOf("K<sub>")===0?e.s.f:SY+"("+e.s.f+")";
+    const terms=all.filter(e=>e.lin.b!==0), vals=all.filter(e=>e.lin.b===0);
+    const tu=[...new Set(terms.map(e=>linTxt(e.lin,s.vn).replace("·","")))];
+    const exT=terms.every(e=>e.lin.a===0&&e.lin.b===1)?"einfach "+s.vn:(terms.every(e=>e.lin.a===0)?"einfach "+tu.join(" bzw. "):"0,5 - x oder 2x");
+    if(!terms.length) L.push("<b>Feld in der Klammer – Wert:</b> in jede Klammer ein Wert ohne Einheit, kein Term ("+"Dezimalkomma oder -punkt; Zehnerpotenzen als 1,2·10^-3, 1,2*10-3, 1,2+10-3 oder 1,2e-3"+").");
+    else if(!vals.length) L.push("<b>Feld in der Klammer – Term:</b> in jede Klammer ein Term mit der gesuchten Größe <b>"+s.vn+"</b>, "+(exT.indexOf("einfach")===0?"hier ":"z. B. ")+exT+(/,/.test(exT)?" (mit Dezimalkomma)":"")+".");
+    else { L.push("<b>Term</b> (mit der gesuchten Größe "+s.vn+") für: "+terms.map(e=>nm(e)+" – hier "+linTxt(e.lin,s.vn).replace("·","")).join(", ")+".");
+           L.push("<b>Wert</b> (ohne Einheit, z. B. 0,25 oder 1,2·10^-3) für: "+vals.map(nm).join(", ")+"."); }
+    L.push("<b>Kleines Feld oben rechts – Wert:</b> der Exponent (stöchiometrischer Faktor) als ganzzahliger Wert; bei 1 leer lassen.");
+    L.push("Zähler und Nenner wie im Massenwirkungsgesetz; die Reihenfolge innerhalb ist egal. Freiwillig – du kannst diesen Schritt auch auslassen.");
+  }
+  else if(s.kind==="vals"){
+    const ints=s.fields.every(f=>/^Δn/.test(f.lab));
+    L.push(ints?"<b>Feld – Wert:</b> ein ganzzahliger Wert, ggf. mit Minuszeichen (z. B. 2, -1 oder 0).":"<b>Feld"+(s.fields.length>1?"er":"")+" – Wert:</b> nur der Wert, kein Term und kein Rechenausdruck – die Einheit steht schon dahinter ("+"Dezimalkomma oder -punkt; Zehnerpotenzen als 1,2·10^-3, 1,2*10-3, 1,2+10-3 oder 1,2e-3"+"). Geprüft wird auf drei gültige Ziffern (±3 %).");
+    if(s.fields.length>1) L.push("Jedes Feld wird einzeln geprüft; richtige Werte werden grün und bleiben stehen.");
+    if(s.unit) L.push(s.unit.pres?"<b>Kleines Feld hinter „bar“ – Wert:</b> der Exponent der Einheit als ganzzahliger Wert (z. B. 2, -1 oder 0).":"<b>Kleine Felder bei mol und L – Wert:</b> die Exponenten der Einheit als ganzzahlige Werte (z. B. 2, -1 oder 0) – bei mol und L steht derselbe Exponent.");
+    if(s.req) L.push("<b>Umgestellte Gleichung (freiwillig) – Formel:</b> in jedes große Feld K<sub>c</sub> als „Kc“ oder eine Stoffformel (kein Wert), in das kleine Feld daneben den Exponenten als Wert (bei 1 leer lassen).");
+    if(s.sub2) L.push("<b>Werte einsetzen (freiwillig) – Wert:</b> in jede Klammer ein Wert (K<sub>c</sub> bzw. die gegebene Konzentration), kein Term; in das kleine Feld oben rechts den Exponenten.");
+    if(s.req||s.sub2) L.push("Die freiwilligen Kästen werden beim Prüfen mitgeprüft, zählen aber nicht zur Bewertung.");
+  }
+  return L.length?`<div class="ex-inp"><b>Eingabe:</b><ul>${L.map(x=>"<li>"+x+"</li>").join("")}</ul></div>`:"";
+}
 const mand=T=>T.steps.filter(s=>!s.opt);
 const allDone=T=>mand(T).every(s=>s.done);
 let lastT=null;
@@ -3484,10 +3590,10 @@ function render(){
     } else if(s.kind==="choice"||s.kind==="mwg"){
       body=`<div class="ex-opts">${s.opts.map((o,i)=>`<label class="ex-opt${s.done&&i===s.correct?" ok":""}"><input type="radio" name="o${st.no}_${k}" value="${i}" ${s.done?"disabled":""} ${s.done&&i===s.correct?"checked":""}><span>${o.h}</span></label>`).join("")}</div>`;
     } else {
-      body=(s.req?reqHTML(s):"")+`<div class="ex-fields">${s.fields.map((f,i)=>`<div class="ex-field"><label>${f.lab}</label><input type="text" inputmode="decimal" autocomplete="off" data-i="${i}" class="${f.ok?"ok":""}" value="${isFinite(f.val)?String(+f.val.toPrecision(6)).replace(".",","):""}" ${f.ok?"disabled":""}>${f.unit?`<span class="u">${f.unit}</span>`:""}${s.unit&&i===0?unitInputs(s):""}${f.auto?'<span class="ex-auto" title="per „Lösung zeigen“ eingesetzt">*</span>':""}</div>`).join("")}</div>`;
+      body=(s.req?reqHTML(s):"")+(s.sub2?sub2HTML(s):"")+`<div class="ex-fields">${s.fields.map((f,i)=>`<div class="ex-field"><label>${f.lab}</label><input type="text" inputmode="decimal" placeholder="Wert" autocomplete="off" data-i="${i}" class="${f.ok?"ok":""}" value="${isFinite(f.val)?String(+f.val.toPrecision(6)).replace(".",","):""}" ${f.ok?"disabled":""}>${f.unit?`<span class="u">${f.unit}</span>`:""}${s.unit&&i===0?unitInputs(s):""}${f.auto?'<span class="ex-auto" title="per „Lösung zeigen“ eingesetzt">*</span>':""}</div>`).join("")}</div>`;
     }
     d.innerHTML=`<div class="ex-sh"><span class="ex-num">${k+1}</span><span class="ex-st">${s.title}</span>${s.done?`<span class="ex-badge ${s.shown?"bad":"ok"}">${s.shown?"Lösung angesehen":"✓ richtig"}</span>`:(skipped?'<span class="ex-badge skip">übersprungen</span>':"")}</div>
-      <p class="ex-desc">${s.kind==="mwg"&&s.mc?s.descMc:s.desc}</p>${body}
+      <p class="ex-desc">${s.kind==="mwg"&&s.mc?s.descMc:s.desc}</p>${s.done||skipped?"":inpHint(s,T)}${body}
       <div class="ex-fb" id="fb${k}"></div>
       <div class="ex-tip" id="tip${k}" hidden></div>
       ${s.done||skipped?"":`<div class="ex-act"><button class="btn primary" data-a="check">Prüfen</button><button class="btn" data-a="tip">Tipp</button><button class="btn ghost" data-a="show">Lösung zeigen</button>${s.kind==="mwg"?`<button class="btn ghost" data-a="mc">${s.mc?"Formeln selbst eintragen":"Hilfe: Auswahl anzeigen"}</button>`:""}</div>`}${s.kind==="mwg"&&s.helped&&!s.shown?'<p class="ex-small" style="margin:8px 0 0">Hilfe „Auswahl“ genutzt.</p>':""}`;
@@ -3524,6 +3630,7 @@ function act(k,a){
       P.forEach((q,i)=>s.okSlots["n"+i]=true); E.forEach((q,i)=>s.okSlots["d"+i]=true); }
     if(s.fields) s.fields.forEach(f=>{ if(!f.ok){ const v=f.expAlt?f.expAlt():f.exp(); f.val=+v.toPrecision(3); f.ok=true; f.auto=true; } });
     if(s.kind==="sub") subShow(s);
+    if(s.sub2&&!s.sub2.done){ subShow(s.sub2); s.sub2.done=true; s.sub2.shown=true; }
     finishStep(); return;
   }
   // Prüfen
@@ -3545,7 +3652,7 @@ function act(k,a){
     if(m===s.d&&l===s.d){ s.done=true; finishStep(); return; }
     im.className="ex-exp ex-ue "+(m===s.d?"ok":"bad"); il.className="ex-exp ex-ue "+(l===s.d?"ok":"bad");
     let msg;
-    if(isNaN(m)||isNaN(l)) msg="Trage ganze Zahlen ein (z. B. 2, −1 oder 0).";
+    if(isNaN(m)||isNaN(l)) msg="Trage ganzzahlige Werte ein (z. B. 2, −1 oder 0).";
     else if(m!==l) msg="Bei mol und L muss derselbe Exponent stehen, denn jede Konzentration hat die Einheit mol/L.";
     else if(m===-s.d) msg="Das Vorzeichen stimmt nicht: Exponent = Summe der Faktoren der Produkte − Summe der Faktoren der Edukte.";
     else if(m===s.np||m===s.ne) msg="Berücksichtige Zähler und Nenner: Die Exponenten werden subtrahiert ("+s.np+" − "+s.ne+").";
@@ -3598,13 +3705,18 @@ function act(k,a){
     return;
   }
   const reqMsgs=s.req?reqCheck(s,el):null;
+  let subMsg=null;
+  if(s.sub2&&!s.sub2.done){ const r0=subCheck(s.sub2,el);
+    if(r0.filled){ if(r0.ok){ s.sub2.done=true; subMsg=""; el.querySelectorAll(".ex-vs input").forEach(i=>i.disabled=true); } else subMsg=r0.msgs.join(" "); } }
+  const optFb=()=>[reqMsgs?(reqMsgs.length?"Umgestellte Gleichung (freiwillig): ✗ "+reqMsgs.join(" "):"✓ Die umgestellte Gleichung ist richtig."):"",
+                   subMsg!==null?(subMsg?"Werte einsetzen (freiwillig): ✗ "+subMsg:"✓ Die Werte sind richtig eingesetzt."):""].filter(Boolean);
   let allOk=true, msgs=[], anyInput=false;
   el.querySelectorAll(".ex-field input:not(.ex-ue)").forEach(inp=>{
     const f=s.fields[+inp.dataset.i]; if(f.ok) return;
     const v=parseNum(inp.value);
     if(!inp.value.trim()){ allOk=false; return; }
     anyInput=true;
-    if(!isFinite(v)){ allOk=false; inp.className="bad"; msgs.push("„"+inp.value+"“ ist keine Zahl (Beispiele: 0,25 oder 7,14·10^-4)."); return; }
+    if(!isFinite(v)){ allOk=false; inp.className="bad"; msgs.push("„"+inp.value+"“ ist kein gültiger Wert (Beispiele: 0,25, 7,14·10^-4, 7,14+10-4 oder 7,14e-4)."); return; }
     f.val=v;
     if(near(v,f.exp())||(f.expAlt&&near(v,f.expAlt()))){ f.ok=true; inp.className="ok"; inp.disabled=true; }
     else { allOk=false; inp.className="bad"; const al=(f.alt||[]).find(q=>near(v,q[0])); msgs.push(f.lab.replace(/ =$/,"")+": "+(al?al[1]:"nicht richtig.")); }
@@ -3618,12 +3730,13 @@ function act(k,a){
       else { allOk=false; im.className="ex-exp ex-ue "+(r.m?"ok":"bad"); if(il) il.className="ex-exp ex-ue "+(r.l?"ok":"bad"); msgs.push("Einheit: "+r.msg); } }
   }
   if(!anyInput&&!allOk){
-    if(reqMsgs) fb(k,reqMsgs.length?"Umgestellte Gleichung: ✗ "+reqMsgs.join(" "):"✓ Die umgestellte Gleichung ist richtig. Berechne jetzt den Wert.",!reqMsgs.length);
+    const o=optFb();
+    if(o.length) fb(k,o.join("<br>")+(o.every(t=>t[0]==="✓")?" Berechne jetzt den Wert.":""),o.every(t=>t[0]==="✓"));
     else fb(k,"Trage zuerst einen Wert ein.",false);
     return; }
   s.tries++;
   if(s.fields.every(f=>f.ok)&&(!s.unit||s.unitOk)){ s.done=true; finishStep(); }
-  else fb(k,"✗ "+(msgs.length?msgs.join("<br>"):"Es fehlen noch Werte.")+(reqMsgs&&reqMsgs.length?"<br>Umgestellte Gleichung (freiwillig): "+reqMsgs.join(" "):(reqMsgs?"<br>✓ Die umgestellte Gleichung ist richtig.":"")),false);
+  else fb(k,"✗ "+(msgs.length?msgs.join("<br>"):"Es fehlen noch Werte.")+optFb().map(t=>"<br>"+t).join(""),false);
 }
 function finishStep(){
   const T=st.task;
@@ -3666,6 +3779,7 @@ document.querySelectorAll("#exArt button").forEach(b=>b.addEventListener("click"
   document.querySelectorAll("#exArt button").forEach(x=>x.classList.toggle("active",st.arts.has(x.dataset.v)));
   newTask(); }));
 seg("exLv","lv");
+
 $("exUnit").checked=false;
 $("exUnit").addEventListener("change",e=>{ st.unitOn=e.target.checked; if(st.task) newTask(); });
 window.addEventListener("modechange",e=>{ if(e.detail==="ex"){ if(!st.task){ st.no=1; st.task=makeTask(); render(); } status(); } });
@@ -3977,7 +4091,7 @@ function snap(label){
     +BK.sec('Protokoll der Änderungen',BK.tbl($('logBody').closest('table'),{emptyText:'Keine Änderungen vorgenommen.'}),true);
   return {label:(label||'Lauf '+n)+': '+G.rx.name+' · '+$('lT').textContent+($('lP').textContent!=='–'?' · '+$('lP').textContent:''),color:BK.COL[(n-1)%BK.COL.length],html};
 }
-BK.setup({url:'https://chemie.mail-baumgart.de/Q1/1-Chemisches_Gleichgewicht.html',sim:true,footName:'Simulation „Chemisches Gleichgewicht“',version:'1.8',printTitle:'Chemisches Gleichgewicht – Auswertung',
+BK.setup({url:'https://chemie.mail-baumgart.de/Q1/1-Chemisches_Gleichgewicht.html',sim:true,footName:'Simulation „Chemisches Gleichgewicht“',version:'1.9',printTitle:'Chemisches Gleichgewicht – Auswertung',
   hint:'Die Auswertung enthält je gewähltem Lauf die Reaktionsgleichung, die Bedingungen, die Ergebnisse (Konzentrationen mit K<sub>c</sub> und Q<sub>c</sub> bzw. NH₃-Anteile bei der Haber-Bosch-Synthese), das Diagramm und das Protokoll der Änderungen. Ein Lauf endet mit „Zurücksetzen“ oder dem Wechsel der Reaktion; der laufende Versuch des geöffneten Bereichs steht als „aktueller Lauf“ zur Wahl.',
   noRuns:'Noch kein Lauf vorhanden. Starte die Reaktion bzw. die Anlage.',
   buttons:[{ref:'#btnExport',pos:'afterend'},{ref:'#hbCsv',pos:'afterend'}],btnClass:'btn ghost',
